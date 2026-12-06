@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Living document; updated in Phase 3 (System Architecture, UI/UX Design, and Security Design) |
+| **Status** | Living document; updated in Phase 5, Iteration 1 (visual and structural foundation) |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Maintained by** | Claude (implementation agent), updated with each authorized task |
 | **Last updated** | 2026-12-06 |
@@ -17,7 +17,7 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | --- | --- | --- | --- |
 | D-001 | Owner authority and AI role division | Approved | 2026-12-05 |
 | D-002 | MVP-first strategy, deadline, and three implementation iterations | Approved | 2026-12-05 |
-| D-003 | Single-page site with anchor navigation | Approved | 2026-12-05 |
+| D-003 | Single-page site with anchor navigation | **Superseded by D-030** | 2026-12-05 |
 | D-004 | Static HTML project cards enhanced by JavaScript, replacing JSON-based rendering | Approved | 2026-12-05 |
 | D-005 | Category filtering as the primary interactive project feature | Approved | 2026-12-05 / 2026-12-06 |
 | D-006 | Native `<details>` elements for project details | Approved | 2026-12-05 |
@@ -39,8 +39,14 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-022 | Screenshot organization and naming | Approved | 2026-12-06 |
 | D-023 | Phase 2 functional requirement baseline and non-functional requirement areas | Approved | 2026-12-06 |
 | D-024 | Phase 2 requirements proposals, review corrections, and stable `CLAUDE.md` phase wording | Approved; `requirements.md` baseline effective (PR #2 merged 2026-12-06 03:26) | 2026-12-06 |
-| D-025 | Phase 3 system architecture, UI/UX design, and security design | Approved by the owner with refinements (D-026); effective on merge of PR #3 | 2026-12-06 |
-| D-026 | Phase 3 design review: approvals, requirement clarifications, Trusted Types, security corrections, enhancement priorities | Approved; effective on merge of PR #3 | 2026-12-06 |
+| D-025 | Phase 3 system architecture, UI/UX design, and security design | Approved by the owner with refinements (D-026); effective (PR #3 merged 2026-12-06 09:53) | 2026-12-06 |
+| D-026 | Phase 3 design review: approvals, requirement clarifications, Trusted Types, security corrections, enhancement priorities | Approved; effective (PR #3 merged 2026-12-06 09:53) | 2026-12-06 |
+| D-027 | Phase 4 implementation readiness and Iteration 1 scope | Approved | 2026-12-06 |
+| D-028 | Neutral card borders with restrained accent color | Approved (card rule); dark hover token pending PR review | 2026-12-06 |
+| D-029 | Iteration 1 implementation decisions | Proposed; pending owner review of the Iteration 1 PR | 2026-12-06 |
+| D-030 | Multi-page static site (supersedes D-003); separate project pages no longer deferred | Approved; navigation amended by D-031; effective when PR #4 is merged | 2026-12-06 |
+| D-031 | Navigation refinements: no Home link; breadcrumbs and back links on every non-home page | Approved; effective when PR #4 is merged | 2026-12-06 |
+| D-032 | Project keyword search promoted to Iteration 2 (amends D-012) | Approved (feature); design pending PR review | 2026-12-06 |
 
 ## 2. Decisions
 
@@ -60,6 +66,8 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 - **Source:** Owner's "Updated Project Constraints and Priorities" and "Revised Scope and Technical Direction" messages.
 
 ### D-003 — Single-page site with anchor navigation
+
+> **Superseded by D-030 (2026-12-06):** the owner replaced the single page with a multi-page static site after reviewing the implemented v0.1. The original decision is kept unchanged below.
 
 - **Decision:** One page with semantic HTML sections and anchor navigation.
 - **Alternatives considered:** Multiple pages; dedicated static pages per project (recommended as optional by Claude in its initial evaluation); client-side routing.
@@ -131,6 +139,8 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 
 - **Decision:** Deferred until the MVP is complete and explicitly authorized: JSON-based content management, project search, separate project pages, contact forms, backend services, databases, CI pipelines, axe-core integration, analytics, blogging, custom domains, and other nonessential enhancements.
 - **Rejected or deferred AI recommendations:** Claude's initial evaluation listed axe-core checks, GitHub Actions CI, a custom domain, and static project detail pages as optional improvements. The owner deferred all four.
+- **Update (D-032, 2026-12-06):** "project search" was removed from this list; project keyword search is an approved Iteration 2 feature. Global site search, autocomplete, and fuzzy search remain deferred.
+- **Update (D-030, 2026-12-06):** "separate project pages" was removed from this list when the owner authorized project case study pages as part of the multi-page site. The other deferred items are unchanged.
 - **Source:** Owner's "Revised Scope and Technical Direction" message and Phase 1 authorization.
 
 ### D-013 — Documentation consolidation
@@ -285,6 +295,70 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 - **Restrictions kept:** no application code, no dependencies, no showcase import, no deployment configuration, no Phase 4; Claude does not merge.
 - **Source:** Owner's "Phase 3 — System Design Review and Approval" message.
 
+### D-027 — Phase 4 implementation readiness and Iteration 1 scope
+
+- **Decision (owner, 2026-12-06 10:32 UTC, after reviewing Claude's readiness assessment with ChatGPT):** Phase 4 is complete and application development is authorized, starting with Phase 5, Iteration 1 — visual and structural foundation (v0.1), on branch `feature/portfolio-foundation`.
+- **Readiness assessment (Claude, 2026-12-06 10:04 UTC, read-only):** the approved specifications were sufficient to start Iteration 1 with no blockers; missing personal content can be marked placeholders until Iteration 2; gaps raised: the iteration split for `<details>`, where Iteration 1 results are recorded before `testing.md` exists, card top-border colors and a dark hover color (no calculated values), and that a distinctive look must come from type, layout, and detailing without the unauthorized hero graphic.
+- **Iteration 1 scope (authorized):** semantic structure; header with responsive anchor navigation; skip link; hero and introduction; About with Education; Experience; categorized Skills; static project cards with native `<details>`; Contact; a conditional placement for a future résumé link; footer; responsive CSS; light and dark styling; reusable tokens and components; the approved CSP and referrer policy; local favicon; relative paths; hardened local development server. Theme and filter controls stay hidden until Iteration 2. Excluded: filtering, theme persistence, showcase or existing applications, advanced animation, dependencies, Playwright installation, Pages configuration.
+- **Changes to earlier plans:** native `<details>` moves from Iteration 2 to Iteration 1 (`planning.md` section 8.1). Iteration 1 verification results are recorded in the pull request and `ai-interaction-log.md`; `testing.md` is created with the formal tests in Iteration 3 (readiness default, not contested by the owner).
+- **Personal content approved for use:** name Gray Gonzalez; professional focus cybersecurity, network security, systems administration, and IT infrastructure; Computer Science degree with a Cybersecurity concentration at the University of North Carolina at Charlotte, expected completion December 2026 (not yet awarded). Everything else is a marked placeholder; the owner will supply consolidated content in Iteration 2.
+- **Source:** Owner's "Phase 4 — AI Context and Implementation Specification Engineering" and "Phase 5 — Iteration 1" messages.
+
+### D-028 — Neutral card borders with restrained accent color
+
+- **Decision (owner, Iteration 1 authorization):** ordinary cards use subtle neutral borders (`--color-border`), not accent-colored borders. The accent is reserved for selected states, calls to action, interactive elements, and important emphasis.
+- **Effect on the design:** replaces the "thin category-colored top border" in `architecture.md` section 13.1 (V-5). No category colors are introduced, which also removes the need to calculate contrast for new category colors. Project cards strengthen their border to `--color-border-strong` on hover and focus-within; the accent appears on eyebrows, links, the `<summary>` text and marker, the primary call to action, focus rings, the selected filter chip (Iteration 2), and the brand mark's nodes.
+- **New color introduced by Claude (recorded for review):** a dark-theme `--color-accent-hover: #5EEAD4`, because the approved palette defined a hover color only for light. Calculated contrast (WCAG 2.x formula): `#0F172A` text on `#5EEAD4` fill 12.07:1; `#5EEAD4` text on `#0F172A` 12.07:1 and on `#1E293B` 9.89:1. All meet NFR-05. Calculations, not rendered measurements.
+- **Status:** card-border rule approved by the owner; the dark hover token is Claude's implementation choice pending the owner's review of the pull request.
+
+### D-029 — Iteration 1 implementation decisions
+
+Claude's implementation choices within the approved design, pending the owner's review of the Iteration 1 pull request:
+
+1. **No JavaScript files yet.** `js/theme-init.js`, `js/main.js`, and the modules are created in Iteration 2 with their behavior, so Iteration 1 has no empty modules and the page makes no requests that would 404. The theme follows the OS preference through CSS only.
+2. **Controls in markup, hidden.** The theme button and the filter group are written in `index.html` with the `hidden` attribute, as `architecture.md` sections 10.1 and 13.3 specify, so Iteration 2 adds behavior without restructuring. A base rule `[hidden] { display: none !important; }` keeps them hidden even when component CSS sets `display`. No nonfunctional control is visible.
+3. **Hero.** A two-column hero at 64em and above: name, focus, a factual one-sentence summary from the approved content, and the calls to action on the left; a "Profile" panel (definition list of focus, study, school, expected completion) on the right. A static, decorative CSS grid texture (two gradients, masked, no animation, no image request) sits behind the hero. It is not the network graphic (enhancement priority 2), which remains unauthorized.
+4. **Provisional skill headings.** The four skill-category headings use the owner's stated focus areas (cybersecurity, network security, systems administration, IT infrastructure) and are labeled provisional on the page; every skill item is a placeholder.
+5. **Placeholders.** All missing content uses text beginning `[PLACEHOLDER:` (`requirements.md` section 4), so a single search finds every item before release (T-R-03). Contact entries are plain text, not links, until each destination is approved. The résumé location is an HTML comment only (FR-13.3).
+6. **Footer link** to the public source repository, as specified in `architecture.md` section 15.6. It is the only external link on the page.
+7. **Mobile navigation** tightened after the first screenshot review: smaller link padding and no row gap, keeping every link target at least 44 × 44 px.
+8. **Local server:** port 8000 by default (`PORT` override); the listen address is fixed at `127.0.0.1` and not configurable; dot segments are rejected outright rather than normalized; `/` and `/professional-portfolio` redirect to `/professional-portfolio/`; unknown file types return 404. It exports `createServer` for the Playwright configuration planned for Iteration 3.
+9. **Document title:** "Gray Gonzalez | Cybersecurity Portfolio", provisional until the site name (OD-01) is decided.
+
+### D-030 — Multi-page static site (supersedes D-003)
+
+- **Decision (owner, 2026-12-06 11:05 UTC, after previewing the v0.1 single page locally):** replace the single-page information architecture with a multi-page static website: Home, Projects (with a case study page per project), Skills, Experience, and About & Contact. Ordinary HTML pages and links; no framework, backend, database, or client-side routing. Global navigation identical on every page with a current-page indicator (`aria-current="page"`); the owner's name or logo returns to Home; a Showcase link is reserved but not shown until the showcase exists.
+- **Kept from v0.1 (owner's explicit direction):** color palette, typography, background grid, card styling, spacing, scrolling experience, overall layout, the hero and profile card. Also kept: static HTML content, progressive enhancement, the CSP and security architecture, GitHub Pages compatibility.
+- **Home order:** introduction and profile; featured projects (immediately after the introduction); skills highlights; experience highlights; About and contact invitation; footer. Calls to action link to pages instead of scrolling.
+- **Pages:** Projects keeps the static card architecture, `data-category`, native `<details>`, and the future filter; three case study pages for the initial entries. Skills covers cybersecurity, networking, systems administration, cloud computing, programming and scripting, digital forensics, and certifications and professional training (no credential listed until supplied; empty section may be omitted at release). Experience supports employment, internships, responsibilities, technologies, and professional development. About & Contact combines biography, interests and motivations, education, career direction, approved contact links, an optional photograph, and the conditional résumé link.
+- **Rationale (owner):** the site should work as a complete professional website rather than primarily as a single-page online résumé, with room for detailed case studies and growth.
+- **Claude's evaluation:** technically sound and low-risk for a static host: no new dependency or runtime code; GitHub Pages serves folder `index.html` files natively. Costs and how they are handled: (1) header and footer markup repeats in each page because there is no build step; accepted and checked by planned test T-A-25 (`architecture.md` section 22.3); (2) relative paths differ by page depth; verified for every page; (3) more pages to test and keep consistent; (4) the meta CSP must be repeated on every page (`security.md` section 4.2); (5) the local server's allow-list had to name the page folders. The theme design already works across pages because the storage key is origin-wide.
+- **Effect on earlier decisions:** **D-003 is superseded** (kept below as history). D-012: "separate project pages" is no longer deferred; the owner authorized project case study pages. D-029 items about the single page (2: hidden controls; 3: hero; 5: placeholders) still apply per page.
+- **Documents updated:** `requirements.md` (RC-04: FR-01, FR-10, FR-14, NFR-12, NFR-14, US-13 revised; FR-16 added; planned tests T-A-24 to T-A-26), `architecture.md` (new section 22; superseded notes on sections 2.3, 3.2, 10, 11, 12, 15.4), `security.md` (CSP on every page; server allow-list; "published versus executed" correction), `planning.md`, `CLAUDE.md` section 4, `README.md`.
+- **Significance:** an example of stakeholder feedback from a working increment leading to requirements evolution and architectural refinement under human control.
+- **Status:** Approved by the owner; effective when PR #4 is merged. The Home navigation link and case-study-only breadcrumbs were later amended by D-031.
+- **Source:** Owner's "Phase 5 — Iteration 1: Owner Visual Review and Navigation Redesign" message.
+
+### D-031 — Navigation refinements: no Home link, breadcrumbs and back links on every non-home page (amends D-030)
+
+- **Decision (owner, 2026-12-06 11:37 UTC, after independently previewing the multi-page site):** the owner approved the visual identity, palette, Home organization, dedicated pages, case study layout, and information architecture, and made three navigation refinements:
+  1. **Remove the Home link** from the primary navigation as redundant. The name and logo in the upper-left corner remain the primary link to Home. Navigation: Projects, Skills, Experience, About & Contact, keeping the active-page styling and `aria-current`, with room for a future Showcase link and the theme control.
+  2. **Breadcrumbs on every non-home page** (previously only on case studies): Home / Projects; Home / Projects / project; Home / Skills; Home / Experience; Home / About & Contact. Semantic `nav` with an accessible label, current-page semantics, clickable ancestors, extensible to deeper pages and showcase apps.
+  3. **An explicit back link on every non-home page**: "Back to home", or "Back to projects" on case studies. Ordinary links to the parent page, not browser history, so they work without JavaScript and after arriving from another website.
+- **Implementation choices (Claude):** on Home, the brand link carries `aria-current="page"` because no navigation link is current there. The breadcrumb stays at the top of the page header; the back link sits in a thin band at the end of the page, above the footer, so the two are not adjacent. The case study "All projects" link was replaced by the same "Back to projects" component for consistency. No new colors or tokens.
+- **Superseded:** the Home navigation item and the case-study-only breadcrumb of D-030 (D-030 otherwise stands). `requirements.md` RC-05 revises FR-10.1, FR-10.3, FR-10.4 and adds FR-10.8 and FR-10.9; `architecture.md` sections 22.4 and 22.8 document the distinction between breadcrumbs, parent links, and browser history.
+- **Status:** Approved by the owner; effective when PR #4 is merged.
+- **Source:** Owner's "Phase 5 — Iteration 1: Final Owner Navigation Refinements" message.
+
+### D-032 — Project keyword search promoted to Iteration 2 (amends D-012)
+
+- **Decision (owner, same message):** project keyword search moves from the deferred list to an approved Iteration 2 feature. Not implemented in Iteration 1.
+- **Requirements:** search titles, summaries, technologies, and categories; case-insensitive keyword matching; works together with category filtering; a clear-search control; displays and announces the number of matches; a meaningful no-results message; keyboard interaction and accessible labeling; hidden until its JavaScript is ready; all project content preserved without JavaScript. Implemented by extending the planned `project-filter.js` module, with the static cards as the only data source; no database, external search API, JSON duplication, or dependency.
+- **Still deferred:** global website search, autocomplete, fuzzy search.
+- **Specification (Claude, for review in PR #4):** `requirements.md` FR-17 (FR-17.1 to FR-17.10), US-15, planned tests T-A-27 to T-A-29; `architecture.md` section 22.9 (markup inside the existing hidden filter group, `role="search"`, no `<form>`, all-keywords AND matching with plain substring checks, one shared `applyFilters()`, debounced announcements); `security.md` section 8.5 (query handled only as text, no `RegExp` from input, nothing stored or sent). The choice of AND matching for several keywords and the debounce are Claude's proposals within the owner's requirements.
+- **Status:** Approved by the owner (feature and requirements); detailed design pending review in PR #4.
+- **Source:** Owner's "Phase 5 — Iteration 1: Final Owner Navigation Refinements" message.
+
 ## 3. Outstanding decisions
 
 None of the open items is approved. Each needs an owner decision at the indicated phase. Resolved items are kept for traceability.
@@ -292,7 +366,7 @@ None of the open items is approved. Each needs an owner decision at the indicate
 | ID | Decision needed | Phase |
 | --- | --- | --- |
 | OD-01 | Site name, visual identity, and aesthetic. Visual identity **resolved** (D-026, effective on merge of PR #3); the site name is not yet decided | 5 |
-| OD-02 | Authentic content: introduction, education, experience, skills, projects, project categories, contact and profile links | 2 / 5 |
+| OD-02 | Authentic content: introduction, education, experience, skills, projects, project categories, contact and profile links. **Partly resolved** (D-027): name, professional focus, and degree, institution, and expected completion approved; everything else pending for Iteration 2 | 2 / 5 |
 | OD-03 | Whether a public-safe résumé PDF is available (controls the résumé link) | 5 |
 | OD-04 | ~~Target browsers and devices; accessibility target and thresholds~~ — **Resolved** (D-024; `requirements.md` NFR-02, NFR-03) | — |
 | OD-05 | ~~Whether to enable branch protection on `main`~~ — **Resolved:** deferred until after MVP (D-019) | — |

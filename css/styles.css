@@ -1,0 +1,1149 @@
+/*
+ * Professional portfolio: presentation layer.
+ *
+ * Organized with cascade layers (architecture.md section 3.1) so future files,
+ * such as css/enhancements.css, can join a defined layer without specificity
+ * conflicts. All colors, type sizes, spacing, radii, and motion come from the
+ * design tokens in the tokens layer (architecture.md section 9).
+ *
+ * Theme selection (architecture.md section 14.2): light by default, dark when
+ * the operating system prefers dark, and an explicit data-theme attribute on
+ * <html> wins once the Iteration 2 theme module sets it.
+ */
+
+@layer tokens, base, layout, components, utilities;
+
+/* ------------------------------------------------------------------ */
+/* Tokens                                                              */
+/* ------------------------------------------------------------------ */
+
+@layer tokens {
+  :root {
+    /* Typography (section 9.3) */
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.5rem;
+    --text-2xl: 2rem;
+    --text-hero: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+    --leading-body: 1.6;
+    --leading-heading: 1.2;
+
+    /* Spacing (section 9.4) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --space-9: 6rem;
+
+    /* Shape */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.75rem;
+    --radius-pill: 999px;
+    --container-max: 75rem;
+    --container-pad: var(--space-4);
+    --measure: 65ch;
+
+    /* Motion (section 9.5) */
+    --duration-fast: 150ms;
+    --duration-base: 250ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+    /* Light theme colors (section 9.2) */
+    color-scheme: light;
+    --color-bg: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-text: #0F172A;
+    --color-text-muted: #475569;
+    --color-accent: #0F766E;
+    --color-on-accent: #FFFFFF;
+    --color-accent-hover: #115E59;
+    --color-border: #E2E8F0;
+    --color-border-strong: #64748B;
+  }
+
+  @media (min-width: 40em) {
+    :root {
+      --container-pad: var(--space-5);
+    }
+  }
+
+  /* Dark theme colors: operating-system preference, unless light was chosen explicitly. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --color-bg: #0F172A;
+      --color-surface: #1E293B;
+      --color-text: #F1F5F9;
+      --color-text-muted: #94A3B8;
+      --color-accent: #2DD4BF;
+      --color-on-accent: #0F172A;
+      --color-accent-hover: #5EEAD4;
+      --color-border: #334155;
+      --color-border-strong: #64748B;
+    }
+  }
+
+  /* Dark theme colors: explicit choice (set by the Iteration 2 theme module). */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-bg: #0F172A;
+    --color-surface: #1E293B;
+    --color-text: #F1F5F9;
+    --color-text-muted: #94A3B8;
+    --color-accent: #2DD4BF;
+    --color-on-accent: #0F172A;
+    --color-accent-hover: #5EEAD4;
+    --color-border: #334155;
+    --color-border-strong: #64748B;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* The hidden attribute always wins, so controls revealed by JavaScript stay hidden until then. */
+  [hidden] {
+    display: none !important;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    line-height: var(--leading-heading);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p,
+  ul,
+  ol,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  a:hover {
+    color: var(--color-accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Visible focus in both themes (NFR-04.4): accent outline with an offset, so it sits on the background or surface. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  img,
+  svg {
+    max-inline-size: 100%;
+  }
+
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout                                                              */
+/* ------------------------------------------------------------------ */
+
+@layer layout {
+  .container {
+    inline-size: 100%;
+    max-inline-size: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-pad);
+  }
+
+  /* Header: static on mobile, sticky from 48em (section 12.2). */
+  .site-header {
+    background-color: var(--color-surface);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .site-header-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-6);
+    row-gap: 0;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-1);
+    padding: 0;
+    list-style: none;
+    margin-inline-start: calc(-1 * var(--space-2));
+  }
+
+  /* Sections */
+  .section-band {
+    padding-block: var(--space-8);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .section-band.section-band-tight {
+    padding-block-start: var(--space-6);
+  }
+
+  .intro,
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    padding-block: var(--space-8);
+    overflow: hidden;
+  }
+
+  .page-hero {
+    padding-block: var(--space-7) var(--space-6);
+  }
+
+  /* Static, decorative grid texture behind the hero and page headers. No animation, no image request. */
+  .intro::before,
+  .page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 0%, transparent 75%);
+    opacity: 0.7;
+  }
+
+  .intro-grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .intro-copy {
+    min-inline-size: 0;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+    padding: 0;
+    list-style: none;
+  }
+
+  .experience-list,
+  .credential-list {
+    display: grid;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .credential-list:empty {
+    display: none;
+  }
+
+  /* Case study: project facts beside the narrative from 64em. */
+  .case-layout,
+  .about-layout {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .about-preview {
+    display: grid;
+    gap: var(--space-5);
+    align-items: end;
+  }
+
+  .site-footer {
+    padding-block: var(--space-6);
+    border-block-start: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  /* 48em (768 px): tablet. Sticky header, side-by-side About and Experience, two project columns. */
+  @media (min-width: 48em) {
+    html {
+      scroll-padding-top: 5rem;
+    }
+
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 10;
+    }
+
+    .site-header-inner {
+      align-items: center;
+    }
+
+    .nav-list {
+      margin-inline-start: 0;
+    }
+
+    .project-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .intro {
+      padding-block: var(--space-9);
+    }
+
+    .page-hero {
+      padding-block: var(--space-8) var(--space-7);
+    }
+
+    .about-preview {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+
+  /* 64em (1024 px): desktop. Two-column hero, three project columns, larger section spacing. */
+  @media (min-width: 64em) {
+    .section-band {
+      padding-block: var(--space-9);
+    }
+
+    .intro-grid {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+
+    .project-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .case-layout {
+      grid-template-columns: 18rem minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+
+    .about-layout {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: var(--space-8);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* Skip link (NFR-04.6): hidden off-screen until focused. */
+  .skip-link {
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: var(--space-2);
+    z-index: 100;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: none;
+    outline-color: var(--color-text);
+  }
+
+  .skip-link:hover {
+    color: var(--color-on-accent);
+  }
+
+  /* Brand */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 2.75rem;
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .brand:hover {
+    color: var(--color-text);
+  }
+
+  .brand-mark {
+    flex: none;
+  }
+
+  .brand-mark-bg {
+    fill: var(--color-bg);
+    stroke: var(--color-border-strong);
+    stroke-width: 1;
+  }
+
+  .brand-mark-line {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .brand-mark-node {
+    fill: var(--color-accent);
+  }
+
+  /* Navigation links: at least 44 x 44 px targets (section 12.2). */
+  .nav-list a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .nav-list a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  /* Current page (aria-current="page"): heavier weight plus an accent bar, so it is not shown by color alone. */
+  .nav-list a[aria-current="page"] {
+    font-weight: 700;
+    box-shadow: inset 0 -3px 0 var(--color-accent);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .nav-list a[aria-current="page"]:hover {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* Breadcrumb on case study pages */
+  .breadcrumb {
+    margin-block-end: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  /* Separator drawn with borders, so screen readers announce nothing extra. */
+  .breadcrumb li + li::before {
+    content: "";
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    border-block-start: 1.5px solid var(--color-text-muted);
+    border-inline-end: 1.5px solid var(--color-text-muted);
+    transform: rotate(45deg);
+  }
+
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .breadcrumb a[aria-current="page"] {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  /* Page header on inner pages */
+  .page-title {
+    margin-block-end: var(--space-4);
+    font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  .page-lead {
+    max-inline-size: var(--measure);
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+
+  /* Section header with a "view all" link */
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    margin-block-end: var(--space-5);
+  }
+
+  .section-header .section-title {
+    margin-block-end: 0;
+  }
+
+  /* Text links with a drawn arrow */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 2.75rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .text-link:hover {
+    text-decoration: underline;
+  }
+
+  .link-arrow {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-block-start: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .text-link:hover .link-arrow {
+    transform: translateX(2px) rotate(45deg);
+  }
+
+  .link-arrow-back,
+  .text-link:hover .link-arrow-back {
+    transform: rotate(-135deg);
+  }
+
+  /* Theme toggle (revealed in Iteration 2). */
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  /* Eyebrow and section headings */
+  .eyebrow {
+    margin-block-end: var(--space-3);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    margin-block-end: var(--space-5);
+    font-size: var(--text-2xl);
+    letter-spacing: -0.015em;
+  }
+
+  .section-lead {
+    max-inline-size: var(--measure);
+    margin-block-end: var(--space-6);
+    color: var(--color-text-muted);
+  }
+
+  /* Introduction */
+  .intro-title {
+    margin-block-end: var(--space-4);
+    font-size: var(--text-hero);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .intro-subtitle {
+    max-inline-size: var(--measure);
+    margin-block-end: var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+
+  .intro-summary {
+    max-inline-size: var(--measure);
+    margin-block-end: var(--space-4);
+  }
+
+  .intro-panel {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+  }
+
+  .profile-list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .profile-row {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .profile-row dt {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .profile-row dd {
+    font-weight: 500;
+  }
+
+  @media (min-width: 30em) {
+    .profile-row {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: var(--space-4);
+      align-items: baseline;
+    }
+  }
+
+  /* Calls to action: links styled as buttons (section 15.1). Stacked full width below 30em. */
+  .cta-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-block-start: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 30em) {
+    .cta-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  @media (min-width: 30em) {
+    .button {
+      inline-size: auto;
+    }
+  }
+
+  .button-primary {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .button-primary:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
+
+  .button-secondary {
+    border-color: var(--color-border-strong);
+    background-color: transparent;
+    color: var(--color-text);
+  }
+
+  .button-secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  /* Cards: neutral borders; accent reserved for interactive and emphasis states (D-028). */
+  .card {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+  }
+
+  .card > * + * {
+    margin-block-start: var(--space-3);
+  }
+
+  .card-title {
+    font-size: var(--text-xl);
+    letter-spacing: -0.01em;
+  }
+
+  .card > .card-subtitle {
+    margin-block-start: var(--space-5);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+    font-size: var(--text-xl);
+  }
+
+  .entry-list {
+    padding: 0;
+    list-style: none;
+  }
+
+  .entry > * + * {
+    margin-block-start: var(--space-1);
+  }
+
+  .entry-title {
+    font-weight: 600;
+  }
+
+  .entry-meta {
+    color: var(--color-text-muted);
+  }
+
+  .entry-note {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .bullet-list {
+    padding-inline-start: var(--space-5);
+  }
+
+  .bullet-list > li + li {
+    margin-block-start: var(--space-1);
+  }
+
+  .bullet-list > li::marker {
+    color: var(--color-text-muted);
+  }
+
+  .skill-card .card-title {
+    font-size: var(--text-lg);
+  }
+
+  /* Project cards (section 13.1) */
+  .project {
+    display: flex;
+    flex-direction: column;
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .project:hover,
+  .project:focus-within {
+    border-color: var(--color-border-strong);
+  }
+
+  .project-summary {
+    color: var(--color-text);
+  }
+
+  .card-action {
+    margin-block-start: auto;
+    padding-block-start: var(--space-2);
+  }
+
+  .project > .card-action {
+    margin-block-start: auto;
+  }
+
+  .highlight-card > .tag-list {
+    margin-block-start: var(--space-4);
+  }
+
+  .entry-type {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag-list > li {
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .project-categories {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* Native expandable details (FR-05) */
+  .project-details {
+    margin-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .project-details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-block-size: 2.75rem;
+    padding-block: var(--space-2);
+    border-radius: var(--radius-sm);
+    color: var(--color-accent);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .project-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .project-details > summary:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /* Plus marker drawn with gradients (no text, so nothing extra is announced). Rotates to a cross when open. */
+  .project-details > summary::after {
+    content: "";
+    flex: none;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+
+  .project-details[open] > summary::after {
+    transform: rotate(45deg);
+  }
+
+  .project-details-body {
+    padding-block: var(--space-2) var(--space-2);
+  }
+
+  .project-details-body :is(h3, h4) {
+    margin-block-start: var(--space-4);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .project-details-body :is(h3, h4):first-child {
+    margin-block-start: var(--space-2);
+  }
+
+  .project-details-body p {
+    margin-block-start: var(--space-1);
+  }
+
+  /* Category filter (revealed in Iteration 2; styled now so it needs no restructuring). */
+  .project-filter {
+    margin-block-end: var(--space-6);
+  }
+
+  .filter-label {
+    margin-block-end: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .chip[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* Selected state is not shown by color alone (FR-06.4): a check mark is added. */
+  .chip[aria-pressed="true"]::before {
+    content: "";
+    inline-size: 0.75rem;
+    block-size: 0.4rem;
+    border-inline-start: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: translateY(-0.1rem) rotate(-45deg);
+  }
+
+  .filter-status {
+    margin-block-start: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* Long-form text: case studies and About */
+  .prose {
+    max-inline-size: var(--measure);
+    min-inline-size: 0;
+  }
+
+  .prose > section + section {
+    margin-block-start: var(--space-7);
+  }
+
+  .prose h2 {
+    margin-block-end: var(--space-3);
+    font-size: var(--text-xl);
+    letter-spacing: -0.01em;
+  }
+
+  .prose p + p,
+  .prose p + .figure-placeholder {
+    margin-block-start: var(--space-4);
+  }
+
+  .figure-placeholder {
+    padding: var(--space-6) var(--space-5);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .case-meta-title,
+  .intro-panel-title {
+    margin-block-end: var(--space-4);
+    padding-block-end: var(--space-3);
+    border-block-end: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .case-meta .profile-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  .case-meta > .tag-list {
+    margin-block-start: var(--space-5);
+  }
+
+  /* Explicit parent-page link at the end of every non-home page (ordinary link, not browser history). */
+  .page-back {
+    padding-block: var(--space-5);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  /* Contact card on the About & Contact page */
+  .contact-card {
+    scroll-margin-block-start: var(--space-6);
+  }
+
+  .contact-card-title {
+    font-size: var(--text-2xl);
+    letter-spacing: -0.015em;
+  }
+
+  .contact-list {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+
+  /* Footer links */
+  .site-footer a {
+    color: var(--color-accent);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+
+@layer utilities {
+  .visually-hidden {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion and print                                            */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media print {
+  .site-header {
+    position: static;
+  }
+
+  .theme-toggle,
+  .project-filter,
+  .skip-link,
+  .intro::before,
+  .page-hero::before {
+    display: none !important;
+  }
+
+  .section-band {
+    padding-block: var(--space-5);
+  }
+}

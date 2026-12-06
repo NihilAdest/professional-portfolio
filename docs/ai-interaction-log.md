@@ -42,6 +42,11 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-012 | 2026-12-06 03:15–04:22 | 2 | Owner (with ChatGPT review earlier) | Phase 2 correction cycle closed: owner merge and local synchronization | PR #2 merged by the owner; Phase 2 complete | Unverified |
 | AI-013 | 2026-12-06 04:22 | 3 | ChatGPT (design references), Claude | Phase 3 system architecture, UI/UX, and security design | `architecture.md` and `security.md` proposed; PR opened for owner review | Unverified |
 | AI-014 | 2026-12-06 04:43 | 3 | ChatGPT, Claude | Cross-model review of PR #3 and owner design approval with refinements | Design approved with refinements; RC-01/RC-02 applied; Trusted Types added; security wording corrected | Unverified |
+| AI-015 | 2026-12-06 09:53–10:02 | 3 | Owner | Phase 3 closed: owner merge and local synchronization | PR #3 merged by the owner; Phase 3 complete | Unverified |
+| AI-016 | 2026-12-06 10:02 | 4 | Claude (owner review with ChatGPT afterwards) | Phase 4 implementation readiness assessment | Specs sufficient, no blockers; gaps and content needs reported | Unverified |
+| AI-017 | 2026-12-06 10:32 | 5 | Claude | Iteration 1: visual and structural foundation (v0.1) | Static page, styles, favicon, local server built and checked in Chromium; PR opened | Unverified |
+| AI-018 | 2026-12-06 11:05 | 5 | Owner, Claude | Owner visual review of v0.1 and multi-page redesign | Single page replaced by a multi-page site; requirements and architecture revised; PR #4 updated | Unverified |
+| AI-019 | 2026-12-06 11:37 | 5 | Owner, Claude | Final navigation refinements and project search requirement | Home link removed; breadcrumbs and back links on every non-home page; FR-17 search specified for Iteration 2; PR #4 updated | Unverified |
 
 ---
 
@@ -267,6 +272,96 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 - **Practice demonstrated:** Loop engineering (third review cycle); cross-model evaluation catching an AI inaccuracy; owner control over requirement changes.
 - **Screenshots:** Unverified. Suggested captures: ChatGPT's review of PR #3, the owner's approval and correction prompt, Claude's report.
 
+## AI-015 — Phase 3 closed: owner merge and local synchronization
+
+- **Date:** PR #3 merged 2026-12-06 09:53 UTC (merge commit `cb97d08`, per the GitHub API); owner reported completion at 10:02 in the Phase 4 prompt.
+- **Phase:** 3
+- **What happened:** the owner reviewed and merged [PR #3](https://github.com/NihilAdest/professional-portfolio/pull/3) personally (Claude did not merge it). As reported by the owner, the local VS Code repository was synchronized: `docs/architecture.md` and `docs/security.md` present locally, `main` in sync with `origin/main`, working tree clean.
+- **Practice demonstrated:** human control of merges and phase advancement.
+- **Screenshots:** Unverified. Suggested captures: the merged PR #3, the local synchronization.
+
+## AI-016 — Phase 4: implementation readiness assessment
+
+- **Date:** 2026-12-06 10:02 (owner prompt); Claude's assessment posted 10:04.
+- **Phase:** 4 — AI Context and Implementation Specification Engineering
+- **Tools:** Claude (Opus 5.5), one cloud work thread, read-only; the owner then reviewed the assessment with ChatGPT (GPT-6.2), as reported in the Iteration 1 authorization.
+- **Prompt (owner):** defined three implementation iterations (foundation, functionality, release candidate), a definition of done for each, and the extensibility strategy; asked for a concise readiness assessment (sufficiency, files, requirement IDs, contradictions, content needed, commands, environment) without repeating the documentation, and forbade any repository change.
+- **Result (Claude):** specifications sufficient, no blockers. Proposed Iteration 1 files and their responsibilities; mapped requirements (fully covered: FR-04, FR-05, FR-10, FR-11, FR-14, several NFRs, SC-01, SC-16; structure only: FR-01 to FR-03, FR-12). Raised four genuine gaps: `planning.md` placed `<details>` in Iteration 2 while the owner's prompt placed it in Iteration 1; `testing.md` is a Phase 6 file, so Iteration 1 results needed a home; no colors were defined for the card top borders or for dark-theme hover; a distinctive look without the unauthorized hero graphic. Listed the content needed for Iteration 2 and noted that only Chromium is available in the cloud environment.
+- **Owner evaluation and outcome:** the owner accepted the assessment and resolved the gaps in the Iteration 1 authorization (D-027, D-028): `<details>` in Iteration 1; neutral card borders instead of colored top borders; personal content approved for the name, focus, and education.
+- **Practice demonstrated:** specification engineering; identifying conflicts between documents instead of silently choosing.
+- **Screenshots:** Unverified. Suggested captures: the Phase 4 prompt, Claude's assessment, the ChatGPT review.
+
+## AI-017 — Phase 5, Iteration 1: visual and structural foundation (v0.1)
+
+- **Date:** 2026-12-06 10:32 (owner authorization); work began immediately.
+- **Phase:** 5 — Implementation
+- **Tools:** Claude (Opus 5.5), one cloud work thread; Chromium with the environment's pre-installed Playwright library for one-off checks (no dependency added to the repository).
+- **Prompt (owner):** authorized Iteration 1 on `feature/portfolio-foundation` with the scope in D-027, visual expectations (strong hierarchy, distinctive hero, neutral card borders, restrained teal), approved personal content, security and server requirements, verification steps, documentation updates, and restrictions (no filtering or theme persistence, no showcase, no dependencies, no Playwright installation, no Pages configuration, no merge).
+- **Result (Claude):** created `index.html`, `css/styles.css`, `assets/icons/favicon.svg`, `.nojekyll`, `tests/support/static-server.js`; added Playwright output folders to `.gitignore`; updated `planning.md`, `decisions.md` (D-027 to D-029), `architecture.md` and `security.md` status lines, `README.md`, and this log. Implementation decisions are in D-029.
+- **Verification actually performed (Chromium only, cloud environment, 2026-12-06):**
+  - Local server: page, stylesheet, and favicon return 200 with correct types; `.git/config`, `.gitignore`, `.nojekyll`, `README.md`, `CLAUDE.md`, `docs/`, `tests/`, `node_modules/`, `package.json`, `/etc/passwd`, and paths outside the subpath return 404; `../`, `%2e%2e/`, `%2e%2e%2f`, `..%5c`, a null byte, and malformed encoding return 400; directory URLs return 404; symbolic links pointing to `CLAUDE.md`, to `/etc/hostname`, and to `docs/` return 404; `POST`, `PUT`, and `DELETE` return 405; the socket listens on `127.0.0.1:8000` only, and a connection to the container's network address was refused.
+  - Page: one `h1`, no skipped heading levels, header, nav, main, and footer landmarks; navigation labels equal their target headings and every fragment matches one element; no `style` attributes, `<style>` elements, scripts, or `on*` attributes; the only requests are the page and the stylesheet, both same-origin; no cookies or storage keys; paragraph and list text 16 px, tags 14 px.
+  - No horizontal overflow at 320, 375, 480, 768, 1024, 1280, 1440, and 1920 px in both light and dark emulation; navigation targets at least 44 × 44 px at every width; header static below 48em and sticky from 48em; project grid 1, 2, and 3 columns as designed.
+  - Keyboard: the skip link is the first focusable element, becomes visible with a solid outline, and moves focus to `main`. `<details>` opens with Enter, closes with Space, and opening one card does not change the others; all details are closed on load.
+  - Anchor navigation at 1280 px: no section heading ends up under the sticky header.
+  - JavaScript disabled: six sections, all three project cards, and all five navigation links visible; theme and filter controls not visible; `<details>` still opens.
+  - CSP in Chromium: assigning a string to `innerHTML` threw a `TypeError` (Trusted Types enforced), and an injected inline script did not run and raised a `require-trusted-types-for` violation. The only console errors were those two deliberate test violations.
+  - Screenshots of desktop (1280 × 800) and mobile (375 × 667) in light and dark were captured for the owner's review in the pull request thread; they are not committed.
+- **Mistakes and corrections:** (1) the first run of Claude's verification script crashed because the browser's Trusted Types enforcement blocked the test's own `script.textContent` assignment; the test was restructured, and the crash itself confirmed enforcement. (2) The first mobile screenshot showed a tall header (links spread over two widely spaced rows); link padding and row gap were reduced while keeping 44 px targets.
+- **Not verified:** Firefox, WebKit, Edge, and desktop Safari; 200% zoom and text-spacing overrides; screen readers; rendered contrast with a contrast checker (the new dark hover color was calculated only, D-028); Lighthouse; whether the favicon is displayed (headless Chromium did not request it, though the server serves it); behavior on GitHub Pages.
+- **Owner evaluation:** the owner previewed v0.1 locally (11:05 UTC), kept the visual design, and changed the information architecture to a multi-page site (AI-018).
+- **Practice demonstrated:** loop engineering (screenshot review led to a correction); critical evaluation of the AI's own tests; verification reported at its true scope.
+- **Screenshots:** Unverified. Suggested captures: the Iteration 1 authorization, Claude's report, the pull request, the desktop and mobile previews.
+
+## AI-018 — Owner visual review of v0.1 and multi-page redesign
+
+- **Date:** 2026-12-06 11:05 (owner prompt); work began immediately.
+- **Phase:** 5 — Implementation, Iteration 1
+- **Tools:** Claude (Opus 5.5), same cloud work thread as AI-017; Chromium for one-off checks.
+- **What happened (owner):** the owner previewed the v0.1 single page locally in a browser, kept the palette, typography, background grid, card styling, spacing, scrolling experience, and layout, and decided, after experiencing the actual site, to change the approved single-page information architecture to a multi-page static website (D-030). The prompt specified the global navigation, the Home section order (featured projects directly after the introduction), the Projects page with three case study pages, the Skills page with seven areas including certifications (no invented credentials), the Experience page, a combined About & Contact page, shared architecture rules, documentation updates (preserving superseded decisions as history), a correction to the local server documentation, scope restrictions (still Iteration 1), and verification steps. Changes go to the existing PR #4.
+- **Result (Claude):**
+  - Pages: `index.html` (reorganized Home), `projects/index.html`, `projects/project-1/` to `project-3/` (`index.html` each), `skills/index.html`, `experience/index.html`, `about/index.html`. Folder URLs; relative paths by depth (`../`, `../../`).
+  - Shared CSS extended: current-page indicator (weight plus a 3 px accent bar), page header with the same grid texture as the hero, section headers with "View all" links, drawn arrows, breadcrumb, case study layout and "Project facts" card, About & Contact layout, empty-list hiding for certifications.
+  - Server: page folders added to the explicit allow-list (only `index.html` files inside them); folder URLs without a trailing slash redirect (301) as on GitHub Pages; source comment corrected ("published, not executed").
+  - Documents: `requirements.md` RC-04 (FR-01, FR-10, FR-14, NFR-12, NFR-14, US-13 revised; FR-16 added; planned tests T-A-24 to T-A-26), `architecture.md` section 22 plus "superseded in part" notes, `security.md` (CSP on every page; allow-list; published-versus-executed correction), `planning.md`, `decisions.md` (D-030; D-003 marked superseded; D-012 note), `CLAUDE.md` section 4, `README.md`, this log.
+  - **Authoring method:** the repeated header and footer were generated with a small throwaway Python script in Claude's scratch area so every page's shell is identical; the script is not committed and the site has no build step. The committed HTML is the source of truth and is edited directly.
+- **Claude's evaluation of the request:** sound and low-risk on a static host. Costs raised and documented: repeated header and footer markup (no build step), depth-dependent relative paths, the CSP repeated on every page, more pages to keep consistent, and an allow-list that must name each page folder.
+- **Verification actually performed (Chromium only, cloud environment):**
+  - All 8 pages return 200 when opened directly; `projects` and `projects/project-1` without a trailing slash redirect (301) to the slash form; every internal link on every page returns 200; only same-origin requests, no failed requests.
+  - Each page: exactly one `h1`, no skipped heading levels, CSP as the second `<head>` element, no inline styles or scripts, identical header text, shared stylesheet loaded (8 cascade rules at the top level), exactly one `aria-current="page"` link and it is the right one (Projects on case studies), shown with weight 700 and the accent bar.
+  - Clicking each navigation link from a nested case study page loads the right page; the brand returns to Home. Home section order: introduction, Featured projects, Skills highlights, Experience highlights, About me. "Contact me" opens `about/#contact` with the heading below the sticky header.
+  - No horizontal overflow and all navigation targets at least 44 × 44 px on all 8 pages at 320, 375, 768, 1024, 1280, and 1920 px in light and dark.
+  - JavaScript disabled: all content and all 5 navigation links visible on every page; no controls shown. Details open with Enter on the Projects page. Skip link works on a subpage.
+  - Trusted Types blocked an `innerHTML` string on a nested page (the only console error, from that deliberate test).
+  - Server: all pages and assets 200; `.git`, dotfiles, `README.md`, `CLAUDE.md`, `docs/`, `tests/`, `package.json`, a non-`index.html` file inside a page folder, and `.env` inside a page folder 404; traversal variants from inside page folders 400; symbolic links placed inside page folders pointing to `CLAUDE.md` and `docs/` refused; loopback only.
+- **Mistake and correction:** the first screenshot of a case study showed a large gap below the page header; the "tight" section padding was overridden by the desktop media query that comes later in the stylesheet. Fixed by raising the selector's specificity.
+- **Not verified:** the same list as AI-017 (other browsers, zoom, screen readers, contrast checker, Lighthouse, favicon display, GitHub Pages), plus GitHub Pages' trailing-slash redirect, which is documented behavior but not yet observed for this site.
+- **Owner evaluation:** the owner previewed the multi-page site locally (11:37 UTC), approved the visual identity, Home organization, pages, case study layout, and information architecture, and requested navigation refinements plus project search (AI-019).
+- **Practice demonstrated:** stakeholder feedback from a working increment; requirements evolution recorded with superseded history; human oversight of an architectural change; critical evaluation (costs of the change made explicit).
+- **Screenshots:** Unverified. Suggested captures: the owner's local preview of v0.1, the redesign prompt, Claude's report, the updated PR, the new page previews.
+
+## AI-019 — Final navigation refinements and project search requirement
+
+- **Date:** 2026-12-06 11:37 (owner prompt); work began immediately.
+- **Phase:** 5 — Implementation, Iteration 1
+- **Tools:** Claude (Opus 5.5), same cloud work thread; Chromium for one-off checks.
+- **Owner feedback (after independently previewing the multi-page site locally):** approved the visual identity, palette, Home organization, dedicated pages, case study layout, and information architecture. Requested: (1) remove the redundant Home navigation link, keeping the name and logo as the Home link; (2) breadcrumbs on every non-home page with a specified hierarchy; (3) an explicit back link to the parent page on every non-home page, as an ordinary link rather than browser history; (4) promote project keyword search from deferred to an approved Iteration 2 feature, documented now and not implemented; (5) documentation of the feedback, the requirement changes, and the distinction between breadcrumbs, parent links, and browser history.
+- **Result (Claude):**
+  - All 8 pages regenerated from the same shell (the throwaway authoring script from AI-018): navigation is Projects, Skills, Experience, About & Contact; on Home the brand link carries `aria-current="page"`; a breadcrumb in the page header of every non-home page; a "Back to home" or "Back to projects" link in a band at the end of every non-home page. The case study "All projects" link was replaced by the shared back-link component. CSS: one new `.page-back` rule, one removed (`.case-back`); no new colors.
+  - Documents: `requirements.md` RC-05 (FR-10.1, FR-10.3, FR-10.4 revised; FR-10.8, FR-10.9, FR-17, US-15, T-A-27 to T-A-30 added; out-of-scope list updated), `architecture.md` sections 22.4, 22.8 (breadcrumb vs parent link vs history), 22.9 (search design), `security.md` section 8.5, `planning.md`, `decisions.md` (D-031, D-032; D-012 and D-030 notes), `CLAUDE.md` section 4, `README.md`, this log.
+  - Design proposals within the owner's requirements, for review: several keywords are combined with AND; the status announcement is debounced while typing; search lives inside the existing hidden filter group with `role="search"` and no `<form>`; matching uses substring checks, never a regular expression built from the query.
+- **Verification actually performed (Chromium only, cloud environment), with JavaScript enabled and disabled:**
+  - Every page: navigation is exactly Projects, Skills, Experience, About & Contact; exactly one correct `aria-current` link (none on Home, where the brand is current); the brand links to Home and clicking it from a case study returns Home.
+  - Breadcrumbs on all 7 non-home pages with the expected labels; the Home crumb points to the site root, the Projects crumb on case studies points to `projects/`, the last crumb is the current page with `aria-current="page"`; clicking each ancestor loads the right page. Home has no breadcrumb or back link.
+  - Back links: "Back to home" on Projects, Skills, Experience, About & Contact and "Back to projects" on the three case studies; clicking each, and activating one with the keyboard, loads the parent page.
+  - Keyboard order on Skills: skip link, brand, four navigation links, breadcrumb links, then page content, ending at the back link; each showed the solid focus outline.
+  - Unchanged checks still pass: one `h1` and no skipped levels per page, CSP second in `<head>`, no inline code, stylesheet loads on nested pages, no hidden controls visible, only same-origin requests, no HTTP errors, `<details>` keyboard toggle, Trusted Types blocks an `innerHTML` string (the only console error, deliberate). No horizontal overflow on any page at 320, 375, 768, 1024, 1280, and 1920 px in both themes; navigation and back links at least 44 px, breadcrumb links at least 24 px tall. Server still refuses `.git`, `CLAUDE.md`, `docs/`, `tests/`, traversal, and other files in page folders.
+- **Mistake and correction:** Claude's verification script raced a page navigation (it started a new page load while the keyboard-activated back link was still navigating); the script was fixed to wait for the navigation. This was a test-script error, not a site defect.
+- **Not verified:** as in AI-017 and AI-018 (other browsers, zoom, screen readers, contrast checker, Lighthouse, GitHub Pages). Search is specified only; nothing about it is implemented or tested.
+- **Owner evaluation:** pending final review of PR #4.
+- **Practice demonstrated:** iterative refinement from owner evaluation of a working increment; requirements evolution (a deferred feature promoted with explicit acceptance criteria); preserving superseded decisions.
+- **Screenshots:** Unverified. Suggested captures: the owner's preview of the multi-page site, the refinement prompt, Claude's report, the updated PR, the breadcrumb and back-link previews.
+
 ---
 
 ## Screenshot checklist (owner)
@@ -291,4 +386,9 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-012 | Merged PR #2; local VS Code synchronization | Unverified |
 | AI-013 | ChatGPT design discussion and visual references; Phase 3 authorization prompt; Claude's report; pull request | Unverified |
 | AI-014 | ChatGPT review of PR #3; owner approval and correction prompt; Claude's report | Unverified |
+| AI-015 | Merged PR #3; local VS Code synchronization | Unverified |
+| AI-016 | Phase 4 prompt; Claude's readiness assessment; ChatGPT review of it | Unverified |
+| AI-017 | Iteration 1 authorization; Claude's report; pull request; desktop and mobile previews | Unverified |
+| AI-018 | Owner's local preview of v0.1; redesign prompt; Claude's report; updated PR #4; new page previews | Unverified |
+| AI-019 | Owner's preview of the multi-page site; refinement prompt; Claude's report; updated PR #4; breadcrumb and back-link previews | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Reviewed by the owner with ChatGPT (GPT-6.2) on 2026-12-06; the design decisions in section 21.2 were approved and the review corrections applied (D-026). Becomes the approved design when the owner merges PR #3. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
+| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
 | **Last updated** | 2026-12-06 |
@@ -37,6 +37,7 @@ This document specifies **how** the MVP will be structured, presented, and deplo
 19. [Deployment architecture](#19-deployment-architecture)
 20. [Requirements traceability and verification](#20-requirements-traceability-and-verification)
 21. [Requirement clarifications and owner decisions](#21-requirement-clarifications-and-owner-decisions)
+22. [Multi-page architecture (D-030)](#22-multi-page-architecture-d-030)
 
 ---
 
@@ -147,6 +148,8 @@ flowchart TB
 
 ### 2.3 Architectural principles
 
+> **Note (D-030):** after the multi-page change, "`index.html`" in these principles means every page's HTML file (section 22). The principles are otherwise unchanged.
+
 1. **Content first.** Every piece of essential content is static HTML in `index.html` (FR-04.3, FR-14). JavaScript never generates essential content.
 2. **Enhancement is additive and isolated.** Each JavaScript feature is a separate module that finds its own elements, reveals its own controls only after its handlers are attached, and fails without affecting other features (section 8).
 3. **Strict separation of concerns.** No inline scripts, inline styles, or inline event handlers (NFR-10). This also allows a strict content security policy without `'unsafe-inline'` (`security.md` SC-01).
@@ -176,6 +179,8 @@ The proposed structure is sound and is adopted with four justified adjustments:
 | (missing) | `node_modules/`, `test-results/`, and `playwright-report/` must never be committed (they would be published, section 19.3). | **Adjustment 4:** add a `.gitignore` with those entries when the test tooling is added. |
 
 ### 3.2 Target structure (MVP)
+
+> **Superseded in part by section 22 (D-030, multi-page architecture).** The current file structure, with page folders and case study pages, is in section 22.2. The original text below is kept as the design history.
 
 Files marked † are created only when their condition is met. Nothing here is created during Phase 3.
 
@@ -499,6 +504,8 @@ Contrast ratios are calculated with the WCAG 2.x relative-luminance formula. The
 
 ## 10. Page structure, landmarks, and headings
 
+> **Superseded in part by section 22 (D-030, multi-page architecture).** Landmarks, the skip link, and heading rules still apply to every page; the section-per-page outline and the fragment-based navigation do not. See sections 22.3 and 22.4. The original text below is kept as the design history.
+
 ### 10.1 Landmarks and outline
 
 ```text
@@ -547,6 +554,8 @@ The reference wireframe's longer phrases may be used as eyebrow text above a hea
 ---
 
 ## 11. Wireframes
+
+> **Superseded in part by section 22 (D-030, multi-page architecture).** The hero, profile card, card styles, spacing, and responsive behavior shown here are kept (the owner asked to preserve them); the single-page section sequence is replaced by the Home page order and the separate pages in section 22.5. The original text below is kept as the design history.
 
 Labels in brackets are placeholders for owner-approved content. Both themes use the same layout; only tokens change. ▢ marks a control that is hidden until its JavaScript module initializes.
 
@@ -677,6 +686,8 @@ Same as desktop except: projects in **2 columns**; skills in 2 columns; About an
 ---
 
 ## 12. Navigation design
+
+> **Superseded in part by section 22 (D-030, multi-page architecture).** Wrapping navigation without JavaScript (option A) is kept; links now load pages instead of scrolling to sections, and the current page is indicated (section 22.4). The original text below is kept as the design history.
 
 ### 12.1 Options for mobile navigation (FR-11, I-04)
 
@@ -850,6 +861,8 @@ The dark token block appears twice (about ten declarations). This small duplicat
 - Each category card gets `data-skill-category="<slug>"` so a future visualization can read the categories from the DOM (section 17).
 
 ### 15.4 Contact and résumé
+
+> **Superseded in part by section 22 (D-030, multi-page architecture).** Contact and the conditional résumé link now live on the About & Contact page (`about/`), section 22.5. The original text below is kept as the design history.
 
 - A short list of links: email (`mailto:` with exactly the approved address, FR-12.4), GitHub, LinkedIn, and other approved profiles. Link text names the destination, for example "Email: [address]", "GitHub: [handle]" (FR-12.2).
 - No phone number, address, or form (FR-12.5).
@@ -1106,3 +1119,107 @@ Proposed in the first version of this design; the owner's decisions from the Pha
 | 12 | Interactive showcase section with independently maintained app subdirectories | Approved as the extension approach; flashcard and Pomodoro integration is priority 3 |
 
 All outcomes take effect when the owner merges PR #3. None authorizes implementation.
+
+---
+
+## 22. Multi-page architecture (D-030)
+
+**Status:** owner-directed architectural change, 2026-12-06, made after the owner previewed the implemented v0.1 single page locally. Effective when the owner merges PR #4. It supersedes the single-page decision D-003 and the parts of sections 2.3, 3.2, 10, 11, 12, and 15.4 noted there. Everything else in this document, including the visual identity (section 9), progressive enhancement (section 8), theme design (section 14), extensibility (section 17), showcase (section 18), and deployment (section 19), still applies.
+
+### 22.1 Rationale
+
+The owner wanted the portfolio to work as a complete professional website rather than a one-page online résumé: a short Home page that previews the most important information, and dedicated pages with room to grow (project case studies, a fuller experience history, certifications later). The owner kept the palette, typography, background grid, card styling, spacing, and scrolling experience of v0.1 and asked that they be preserved.
+
+What does **not** change: static HTML, CSS, and vanilla JavaScript; no framework, build step, backend, database, or client-side routing; ordinary HTML pages and links; GitHub Pages from `main` root; progressive enhancement; the meta CSP with Trusted Types on every page; no inline code.
+
+### 22.2 Site map and files
+
+```text
+professional-portfolio/
+├── index.html                    # Home
+├── projects/
+│   ├── index.html                # Projects: full collection, cards, filter (Iteration 2)
+│   ├── project-1/index.html      # Case study (placeholder slug; renamed when content is approved)
+│   ├── project-2/index.html
+│   └── project-3/index.html
+├── skills/index.html             # Skills, including certifications and training
+├── experience/index.html         # Experience
+├── about/index.html              # About & Contact (contact block at about/#contact)
+├── css/styles.css                # One shared stylesheet for every page
+├── js/                           # Iteration 2: theme-init.js, main.js, modules/ (shared by every page)
+├── assets/icons/favicon.svg
+└── tests/support/static-server.js
+```
+
+- **Folder URLs** (`projects/`, `skills/`) instead of `.html` file names: clean URLs that do not change if the implementation changes. GitHub Pages serves a folder's `index.html` and redirects a folder URL without its trailing slash to the slash form; the local server does the same (section 22.7).
+- **Case study slugs** are placeholders (`project-1` to `project-3`) until approved project names exist. Renaming a slug means renaming its folder and updating the links that point to it (Home featured cards, the Projects card); all are relative.
+- **A future Showcase** fits as `showcase/index.html` plus one navigation link and, if wanted, a Home preview section. Comments in the markup mark both places. No restructuring is needed.
+
+### 22.3 Shared page template
+
+Every page has the same document head and shell:
+
+1. `<meta charset>`, then the approved meta CSP as the second element (`security.md` section 4.2), then the referrer meta, viewport, page-specific `<title>` and description, `color-scheme`, the shared stylesheet, and the favicon. In Iteration 2, `js/theme-init.js` (before the stylesheet) and `js/main.js` (module) are added to every page's head in the same positions.
+2. Skip link → `header` (brand, primary `nav`, hidden theme button) → `main#main` → `footer`.
+3. Exactly one `h1` per page; headings never skip levels.
+
+**Relative paths by depth.** Pages reference shared files relative to their own location: root page `css/styles.css`; one level down (`projects/`, `skills/`, `experience/`, `about/`) `../css/styles.css`; case studies `../../css/styles.css`. No root-relative (`/…`) URLs, so the site works under `/professional-portfolio/` on GitHub Pages and locally.
+
+**Duplication, and why it is accepted.** Without a build step, server-side includes, or JavaScript-rendered content (all excluded: D-009, D-004, FR-14), the header and footer markup is repeated in each HTML file. This is the standard cost of a static multi-page site. It is limited by keeping the shell small, by having one shared stylesheet and (from Iteration 2) one shared set of scripts, and by keeping Home's previews short so content is maintained mainly on its own page. Consistency across pages is checked by planned test T-A-25. If the number of pages grows substantially, a build step or static-site generator could be reconsidered; that would need owner approval (D-009).
+
+### 22.4 Navigation
+
+- Global navigation, identical on every page: **Projects, Skills, Experience, About & Contact** (`requirements.md` FR-10, revised by RC-05). Each label equals the `h1` of the page it loads (NFR-12). *Superseded (D-030 as first implemented): the list began with a Home link; the owner removed it as redundant with the brand link (D-031).*
+- **Current page:** `aria-current="page"` on the matching link (Projects on case study pages), shown with a heavier weight and a 3 px accent bar under the link, so it is not indicated by color alone. On Home no navigation link is current; the brand link carries `aria-current="page"` (no visual change).
+- **Brand:** the owner's name and mark are one link to Home on every page and the primary way back to Home; its accessible name ends with ", home".
+- **Responsive behavior** unchanged from section 12 option A: wrapping links, no JavaScript, 44 × 44 px targets, header sticky from 48em.
+- **Breadcrumb and back link** on every non-home page; see section 22.8 (originally only on case study pages, with an "All projects" link, D-030).
+- **Showcase and theme control:** no Showcase link until the showcase exists; a comment reserves its position after About & Contact. The hidden theme button keeps its place at the end of the header. With four links instead of five, the desktop header has room for both.
+
+### 22.5 Pages
+
+| Page | Content | Notes |
+| --- | --- | --- |
+| Home (`index.html`) | 1. Introduction and Profile card (unchanged hero). 2. Featured projects (cards with title, summary, technologies, and a case study link). 3. Skills highlights (one card listing the skill areas). 4. Experience highlights (most recent role). 5. About me and contact invitation. 6. Footer. | Featured projects come immediately after the introduction. Every section has a "View all …" link to its page. Calls to action link to `projects/` and `about/#contact`. A comment marks where a Showcase preview can be inserted. |
+| Projects (`projects/`) | Hidden filter group (Iteration 2), full project cards with `data-category`, native `<details>` quick details, and a case study link | The card contract of section 13 applies; card titles are `h2` because they sit directly under the page `h1`. |
+| Case study (`projects/<slug>/`) | Breadcrumb, title, summary; a "Project facts" card (role, timeframe, categories, technologies); sections Overview, Problem, Architecture (with a reserved diagram area), Implementation, Results, Lessons learned; back link | FR-16. Diagrams only if owner-approved and public-safe, as local images with alt text. |
+| Skills (`skills/`) | Six category cards: Cybersecurity, Networking, Systems administration, Cloud computing, Programming and scripting, Digital forensics (`data-skill-category` kept for the future skills network); a Certifications and professional training section | Certifications: a commented entry template and an empty list hidden by CSS while empty. No credential is listed until the owner supplies it; the section is removed at release if still empty. |
+| Experience (`experience/`) | An ordered list of position cards (type, role, organization, dates, responsibilities, technologies) and a Professional development section | `ol.experience-timeline` leaves room for the timeline enhancement (section 17). |
+| About & Contact (`about/`) | Biography, interests and motivations, education (approved content), career direction; a Contact card (`#contact`) with approved links only; a commented place for an optional photograph and the conditional résumé link | Contact entries stay plain text until each destination is approved (FR-12); the résumé link appears only under FR-13. |
+
+### 22.6 Theme and scripts across pages (Iteration 2)
+
+The theme preference is stored under one origin-wide key (`professional-portfolio:theme`, section 14), so a choice made on any page applies on every page of the site once `theme-init.js` is included in each page's head. All pages load the same `js/main.js`; the project filter module returns early on pages without a `[data-component="project-filter"]` root, so no page-specific script files are needed. Cross-page persistence is planned test T-A-26.
+
+### 22.7 Local server
+
+The development server's allow-list (`security.md` section 8.3) now names the page folders explicitly: it serves `index.html` at the root, only files named `index.html` inside `projects/`, `skills/`, `experience/`, and `about/` (and their subfolders), and any known file type inside `css/`, `js/`, and `assets/`. A folder URL with a trailing slash maps to its `index.html`; without it, the server redirects (301) to the slash form, as GitHub Pages does, so relative links resolve the same way locally and in production. A new page folder must be added to the allow-list deliberately.
+
+### 22.8 Breadcrumbs, parent links, and browser history (D-031)
+
+Three different mechanisms answer three different questions; the site uses the first two and deliberately not the third.
+
+| Mechanism | Question it answers | Implementation | Works without JavaScript and on direct entry |
+| --- | --- | --- | --- |
+| **Breadcrumb** | Where am I in the site's hierarchy, and how do I jump to any ancestor? | At the top of every non-home page, inside the page header: `<nav aria-label="Breadcrumb"><ol>` from Home to the current page. Ancestors are links; the last item is a link to the current page with `aria-current="page"` (the common accessible pattern). Separators are drawn in CSS, so nothing extra is announced. | Yes: fixed relative links |
+| **Parent (back) link** | What is the one obvious "go up" action from here? | At the end of every non-home page, in a `.page-back` band above the footer: "Back to home" (Projects, Skills, Experience, About & Contact) or "Back to projects" (case studies), with a drawn back arrow. An ordinary link to the parent page's folder. | Yes: fixed relative link |
+| **Browser history** (`history.back()`) | Where was I before this page? | **Not used.** The visitor's Back button already provides it. A scripted "back" would fail without JavaScript, would leave the site if the visitor arrived from a search engine or another website, and would do nothing on a first page view. | No |
+
+**Placement rationale:** the breadcrumb sits at the top for orientation; the parent link sits at the end, where a visitor who finished reading needs a next step, so the two do not compete visually. Both use existing styles (breadcrumb text size, the `.text-link` component), so no new colors or tokens were added.
+
+**Extensibility:** the breadcrumb is a plain ordered list whose length is the page depth, so deeper pages (for example a future `showcase/flashcards/` page: Home / Showcase / Flashcards) add one item and one `../` per level. The parent link always points one level up.
+
+### 22.9 Project keyword search (Iteration 2, D-032)
+
+Planned design only; **not implemented in Iteration 1.** Requirement FR-17.
+
+- **Placement and markup:** inside the existing hidden `[data-component="project-filter"]` group on the Projects page, above the category chips, so one `hidden` attribute still hides every enhancement control until the module is ready. A `role="search"` wrapper holds a `<label for="project-search">Search projects</label>`, an `<input type="search" id="project-search" autocomplete="off" spellcheck="false">`, and a `<button type="button">Clear search</button>`. No `<form>` element (nothing is submitted; the CSP also sets `form-action 'none'`), so Enter never reloads the page. A `<p>` for the no-results message, `hidden` by default, follows the project list. The existing `role="status"` element announces counts for both search and category.
+- **Module:** search extends `js/modules/project-filter.js` (no new module or dependency). On init it reads each card once and builds an in-memory list of `{ card, text }`, where `text` is the lower-cased `textContent` of the card's title, summary, technology list, and categories line, joined by spaces. The static cards remain the only source of content (D-004).
+- **Matching:** `query.trim().toLocaleLowerCase()` split on whitespace into keywords; a card matches if `text.includes(keyword)` for every keyword (AND). Plain substring checks only: no regular expression is built from visitor input, which also avoids regular-expression denial of service. Fuzzy matching and autocomplete are deferred.
+- **Combination with categories:** one `applyFilters()` function computes visibility as *category matches* AND *query matches* and sets the `hidden` attribute on each card; the chip handler and the `input` handler both call it, so neither undoes the other.
+- **Status and announcements:** the visible count updates immediately; the text written to the status region is debounced (about 500 ms after typing stops) so screen readers are not flooded. Message forms: `Showing N of T projects` with `matching "<query>"` and/or `in <Category>` appended as applicable. The query is inserted only with `textContent`.
+- **No results:** the no-results paragraph is shown ("No projects match your search. Clear the search or choose All.") and the status announces zero matches. Focus stays in the search field.
+- **Clear:** the Clear button empties the field, re-applies the category, hides the no-results message, announces the new count, and moves focus back to the field. The native search-field clear (Escape) is handled through the same `input` event.
+- **Progressive enhancement:** without JavaScript, or if the module fails, the group stays hidden and every card is visible (FR-14, FR-17.8). The query is not stored, not added to the URL, and never sent anywhere (NFR-13).
+- **Tests (planned):** T-A-27 to T-A-29 and updated T-A-16, T-M-04 (`requirements.md` section 7).
+

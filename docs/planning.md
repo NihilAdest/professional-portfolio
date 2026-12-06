@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Approved by the owner (PR #1 merged 2026-12-06); maintained as phases progress. Current phase: 3 — System Architecture, UI/UX Design, and Security Design |
+| **Status** | Approved by the owner (PR #1 merged 2026-12-06); maintained as phases progress. Current phase: 5 — Implementation, Iteration 1 (visual and structural foundation, v0.1, revised to a multi-page site, D-030) in review |
 | **Owner** | Gray (GitHub: `NihilAdest`) — project owner, lead engineer, final decision-maker |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from owner-approved decisions |
 | **Last updated** | 2026-12-06 |
@@ -28,7 +28,7 @@ The product has two jobs, and both must succeed:
 | # | Objective | Measured by |
 | --- | --- | --- |
 | O1 | Satisfy every mandatory requirement in `assignment.md`. | Requirements checklist in section 4.1 complete at submission. |
-| O2 | Deliver a functional, professional, single-page portfolio (approved MVP, section 5). | MVP features implemented, tested, and deployed to GitHub Pages. |
+| O2 | Deliver a functional, professional, multi-page static portfolio (approved MVP, section 5; single-page until D-030). | MVP features implemented, tested, and deployed to GitHub Pages. |
 | O3 | Demonstrate owner control over AI-assisted engineering. | Decision log, interaction log, screenshots, PR history showing review and correction. |
 | O4 | Keep the site secure, accessible, and maintainable. | No secrets or sensitive data in the repo; manual accessibility checks recorded; no unnecessary dependencies. |
 | O5 | Preserve the ability to expand the site after submission. | Deferred features recorded; simple, documented structure; owner retains hosting. |
@@ -69,7 +69,7 @@ The plan distinguishes what the **assignment requires** from what **we chose** t
 | --- | --- |
 | Application type: static, client-side web application | D-009 |
 | MVP-first delivery in three implementation iterations | D-002 |
-| Single page with anchor navigation; static HTML content enhanced by JavaScript | D-003, D-004 |
+| Multi-page static site with ordinary links (replaced the single page with anchor navigation, D-003 → D-030); static HTML content enhanced by JavaScript | D-030, D-004 |
 | GitHub Pages hosting | D-010 |
 | Playwright automated tests plus manual accessibility verification | D-011 |
 | ChatGPT as planning advisor, Claude as implementation agent, owner as decision-maker | D-001 |
@@ -80,11 +80,12 @@ The plan distinguishes what the **assignment requires** from what **we chose** t
 
 ### 5.1 Approved MVP
 
-- Single-page website using semantic HTML and anchor navigation.
+- Multi-page static website (Home, Projects with project case study pages, Skills, Experience, About & Contact) using semantic HTML and consistent global navigation with a current-page indicator (D-030; originally a single page with anchor navigation, D-003).
 - Professional introduction, education, experience, technical skills, projects, and contact sections.
 - Static HTML project cards with category data attributes.
 - Native expandable project details using `<details>` elements.
 - JavaScript category filtering with an **All** option and accessible result announcements.
+- Project keyword search on the Projects page, combined with category filtering, with a clear control, result counts, and a no-results message (D-032; `requirements.md` FR-17).
 - Filter controls hidden until JavaScript initializes.
 - Persistent light/dark theme preferences with defensive `localStorage` handling.
 - Responsive desktop and mobile layouts.
@@ -97,7 +98,7 @@ How each item is specified, laid out, and verified is defined in Phase 2 (`requi
 
 ### 5.2 Deferred (out of MVP scope)
 
-JSON-based content management · project search · separate project pages · contact forms · backend services · databases · CI pipelines · axe-core integration · analytics · blogging · custom domains · other nonessential enhancements.
+JSON-based content management · global site search, search autocomplete, and fuzzy search (project keyword search was promoted to the MVP, D-032) · contact forms · backend services · databases · CI pipelines · axe-core integration · analytics · blogging · custom domains · other nonessential enhancements.
 
 Deferred items may be reconsidered only after the MVP is complete and only with explicit owner authorization (D-012).
 
@@ -148,7 +149,7 @@ These are working assumptions, not verified facts. Each should be confirmed or c
 | Technology | Role | Rationale |
 | --- | --- | --- |
 | HTML5 | Semantic structure and all essential content | Content works without JavaScript, is accessible by default, and is indexable. |
-| CSS3 | Layout, responsive design, light/dark themes | No preprocessor or build step needed for a single page. |
+| CSS3 | Layout, responsive design, light/dark themes | No preprocessor or build step needed; one shared stylesheet serves every page. |
 | JavaScript (vanilla, no framework) | Progressive enhancement: category filtering, theme toggle | Small feature set; no framework or build pipeline justified; nothing to maintain beyond the code itself. |
 | `localStorage` | Persist the visitor's theme preference only | Non-sensitive data; handled defensively in case storage is unavailable. |
 | Git / GitHub | Version control, PR review, public academic deliverable | Required by the assignment; PR history documents review and iteration. |
@@ -170,9 +171,9 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 | 0 — Setup | Shared context, repository, tools, workflow | Project instructions; context files; repo connected; local tools verified | **Complete** (confirmed by the owner in the Phase 1 authorization) |
 | 1 — Planning | Purpose, scope, MVP, constraints, risks, milestones | `planning.md`, `decisions.md`, `CLAUDE.md`, `ai-interaction-log.md`, README skeleton, context files in `docs/` | **Complete** — owner reviewed and merged PR #1 (2026-12-06) |
 | 2 — Requirements | Functional and non-functional requirements, personas, user stories, acceptance criteria | `requirements.md` (all four in one file) | **Complete** — owner reviewed and merged PR #2 (2026-12-06) |
-| 3 — Design | System architecture, UI/UX design, security and privacy design | `architecture.md` (includes UI/UX design), `security.md` (security and privacy) | Owner approval — **in progress** (PR #3 reviewed; design approved with refinements, effective on merge) |
-| 4 — Context and specification engineering | Refine agent instructions and AI workflow; write implementation specs | Refined `CLAUDE.md` (created in Phase 1 by design, D-015); iteration specifications | Owner approval |
-| 5 — Implementation | Build the MVP in three iterations | Source code via reviewed PRs | Each iteration's PR reviewed and merged by owner |
+| 3 — Design | System architecture, UI/UX design, security and privacy design | `architecture.md` (includes UI/UX design), `security.md` (security and privacy) | **Complete** — owner reviewed and merged PR #3 (2026-12-06 09:53 UTC) and synchronized the local repository |
+| 4 — Context and specification engineering | Refine agent instructions and AI workflow; write implementation specs | Refined `CLAUDE.md` (created in Phase 1 by design, D-015); iteration specifications | **Complete** — implementation readiness assessment reviewed by the owner with ChatGPT; iteration scope finalized in the Iteration 1 authorization (D-027) |
+| 5 — Implementation | Build the MVP in three iterations | Source code via reviewed PRs | Each iteration's PR reviewed and merged by owner — **in progress** (Iteration 1 pull request open for review) |
 | 6 — Testing | Execute test strategy; fix defects | `testing.md` (strategy and actual results), Playwright tests, manual accessibility results | Actual results recorded; MVP tests pass or failures documented |
 | 7 — Deployment | Publish and verify the live site | GitHub Pages site; deployment instructions in `README.md`; production verification recorded in `testing.md` | Owner enables Pages; live checks recorded |
 | 8 — Final documentation and submission | README, screenshots, reflection, rubric check | Complete public repository | Owner submits |
@@ -181,11 +182,11 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 
 | Iteration | Focus | Indicative content |
 | --- | --- | --- |
-| 1 — Foundation | Page structure and base presentation | Semantic single-page structure, section anchors, base and responsive styles, navigation |
-| 2 — Functionality | Interactive features and real content | Category filtering (All option, announcements, controls hidden until JS runs), theme toggle with persistence, `<details>` project cards, owner-supplied content, résumé and contact links |
+| 1 — Foundation (v0.1) | Visual and structural foundation | Multi-page structure after the owner's v0.1 review (D-030): Home, Projects, three case study pages, Skills, Experience, About & Contact; skip link, header and wrapping navigation with a current-page indicator (Home reached through the name and logo; breadcrumbs and back links on every non-home page, D-031), all content with marked placeholders, static project cards **with native `<details>` project details** (moved from Iteration 2, D-027), design tokens, responsive layouts, light and dark styling following the OS preference, meta CSP and referrer policy, local favicon, relative paths, `.nojekyll`, hardened local development server. Theme and filter controls are in the markup but stay `hidden` |
+| 2 — Functionality | Interactive features and real content | Category filtering (All option, announcements, controls hidden until JS runs), project keyword search combined with the filter (D-032), theme toggle with persistence and early theme initialization, owner-supplied content, contact and profile links, conditional résumé link |
 | 3 — Release | Verification and publication readiness | Playwright tests, manual accessibility pass, security review, deployment preparation, README completion |
 
-Exact task breakdown and acceptance criteria are set in Phases 2–4.
+Exact task breakdown and acceptance criteria are set in Phases 2–4. The Iteration 1 scope above is the one the owner authorized on 2026-12-06 (D-027); the Phase 4 readiness assessment found that native `<details>` belonged with the static cards in Iteration 1, and the owner's authorization confirmed it.
 
 ### 8.2 Schedule
 
