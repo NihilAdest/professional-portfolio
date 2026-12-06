@@ -1069,7 +1069,7 @@
     margin-block-start: var(--space-1);
   }
 
-  /* Category filter (revealed in Iteration 2; styled now so it needs no restructuring). */
+  /* Project search and filters (revealed by project-filter.js). */
   .project-filter {
     margin-block-end: var(--space-6);
   }
@@ -1081,41 +1081,58 @@
     font-weight: 600;
   }
 
-  .filter-group {
+  /* Search options: Include tags checkbox and year filter (FR-17, RC-07). Native controls. */
+  .filter-options {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    align-items: flex-end;
+    gap: var(--space-3) var(--space-6);
+    margin-block-start: var(--space-4);
   }
 
-  .chip {
+  .filter-check {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     min-block-size: 2.75rem;
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-surface);
-    color: var(--color-text);
-    font: inherit;
+  }
+
+  .filter-check input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  .filter-check label {
     font-weight: 500;
     cursor: pointer;
   }
 
-  .chip[aria-pressed="true"] {
-    border-color: var(--color-accent);
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
+  .filter-year {
+    display: grid;
+    gap: var(--space-1);
   }
 
-  /* Selected state is not shown by color alone (FR-06.4): a check mark is added. */
-  .chip[aria-pressed="true"]::before {
-    content: "";
-    inline-size: 0.75rem;
-    block-size: 0.4rem;
-    border-inline-start: 2px solid currentColor;
-    border-block-end: 2px solid currentColor;
-    transform: translateY(-0.1rem) rotate(-45deg);
+  .filter-year .filter-label {
+    margin-block-end: 0;
+  }
+
+  .filter-select {
+    min-block-size: 2.75rem;
+    min-inline-size: 10rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-base);
+  }
+
+  .filter-select:focus-visible {
+    border-color: var(--color-accent);
   }
 
   .filter-status {
@@ -1125,7 +1142,7 @@
 
   /* Project keyword search (FR-17) */
   .project-search {
-    margin-block-end: var(--space-5);
+    margin-block-end: var(--space-2);
   }
 
   .search-row {

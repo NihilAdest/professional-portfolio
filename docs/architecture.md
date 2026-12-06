@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
+| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Owner acceptance review of v0.2 (D-037):** the category buttons and broad substring search were replaced by title-focused token search, an Include tags option, and a year filter (section 22.11). **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
 | **Last updated** | 2026-12-06 |
@@ -1215,7 +1215,7 @@ Three different mechanisms answer three different questions; the site uses the f
 
 ### 22.9 Project keyword search (Iteration 2, D-032)
 
-Designed in Iteration 1; **implemented in Iteration 2** as described here, with the differences listed in section 22.10. Requirement FR-17.
+Designed in Iteration 1; **implemented in Iteration 2** as described here, with the differences listed in section 22.10. **Superseded by section 22.11 (D-037)** after owner acceptance testing: this design searched summaries and matched substrings, which produced incidental matches. Kept as the design history. Requirement FR-17.
 
 - **Placement and markup:** inside the existing hidden `[data-component="project-filter"]` group on the Projects page, above the category chips, so one `hidden` attribute still hides every enhancement control until the module is ready. A `role="search"` wrapper holds a `<label for="project-search">Search projects</label>`, an `<input type="search" id="project-search" autocomplete="off" spellcheck="false">`, and a `<button type="button">Clear search</button>`. No `<form>` element (nothing is submitted; the CSP also sets `form-action 'none'`), so Enter never reloads the page. A `<p>` for the no-results message, `hidden` by default, follows the project list. The existing `role="status"` element announces counts for both search and category.
 - **Module:** search extends `js/modules/project-filter.js` (no new module or dependency). On init it reads each card once and builds an in-memory list of `{ card, text }`, where `text` is the lower-cased `textContent` of the card's title, summary, technology list, and categories line, joined by spaces. The static cards remain the only source of content (D-004).
@@ -1246,7 +1246,7 @@ What was actually built in Iteration 2, and where it differs from the earlier de
 - Visible text labels appear from 64em; below that the buttons show icons, and the text stays as the accessible name. The pressed option uses the accent fill and a heavier weight. Targets are 40 × 40 px inside the group (above the 24 px minimum of FR-11.2).
 - The header now wraps (`flex-wrap`), so at narrow widths the control moves to its own row under the navigation instead of overflowing.
 
-**Search and filter (FR-06, FR-07, FR-15, FR-17).** Implemented as section 22.9 describes, with these differences:
+**Search and filter (FR-06, FR-07, FR-15, FR-17).** *Superseded by section 22.11 after the owner's acceptance review; this is what the first v0.2 commit built.* Implemented as section 22.9 describes, with these differences:
 
 1. **Derived category buttons (D-036).** Each card keeps `data-category` (slugs) and its visible categories line marks each label, for example `<span data-category-label="cloud">Cloud</span>`. At start the module collects the slugs in document order, validates them with the fixed pattern `^[a-z][a-z0-9-]*$`, takes each label from the card, and creates one `<button class="chip" aria-pressed="false">` per category with `createElement` and `textContent`. Only categories that some project uses can therefore appear (FR-06.2).
 2. **One state, one update function.** State is `{ category, query }`; the chips, the search field, Clear search, and "Reset search and filters" all call `applyFilters()`, which sets `hidden` on each card, `aria-pressed` on each chip, the no-results message, and the status.
@@ -1257,4 +1257,30 @@ What was actually built in Iteration 2, and where it differs from the earlier de
 **Conceptual diagrams.** The firewall and AWS case studies have architecture diagrams built from nested HTML lists styled by CSS (`.diagram`, `.diagram-node`, `.diagram-zone`, `.diagram-link`). Containment shows network zones (VM inside host connection, container inside bridge; subnets inside the VPC). They need no image request (so `img-src 'self'` is not involved), follow the theme tokens, reflow to 320 px, and read as nested lists to assistive technology and without CSS. Captions state that they are conceptual and contain no real addresses or identifiers. The portfolio case study has no diagram; its architecture is short enough to state in text.
 
 **Content.** All placeholders were replaced from `portfolio-content.md` (D-033). The Experience page's Professional development section and the Skills page's certifications section were removed because no content was supplied; the Skills page keeps the certification markup as an HTML comment template.
+
+### 22.11 Title search, Include tags, and year filter (owner acceptance review, D-037)
+
+**Why it changed.** During independent acceptance testing of v0.2 the owner searched "AI" and got both the portfolio and the Linux firewall project: the first implementation (sections 22.9 and 22.10) matched plain substrings across title, summary, technologies, and categories, so "ai" matched inside "cont**ai**ner". The search worked as specified, but the specification was broader than the owner intended. The owner also simplified the interface by removing the category buttons. Requirements RC-07 (FR-17 revised; FR-06 and FR-07 superseded).
+
+**Markup (Projects page, inside the existing hidden `[data-component="project-filter"]` group).** A `role="search"` wrapper with the "Search project titles" label and field, a Clear search button, a hint, an "Include tags" checkbox, and a "Year" `<select>` with a static "All years" option; below it the `role="status"` count and a "Reset search and filters" button. The no-results paragraph follows the list. Each card now shows its timeframe as `<span class="project-timeframe"><time datetime="2026-11">November 2026</time></span>` (Fall 2026 uses `datetime="2026"`), the same value as on its case study. Category labels stay on the cards (`data-category-label`) and on the case studies; the `data-category` attribute is kept as metadata for future use.
+
+**Index (built once at start from the static cards).** For each card: title tokens; tag tokens from the technology list and the category labels; the year, the first four digits of the timeframe's `datetime`. Year options are created with `createElement` and `textContent`, one per distinct year, newest first.
+
+**Tokenizing.** `toLocaleLowerCase()`, then split on the fixed pattern `/[^\p{L}\p{N}]+/u` (any run of non-letters and non-digits). The same function tokenizes the query, so "AI-Assisted", "aws-vpc", "node.js", and "secure,cloud" behave predictably.
+
+**Matching.** Every query term must match one searchable token: terms of one or two characters by equality with a whole token, longer terms by `token.startsWith(term)`. Titles only by default; titles plus tags when Include tags is checked. This is deliberately simple and predictable; one consequence is that "port" matches both "Port Forwarding" and "Portfolio" (a word-prefix match, as the owner's rules specify), while "port forwarding" narrows to the firewall project.
+
+| Query | Include tags off | Include tags on |
+| --- | --- | --- |
+| `AI`, `ai` | AI-Assisted Professional Portfolio | same |
+| `fire` | Linux Firewall & Port Forwarding | same |
+| `JavaScript` | none (no-results message) | AI-Assisted Professional Portfolio |
+| `security` | none (not in any title) | Linux Firewall, AWS VPC (category label) |
+| `nginx` | none | Linux Firewall |
+
+**State and update.** One state `{ query, includeTags, year }`; the field (`input`), checkbox and select (`change`), Clear, and Reset all call the same `applyFilters()`. Clear keeps tags and year; Reset restores all three defaults; both focus the field. Status text forms: "Showing all N projects"; "Showing X of N projects matching “q” in titles" or "… in titles and tags"; "… from 2026". Typing updates cards at once and the status 400 ms later.
+
+**Extensibility.** A new project with a new year adds a year option automatically; new technologies or categories become searchable when they are written on the card. Nothing else needs editing.
+
+**Unchanged:** progressive enhancement (controls hidden until initialized, all cards visible without JavaScript), safe DOM APIs, CSP, no dependency.
 

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved requirements baseline** (owner merged PR #2 on 2026-12-06). **RC-06 (2026-12-06, Iteration 2, D-033, D-034):** System appearance mode clarified (FR-08.5); email link deferred until the owner approves a public address (FR-12.1); content requirements CR-01 to CR-06 supplied by the owner in `portfolio-content.md`; category buttons derived from the cards (FR-06.1); the status shows the count from initialization (FR-15.1). RC-04 and RC-05 took effect when the owner merged PR #4. Earlier: with clarifications RC-01 and RC-02 approved by the owner in the Phase 3 design review (D-026) and applied here (PR #3 merged). RC-03 is approved conditionally (section 3.1). **RC-05 (2026-12-06, D-031, D-032):** Home link removed from the navigation; breadcrumbs and back links on every non-home page; project keyword search added as FR-17 for Iteration 2. **RC-04 (2026-12-06, D-030):** the owner replaced the single-page architecture with a multi-page static site after reviewing the v0.1 implementation; the terms, FR-01, FR-10, FR-14, NFR-12, NFR-14, and US-13 were revised and FR-16 added (section 11). These revisions take effect when the owner merges the Iteration 1 pull request (PR #4). |
+| **Status** | **Approved requirements baseline** (owner merged PR #2 on 2026-12-06). **RC-07 (2026-12-06, owner acceptance review of v0.2, D-037):** FR-17 revised to title-focused token search with an Include tags option and a year filter; the category buttons of FR-06 and FR-07 are superseded. **RC-06 (2026-12-06, Iteration 2, D-033, D-034):** System appearance mode clarified (FR-08.5); email link deferred until the owner approves a public address (FR-12.1); content requirements CR-01 to CR-06 supplied by the owner in `portfolio-content.md`; category buttons derived from the cards (FR-06.1); the status shows the count from initialization (FR-15.1). RC-04 and RC-05 took effect when the owner merged PR #4. Earlier: with clarifications RC-01 and RC-02 approved by the owner in the Phase 3 design review (D-026) and applied here (PR #3 merged). RC-03 is approved conditionally (section 3.1). **RC-05 (2026-12-06, D-031, D-032):** Home link removed from the navigation; breadcrumbs and back links on every non-home page; project keyword search added as FR-17 for Iteration 2. **RC-04 (2026-12-06, D-030):** the owner replaced the single-page architecture with a multi-page static site after reviewing the v0.1 implementation; the terms, FR-01, FR-10, FR-14, NFR-12, NFR-14, and US-13 were revised and FR-16 added (section 11). These revisions take effect when the owner merges the Iteration 1 pull request (PR #4). |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 2 task specification and approved decisions |
 | **Last updated** | 2026-12-06 (Phase 5, Iteration 1: RC-04 multi-page revision; earlier RC-01 to RC-03; see section 11) |
@@ -65,8 +65,8 @@ Planned test identifiers use the forms `T-A-nn` (automated), `T-M-nn` (manual), 
 | FR-03 | Display categorized technical skills. | Mandatory |
 | FR-04 | Display technical projects, descriptions, and technologies. | Mandatory |
 | FR-05 | Support native expandable and collapsible project details. | Mandatory |
-| FR-06 | Support JavaScript project category filtering. | Mandatory (enhancement) |
-| FR-07 | Provide an All filter that restores every project. | Mandatory (enhancement) |
+| FR-06 | ~~Support JavaScript project category filtering.~~ Superseded by RC-07: category buttons removed; categories stay on cards and are searchable through Include tags (FR-17.2). | Superseded |
+| FR-07 | ~~Provide an All filter that restores every project.~~ Superseded by RC-07: "All years" and Reset restore every project (FR-17.5, FR-17.8). | Superseded |
 | FR-08 | Support light and dark appearance modes. | Mandatory (enhancement) |
 | FR-09 | Persist theme preferences across visits when browser storage is available. | Conditional (storage available) |
 | FR-10 | Provide navigation between the site's pages (originally anchor-based navigation between sections; revised by RC-04). | Mandatory |
@@ -76,7 +76,7 @@ Planned test identifiers use the forms `T-A-nn` (automated), `T-M-nn` (manual), 
 | FR-14 | Preserve essential content when JavaScript is unavailable. | Mandatory |
 | FR-15 | Announce updated project filtering results to assistive technologies. | Mandatory (enhancement) |
 | FR-16 | Provide a case study page for each project (added by RC-04). | Mandatory |
-| FR-17 | Support keyword search of projects on the Projects page, combined with category filtering (added by RC-05; Iteration 2). | Mandatory (enhancement) |
+| FR-17 | Support project title search, optionally including tags, combined with a year filter (added by RC-05; revised by RC-07). | Mandatory (enhancement) |
 
 ### 2.2 Acceptance criteria
 
@@ -107,7 +107,7 @@ Each criterion is written to be checked as pass or fail. Originally "the page" m
 - FR-05.3 Each `<details>` element opens and closes with a mouse click, a tap, and the Enter or Space key, with and without JavaScript.
 - FR-05.4 Opening one project's details does not open, close, or hide any other project's details.
 
-**FR-06 — Category filtering** (Mandatory, enhancement)
+**FR-06 — Category filtering** (Mandatory, enhancement) — **Superseded by RC-07 (D-037).** The owner removed the category buttons after acceptance testing; category labels remain on cards and case studies and are searchable with Include tags (FR-17.2). FR-06.3 (hidden cards) and FR-06.6 (hidden until initialized) carry over as FR-17.13 and FR-17.11. Original criteria kept as history:
 - FR-06.1 Filter controls are native `<button>` elements, one for each category plus All (FR-07). *RC-06:* the category buttons are derived at initialization from the categories written on the static project cards (slug in `data-category`, visible label in the card's categories line), so adding a project with a new category needs no separate button markup. The All button is static markup.
 - FR-06.2 Only categories assigned to at least one project are offered, so no category returns zero projects.
 - FR-06.3 Selecting a category shows every card that has that category and hides every card that does not. Hidden cards are not visible, not focusable, and not exposed to assistive technology.
@@ -115,7 +115,7 @@ Each criterion is written to be checked as pass or fail. Originally "the page" m
 - FR-06.5 Filtering happens without reloading the page and without moving keyboard focus away from the control that was activated.
 - FR-06.6 Filter controls are not present or not visible until the filtering script has initialized. If JavaScript is disabled or the script fails to load, no filter control is shown and all projects are visible (FR-14).
 
-**FR-07 — All filter** (Mandatory, enhancement)
+**FR-07 — All filter** (Mandatory, enhancement) — **Superseded by RC-07**; replaced by All years and Reset (FR-17.5, FR-17.8). Original criteria kept as history:
 - FR-07.1 An All control is selected when the page loads, and every project is visible.
 - FR-07.2 After any category is selected, selecting All shows every project card. The number of visible cards equals the total number of cards.
 
@@ -180,18 +180,34 @@ Each criterion is written to be checked as pass or fail. Originally "the page" m
 - FR-16.3 A case study page offers a way back to the Projects page (breadcrumb and a back link).
 - FR-16.4 Project cards keep a short summary and native `<details>` (FR-04, FR-05); the extended description lives on the case study page.
 
-**FR-17 — Project keyword search** (Mandatory, enhancement; added by RC-05, implemented in Iteration 2)
-- FR-17.1 The Projects page has a search field with a visible label (native `<input type="search">` and `<label>`), operable with the keyboard.
-- FR-17.2 The search matches each project's title, summary, technologies, and categories, as written in the static project cards. The cards are the only data source: no JSON copy, database, external search service, or dependency.
-- FR-17.3 Matching is case-insensitive. A card matches when it contains every whitespace-separated keyword of the query (keyword order does not matter). Leading and trailing spaces are ignored; an empty query matches every card.
-- FR-17.4 Search combines with category filtering: a card is shown only if it matches the selected category (All matches every category) **and** the query. Changing either one keeps the other.
-- FR-17.5 A clear-search control (a native `<button>` with an accessible name) empties the query, shows the cards that match the current category again, and returns focus to the search field. Clearing does not change the selected category.
-- FR-17.6 After each change of query or category, the status region of FR-15 states the number of matching projects (for example "Showing 2 of 6 projects matching “firewall” in Networking"). Announcements while typing are debounced so a screen reader is not interrupted on every keystroke.
-- FR-17.7 When nothing matches, a visible message says so and suggests clearing the search or choosing All; the message is also announced.
-- FR-17.8 The search control, like the filter, is hidden until its script has initialized (FR-06.6). Without JavaScript, no search control is shown and every project is visible (FR-14).
-- FR-17.9 The query is treated as plain text: it is never inserted into the page as HTML and never used to build a regular expression (`security.md` section 8.5); it is not stored or sent anywhere.
-- FR-17.10 Hidden cards follow FR-06.3 (not visible, not focusable, not exposed to assistive technology); focus stays in the search field while typing.
-- *Not included (remain deferred):* global site search, autocomplete or suggestions, fuzzy or typo-tolerant matching, searching case study page text.
+**FR-17 — Project search and year filter** (Mandatory, enhancement; added by RC-05; **revised by RC-07** after owner acceptance testing of v0.2, D-037)
+- FR-17.1 The Projects page has a search field labelled "Search project titles" (native `<input type="search">` with a `<label>`), operable with the keyboard.
+- FR-17.2 By default the search covers **project titles only**. An "Include tags" checkbox (native, labelled, unchecked at load) extends it to the card's technology tags and category labels. Summaries, expanded details, case study text, and other page content are never searched. The static cards are the only data source: no JSON copy, database, external search service, or library.
+- FR-17.3 Text and query are compared case-insensitively and split into tokens at any character that is not a letter or digit, so whitespace, punctuation, and hyphens separate words ("AI-Assisted" gives "ai" and "assisted"). Leading, trailing, and repeated spaces are ignored; an empty query (or one with no letters or digits) matches every card.
+- FR-17.4 A query term of one or two characters matches only a **whole token**; a term of three or more characters matches a token that **starts with** it. A card matches when **every** term matches one of its searchable tokens (order does not matter). There is no substring matching inside words.
+- FR-17.5 A "Year" filter (native `<select>`) offers "All years" (selected at load) and one option per year that appears in at least one card's timeframe (`<time datetime>` in the card), newest first. Years are derived from that metadata, never entered separately or invented; a card without a timeframe year appears only under All years. Adding a project with a new year needs no change to the filter markup.
+- FR-17.6 Search, Include tags, and Year share one filtering state: a card is shown only if it matches the query in the selected fields **and** the selected year. Changing one keeps the others.
+- FR-17.7 A Clear search button empties the query, keeps Include tags and Year, and returns focus to the search field.
+- FR-17.8 A "Reset search and filters" button empties the query, unchecks Include tags, selects All years, and returns focus to the search field.
+- FR-17.9 The status region (FR-15) shows the matching count from initialization ("Showing all 3 projects") and after every change, naming the query, the fields, and the year when applicable (for example "Showing 1 of 3 projects matching “JavaScript” in titles and tags from 2026"). While typing, the cards update at once and the announcement is debounced.
+- FR-17.10 When nothing matches, a visible message says so and suggests other keywords, Include tags, All years, or reset.
+- FR-17.11 All search controls are hidden until the script has initialized. Without JavaScript, or if the script fails, no control is shown and every project is visible (FR-14).
+- FR-17.12 The query is treated as plain text: never inserted as HTML, never used to build a regular expression (`security.md` section 8.5), not stored, not placed in the URL, not sent anywhere.
+- FR-17.13 Hidden cards are not visible, not focusable, and not exposed to assistive technology; focus stays in the field while typing.
+- FR-17.14 Owner acceptance examples (RC-07): "AI" and "ai" show only AI-Assisted Professional Portfolio; "fire" shows Linux Firewall & Port Forwarding; "JavaScript" shows no project with Include tags off and AI-Assisted Professional Portfolio with it on; year filtering works with title and tag searches.
+- *Not included (remain deferred):* global site search, autocomplete or suggestions, fuzzy or typo-tolerant matching, searching summaries or case study text.
+- *Superseded RC-05 wording (kept as history; replaced by RC-07 because owner acceptance testing found that substring matching gave incidental matches, for example "ai" inside "container"):*
+  - FR-17.1 The Projects page has a search field with a visible label (native `<input type="search">` and `<label>`), operable with the keyboard.
+  - FR-17.2 The search matches each project's title, summary, technologies, and categories, as written in the static project cards. The cards are the only data source: no JSON copy, database, external search service, or dependency.
+  - FR-17.3 Matching is case-insensitive. A card matches when it contains every whitespace-separated keyword of the query (keyword order does not matter). Leading and trailing spaces are ignored; an empty query matches every card.
+  - FR-17.4 Search combines with category filtering: a card is shown only if it matches the selected category (All matches every category) **and** the query. Changing either one keeps the other.
+  - FR-17.5 A clear-search control (a native `<button>` with an accessible name) empties the query, shows the cards that match the current category again, and returns focus to the search field. Clearing does not change the selected category.
+  - FR-17.6 After each change of query or category, the status region of FR-15 states the number of matching projects (for example "Showing 2 of 6 projects matching “firewall” in Networking"). Announcements while typing are debounced so a screen reader is not interrupted on every keystroke.
+  - FR-17.7 When nothing matches, a visible message says so and suggests clearing the search or choosing All; the message is also announced.
+  - FR-17.8 The search control, like the filter, is hidden until its script has initialized (FR-06.6). Without JavaScript, no search control is shown and every project is visible (FR-14).
+  - FR-17.9 The query is treated as plain text: it is never inserted into the page as HTML and never used to build a regular expression (`security.md` section 8.5); it is not stored or sent anywhere.
+  - FR-17.10 Hidden cards follow FR-06.3 (not visible, not focusable, not exposed to assistive technology); focus stays in the search field while typing.
+  - *Not included (remain deferred):* global site search, autocomplete or suggestions, fuzzy or typo-tolerant matching, searching case study page text.
 
 ---
 
@@ -302,7 +318,7 @@ Format: *As a [user], I want [capability], so that [benefit].* Each story's acce
 | US-02 | P1 | As a recruiter, I want to find the candidate's education and experience quickly from the navigation, so that I can check basic qualifications. | Education and experience are each reachable by a single navigation link (one activation) (RC-01); FR-02.1–FR-02.3 pass. | FR-02, FR-10 |
 | US-03 | P1, P2 | As a hiring manager, I want skills grouped by area, so that I can quickly see coverage in security, networking, systems, cloud, and programming. | FR-03.1–FR-03.2 pass; each group has a heading readable by a screen reader. | FR-03 |
 | US-04 | P2 | As a hiring manager, I want to expand a project to read its details and technologies, so that I can judge practical ability without leaving the page. | FR-04.1 and FR-05.1–FR-05.4 pass; expanding a project does not navigate away from the page. | FR-04, FR-05 |
-| US-05 | P2 | As a hiring manager, I want to filter projects by category and return to all projects, so that I can focus on the areas relevant to my role. | FR-06.1–FR-06.5 and FR-07.1–FR-07.2 pass; each category shows only matching projects. | FR-06, FR-07 |
+| US-05 | P2 | As a hiring manager, I want to narrow the projects to an area or a year and return to all projects, so that I can focus on the areas relevant to my role. | *Revised by RC-07:* with Include tags on, a category name (for example "networking") shows the projects in that category; the Year filter shows one year's projects; Reset shows every project (FR-17.2, FR-17.5, FR-17.8). *Originally:* FR-06.1–FR-06.5 and FR-07.1–FR-07.2 pass. | FR-17 (FR-06, FR-07 superseded) |
 | US-06 | P1, P2 | As a visitor, I want to choose light or dark mode and have it remembered, so that the site is comfortable to read each time I return. | FR-08.1–FR-08.3 pass; FR-09.1 passes when storage is available and FR-09.2 when it is not. | FR-08, FR-09 |
 | US-07 | P1 | As a recruiter on a phone, I want navigation that fits my screen, so that I can jump to any section without zooming or sideways scrolling. | FR-11.1–FR-11.3 pass at 320 and 375 px; NFR-01 passes at 320 and 375 px. | FR-10, FR-11 |
 | US-08 | P2 | As a keyboard user, I want to reach and operate every link and control with the keyboard and see where focus is, so that I can use the whole site without a mouse. | NFR-04.1–NFR-04.6 pass in both modes; the skip link moves focus past the navigation. | NFR-04, FR-05, FR-06, FR-08, FR-10 |
@@ -312,7 +328,7 @@ Format: *As a [user], I want [capability], so that [benefit].* Each story's acce
 | US-12 | P2 | As a screen-reader user, I want to hear how many projects are shown after I filter, so that I know the filter worked without searching the page. | FR-15.1–FR-15.4 pass. | FR-15, FR-06 |
 | US-13 | P2 | As a hiring manager, I want to move between pages from the navigation, so that I can go straight to what I need. | FR-10.1–FR-10.7 pass; every main page is one activation away from the navigation on every page (RC-04; originally "between sections"). | FR-10 |
 | US-14 | P3 | As an academic evaluator, I want to review the repository, documentation, and AI evidence alongside the live site, so that I can assess the application and the AI-assisted engineering process. | US-14.1 to US-14.4 in section 6.1. | NFR-07, NFR-14, all (traceability) |
-| US-15 | P2 | As a hiring manager, I want to search projects by keyword, so that I can find work that uses a specific technology or topic. | FR-17.1–FR-17.10 pass; search and category filter work together; clearing the search restores the category's projects. | FR-17, FR-06, FR-15 |
+| US-15 | P2 | As a hiring manager, I want to search projects by title, and by technology when I choose, so that I can find relevant work without unrelated matches. | FR-17.1–FR-17.14 pass (RC-07); search, Include tags, and Year work together; clearing the search keeps the other filters. | FR-17, FR-15 |
 
 ### 6.1 Acceptance criteria for US-14
 
@@ -334,13 +350,13 @@ Planned test IDs are placeholders for Phase 6. **No test has been written or run
 | FR-03 | US-03 | A, R | T-A-02, T-R-01 |
 | FR-04 | US-04 | A, R | T-A-03 (card structure and categories), T-R-01 |
 | FR-05 | US-04, US-08 | A, M | T-A-04 (details toggle, keyboard), T-M-01 (keyboard pass) |
-| FR-06 | US-05, US-12 | A, M | T-A-05 (filter by category), T-A-06 (controls hidden without JS) |
-| FR-07 | US-05 | A | T-A-07 (All restores every project) |
+| FR-06 | US-05 | — | Superseded by RC-07. T-A-05 (filter by category) withdrawn; category matching is covered by T-A-28 (Include tags); T-A-06 (controls hidden without JS) kept |
+| FR-07 | US-05 | — | Superseded by RC-07. T-A-07 withdrawn; replaced by T-A-31 (All years and Reset restore every project) |
 | FR-08 | US-06, US-08 | A, T | T-A-08 (Light, Dark, and System modes; System removes the stored key and follows the OS preference; RC-06), T-T-02 (contrast in both modes) |
 | FR-09 | US-06 | A | T-A-09 (persistence across reload), T-A-10 (storage blocked), T-A-26 (Iteration 2: a theme chosen on one page applies on every other page, including nested pages; RC-04) |
 | FR-10 | US-02, US-09, US-13 | A, M | T-A-30 (RC-05: no Home navigation link; brand returns Home from every page; breadcrumbs on every non-home page with correct links and `aria-current`; back link destinations, with and without JavaScript and after direct entry), T-A-11 (revised by RC-04: each navigation link loads the right page from every page, brand returns Home, exactly one `aria-current="page"`), T-A-24 (every page and case study loads directly by URL, including nested pages, with stylesheet and favicon), T-A-25 (header, navigation, footer, CSP, and stylesheet identical across pages), T-M-01 |
 | FR-16 | US-04, US-13 | A, R | T-A-03 (card links to its case study), T-A-24, T-R-01 |
-| FR-17 | US-15, US-12 | A, M | T-A-27 (keyword matching: each field, case-insensitive, several keywords, empty query), T-A-28 (search combined with category, clear button keeps category and returns focus, no-results message), T-A-29 (search control hidden without JavaScript and when the script fails; all projects visible), T-A-16 (status text includes search), T-M-04 (screen reader announcement after typing pauses), T-R-05 (no `innerHTML`, no regex built from the query) |
+| FR-17 | US-15, US-05, US-12 | A, M | *Revised by RC-07:* T-A-27 (title-only token matching: "AI"/"ai" only the portfolio, "fire" the firewall project, short terms whole-token only, longer terms prefix, punctuation and hyphens as separators, several terms, case and whitespace), T-A-28 (Include tags: "JavaScript" no match when off and the portfolio when on; categories searchable; summaries never searched), T-A-31 (year options derived from card timeframes; year combined with title and tag search; Clear keeps year and tags; Reset restores everything; no-results message), T-A-29 (controls hidden without JavaScript and when the script fails; all projects visible), T-A-16 (status text), T-M-04 (screen reader announcement after typing pauses), T-R-05 (no `innerHTML`, no regex built from the query). *Superseded RC-05 plan:* T-A-27 (keyword matching: each field, case-insensitive, several keywords, empty query), T-A-28 (search combined with category, clear button keeps category and returns focus, no-results message), T-A-29 (search control hidden without JavaScript and when the script fails; all projects visible), T-A-16 (status text includes search), T-M-04 (screen reader announcement after typing pauses), T-R-05 (no `innerHTML`, no regex built from the query) |
 | FR-11 | US-07 | A, M | T-A-12 (mobile navigation at 320 and 375 px), T-M-02 (touch on phone viewport) |
 | FR-12 | US-09 | A, M, R | T-A-13 (link presence, accessible names, `https://` and `mailto:` format, approved address; FR-12.1, .2, .4–.6), T-M-03 (website links load the intended page; no email sent; FR-12.3), T-R-01 |
 | FR-13 | US-10 | A, R | T-A-14 (résumé link present and file exists, or absent), T-R-02 (PDF metadata review) |
@@ -407,6 +423,7 @@ This document became the approved requirements baseline when the owner merged PR
 | 2026-12-06 | **RC-03 (conditional):** motion accessibility criteria (section 3.1) apply only when animated enhancements are authorized, evaluated against the actual animations introduced. No change to the MVP criteria. | Owner, conditional approval (D-026) |
 | 2026-12-06 | Main-section names recorded in section 1.3 from the approved design. | Owner, Phase 3 design review (D-026) |
 | 2026-12-06 | **RC-04 (multi-page architecture):** after reviewing the implemented v0.1 site, the owner replaced the single-page information architecture with a multi-page static site (Home, Projects with case study pages, Skills, Experience, About & Contact). Revised: terms (section 1.3), FR-01.1, FR-01.3, FR-10 (anchor navigation → navigation between pages, current-page indicator, direct page access), FR-14.1, NFR-12, NFR-14, traceability. Added FR-16 (case study pages) and planned tests T-A-24 (direct access and nested paths), T-A-25 (cross-page consistency), T-A-26 (cross-page theme persistence, Iteration 2). "Separate project pages" removed from the out-of-scope list. Superseded wording is kept beside the revised criteria. | Owner, Iteration 1 visual review (D-030); effective when PR #4 is merged |
+| 2026-12-06 | **RC-07 (owner acceptance testing of v0.2):** the owner found that searching "AI" also returned the firewall project because substring matching found "ai" inside "container". FR-17 rewritten: title-only search by default, Include tags option, token matching (whole token for one- or two-character terms, word prefix for longer terms, punctuation and hyphens as separators), year filter derived from card timeframes, one shared state, Clear and Reset. FR-06 and FR-07 superseded (category buttons removed); US-05, US-15, and traceability (T-A-05 and T-A-07 withdrawn, T-A-27 and T-A-28 revised, T-A-31 added) updated. | Owner, v0.2 acceptance review (D-037); takes effect when PR #5 is merged |
 | 2026-12-06 | **RC-06 (Iteration 2 clarifications):** FR-08.5 added (Light, Dark, System; System clears the stored preference); FR-08.4 OD-08 note resolved; FR-12.1 email link made conditional on an approved public address; FR-06.1 category buttons derived from the cards; FR-15.1 status shows the count from initialization; content requirements CR-01 to CR-06 marked supplied; section 1.1 no longer says no code exists. | Owner, Iteration 2 authorization (D-033, D-034); takes effect when the Iteration 2 PR is merged |
 | 2026-12-06 | **RC-05 (navigation refinements and project search):** after independently previewing the multi-page site, the owner removed the Home link from the global navigation (the name and logo are the Home link), required breadcrumbs and an explicit back link to the parent page on every non-home page, and promoted project keyword search from deferred to an Iteration 2 requirement. Revised: FR-10.1, FR-10.3, FR-10.4; added FR-10.8, FR-10.9, FR-17, US-15, planned tests T-A-27 to T-A-30; out-of-scope list now defers only global search, autocomplete, and fuzzy search. | Owner, final Iteration 1 navigation review (D-031, D-032); effective when PR #4 is merged |
 

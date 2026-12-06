@@ -324,7 +324,7 @@ The showcase (`architecture.md` section 18) adds code to the same origin. Securi
 **Implemented in Iteration 2** (`js/modules/project-filter.js`); checked in Chromium (AI-021): a query containing markup is shown as text and creates no element, regular-expression characters are matched literally, nothing is stored or added to the URL. Control for FR-17 (`architecture.md` section 22.9). The search query is untrusted visitor input that stays in the visitor's own browser, so the risks are DOM injection and pathological matching, not data exposure:
 
 - The query is read with `input.value` and is only ever written back to the page with `textContent` (status and no-results text), never as HTML (SC-02; Trusted Types would also block HTML sinks, SC-01a).
-- Matching uses plain `String.prototype.includes` on lower-cased text. No `RegExp` is constructed from the query, which avoids both regular-expression injection and catastrophic backtracking (ReDoS).
+- Matching uses plain `String.prototype.includes` on lower-cased text. No `RegExp` is constructed from the query, which avoids both regular-expression injection and catastrophic backtracking (ReDoS). *Revised (RC-07, D-037):* matching is now token equality or `startsWith`; the only regular expressions are two fixed literals (the token separator `/[^\p{L}\p{N}]+/u` and a four-digit year pattern applied to authored `datetime` values), neither built from input and neither prone to backtracking.
 - The query is not stored (`localStorage` still holds only the theme key, SC-05), not placed in the URL, and not sent anywhere (`connect-src 'none'`).
 - No `<form>` is used, consistent with `form-action 'none'` and FR-12.5.
 

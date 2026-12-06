@@ -85,17 +85,25 @@
              Without JavaScript this block stays hidden and every project below remains visible. -->
         <div class="project-filter" data-component="project-filter" hidden>
           <div class="project-search" role="search" aria-label="Project search">
-            <label class="filter-label" for="project-search">Search projects</label>
+            <label class="filter-label" for="project-search">Search project titles</label>
             <div class="search-row">
               <input class="search-input" type="search" id="project-search" autocomplete="off" spellcheck="false" aria-describedby="project-search-hint">
               <button class="button button-secondary search-clear" type="button" data-action="clear-search">Clear search</button>
             </div>
-            <p id="project-search-hint" class="filter-hint">Searches project titles, summaries, technologies and categories.</p>
-          </div>
-          <p id="project-filter-label" class="filter-label">Filter by category</p>
-          <div class="filter-group" role="group" aria-labelledby="project-filter-label" data-filter-group>
-            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
-            <!-- One button per category is added by project-filter.js, derived from the categories on the project cards. -->
+            <p id="project-search-hint" class="filter-hint">Matches whole words and the beginnings of words in project titles. Include tags to also search technologies and categories.</p>
+            <div class="filter-options">
+              <div class="filter-check">
+                <input type="checkbox" id="project-include-tags" data-option="include-tags">
+                <label for="project-include-tags">Include tags</label>
+              </div>
+              <div class="filter-year">
+                <label class="filter-label" for="project-year">Year</label>
+                <select class="filter-select" id="project-year" data-option="year">
+                  <option value="all">All years</option>
+                  <!-- One option per year is added by project-filter.js, derived from each card's timeframe. -->
+                </select>
+              </div>
+            </div>
           </div>
           <div class="filter-summary">
             <p class="filter-status" role="status" data-filter-status></p>
@@ -117,6 +125,7 @@
                 <li>SSH</li>
                 <li>PowerShell</li>
               </ul>
+              <p class="project-categories"><span class="project-categories-label">Timeframe:</span> <span class="project-timeframe"><time datetime="2026-11">November 2026</time></span></p>
               <p class="project-categories"><span class="project-categories-label">Categories:</span> <span data-category-label="security">Security</span>, <span data-category-label="networking">Networking</span>, <span data-category-label="systems">Systems</span></p>
               <details class="project-details">
                 <summary>Quick details<span class="visually-hidden">: Linux Firewall &amp; Port Forwarding</span></summary>
@@ -144,6 +153,7 @@
                 <li>NAT Gateway</li>
                 <li>Route Tables</li>
               </ul>
+              <p class="project-categories"><span class="project-categories-label">Timeframe:</span> <span class="project-timeframe"><time datetime="2026">Fall 2026</time></span></p>
               <p class="project-categories"><span class="project-categories-label">Categories:</span> <span data-category-label="cloud">Cloud</span>, <span data-category-label="networking">Networking</span>, <span data-category-label="security">Security</span></p>
               <details class="project-details">
                 <summary>Quick details<span class="visually-hidden">: AWS VPC &amp; Secure Cloud Networking</span></summary>
@@ -173,6 +183,7 @@
                 <li>ChatGPT</li>
                 <li>Claude Code</li>
               </ul>
+              <p class="project-categories"><span class="project-categories-label">Timeframe:</span> <span class="project-timeframe"><time datetime="2026-12">December 2026</time></span></p>
               <p class="project-categories"><span class="project-categories-label">Categories:</span> <span data-category-label="software-engineering">Software Engineering</span>, <span data-category-label="web-development">Web Development</span></p>
               <details class="project-details">
                 <summary>Quick details<span class="visually-hidden">: AI-Assisted Professional Portfolio</span></summary>
@@ -180,7 +191,7 @@
                   <h3>Problem</h3>
                   <p>Establish a maintainable professional website while demonstrating structured prompting, context management, technical decision-making and critical evaluation of AI-generated work.</p>
                   <h3>Role</h3>
-                  <p>Project owner and lead engineer, with ChatGPT supporting planning and review and Claude implementing the application.</p>
+                  <p>Project Owner &amp; Lead Developer, with ChatGPT supporting planning and review and Claude implementing the application.</p>
                   <h3>Results</h3>
                   <p>A static multi-page site built through documented requirements and human-reviewed pull requests, developed iteratively.</p>
                 </div>
@@ -190,7 +201,7 @@
           </li>
         </ul>
 
-        <p class="filter-empty" data-filter-empty hidden>No projects match the current search and category. Try other keywords, choose All, or reset the search and filters.</p>
+        <p class="filter-empty" data-filter-empty hidden>No projects match the current search and filters. Try other keywords, turn on Include tags, choose All years, or reset the search and filters.</p>
       </div>
     </section>
 

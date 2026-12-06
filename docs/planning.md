@@ -84,8 +84,8 @@ The plan distinguishes what the **assignment requires** from what **we chose** t
 - Professional introduction, education, experience, technical skills, projects, and contact sections.
 - Static HTML project cards with category data attributes.
 - Native expandable project details using `<details>` elements.
-- JavaScript category filtering with an **All** option and accessible result announcements.
-- Project keyword search on the Projects page, combined with category filtering, with a clear control, result counts, and a no-results message (D-032; `requirements.md` FR-17).
+- ~~JavaScript category filtering with an **All** option~~ (superseded by RC-07, D-037) and accessible result announcements.
+- Project title search on the Projects page with an Include tags option and a year filter, a clear control, a reset control, result counts, and a no-results message (D-032, revised by D-037; `requirements.md` FR-17).
 - Filter controls hidden until JavaScript initializes.
 - Persistent appearance preference with Light, Dark, and System modes (System follows the OS preference; D-034) and defensive `localStorage` handling.
 - Responsive desktop and mobile layouts.
@@ -186,7 +186,7 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 > | --- | --- | --- |
 > | v0.1 | **Completed** (PR #4 merged) | Visual and structural foundation: multi-page structure, navigation, breadcrumbs, back links, styling, CSP, local server |
 > | v0.2 | **Current** (in review) | Professional content (D-033) and interactive functionality: category filter, keyword search, Light/Dark/System appearance with persistence |
-> | v0.3 | Planned | Visual enhancement: scroll-triggered reveals, staggered skill cards, restrained slide-in effects, enhanced visual presentation, optional owner-provided photography (RC-03 motion criteria then apply) |
+> | v0.3 | Planned | Visual redesign and enhancement (owner direction, D-038): two themes, **Twilight** (default for first-time visitors; deep midnight navy and near-black backgrounds, cyan-green accents, subtle gradients and stippled transitions, abstract technical and geometric patterns, desaturated light-blue typography, restrained illumination) and **Sunset** (warm tan, brown, peach, muted orange, dusty pink; no stark white backgrounds or green-dominant palette; tasteful retro-inspired photographic treatments; subtle film grain and atmospheric gradients; professional editorial look); scroll-triggered reveals, staggered card animations, more expressive backgrounds, photographic elements, page-specific refinements. Color values, assets, and animation specifications come with the v0.3 authorization. RC-03 motion criteria then apply |
 > | v0.4 | Planned, conditional | Interactive showcase integration, subject to source review and available time |
 > | v1.0 | Planned | Formal testing (Playwright, manual accessibility), security verification, deployment, final documentation |
 >

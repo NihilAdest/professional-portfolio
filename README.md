@@ -17,7 +17,7 @@ An AI-assisted professional cybersecurity portfolio website developed through a 
 
 - Multi-page static site (Home, Projects with three case study pages, Skills, Experience, About & Contact) with consistent navigation, breadcrumbs, and back links (D-030, D-031) [implemented, v0.1]
 - Introduction, education, experience, technical skills, projects, and contact content from the owner's `docs/portfolio-content.md` [implemented, v0.2]
-- Project cards with expandable details, category filtering, and keyword search (D-032) [implemented, v0.2]
+- Project cards with expandable details; project title search with an optional Include tags setting and a year filter (D-032, revised by D-037 after owner acceptance testing; the earlier category buttons were removed) [implemented, v0.2]
 - Light, Dark, and System appearance modes with a persisted explicit choice (D-034) [implemented, v0.2]
 - Responsive and accessible desktop and mobile layouts [implemented; formal verification pending]
 - LinkedIn and GitHub profile links [implemented]; email and résumé links only when the owner approves them [not shown]
@@ -32,7 +32,7 @@ See [`docs/planning.md`](docs/planning.md) for full scope, deferred features, an
 
 Approved direction: a static, client-side site built with HTML5, CSS3, and vanilla JavaScript, hosted on GitHub Pages, with no backend, database, or framework. Essential content is static HTML; JavaScript adds category filtering and theme switching as progressive enhancement. Playwright is planned for automated testing.
 
-As built: ordinary HTML pages in folders (`projects/<slug>/`, `skills/`, `experience/`, `about/`); one stylesheet; `js/theme-init.js` applies a saved Light or Dark choice before first paint; `js/main.js` (ES module) starts `js/modules/theme-toggle.js` (Light/Dark/System) and `js/modules/project-filter.js` (search and category filter over the static cards) independently; the same strict meta CSP with Trusted Types on every page; no inline code. Without JavaScript every page shows all content and no controls. See [`docs/architecture.md`](docs/architecture.md) section 22.10.
+As built: ordinary HTML pages in folders (`projects/<slug>/`, `skills/`, `experience/`, `about/`); one stylesheet; `js/theme-init.js` applies a saved Light or Dark choice before first paint; `js/main.js` (ES module) starts `js/modules/theme-toggle.js` (Light/Dark/System) and `js/modules/project-filter.js` (title search, Include tags, and year filter over the static cards) independently; the same strict meta CSP with Trusted Types on every page; no inline code. Without JavaScript every page shows all content and no controls. See [`docs/architecture.md`](docs/architecture.md) section 22.10.
 
 Originally proposed in Phase 3 ([`docs/architecture.md`](docs/architecture.md), [`docs/security.md`](docs/security.md)): one `index.html`; one stylesheet organized with cascade layers and design tokens; a tiny `theme-init.js` that applies a saved theme before first paint; an ES module entry (`main.js`) that initializes independent theme and project-filter modules; a strict meta Content Security Policy with no inline code, plus Trusted Types as defense in depth (enforcement to be verified); GitHub Pages publishing from `main` root with `.nojekyll`. See [`docs/decisions.md`](docs/decisions.md) (D-025, D-026).
 
