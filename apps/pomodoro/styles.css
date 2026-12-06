@@ -1,0 +1,600 @@
+/* ---------- Colors ----------
+   Every color is a variable, so switching theme only means swapping these values.
+   storage.js sets <html data-theme="light"> or <html data-theme="dark">. */
+:root {
+  /* Light mode: warm neutrals with a terracotta accent */
+  --bg: #f4efe8;          /* page background */
+  --card: #fbf8f3;        /* cards */
+  --surface: #ffffff;     /* inputs and plain buttons */
+  --border: #e4dacd;
+  --text: #3a322b;
+  --muted: #6f6458;
+  --track: #e8dfd3;       /* empty part of the ring, mode switch background */
+  --accent: #b4532f;
+  --accent-hover: #974325;
+  --accent-soft: #f3e1d8; /* light tint of the accent for highlights */
+  --on-accent: #ffffff;   /* text on top of the accent color */
+  --notice-bg: #3a322b;
+  --notice-text: #ffffff;
+  --shadow: rgba(58, 50, 43, 0.12);
+  --radius: 16px;
+  color-scheme: light;    /* native controls (checkboxes, number arrows) match the theme */
+}
+
+:root[data-theme="dark"] {
+  /* Dark mode: grayish black with a soft (not too bright) cyan accent */
+  --bg: #161819;
+  --card: #1f2224;
+  --surface: #282c2f;
+  --border: #353a3e;
+  --text: #e3e6e8;
+  --muted: #9aa3a9;
+  --track: #2c3134;
+  --accent: #4fa8b8;
+  --accent-hover: #67b8c6;
+  --accent-soft: #1f3438;
+  --on-accent: #0f1416;   /* dark text reads better on the cyan */
+  --notice-bg: #2c3134;
+  --notice-text: #e3e6e8;
+  --shadow: rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+/* ---------- Basics ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 { font-size: 1.6rem; }
+h2, h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+h4 { font-size: 1rem; }
+
+/* Hides text visually but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "timer"
+    "tasks";
+}
+
+.app-header { grid-area: header; }
+.timer-card { grid-area: timer; }
+.tasks-card { grid-area: tasks; }
+
+/* Desktop: timer on the left half, tasks on the right half (same height) */
+@media (min-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "header header"
+      "timer tasks";
+  }
+}
+
+/* Archive and Settings pages: one simple column
+   (".layout.layout-single" is more specific, so it wins over the desktop two-column rule) */
+.layout.layout-single {
+  max-width: 760px;
+  grid-template-columns: 1fr;
+  grid-template-areas: none;
+}
+
+.layout.layout-single > * {
+  grid-area: auto; /* no named areas here: just stack everything in order */
+}
+
+.page-title {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.section-title {
+  margin: 8px 0 4px;
+}
+
+/* ---------- Header and navigation ---------- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: var(--text);
+  background: var(--track);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.sessions {
+  margin: 0;
+  color: var(--muted);
+}
+
+.sessions strong {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 1px 2px var(--shadow);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  min-height: 44px; /* comfortable touch target */
+}
+
+.btn:hover { background: var(--accent-soft); }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-small {
+  padding: 6px 14px;
+  min-height: 36px;
+}
+
+/* Clear focus outline for keyboard users */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Timer ---------- */
+.timer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.mode-switch {
+  display: inline-flex;
+  background: var(--track);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.mode-btn {
+  font: inherit;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.mode-btn[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+.dial {
+  position: relative;
+  width: min(300px, 75vw);
+  aspect-ratio: 1;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* start the progress at 12 o'clock */
+}
+
+.ring-track,
+.ring-progress {
+  fill: none;
+  stroke-width: 10;
+}
+
+.ring-track { stroke: var(--track); }
+
+.ring-progress {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear;
+}
+
+.dial-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.time {
+  font-size: clamp(3rem, 14vw, 4.5rem);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums; /* stops digits from jumping around */
+  letter-spacing: 0.02em;
+}
+
+.mode-label {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+}
+
+.current-task {
+  margin: 0;
+  color: var(--muted);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.current-task strong { color: var(--text); }
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+.controls .btn { min-width: 110px; }
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+kbd {
+  font-family: inherit;
+  font-size: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+/* ---------- Tasks ---------- */
+.tasks-card {
+  display: flex;
+  flex-direction: column; /* lets the archive button sit at the bottom of the card */
+}
+
+.task-form {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="text"],
+input[type="number"] {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  min-height: 44px;
+  width: 100%;
+}
+
+.task-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+
+.task.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.task input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.task-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.task.done .task-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.task-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 10px;
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.icon-btn:hover { background: var(--accent-soft); }
+
+.icon-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.empty {
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+.tasks-card .task-list {
+  margin-bottom: 16px;   /* keeps a gap above the archive button */
+}
+
+.archive-btn {
+  margin-top: auto;      /* push to the bottom of the card */
+  align-self: flex-start;
+}
+
+/* ---------- Settings ---------- */
+.settings-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 140px;
+}
+
+.field label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.settings-message {
+  margin: 8px 0 0;
+  min-height: 1.5em;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.theme-choice {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.theme-option input {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+/* Highlight the chosen option */
+.theme-option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Little preview circles: background color with an accent-colored dot */
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+.swatch-light { background: radial-gradient(circle, #b4532f 0 30%, #f4efe8 32%); }
+.swatch-dark  { background: radial-gradient(circle, #4fa8b8 0 30%, #161819 32%); }
+
+/* ---------- Archive ---------- */
+.stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); /* 2 per row on phones, 4 on desktop */
+  gap: 12px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.stat dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.stat dd {
+  margin: 2px 0 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.stat-note {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.archive-hint {
+  margin-bottom: 12px;
+}
+
+.days {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.day-summary {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.archive-list .task {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.task-time {
+  color: var(--muted);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Notification banner ---------- */
+.notice {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(480px, calc(100% - 32px));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--notice-bg);
+  color: var(--notice-text);
+  padding: 12px 12px 12px 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px var(--shadow);
+  border-left: 6px solid var(--accent);
+}
+
+.notice[hidden] { display: none; }
+
+.notice p { margin: 0; }
+
+/* Small phones: let task buttons wrap under the text */
+@media (max-width: 420px) {
+  .task { flex-wrap: wrap; }
+  .task-actions { margin-left: auto; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .ring-progress { transition: none; }
+}

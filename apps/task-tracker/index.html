@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Task Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="tracker">
+    <header>
+      <p class="eyebrow">PERSONAL PRODUCTIVITY</p>
+      <h1>Task Tracker</h1>
+      <p class="subtitle">Make a list. Make progress.</p>
+    </header>
+    <form id="task-form">
+      <label for="task-input">New task</label>
+      <div class="input-row">
+        <input id="task-input" type="text" maxlength="100" placeholder="What needs to get done?" required autocomplete="off">
+        <button class="add" type="submit">Add Task</button>
+      </div>
+    </form>
+    <p id="task-counter" role="status">0 tasks remaining</p>
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="active" aria-pressed="false">Active</button>
+      <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+    </div>
+    <p id="storage-message" class="notice" role="status" hidden>Local storage is unavailable. Changes may not survive a refresh.</p>
+    <p id="empty-state" class="empty">No tasks yet. Add one to get started.</p>
+    <ul id="task-list" aria-label="Tasks"></ul>
+    <noscript><p>Enable JavaScript to use Task Tracker.</p></noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+const test=require('node:test');const assert=require('node:assert/strict');const E=require('../engine.js');
+const setup=(overrides={})=>({...E.create(()=>0),...overrides});
+test('initial snake and safe food',()=>{const s=E.create(()=>0);assert.equal(s.snake.length,3);assert.equal(s.score,0);assert.ok(!s.snake.some(p=>p.x===s.food.x&&p.y===s.food.y));});
+test('moves one cell without growing',()=>{const s=E.step(setup());assert.deepEqual(s.snake[0],{x:11,y:10});assert.equal(s.snake.length,3);});
+test('eating grows and scores ten',()=>{const s=E.step(setup({food:{x:11,y:10}}),()=>0);assert.equal(s.score,10);assert.equal(s.snake.length,4);assert.notDeepEqual(s.food,s.snake[0]);});
+test('direct reverse and invalid direction rejected',()=>{const s=setup();assert.equal(E.turn(s,'left'),s);assert.equal(E.turn(s,'invalid'),s);});
+test('queued turns are ordered and limited',()=>{let s=E.turn(E.turn(setup(),'up'),'left');assert.equal(E.turn(s,'down'),s);s=E.step(s);assert.deepEqual(s.snake[0],{x:10,y:9});s=E.step(s);assert.deepEqual(s.snake[0],{x:9,y:9});});
+test('wall collision ends game',()=>{const s=E.step(setup({snake:[{x:19,y:10},{x:18,y:10},{x:17,y:10}]}));assert.equal(s.outcome,'lost');assert.equal(E.step(s),s);});
+test('body collision ends game',()=>{const s=E.step(setup({snake:[{x:5,y:5},{x:5,y:6},{x:6,y:6},{x:6,y:5},{x:7,y:5}]}));assert.equal(s.outcome,'lost');});
+test('moving into vacated tail is legal',()=>{const s=E.step(setup({snake:[{x:5,y:5},{x:5,y:6},{x:6,y:6},{x:6,y:5}]}));assert.equal(s.outcome,null);assert.deepEqual(s.snake[0],{x:6,y:5});});
+test('food placement finds only remaining cell',()=>{const full=Array.from({length:400},(_,i)=>({x:i%20,y:Math.floor(i/20)}));assert.deepEqual(E.foodFor(full.slice(0,399)),{x:19,y:19});assert.equal(E.foodFor(full),null);});
+test('filling board wins',()=>{const cells=Array.from({length:400},(_,i)=>({x:i%20,y:Math.floor(i/20)}));const snake=[{x:18,y:19},...cells.slice(0,398)];const s=E.step(setup({snake,food:{x:19,y:19},score:3960}));assert.equal(s.outcome,'won');assert.equal(s.score,3970);assert.equal(s.snake.length,400);});

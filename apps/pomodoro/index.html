@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Loaded early so the saved light/dark theme is applied before the page appears -->
+  <script src="storage.js"></script>
+</head>
+<body>
+  <!-- In-app notification shown when a session finishes -->
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden>
+    <p id="notice-text"></p>
+    <button type="button" id="notice-close" class="btn btn-small">Got it</button>
+  </div>
+
+  <main class="layout">
+    <header class="app-header">
+      <div class="brand">
+        <h1>Pomodoro</h1>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" aria-current="page">Timer</a>
+          <a href="archive.html">Archive</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </div>
+      <p class="sessions">
+        Focus sessions today: <strong id="session-count">0</strong>
+      </p>
+    </header>
+
+    <!-- Timer card (left half on desktop) -->
+    <section class="card timer-card" aria-labelledby="timer-heading">
+      <h2 id="timer-heading" class="visually-hidden">Timer</h2>
+
+      <div class="mode-switch" role="group" aria-label="Timer mode">
+        <button type="button" class="mode-btn" data-mode="focus" aria-pressed="true">Focus</button>
+        <button type="button" class="mode-btn" data-mode="break" aria-pressed="false">Break</button>
+      </div>
+
+      <div class="dial">
+        <!-- Circular progress: the second circle's stroke shrinks as time passes -->
+        <svg class="ring" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="ring-track" cx="110" cy="110" r="100"></circle>
+          <circle class="ring-progress" id="ring-progress" cx="110" cy="110" r="100"></circle>
+        </svg>
+        <div class="dial-text">
+          <span id="time" class="time" role="timer" aria-live="off">25:00</span>
+          <span id="mode-label" class="mode-label">Focus</span>
+        </div>
+      </div>
+
+      <p id="current-task" class="current-task">No task selected</p>
+
+      <div class="controls">
+        <button type="button" id="start-pause" class="btn btn-primary">Start</button>
+        <button type="button" id="reset" class="btn">Reset</button>
+      </div>
+      <p class="hint">Shortcuts: <kbd>Space</kbd> start/pause · <kbd>R</kbd> reset</p>
+    </section>
+
+    <!-- Tasks card (right half on desktop) -->
+    <section class="card tasks-card" aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading">Tasks</h2>
+      <form id="task-form" class="task-form">
+        <label for="task-input" class="visually-hidden">New task</label>
+        <input id="task-input" type="text" placeholder="Add a task…" maxlength="120" autocomplete="off">
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-tasks" class="empty">No tasks yet. Add one above.</p>
+      <button type="button" id="archive-done" class="btn archive-btn" hidden>Archive completed</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
