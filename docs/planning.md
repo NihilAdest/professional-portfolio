@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Approved by the owner (PR #1 merged 2026-12-06); maintained as phases progress. Current phase: 3 — System Architecture, UI/UX Design, and Security Design |
+| **Status** | Approved by the owner (PR #1 merged 2026-12-06); maintained as phases progress. Current phase: 5 — Implementation, Iteration 1 (visual and structural foundation, v0.1) in review |
 | **Owner** | Gray (GitHub: `NihilAdest`) — project owner, lead engineer, final decision-maker |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from owner-approved decisions |
 | **Last updated** | 2026-12-06 |
@@ -170,9 +170,9 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 | 0 — Setup | Shared context, repository, tools, workflow | Project instructions; context files; repo connected; local tools verified | **Complete** (confirmed by the owner in the Phase 1 authorization) |
 | 1 — Planning | Purpose, scope, MVP, constraints, risks, milestones | `planning.md`, `decisions.md`, `CLAUDE.md`, `ai-interaction-log.md`, README skeleton, context files in `docs/` | **Complete** — owner reviewed and merged PR #1 (2026-12-06) |
 | 2 — Requirements | Functional and non-functional requirements, personas, user stories, acceptance criteria | `requirements.md` (all four in one file) | **Complete** — owner reviewed and merged PR #2 (2026-12-06) |
-| 3 — Design | System architecture, UI/UX design, security and privacy design | `architecture.md` (includes UI/UX design), `security.md` (security and privacy) | Owner approval — **in progress** (PR #3 reviewed; design approved with refinements, effective on merge) |
-| 4 — Context and specification engineering | Refine agent instructions and AI workflow; write implementation specs | Refined `CLAUDE.md` (created in Phase 1 by design, D-015); iteration specifications | Owner approval |
-| 5 — Implementation | Build the MVP in three iterations | Source code via reviewed PRs | Each iteration's PR reviewed and merged by owner |
+| 3 — Design | System architecture, UI/UX design, security and privacy design | `architecture.md` (includes UI/UX design), `security.md` (security and privacy) | **Complete** — owner reviewed and merged PR #3 (2026-12-06 09:53 UTC) and synchronized the local repository |
+| 4 — Context and specification engineering | Refine agent instructions and AI workflow; write implementation specs | Refined `CLAUDE.md` (created in Phase 1 by design, D-015); iteration specifications | **Complete** — implementation readiness assessment reviewed by the owner with ChatGPT; iteration scope finalized in the Iteration 1 authorization (D-027) |
+| 5 — Implementation | Build the MVP in three iterations | Source code via reviewed PRs | Each iteration's PR reviewed and merged by owner — **in progress** (Iteration 1 pull request open for review) |
 | 6 — Testing | Execute test strategy; fix defects | `testing.md` (strategy and actual results), Playwright tests, manual accessibility results | Actual results recorded; MVP tests pass or failures documented |
 | 7 — Deployment | Publish and verify the live site | GitHub Pages site; deployment instructions in `README.md`; production verification recorded in `testing.md` | Owner enables Pages; live checks recorded |
 | 8 — Final documentation and submission | README, screenshots, reflection, rubric check | Complete public repository | Owner submits |
@@ -181,11 +181,11 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 
 | Iteration | Focus | Indicative content |
 | --- | --- | --- |
-| 1 — Foundation | Page structure and base presentation | Semantic single-page structure, section anchors, base and responsive styles, navigation |
-| 2 — Functionality | Interactive features and real content | Category filtering (All option, announcements, controls hidden until JS runs), theme toggle with persistence, `<details>` project cards, owner-supplied content, résumé and contact links |
+| 1 — Foundation (v0.1) | Visual and structural foundation | Semantic single-page structure, skip link, header and wrapping anchor navigation, all sections with marked placeholders, static project cards **with native `<details>` project details** (moved from Iteration 2, D-027), design tokens, responsive layouts, light and dark styling following the OS preference, meta CSP and referrer policy, local favicon, relative paths, `.nojekyll`, hardened local development server. Theme and filter controls are in the markup but stay `hidden` |
+| 2 — Functionality | Interactive features and real content | Category filtering (All option, announcements, controls hidden until JS runs), theme toggle with persistence and early theme initialization, owner-supplied content, contact and profile links, conditional résumé link |
 | 3 — Release | Verification and publication readiness | Playwright tests, manual accessibility pass, security review, deployment preparation, README completion |
 
-Exact task breakdown and acceptance criteria are set in Phases 2–4.
+Exact task breakdown and acceptance criteria are set in Phases 2–4. The Iteration 1 scope above is the one the owner authorized on 2026-12-06 (D-027); the Phase 4 readiness assessment found that native `<details>` belonged with the static cards in Iteration 1, and the owner's authorization confirmed it.
 
 ### 8.2 Schedule
 

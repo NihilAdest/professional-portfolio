@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Reviewed by the owner with ChatGPT (GPT-6.2) on 2026-12-06; the design decisions in section 21.2 were approved and the review corrections applied (D-026). Becomes the approved design when the owner merges PR #3. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
+| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
 | **Last updated** | 2026-12-06 |

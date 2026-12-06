@@ -155,3 +155,9 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Playwright output (architecture.md section 3.1; never commit, it would be published)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/

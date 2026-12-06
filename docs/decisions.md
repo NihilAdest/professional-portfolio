@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Living document; updated in Phase 3 (System Architecture, UI/UX Design, and Security Design) |
+| **Status** | Living document; updated in Phase 5, Iteration 1 (visual and structural foundation) |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Maintained by** | Claude (implementation agent), updated with each authorized task |
 | **Last updated** | 2026-12-06 |
@@ -39,8 +39,11 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-022 | Screenshot organization and naming | Approved | 2026-12-06 |
 | D-023 | Phase 2 functional requirement baseline and non-functional requirement areas | Approved | 2026-12-06 |
 | D-024 | Phase 2 requirements proposals, review corrections, and stable `CLAUDE.md` phase wording | Approved; `requirements.md` baseline effective (PR #2 merged 2026-12-06 03:26) | 2026-12-06 |
-| D-025 | Phase 3 system architecture, UI/UX design, and security design | Approved by the owner with refinements (D-026); effective on merge of PR #3 | 2026-12-06 |
-| D-026 | Phase 3 design review: approvals, requirement clarifications, Trusted Types, security corrections, enhancement priorities | Approved; effective on merge of PR #3 | 2026-12-06 |
+| D-025 | Phase 3 system architecture, UI/UX design, and security design | Approved by the owner with refinements (D-026); effective (PR #3 merged 2026-12-06 09:53) | 2026-12-06 |
+| D-026 | Phase 3 design review: approvals, requirement clarifications, Trusted Types, security corrections, enhancement priorities | Approved; effective (PR #3 merged 2026-12-06 09:53) | 2026-12-06 |
+| D-027 | Phase 4 implementation readiness and Iteration 1 scope | Approved | 2026-12-06 |
+| D-028 | Neutral card borders with restrained accent color | Approved (card rule); dark hover token pending PR review | 2026-12-06 |
+| D-029 | Iteration 1 implementation decisions | Proposed; pending owner review of the Iteration 1 PR | 2026-12-06 |
 
 ## 2. Decisions
 
@@ -285,6 +288,36 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 - **Restrictions kept:** no application code, no dependencies, no showcase import, no deployment configuration, no Phase 4; Claude does not merge.
 - **Source:** Owner's "Phase 3 — System Design Review and Approval" message.
 
+### D-027 — Phase 4 implementation readiness and Iteration 1 scope
+
+- **Decision (owner, 2026-12-06 10:32 UTC, after reviewing Claude's readiness assessment with ChatGPT):** Phase 4 is complete and application development is authorized, starting with Phase 5, Iteration 1 — visual and structural foundation (v0.1), on branch `feature/portfolio-foundation`.
+- **Readiness assessment (Claude, 2026-12-06 10:04 UTC, read-only):** the approved specifications were sufficient to start Iteration 1 with no blockers; missing personal content can be marked placeholders until Iteration 2; gaps raised: the iteration split for `<details>`, where Iteration 1 results are recorded before `testing.md` exists, card top-border colors and a dark hover color (no calculated values), and that a distinctive look must come from type, layout, and detailing without the unauthorized hero graphic.
+- **Iteration 1 scope (authorized):** semantic structure; header with responsive anchor navigation; skip link; hero and introduction; About with Education; Experience; categorized Skills; static project cards with native `<details>`; Contact; a conditional placement for a future résumé link; footer; responsive CSS; light and dark styling; reusable tokens and components; the approved CSP and referrer policy; local favicon; relative paths; hardened local development server. Theme and filter controls stay hidden until Iteration 2. Excluded: filtering, theme persistence, showcase or existing applications, advanced animation, dependencies, Playwright installation, Pages configuration.
+- **Changes to earlier plans:** native `<details>` moves from Iteration 2 to Iteration 1 (`planning.md` section 8.1). Iteration 1 verification results are recorded in the pull request and `ai-interaction-log.md`; `testing.md` is created with the formal tests in Iteration 3 (readiness default, not contested by the owner).
+- **Personal content approved for use:** name Gray Gonzalez; professional focus cybersecurity, network security, systems administration, and IT infrastructure; Computer Science degree with a Cybersecurity concentration at the University of North Carolina at Charlotte, expected completion December 2026 (not yet awarded). Everything else is a marked placeholder; the owner will supply consolidated content in Iteration 2.
+- **Source:** Owner's "Phase 4 — AI Context and Implementation Specification Engineering" and "Phase 5 — Iteration 1" messages.
+
+### D-028 — Neutral card borders with restrained accent color
+
+- **Decision (owner, Iteration 1 authorization):** ordinary cards use subtle neutral borders (`--color-border`), not accent-colored borders. The accent is reserved for selected states, calls to action, interactive elements, and important emphasis.
+- **Effect on the design:** replaces the "thin category-colored top border" in `architecture.md` section 13.1 (V-5). No category colors are introduced, which also removes the need to calculate contrast for new category colors. Project cards strengthen their border to `--color-border-strong` on hover and focus-within; the accent appears on eyebrows, links, the `<summary>` text and marker, the primary call to action, focus rings, the selected filter chip (Iteration 2), and the brand mark's nodes.
+- **New color introduced by Claude (recorded for review):** a dark-theme `--color-accent-hover: #5EEAD4`, because the approved palette defined a hover color only for light. Calculated contrast (WCAG 2.x formula): `#0F172A` text on `#5EEAD4` fill 12.07:1; `#5EEAD4` text on `#0F172A` 12.07:1 and on `#1E293B` 9.89:1. All meet NFR-05. Calculations, not rendered measurements.
+- **Status:** card-border rule approved by the owner; the dark hover token is Claude's implementation choice pending the owner's review of the pull request.
+
+### D-029 — Iteration 1 implementation decisions
+
+Claude's implementation choices within the approved design, pending the owner's review of the Iteration 1 pull request:
+
+1. **No JavaScript files yet.** `js/theme-init.js`, `js/main.js`, and the modules are created in Iteration 2 with their behavior, so Iteration 1 has no empty modules and the page makes no requests that would 404. The theme follows the OS preference through CSS only.
+2. **Controls in markup, hidden.** The theme button and the filter group are written in `index.html` with the `hidden` attribute, as `architecture.md` sections 10.1 and 13.3 specify, so Iteration 2 adds behavior without restructuring. A base rule `[hidden] { display: none !important; }` keeps them hidden even when component CSS sets `display`. No nonfunctional control is visible.
+3. **Hero.** A two-column hero at 64em and above: name, focus, a factual one-sentence summary from the approved content, and the calls to action on the left; a "Profile" panel (definition list of focus, study, school, expected completion) on the right. A static, decorative CSS grid texture (two gradients, masked, no animation, no image request) sits behind the hero. It is not the network graphic (enhancement priority 2), which remains unauthorized.
+4. **Provisional skill headings.** The four skill-category headings use the owner's stated focus areas (cybersecurity, network security, systems administration, IT infrastructure) and are labeled provisional on the page; every skill item is a placeholder.
+5. **Placeholders.** All missing content uses text beginning `[PLACEHOLDER:` (`requirements.md` section 4), so a single search finds every item before release (T-R-03). Contact entries are plain text, not links, until each destination is approved. The résumé location is an HTML comment only (FR-13.3).
+6. **Footer link** to the public source repository, as specified in `architecture.md` section 15.6. It is the only external link on the page.
+7. **Mobile navigation** tightened after the first screenshot review: smaller link padding and no row gap, keeping every link target at least 44 × 44 px.
+8. **Local server:** port 8000 by default (`PORT` override); the listen address is fixed at `127.0.0.1` and not configurable; dot segments are rejected outright rather than normalized; `/` and `/professional-portfolio` redirect to `/professional-portfolio/`; unknown file types return 404. It exports `createServer` for the Playwright configuration planned for Iteration 3.
+9. **Document title:** "Gray Gonzalez | Cybersecurity Portfolio", provisional until the site name (OD-01) is decided.
+
 ## 3. Outstanding decisions
 
 None of the open items is approved. Each needs an owner decision at the indicated phase. Resolved items are kept for traceability.
@@ -292,7 +325,7 @@ None of the open items is approved. Each needs an owner decision at the indicate
 | ID | Decision needed | Phase |
 | --- | --- | --- |
 | OD-01 | Site name, visual identity, and aesthetic. Visual identity **resolved** (D-026, effective on merge of PR #3); the site name is not yet decided | 5 |
-| OD-02 | Authentic content: introduction, education, experience, skills, projects, project categories, contact and profile links | 2 / 5 |
+| OD-02 | Authentic content: introduction, education, experience, skills, projects, project categories, contact and profile links. **Partly resolved** (D-027): name, professional focus, and degree, institution, and expected completion approved; everything else pending for Iteration 2 | 2 / 5 |
 | OD-03 | Whether a public-safe résumé PDF is available (controls the résumé link) | 5 |
 | OD-04 | ~~Target browsers and devices; accessibility target and thresholds~~ — **Resolved** (D-024; `requirements.md` NFR-02, NFR-03) | — |
 | OD-05 | ~~Whether to enable branch protection on `main`~~ — **Resolved:** deferred until after MVP (D-019) | — |

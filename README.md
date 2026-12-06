@@ -1,7 +1,7 @@
 # Professional Cybersecurity Portfolio
 
-> **Status: In development — Phase 3 (System Architecture, UI/UX Design, and Security Design).**
-> The application has **not** been implemented, tested, or deployed yet. This README is a preliminary skeleton containing the six sections required by the assignment. Sections marked *To be completed* will be filled in as the project progresses, based only on actual project events.
+> **Status: In development — Phase 5, Iteration 1 (visual and structural foundation, v0.1) in review.**
+> The page structure and styling exist with clearly marked placeholder content. Interactive features (filtering, theme switching), approved personal content, formal automated tests, and deployment have **not** been done yet. The MVP is not complete. This README is a preliminary skeleton containing the six sections required by the assignment. Sections marked *To be completed* will be filled in as the project progresses, based only on actual project events.
 
 An AI-assisted professional cybersecurity portfolio website developed through a structured software development life cycle (SDLC), as a university final project in AI-assisted software engineering.
 
@@ -28,11 +28,13 @@ See [`docs/planning.md`](docs/planning.md) for full scope, deferred features, an
 
 ## 2. Architecture Summary
 
-*Design reviewed and approved by the owner with refinements, effective when PR #3 is merged (D-026). Nothing is implemented yet.*
+*Design approved by the owner (PR #3 merged, D-026). Iteration 1 implements the static structure, styles, CSP, and local development server (D-027 to D-029); JavaScript modules come in Iteration 2.*
 
 Approved direction: a static, client-side site built with HTML5, CSS3, and vanilla JavaScript, hosted on GitHub Pages, with no backend, database, or framework. Essential content is static HTML; JavaScript adds category filtering and theme switching as progressive enhancement. Playwright is planned for automated testing.
 
 Proposed in Phase 3 ([`docs/architecture.md`](docs/architecture.md), [`docs/security.md`](docs/security.md)): one `index.html`; one stylesheet organized with cascade layers and design tokens; a tiny `theme-init.js` that applies a saved theme before first paint; an ES module entry (`main.js`) that initializes independent theme and project-filter modules; a strict meta Content Security Policy with no inline code, plus Trusted Types as defense in depth (enforcement to be verified); GitHub Pages publishing from `main` root with `.nojekyll`. See [`docs/decisions.md`](docs/decisions.md) (D-025, D-026).
+
+**Local preview (development only):** with Node.js installed, run `node tests/support/static-server.js` from the repository root and open `http://127.0.0.1:8000/professional-portfolio/`. The server needs no packages, listens on the loopback address only, and serves only the site files (`index.html`, `css/`, `js/`, `assets/`).
 
 ## 3. AI Models and Tools Used
 
@@ -67,8 +69,8 @@ Additional AI tools are optional and will be added only when justified.
 | [`docs/planning.md`](docs/planning.md) | Project plan and risk assessment | Approved (Phase 1) |
 | [`docs/decisions.md`](docs/decisions.md) | Engineering decision log | Living document |
 | [`docs/ai-interaction-log.md`](docs/ai-interaction-log.md) | AI interactions, orchestration, evaluations, corrections, evidence references | Living document |
-| [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Approved (PR #2 merged); RC-01 and RC-02 applied in PR #3 |
-| [`docs/architecture.md`](docs/architecture.md) | System architecture, UI/UX design, wireframes, extensibility, showcase and deployment architecture | Approved with refinements; effective on merge of PR #3 |
-| [`docs/security.md`](docs/security.md) | Threat model, Content Security Policy, security and privacy controls, residual risks | Approved with refinements; effective on merge of PR #3 |
+| [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Approved (PR #2 merged); RC-01 and RC-02 applied (PR #3 merged) |
+| [`docs/architecture.md`](docs/architecture.md) | System architecture, UI/UX design, wireframes, extensibility, showcase and deployment architecture | Approved (PR #3 merged) |
+| [`docs/security.md`](docs/security.md) | Threat model, Content Security Policy, security and privacy controls, residual risks | Approved (PR #3 merged) |
 | `docs/testing.md` | Testing strategy, actual results, production verification | Planned (Phase 6) |
 | `screenshots/` | Screenshots of all AI prompts and interactions and of the application, in phase folders `00-setup/` through `08-final-application/` | Planned; no screenshots committed yet |

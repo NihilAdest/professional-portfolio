@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Reviewed by the owner with ChatGPT (GPT-6.2); approved decisions and corrections applied (D-026). Becomes the approved security specification when the owner merges PR #3. |
+| **Status** | Reviewed by the owner with ChatGPT (GPT-6.2); approved decisions and corrections applied (D-026). **Approved security specification** (owner merged PR #3 on 2026-12-06). Iteration 1 implemented SC-01 (meta CSP with Trusted Types) and SC-16 (local server); see `ai-interaction-log.md` AI-017 for the Chromium-only checks run so far. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, `requirements.md`, `decisions.md`, and `CLAUDE.md` |
 | **Last updated** | 2026-12-06 |

@@ -42,6 +42,9 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-012 | 2026-12-06 03:15–04:22 | 2 | Owner (with ChatGPT review earlier) | Phase 2 correction cycle closed: owner merge and local synchronization | PR #2 merged by the owner; Phase 2 complete | Unverified |
 | AI-013 | 2026-12-06 04:22 | 3 | ChatGPT (design references), Claude | Phase 3 system architecture, UI/UX, and security design | `architecture.md` and `security.md` proposed; PR opened for owner review | Unverified |
 | AI-014 | 2026-12-06 04:43 | 3 | ChatGPT, Claude | Cross-model review of PR #3 and owner design approval with refinements | Design approved with refinements; RC-01/RC-02 applied; Trusted Types added; security wording corrected | Unverified |
+| AI-015 | 2026-12-06 09:53–10:02 | 3 | Owner | Phase 3 closed: owner merge and local synchronization | PR #3 merged by the owner; Phase 3 complete | Unverified |
+| AI-016 | 2026-12-06 10:02 | 4 | Claude (owner review with ChatGPT afterwards) | Phase 4 implementation readiness assessment | Specs sufficient, no blockers; gaps and content needs reported | Unverified |
+| AI-017 | 2026-12-06 10:32 | 5 | Claude | Iteration 1: visual and structural foundation (v0.1) | Static page, styles, favicon, local server built and checked in Chromium; PR opened | Unverified |
 
 ---
 
@@ -267,6 +270,47 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 - **Practice demonstrated:** Loop engineering (third review cycle); cross-model evaluation catching an AI inaccuracy; owner control over requirement changes.
 - **Screenshots:** Unverified. Suggested captures: ChatGPT's review of PR #3, the owner's approval and correction prompt, Claude's report.
 
+## AI-015 — Phase 3 closed: owner merge and local synchronization
+
+- **Date:** PR #3 merged 2026-12-06 09:53 UTC (merge commit `cb97d08`, per the GitHub API); owner reported completion at 10:02 in the Phase 4 prompt.
+- **Phase:** 3
+- **What happened:** the owner reviewed and merged [PR #3](https://github.com/NihilAdest/professional-portfolio/pull/3) personally (Claude did not merge it). As reported by the owner, the local VS Code repository was synchronized: `docs/architecture.md` and `docs/security.md` present locally, `main` in sync with `origin/main`, working tree clean.
+- **Practice demonstrated:** human control of merges and phase advancement.
+- **Screenshots:** Unverified. Suggested captures: the merged PR #3, the local synchronization.
+
+## AI-016 — Phase 4: implementation readiness assessment
+
+- **Date:** 2026-12-06 10:02 (owner prompt); Claude's assessment posted 10:04.
+- **Phase:** 4 — AI Context and Implementation Specification Engineering
+- **Tools:** Claude (Opus 5.5), one cloud work thread, read-only; the owner then reviewed the assessment with ChatGPT (GPT-6.2), as reported in the Iteration 1 authorization.
+- **Prompt (owner):** defined three implementation iterations (foundation, functionality, release candidate), a definition of done for each, and the extensibility strategy; asked for a concise readiness assessment (sufficiency, files, requirement IDs, contradictions, content needed, commands, environment) without repeating the documentation, and forbade any repository change.
+- **Result (Claude):** specifications sufficient, no blockers. Proposed Iteration 1 files and their responsibilities; mapped requirements (fully covered: FR-04, FR-05, FR-10, FR-11, FR-14, several NFRs, SC-01, SC-16; structure only: FR-01 to FR-03, FR-12). Raised four genuine gaps: `planning.md` placed `<details>` in Iteration 2 while the owner's prompt placed it in Iteration 1; `testing.md` is a Phase 6 file, so Iteration 1 results needed a home; no colors were defined for the card top borders or for dark-theme hover; a distinctive look without the unauthorized hero graphic. Listed the content needed for Iteration 2 and noted that only Chromium is available in the cloud environment.
+- **Owner evaluation and outcome:** the owner accepted the assessment and resolved the gaps in the Iteration 1 authorization (D-027, D-028): `<details>` in Iteration 1; neutral card borders instead of colored top borders; personal content approved for the name, focus, and education.
+- **Practice demonstrated:** specification engineering; identifying conflicts between documents instead of silently choosing.
+- **Screenshots:** Unverified. Suggested captures: the Phase 4 prompt, Claude's assessment, the ChatGPT review.
+
+## AI-017 — Phase 5, Iteration 1: visual and structural foundation (v0.1)
+
+- **Date:** 2026-12-06 10:32 (owner authorization); work began immediately.
+- **Phase:** 5 — Implementation
+- **Tools:** Claude (Opus 5.5), one cloud work thread; Chromium with the environment's pre-installed Playwright library for one-off checks (no dependency added to the repository).
+- **Prompt (owner):** authorized Iteration 1 on `feature/portfolio-foundation` with the scope in D-027, visual expectations (strong hierarchy, distinctive hero, neutral card borders, restrained teal), approved personal content, security and server requirements, verification steps, documentation updates, and restrictions (no filtering or theme persistence, no showcase, no dependencies, no Playwright installation, no Pages configuration, no merge).
+- **Result (Claude):** created `index.html`, `css/styles.css`, `assets/icons/favicon.svg`, `.nojekyll`, `tests/support/static-server.js`; added Playwright output folders to `.gitignore`; updated `planning.md`, `decisions.md` (D-027 to D-029), `architecture.md` and `security.md` status lines, `README.md`, and this log. Implementation decisions are in D-029.
+- **Verification actually performed (Chromium only, cloud environment, 2026-12-06):**
+  - Local server: page, stylesheet, and favicon return 200 with correct types; `.git/config`, `.gitignore`, `.nojekyll`, `README.md`, `CLAUDE.md`, `docs/`, `tests/`, `node_modules/`, `package.json`, `/etc/passwd`, and paths outside the subpath return 404; `../`, `%2e%2e/`, `%2e%2e%2f`, `..%5c`, a null byte, and malformed encoding return 400; directory URLs return 404; symbolic links pointing to `CLAUDE.md`, to `/etc/hostname`, and to `docs/` return 404; `POST`, `PUT`, and `DELETE` return 405; the socket listens on `127.0.0.1:8000` only, and a connection to the container's network address was refused.
+  - Page: one `h1`, no skipped heading levels, header, nav, main, and footer landmarks; navigation labels equal their target headings and every fragment matches one element; no `style` attributes, `<style>` elements, scripts, or `on*` attributes; the only requests are the page and the stylesheet, both same-origin; no cookies or storage keys; paragraph and list text 16 px, tags 14 px.
+  - No horizontal overflow at 320, 375, 480, 768, 1024, 1280, 1440, and 1920 px in both light and dark emulation; navigation targets at least 44 × 44 px at every width; header static below 48em and sticky from 48em; project grid 1, 2, and 3 columns as designed.
+  - Keyboard: the skip link is the first focusable element, becomes visible with a solid outline, and moves focus to `main`. `<details>` opens with Enter, closes with Space, and opening one card does not change the others; all details are closed on load.
+  - Anchor navigation at 1280 px: no section heading ends up under the sticky header.
+  - JavaScript disabled: six sections, all three project cards, and all five navigation links visible; theme and filter controls not visible; `<details>` still opens.
+  - CSP in Chromium: assigning a string to `innerHTML` threw a `TypeError` (Trusted Types enforced), and an injected inline script did not run and raised a `require-trusted-types-for` violation. The only console errors were those two deliberate test violations.
+  - Screenshots of desktop (1280 × 800) and mobile (375 × 667) in light and dark were captured for the owner's review in the pull request thread; they are not committed.
+- **Mistakes and corrections:** (1) the first run of Claude's verification script crashed because the browser's Trusted Types enforcement blocked the test's own `script.textContent` assignment; the test was restructured, and the crash itself confirmed enforcement. (2) The first mobile screenshot showed a tall header (links spread over two widely spaced rows); link padding and row gap were reduced while keeping 44 px targets.
+- **Not verified:** Firefox, WebKit, Edge, and desktop Safari; 200% zoom and text-spacing overrides; screen readers; rendered contrast with a contrast checker (the new dark hover color was calculated only, D-028); Lighthouse; whether the favicon is displayed (headless Chromium did not request it, though the server serves it); behavior on GitHub Pages.
+- **Owner evaluation:** pending review of the Iteration 1 pull request.
+- **Practice demonstrated:** loop engineering (screenshot review led to a correction); critical evaluation of the AI's own tests; verification reported at its true scope.
+- **Screenshots:** Unverified. Suggested captures: the Iteration 1 authorization, Claude's report, the pull request, the desktop and mobile previews.
+
 ---
 
 ## Screenshot checklist (owner)
@@ -291,4 +335,7 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-012 | Merged PR #2; local VS Code synchronization | Unverified |
 | AI-013 | ChatGPT design discussion and visual references; Phase 3 authorization prompt; Claude's report; pull request | Unverified |
 | AI-014 | ChatGPT review of PR #3; owner approval and correction prompt; Claude's report | Unverified |
+| AI-015 | Merged PR #3; local VS Code synchronization | Unverified |
+| AI-016 | Phase 4 prompt; Claude's readiness assessment; ChatGPT review of it | Unverified |
+| AI-017 | Iteration 1 authorization; Claude's report; pull request; desktop and mobile previews | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |
