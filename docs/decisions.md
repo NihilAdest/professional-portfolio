@@ -17,7 +17,7 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | --- | --- | --- | --- |
 | D-001 | Owner authority and AI role division | Approved | 2026-12-05 |
 | D-002 | MVP-first strategy, deadline, and three implementation iterations | Approved | 2026-12-05 |
-| D-003 | Single-page site with anchor navigation | Approved | 2026-12-05 |
+| D-003 | Single-page site with anchor navigation | **Superseded by D-030** | 2026-12-05 |
 | D-004 | Static HTML project cards enhanced by JavaScript, replacing JSON-based rendering | Approved | 2026-12-05 |
 | D-005 | Category filtering as the primary interactive project feature | Approved | 2026-12-05 / 2026-12-06 |
 | D-006 | Native `<details>` elements for project details | Approved | 2026-12-05 |
@@ -44,6 +44,7 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-027 | Phase 4 implementation readiness and Iteration 1 scope | Approved | 2026-12-06 |
 | D-028 | Neutral card borders with restrained accent color | Approved (card rule); dark hover token pending PR review | 2026-12-06 |
 | D-029 | Iteration 1 implementation decisions | Proposed; pending owner review of the Iteration 1 PR | 2026-12-06 |
+| D-030 | Multi-page static site (supersedes D-003); separate project pages no longer deferred | Approved; effective when PR #4 is merged | 2026-12-06 |
 
 ## 2. Decisions
 
@@ -63,6 +64,8 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 - **Source:** Owner's "Updated Project Constraints and Priorities" and "Revised Scope and Technical Direction" messages.
 
 ### D-003 — Single-page site with anchor navigation
+
+> **Superseded by D-030 (2026-12-06):** the owner replaced the single page with a multi-page static site after reviewing the implemented v0.1. The original decision is kept unchanged below.
 
 - **Decision:** One page with semantic HTML sections and anchor navigation.
 - **Alternatives considered:** Multiple pages; dedicated static pages per project (recommended as optional by Claude in its initial evaluation); client-side routing.
@@ -134,6 +137,7 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 
 - **Decision:** Deferred until the MVP is complete and explicitly authorized: JSON-based content management, project search, separate project pages, contact forms, backend services, databases, CI pipelines, axe-core integration, analytics, blogging, custom domains, and other nonessential enhancements.
 - **Rejected or deferred AI recommendations:** Claude's initial evaluation listed axe-core checks, GitHub Actions CI, a custom domain, and static project detail pages as optional improvements. The owner deferred all four.
+- **Update (D-030, 2026-12-06):** "separate project pages" was removed from this list when the owner authorized project case study pages as part of the multi-page site. The other deferred items are unchanged.
 - **Source:** Owner's "Revised Scope and Technical Direction" message and Phase 1 authorization.
 
 ### D-013 — Documentation consolidation
@@ -317,6 +321,20 @@ Claude's implementation choices within the approved design, pending the owner's 
 7. **Mobile navigation** tightened after the first screenshot review: smaller link padding and no row gap, keeping every link target at least 44 × 44 px.
 8. **Local server:** port 8000 by default (`PORT` override); the listen address is fixed at `127.0.0.1` and not configurable; dot segments are rejected outright rather than normalized; `/` and `/professional-portfolio` redirect to `/professional-portfolio/`; unknown file types return 404. It exports `createServer` for the Playwright configuration planned for Iteration 3.
 9. **Document title:** "Gray Gonzalez | Cybersecurity Portfolio", provisional until the site name (OD-01) is decided.
+
+### D-030 — Multi-page static site (supersedes D-003)
+
+- **Decision (owner, 2026-12-06 11:05 UTC, after previewing the v0.1 single page locally):** replace the single-page information architecture with a multi-page static website: Home, Projects (with a case study page per project), Skills, Experience, and About & Contact. Ordinary HTML pages and links; no framework, backend, database, or client-side routing. Global navigation identical on every page with a current-page indicator (`aria-current="page"`); the owner's name or logo returns to Home; a Showcase link is reserved but not shown until the showcase exists.
+- **Kept from v0.1 (owner's explicit direction):** color palette, typography, background grid, card styling, spacing, scrolling experience, overall layout, the hero and profile card. Also kept: static HTML content, progressive enhancement, the CSP and security architecture, GitHub Pages compatibility.
+- **Home order:** introduction and profile; featured projects (immediately after the introduction); skills highlights; experience highlights; About and contact invitation; footer. Calls to action link to pages instead of scrolling.
+- **Pages:** Projects keeps the static card architecture, `data-category`, native `<details>`, and the future filter; three case study pages for the initial entries. Skills covers cybersecurity, networking, systems administration, cloud computing, programming and scripting, digital forensics, and certifications and professional training (no credential listed until supplied; empty section may be omitted at release). Experience supports employment, internships, responsibilities, technologies, and professional development. About & Contact combines biography, interests and motivations, education, career direction, approved contact links, an optional photograph, and the conditional résumé link.
+- **Rationale (owner):** the site should work as a complete professional website rather than primarily as a single-page online résumé, with room for detailed case studies and growth.
+- **Claude's evaluation:** technically sound and low-risk for a static host: no new dependency or runtime code; GitHub Pages serves folder `index.html` files natively. Costs and how they are handled: (1) header and footer markup repeats in each page because there is no build step; accepted and checked by planned test T-A-25 (`architecture.md` section 22.3); (2) relative paths differ by page depth; verified for every page; (3) more pages to test and keep consistent; (4) the meta CSP must be repeated on every page (`security.md` section 4.2); (5) the local server's allow-list had to name the page folders. The theme design already works across pages because the storage key is origin-wide.
+- **Effect on earlier decisions:** **D-003 is superseded** (kept below as history). D-012: "separate project pages" is no longer deferred; the owner authorized project case study pages. D-029 items about the single page (2: hidden controls; 3: hero; 5: placeholders) still apply per page.
+- **Documents updated:** `requirements.md` (RC-04: FR-01, FR-10, FR-14, NFR-12, NFR-14, US-13 revised; FR-16 added; planned tests T-A-24 to T-A-26), `architecture.md` (new section 22; superseded notes on sections 2.3, 3.2, 10, 11, 12, 15.4), `security.md` (CSP on every page; server allow-list; "published versus executed" correction), `planning.md`, `CLAUDE.md` section 4, `README.md`.
+- **Significance:** an example of stakeholder feedback from a working increment leading to requirements evolution and architectural refinement under human control.
+- **Status:** Approved by the owner; effective when PR #4 is merged.
+- **Source:** Owner's "Phase 5 — Iteration 1: Owner Visual Review and Navigation Redesign" message.
 
 ## 3. Outstanding decisions
 

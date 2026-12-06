@@ -27,7 +27,7 @@ Every control in section 9 has the status "Proposed; not verified" until `testin
 
 ## 1. Security objectives and context
 
-The site is a static, public, single-page portfolio with no backend, no accounts, no forms, and no visitor data collection. Its main security exposures are therefore not classic server attacks but:
+The site is a static, public portfolio (a single page in the original design; a small multi-page static site since D-030) with no backend, no accounts, no forms, and no visitor data collection. Its main security exposures are therefore not classic server attacks but:
 
 1. **Publishing something that should not be public** (personal data, confidential employer or academic information, secrets, metadata), in the site **or** in the public Git history.
 2. **Integrity of the code that reaches visitors** (a malicious or careless change, a compromised dependency, script injection into the page).
@@ -137,7 +137,7 @@ Other directives considered and **not added**:
 ### 4.2 Placement and syntax rules
 
 - The policy is delivered with `<meta http-equiv="Content-Security-Policy" content="…">` as the **second** element in `<head>`, immediately after `<meta charset>`. A meta policy applies only to content that comes after it, so nothing that loads a resource may precede it.
-- Exactly one CSP meta element, in `index.html` only. (Each future showcase app page carries its own, section 8.4.)
+- Exactly one CSP meta element **in every HTML page**, identical on every page (D-030: originally "in `index.html` only", written for the single-page design). A meta policy covers only its own document, so a page without it would be unprotected. Each future showcase app page carries its own, section 8.4.
 - No inline scripts, styles, or event handlers anywhere, including in SVG markup (`style` attributes inside inline SVG would be blocked; use presentation attributes such as `fill` or CSS classes).
 - Changing the policy is an architectural change that requires owner approval and an entry in `decisions.md`.
 
@@ -294,13 +294,17 @@ Rules: crop rather than blur where possible (blur can sometimes be reversed; sol
 
 ### 8.3 Local development and test server (SC-16)
 
-The approved test setup serves the site with a small server built on Node's `node:http` module (`tests/support/static-server.js`, `architecture.md` section 3.1). It is development-only, never deployed, and must not become a way to expose the developer's machine. Requirements:
+The approved test setup serves the site with a small server built on Node's `node:http` module (`tests/support/static-server.js`, `architecture.md` section 3.1). It is development-only and must not become a way to expose the developer's machine.
+
+**Published versus executed (corrected 2026-12-06, D-030).** The earlier wording "never deployed" was imprecise. Because the file is committed to `main`, GitHub Pages **may publish it as a static file** (anyone could download its source by URL, like any other committed file; section 19.3 of `architecture.md`). GitHub Pages **never executes it**: Pages serves static files only and runs no server-side code. The server runs only when a developer starts it with Node.js on their own machine. Its source contains no secrets, so publication exposes nothing sensitive.
+
+Requirements:
 
 1. **Loopback only:** listen on `127.0.0.1` by default, never `0.0.0.0` or `::`. Another address only if the owner explicitly requires it for a documented reason.
-2. **Allow-list, not a whole-folder mount:** serve only the site's runtime paths: `index.html`, `css/`, `js/`, `assets/`, and, when authorized later, `showcase/`. Everything else returns 404: `.git/`, dotfiles such as `.env` and `.gitignore`, `node_modules/`, `tests/`, `docs/`, `screenshots/`, `package*.json`, `playwright.config.js`, and any path outside the repository.
+2. **Allow-list, not a whole-folder mount:** serve only the site's runtime paths: `index.html` at the root; **only files named `index.html`** inside the page folders `projects/`, `skills/`, `experience/`, and `about/` and their subfolders (added for the multi-page site, D-030); any file with a known type inside `css/`, `js/`, and `assets/`; and, when authorized later, `showcase/`. Any other file inside a page folder returns 404. A new page folder is added to the allow-list deliberately, never by widening it to the whole repository. Everything else returns 404: `.git/`, dotfiles such as `.env` and `.gitignore`, `node_modules/`, `tests/`, `docs/`, `screenshots/`, `package*.json`, `playwright.config.js`, and any path outside the repository.
 3. **Directory traversal prevention:** decode the URL path once (reject malformed encoding with 400), reject null bytes and backslashes, normalize with `path.posix.normalize`, resolve against the repository root with `path.resolve`, and serve only if the resolved path is inside the allowed directory (compare with the root plus a path separator). Resolve symbolic links with `fs.realpath` and apply the same check, so a link cannot point outside the root.
 4. **Subpath:** requests must begin with `/professional-portfolio/` (mirroring GitHub Pages); `/` redirects there; other prefixes return 404.
-5. **Minimal behavior:** `GET` and `HEAD` only (others 405); no directory listings (a directory maps only to its `index.html`); a fixed MIME-type map for the file types the site uses, with unknown types refused; no request bodies, uploads, or write operations; no logging of request headers.
+5. **Minimal behavior:** `GET` and `HEAD` only (others 405); no directory listings (a directory URL ending in `/` maps only to its `index.html`; a page folder named without the trailing slash is redirected with 301 to the slash form, as GitHub Pages does, so relative links resolve the same way); a fixed MIME-type map for the file types the site uses, with unknown types refused; no request bodies, uploads, or write operations; no logging of request headers.
 6. **No production drift:** the server does not add security headers that GitHub Pages cannot send (such as a header CSP), so tests see the same policy visitors get: the meta CSP. `X-Content-Type-Options: nosniff` may be sent for local safety; tests must not depend on it.
 7. **Lifecycle:** started and stopped by Playwright's `webServer` setting for test runs; a fixed default port that can be overridden by an environment variable.
 

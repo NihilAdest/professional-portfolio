@@ -3,14 +3,20 @@
 /*
  * Local development and test server (security.md section 8.3, SC-16).
  *
- * Development only: never deployed, never loaded by the page.
+ * Development only. The page never loads this file. Because it is committed, GitHub Pages may
+ * publish it as a static text file like any other committed file, but GitHub Pages never executes
+ * it: Pages serves static files only and runs no server-side code.
  * Built on Node's standard library only (no dependencies).
  *
  * - Listens on 127.0.0.1 only (loopback). The address is not configurable.
  * - Serves the site under /professional-portfolio/ to mirror GitHub Pages.
- * - Serves only an allow-list of runtime paths: index.html, css/, js/, assets/.
- *   Everything else (.git, dotfiles, docs, tests, node_modules, package files,
- *   screenshots, anything outside the repository) returns 404.
+ * - Serves only an allow-list: the home page (index.html), the index.html of each page
+ *   folder (projects/, skills/, experience/, about/, and their subfolders), and the
+ *   asset folders css/, js/, assets/. Everything else (.git, dotfiles, docs, tests,
+ *   node_modules, package files, screenshots, other files inside page folders, anything
+ *   outside the repository) returns 404.
+ * - A directory URL ending in "/" maps to its index.html; without the slash it redirects
+ *   (301) to the slash form, as GitHub Pages does, so relative links resolve correctly.
  * - Rejects malformed encoding, null bytes, backslashes, and dot segments,
  *   checks containment after resolving, and repeats the check after resolving
  *   symbolic links, so a link cannot point outside the repository.
@@ -31,9 +37,12 @@ const DEFAULT_PORT = 8000;
 const BASE_PATH = '/professional-portfolio/';
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
-// Top-level entries that may be served. Files: exact names. Directories: name plus everything below it.
+// Top-level entries that may be served.
+// ASSET_DIRS: any file below them with a known type. PAGE_DIRS: only files named index.html below them.
 const ALLOWED_FILES = new Set(['index.html']);
-const ALLOWED_DIRS = new Set(['css', 'js', 'assets']);
+const ASSET_DIRS = new Set(['css', 'js', 'assets']);
+const PAGE_DIRS = new Set(['projects', 'skills', 'experience', 'about']);
+const PAGE_FILE = 'index.html';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -74,7 +83,10 @@ function isAllowedRelativePath(relative) {
   if (segments.length === 1) {
     return ALLOWED_FILES.has(segments[0]);
   }
-  return ALLOWED_DIRS.has(segments[0]);
+  if (ASSET_DIRS.has(segments[0])) {
+    return true;
+  }
+  return PAGE_DIRS.has(segments[0]) && segments[segments.length - 1] === PAGE_FILE;
 }
 
 function isInside(parent, child) {
@@ -123,12 +135,12 @@ function resolveRequest(rawUrl, realRoot) {
   }
 
   let relative = normalized === '.' ? '' : normalized;
-  // A trailing slash would name a directory: only the site root maps to index.html.
-  if (relative.endsWith('/')) {
-    return { status: 404 };
-  }
-  if (relative === '') {
-    relative = 'index.html';
+  // A directory URL ("/" at the end) maps only to that directory's index.html.
+  if (relative === '' || relative.endsWith('/')) {
+    relative += PAGE_FILE;
+  } else if (!path.posix.extname(relative) && isAllowedRelativePath(`${relative}/${PAGE_FILE}`)) {
+    // A page folder named without its trailing slash: redirect, as GitHub Pages does.
+    return { redirect: `${BASE_PATH}${relative}/`, permanent: true };
   }
   if (!isAllowedRelativePath(relative)) {
     return { status: 404 };
@@ -192,7 +204,7 @@ function createServer() {
 
       const result = resolveRequest(req.url, realRoot);
       if (result.redirect) {
-        res.writeHead(302, { Location: result.redirect, 'Content-Length': 0, 'Cache-Control': 'no-store' });
+        res.writeHead(result.permanent ? 301 : 302, { Location: result.redirect, 'Content-Length': 0, 'Cache-Control': 'no-store' });
         res.end();
         return;
       }

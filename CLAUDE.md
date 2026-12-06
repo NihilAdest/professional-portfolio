@@ -38,7 +38,7 @@ Precedence: the owner's latest explicit instruction → approved decisions in `d
 ## 4. Approved architecture constraints
 
 - **Static, client-side site** served by GitHub Pages. No backend, database, authentication, server-side code, or contact-form service.
-- **Single page** (`index.html`) with semantic HTML sections and anchor navigation.
+- **Multi-page static site** (D-030, superseding the single page of D-003): Home (`index.html`), `projects/` with one case study folder per project, `skills/`, `experience/`, `about/`. Ordinary HTML pages and relative links; no client-side routing. Every page has the same header, global navigation (Home, Projects, Skills, Experience, About & Contact, with `aria-current="page"` on the current page), footer, meta CSP, and shared stylesheet. See `docs/architecture.md` section 22.
 - **Progressive enhancement:** all essential content is static HTML and works without JavaScript. JavaScript only enhances it.
 - **Project cards** are static HTML with category data attributes. Do **not** render essential content from JSON. JSON-based content management is deferred.
 - **Project details** use native `<details>`/`<summary>` elements.
@@ -48,9 +48,9 @@ Precedence: the owner's latest explicit instruction → approved decisions in `d
 - **Navigation without JavaScript:** all navigation links, including on mobile, stay available without JavaScript; any menu toggle is hidden until JavaScript initializes (`requirements.md` FR-11.3).
 - **Contact:** email and professional profile links only. **Résumé:** a PDF link only if the owner provides a public-safe résumé.
 - **Stack:** HTML5, CSS3, vanilla JavaScript. No front-end framework, build step, or CSS preprocessor. Playwright is a development-only test dependency, added only when authorized.
-- **Deferred (do not implement without explicit authorization):** JSON content management, project search, separate project pages, contact forms, backend services, databases, CI pipelines, axe-core, analytics, blogging, custom domains, and other nonessential enhancements.
+- **Deferred (do not implement without explicit authorization):** JSON content management, project search, contact forms, backend services, databases, CI pipelines, axe-core, analytics, blogging, custom domains, and other nonessential enhancements.
 
-GitHub Pages considerations (detailed in `docs/architecture.md` section 19 and `docs/security.md`; binding once the Phase 3 design is merged): the site is served from a repository subpath, so relative URLs are needed; file names are case-sensitive; HTTP security headers cannot be set, so the CSP is a `<meta>` element; all committed content is public through the repository and potentially through GitHub Pages, linked or not; all `*.github.io` project sites of the account share one origin, so storage keys are namespaced (`professional-portfolio:`), and namespacing prevents collisions but is not security isolation.
+GitHub Pages considerations (detailed in `docs/architecture.md` section 19 and `docs/security.md`; binding once the Phase 3 design is merged): the site is served from a repository subpath, so relative URLs are needed; file names are case-sensitive; HTTP security headers cannot be set, so the CSP is a `<meta>` element; all committed content is public through the repository and potentially through GitHub Pages, linked or not; nested pages reference shared files with `../` prefixes by depth; all `*.github.io` project sites of the account share one origin, so storage keys are namespaced (`professional-portfolio:`), and namespacing prevents collisions but is not security isolation.
 
 ## 5. Development permissions
 

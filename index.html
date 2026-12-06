@@ -17,7 +17,7 @@
   <header class="site-header">
     <div class="container site-header-inner">
       <nav class="site-nav" aria-label="Primary">
-        <a class="brand" href="#intro">
+        <a class="brand" href="./">
           <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
             <rect class="brand-mark-bg" x="1" y="1" width="30" height="30" rx="8"/>
             <path class="brand-mark-line" d="M10 11 L22 11 L16 22 Z"/>
@@ -25,14 +25,15 @@
             <circle class="brand-mark-node" cx="22" cy="11" r="3"/>
             <circle class="brand-mark-node" cx="16" cy="22" r="3"/>
           </svg>
-          <span>Gray Gonzalez</span>
+          <span>Gray Gonzalez</span><span class="visually-hidden">, home</span>
         </a>
         <ul class="nav-list" role="list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="projects/">Projects</a></li>
+          <li><a href="skills/">Skills</a></li>
+          <li><a href="experience/">Experience</a></li>
+          <li><a href="about/">About &amp; Contact</a></li>
+          <!-- Reserved: a Showcase link is added here only when the showcase exists (architecture.md section 22). -->
         </ul>
       </nav>
       <!-- Theme toggle: revealed only by js/modules/theme-toggle.js (Iteration 2). Stays hidden until then. -->
@@ -48,7 +49,7 @@
 
   <main id="main" tabindex="-1">
 
-    <section id="intro" class="intro" aria-labelledby="intro-title">
+    <section class="intro" aria-labelledby="intro-title">
       <div class="container intro-grid">
         <div class="intro-copy">
           <p class="eyebrow">Cybersecurity &amp; technology</p>
@@ -57,8 +58,8 @@
           <p class="intro-summary">Computer Science student with a concentration in Cybersecurity at the University of North Carolina at Charlotte, expected to complete the degree in December 2026.</p>
           <p class="intro-summary">[PLACEHOLDER: Professional summary from the owner, at most 100 words in total for the introduction.]</p>
           <ul class="cta-list" role="list">
-            <li><a class="button button-primary" href="#projects">View projects</a></li>
-            <li><a class="button button-secondary" href="#contact">Contact me</a></li>
+            <li><a class="button button-primary" href="projects/">View projects</a></li>
+            <li><a class="button button-secondary" href="about/#contact">Contact me</a></li>
           </ul>
         </div>
         <div class="intro-panel">
@@ -85,184 +86,107 @@
       </div>
     </section>
 
-    <div class="section-band">
-      <div class="container section-pair">
-        <section id="about" class="section" aria-labelledby="about-title">
-          <p class="eyebrow">Background</p>
-          <h2 id="about-title" class="section-title">About</h2>
-          <div class="card">
-            <p>[PLACEHOLDER: About paragraph from the owner.]</p>
-            <h3 class="card-subtitle">Education</h3>
-            <ul class="entry-list" role="list">
-              <li class="entry">
-                <p class="entry-title">Computer Science, Concentration in Cybersecurity</p>
-                <p class="entry-meta">University of North Carolina at Charlotte</p>
-                <p class="entry-meta">Expected completion: <time datetime="2026-12">December 2026</time></p>
-                <p class="entry-note">[PLACEHOLDER: Exact degree title, for example the degree type, to be confirmed by the owner.]</p>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section id="experience" class="section" aria-labelledby="experience-title">
-          <p class="eyebrow">Work history</p>
-          <h2 id="experience-title" class="section-title">Experience</h2>
-          <ul class="experience-list" role="list">
-            <li class="card experience-item">
-              <h3 class="card-title">[PLACEHOLDER: Role] · [PLACEHOLDER: Organization or generic description]</h3>
-              <p class="entry-meta">[PLACEHOLDER: Dates]</p>
-              <ul class="bullet-list">
-                <li>[PLACEHOLDER: Responsibility approved by the owner]</li>
-                <li>[PLACEHOLDER: Responsibility approved by the owner]</li>
-              </ul>
-            </li>
-          </ul>
-        </section>
-      </div>
-    </div>
-
-    <section id="skills" class="section section-band" aria-labelledby="skills-title">
+    <section class="section-band" aria-labelledby="featured-title">
       <div class="container">
-        <p class="eyebrow">Technical skills</p>
-        <h2 id="skills-title" class="section-title">Skills</h2>
-        <p class="section-lead">[PLACEHOLDER: The final skill categories and the skills in each category will be supplied by the owner. The headings below follow the owner's stated focus areas and are provisional.]</p>
-        <ul class="skills-grid" role="list">
-          <li class="card skill-card" data-skill-category="cybersecurity">
-            <h3 class="card-title">Cybersecurity</h3>
-            <ul class="bullet-list">
-              <li>[PLACEHOLDER: Skill]</li>
-              <li>[PLACEHOLDER: Skill]</li>
-            </ul>
-          </li>
-          <li class="card skill-card" data-skill-category="network-security">
-            <h3 class="card-title">Network security</h3>
-            <ul class="bullet-list">
-              <li>[PLACEHOLDER: Skill]</li>
-              <li>[PLACEHOLDER: Skill]</li>
-            </ul>
-          </li>
-          <li class="card skill-card" data-skill-category="systems-administration">
-            <h3 class="card-title">Systems administration</h3>
-            <ul class="bullet-list">
-              <li>[PLACEHOLDER: Skill]</li>
-              <li>[PLACEHOLDER: Skill]</li>
-            </ul>
-          </li>
-          <li class="card skill-card" data-skill-category="it-infrastructure">
-            <h3 class="card-title">IT infrastructure</h3>
-            <ul class="bullet-list">
-              <li>[PLACEHOLDER: Skill]</li>
-              <li>[PLACEHOLDER: Skill]</li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="projects" class="section section-band" aria-labelledby="projects-title">
-      <div class="container">
-        <p class="eyebrow">Featured work</p>
-        <h2 id="projects-title" class="section-title">Projects</h2>
-        <p class="section-lead">[PLACEHOLDER: Projects, their categories, and their details will be supplied by the owner. The cards below show the approved card structure only.]</p>
-
-        <!-- Category filter: revealed only by js/modules/project-filter.js (Iteration 2). Stays hidden until then. -->
-        <div class="project-filter" data-component="project-filter" hidden>
-          <p id="project-filter-label" class="filter-label">Filter projects by category</p>
-          <div class="filter-group" role="group" aria-labelledby="project-filter-label">
-            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
-            <button class="chip" type="button" data-filter="security" aria-pressed="false">[PLACEHOLDER: Security]</button>
-            <button class="chip" type="button" data-filter="networking" aria-pressed="false">[PLACEHOLDER: Networking]</button>
-            <button class="chip" type="button" data-filter="systems" aria-pressed="false">[PLACEHOLDER: Systems]</button>
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Featured work</p>
+            <h2 id="featured-title" class="section-title">Featured projects</h2>
           </div>
-          <p class="filter-status" role="status"></p>
+          <a class="text-link" href="projects/">View all projects<span class="link-arrow" aria-hidden="true"></span></a>
         </div>
-
         <ul class="project-list" role="list">
           <li class="project-card" data-category="security networking">
-            <article class="card project" aria-labelledby="project-placeholder-1-title">
-              <h3 id="project-placeholder-1-title" class="card-title">[PLACEHOLDER: Project title 1]</h3>
+            <article class="card project" aria-labelledby="featured-1-title">
+              <h3 id="featured-1-title" class="card-title">[PLACEHOLDER: Project title 1]</h3>
               <p class="project-summary">[PLACEHOLDER: One or two sentence project summary.]</p>
               <ul class="tag-list" role="list" aria-label="Technologies">
                 <li>[PLACEHOLDER: Technology]</li>
                 <li>[PLACEHOLDER: Technology]</li>
                 <li>[PLACEHOLDER: Technology]</li>
               </ul>
-              <p class="project-categories">Categories: [PLACEHOLDER: Security], [PLACEHOLDER: Networking]</p>
-              <details class="project-details">
-                <summary>Project details<span class="visually-hidden">: [PLACEHOLDER: Project title 1]</span></summary>
-                <div class="project-details-body">
-                  <h4>Problem</h4>
-                  <p>[PLACEHOLDER: Problem addressed.]</p>
-                  <h4>Role and approach</h4>
-                  <p>[PLACEHOLDER: The owner's role and approach.]</p>
-                  <h4>Outcome</h4>
-                  <p>[PLACEHOLDER: Outcome approved by the owner.]</p>
-                </div>
-              </details>
+              <p class="card-action"><a class="text-link" href="projects/project-1/">Read the case study<span class="visually-hidden">: [PLACEHOLDER: Project title 1]</span><span class="link-arrow" aria-hidden="true"></span></a></p>
             </article>
           </li>
           <li class="project-card" data-category="systems">
-            <article class="card project" aria-labelledby="project-placeholder-2-title">
-              <h3 id="project-placeholder-2-title" class="card-title">[PLACEHOLDER: Project title 2]</h3>
+            <article class="card project" aria-labelledby="featured-2-title">
+              <h3 id="featured-2-title" class="card-title">[PLACEHOLDER: Project title 2]</h3>
               <p class="project-summary">[PLACEHOLDER: One or two sentence project summary.]</p>
               <ul class="tag-list" role="list" aria-label="Technologies">
                 <li>[PLACEHOLDER: Technology]</li>
                 <li>[PLACEHOLDER: Technology]</li>
               </ul>
-              <p class="project-categories">Categories: [PLACEHOLDER: Systems]</p>
-              <details class="project-details">
-                <summary>Project details<span class="visually-hidden">: [PLACEHOLDER: Project title 2]</span></summary>
-                <div class="project-details-body">
-                  <h4>Problem</h4>
-                  <p>[PLACEHOLDER: Problem addressed.]</p>
-                  <h4>Role and approach</h4>
-                  <p>[PLACEHOLDER: The owner's role and approach.]</p>
-                  <h4>Outcome</h4>
-                  <p>[PLACEHOLDER: Outcome approved by the owner.]</p>
-                </div>
-              </details>
+              <p class="card-action"><a class="text-link" href="projects/project-2/">Read the case study<span class="visually-hidden">: [PLACEHOLDER: Project title 2]</span><span class="link-arrow" aria-hidden="true"></span></a></p>
             </article>
           </li>
           <li class="project-card" data-category="networking">
-            <article class="card project" aria-labelledby="project-placeholder-3-title">
-              <h3 id="project-placeholder-3-title" class="card-title">[PLACEHOLDER: Project title 3]</h3>
+            <article class="card project" aria-labelledby="featured-3-title">
+              <h3 id="featured-3-title" class="card-title">[PLACEHOLDER: Project title 3]</h3>
               <p class="project-summary">[PLACEHOLDER: One or two sentence project summary.]</p>
               <ul class="tag-list" role="list" aria-label="Technologies">
                 <li>[PLACEHOLDER: Technology]</li>
                 <li>[PLACEHOLDER: Technology]</li>
               </ul>
-              <p class="project-categories">Categories: [PLACEHOLDER: Networking]</p>
-              <details class="project-details">
-                <summary>Project details<span class="visually-hidden">: [PLACEHOLDER: Project title 3]</span></summary>
-                <div class="project-details-body">
-                  <h4>Problem</h4>
-                  <p>[PLACEHOLDER: Problem addressed.]</p>
-                  <h4>Role and approach</h4>
-                  <p>[PLACEHOLDER: The owner's role and approach.]</p>
-                  <h4>Outcome</h4>
-                  <p>[PLACEHOLDER: Outcome approved by the owner.]</p>
-                </div>
-              </details>
+              <p class="card-action"><a class="text-link" href="projects/project-3/">Read the case study<span class="visually-hidden">: [PLACEHOLDER: Project title 3]</span><span class="link-arrow" aria-hidden="true"></span></a></p>
             </article>
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="contact" class="section section-band contact" aria-labelledby="contact-title">
-      <div class="container contact-inner">
-        <p class="eyebrow">Get in touch</p>
-        <h2 id="contact-title" class="section-title">Contact</h2>
-        <p class="section-lead">[PLACEHOLDER: One-line invitation to get in touch.]</p>
-        <!-- Contact links are added only once the owner approves each destination (FR-12). No link is shown before that. -->
-        <ul class="contact-list" role="list">
-          <li>Email: [PLACEHOLDER: approved public email address]</li>
-          <li>GitHub: [PLACEHOLDER: approved profile link]</li>
-          <li>LinkedIn: [PLACEHOLDER: approved profile link]</li>
+    <!-- Reserved: a future Showcase preview section can be inserted here (architecture.md section 22). -->
+
+    <section class="section-band" aria-labelledby="skills-highlights-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Technical skills</p>
+            <h2 id="skills-highlights-title" class="section-title">Skills highlights</h2>
+          </div>
+          <a class="text-link" href="skills/">View all skills<span class="link-arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="card highlight-card">
+          <p>[PLACEHOLDER: One or two sentences on key strengths, supplied by the owner.]</p>
+          <ul class="tag-list" role="list" aria-label="Skill areas">
+            <li>Cybersecurity</li>
+            <li>Networking</li>
+            <li>Systems administration</li>
+            <li>Cloud computing</li>
+            <li>Programming and scripting</li>
+            <li>Digital forensics</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" aria-labelledby="experience-highlights-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Work history</p>
+            <h2 id="experience-highlights-title" class="section-title">Experience highlights</h2>
+          </div>
+          <a class="text-link" href="experience/">View full experience<span class="link-arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="card highlight-card">
+          <h3 class="card-title">[PLACEHOLDER: Most recent role] · [PLACEHOLDER: Organization or generic description]</h3>
+          <p class="entry-meta">[PLACEHOLDER: Dates]</p>
+          <p>[PLACEHOLDER: One-sentence highlight approved by the owner.]</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" aria-labelledby="about-preview-title">
+      <div class="container about-preview">
+        <div>
+          <p class="eyebrow">About &amp; contact</p>
+          <h2 id="about-preview-title" class="section-title">About me</h2>
+          <p class="section-lead">[PLACEHOLDER: Two or three sentence introduction from the owner, with an invitation to get in touch.]</p>
+        </div>
+        <ul class="cta-list" role="list">
+          <li><a class="button button-primary" href="about/#contact">Get in touch</a></li>
+          <li><a class="button button-secondary" href="about/">More about me</a></li>
         </ul>
-        <!-- Résumé (FR-13, conditional): if the owner approves a public-safe PDF, add here
-             <p><a href="assets/documents/resume.pdf">Résumé (PDF, [size])</a></p>
-             Otherwise nothing is rendered: no placeholder, no disabled link (FR-13.3). -->
       </div>
     </section>
 

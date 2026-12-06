@@ -15,7 +15,7 @@ An AI-assisted professional cybersecurity portfolio website developed through a 
 
 **Planned MVP features** (approved scope, not yet implemented):
 
-- Single-page site with semantic HTML and anchor navigation
+- Multi-page static site (Home, Projects with case study pages, Skills, Experience, About & Contact) with consistent navigation (D-030; originally a single page)
 - Introduction, education, experience, technical skills, projects, and contact sections
 - Project cards with expandable details and category filtering
 - Persistent light/dark theme
@@ -28,13 +28,13 @@ See [`docs/planning.md`](docs/planning.md) for full scope, deferred features, an
 
 ## 2. Architecture Summary
 
-*Design approved by the owner (PR #3 merged, D-026). Iteration 1 implements the static structure, styles, CSP, and local development server (D-027 to D-029); JavaScript modules come in Iteration 2.*
+*Design approved by the owner (PR #3 merged, D-026). Iteration 1 implements the static structure, styles, CSP, and local development server (D-027 to D-029). After reviewing v0.1, the owner changed the site from one page to several pages (D-030). JavaScript modules come in Iteration 2.*
 
 Approved direction: a static, client-side site built with HTML5, CSS3, and vanilla JavaScript, hosted on GitHub Pages, with no backend, database, or framework. Essential content is static HTML; JavaScript adds category filtering and theme switching as progressive enhancement. Playwright is planned for automated testing.
 
 Proposed in Phase 3 ([`docs/architecture.md`](docs/architecture.md), [`docs/security.md`](docs/security.md)): one `index.html`; one stylesheet organized with cascade layers and design tokens; a tiny `theme-init.js` that applies a saved theme before first paint; an ES module entry (`main.js`) that initializes independent theme and project-filter modules; a strict meta Content Security Policy with no inline code, plus Trusted Types as defense in depth (enforcement to be verified); GitHub Pages publishing from `main` root with `.nojekyll`. See [`docs/decisions.md`](docs/decisions.md) (D-025, D-026).
 
-**Local preview (development only):** with Node.js installed, run `node tests/support/static-server.js` from the repository root and open `http://127.0.0.1:8000/professional-portfolio/`. The server needs no packages, listens on the loopback address only, and serves only the site files (`index.html`, `css/`, `js/`, `assets/`).
+**Local preview (development only):** with Node.js installed, run `node tests/support/static-server.js` from the repository root and open `http://127.0.0.1:8000/professional-portfolio/`. The server needs no packages, listens on the loopback address only, and serves only the site files (the pages' `index.html` files, `css/`, `js/`, `assets/`).
 
 ## 3. AI Models and Tools Used
 

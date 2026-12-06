@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved requirements baseline** (owner merged PR #2 on 2026-12-06), with clarifications RC-01 and RC-02 approved by the owner in the Phase 3 design review (D-026) and applied here; they take effect when the owner merges PR #3. RC-03 is approved conditionally (section 3.1). |
+| **Status** | **Approved requirements baseline** (owner merged PR #2 on 2026-12-06), with clarifications RC-01 and RC-02 approved by the owner in the Phase 3 design review (D-026) and applied here (PR #3 merged). RC-03 is approved conditionally (section 3.1). **RC-04 (2026-12-06, D-030):** the owner replaced the single-page architecture with a multi-page static site after reviewing the v0.1 implementation; the terms, FR-01, FR-10, FR-14, NFR-12, NFR-14, and US-13 were revised and FR-16 added (section 11). These revisions take effect when the owner merges the Iteration 1 pull request (PR #4). |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 2 task specification and approved decisions |
-| **Last updated** | 2026-12-06 (Phase 3: RC-01, RC-02, conditional RC-03; see section 11) |
+| **Last updated** | 2026-12-06 (Phase 5, Iteration 1: RC-04 multi-page revision; earlier RC-01 to RC-03; see section 11) |
 | **Related** | [`architecture.md`](architecture.md) · [`security.md`](security.md) · [`planning.md`](planning.md) · [`decisions.md`](decisions.md) · [`assignment.md`](assignment.md) · [`ai-interaction-log.md`](ai-interaction-log.md) · [`../CLAUDE.md`](../CLAUDE.md) |
 
 This document is the single source for the MVP's functional and non-functional requirements, content requirements, user personas, user stories, acceptance criteria, and requirements traceability (D-013). It specifies **what** the site must do and how each requirement will be judged. It does **not** specify layout, visual design, file structure, or code; those belong to Phase 3 (`architecture.md`, `security.md`).
@@ -32,8 +32,10 @@ This document is the single source for the MVP's functional and non-functional r
 
 | Term | Meaning |
 | --- | --- |
-| Main sections | Introduction, Education and Experience, Skills, Projects, and Contact. Final section names (Phase 3, `architecture.md` section 10.2): Introduction (`#intro`), About (with Education, `#about`), Experience (`#experience`), Skills (`#skills`), Projects (`#projects`), and Contact (`#contact`). |
-| Project card | One project entry in the Projects section, written as static HTML. |
+| Main pages (RC-04) | Home, Projects, Skills, Experience, and About & Contact: the pages in the global navigation (`architecture.md` section 22). Home is `index.html` at the site root; each other main page is the `index.html` of its own folder. |
+| Main sections (superseded by RC-04) | Originally the sections of the single page: Introduction (`#intro`), About (with Education), Experience, Skills, Projects, and Contact. Their content now lives on the main pages. Kept for traceability. |
+| Case study page (RC-04) | A page dedicated to one project, at `projects/<slug>/`, linked from its project card (FR-16). |
+| Project card | One project entry on the Projects page (and as a shorter preview in Home's featured projects), written as static HTML. |
 | JavaScript-dependent control | Any control that works only with JavaScript: the category filter, the theme toggle, and a mobile menu toggle if one is used. |
 | Approved content | Personal or professional content supplied or approved by the owner (section 4). |
 | Viewport width | Width of the browser viewport in CSS pixels. |
@@ -67,21 +69,22 @@ Planned test identifiers use the forms `T-A-nn` (automated), `T-M-nn` (manual), 
 | FR-07 | Provide an All filter that restores every project. | Mandatory (enhancement) |
 | FR-08 | Support light and dark appearance modes. | Mandatory (enhancement) |
 | FR-09 | Persist theme preferences across visits when browser storage is available. | Conditional (storage available) |
-| FR-10 | Provide anchor-based navigation between website sections. | Mandatory |
+| FR-10 | Provide navigation between the site's pages (originally anchor-based navigation between sections; revised by RC-04). | Mandatory |
 | FR-11 | Provide responsive mobile navigation. | Mandatory |
 | FR-12 | Provide approved professional contact and profile links. | Mandatory |
 | FR-13 | Provide a résumé PDF link if a public-safe résumé is available. | Conditional (owner provides a public-safe résumé) |
 | FR-14 | Preserve essential content when JavaScript is unavailable. | Mandatory |
 | FR-15 | Announce updated project filtering results to assistive technologies. | Mandatory (enhancement) |
+| FR-16 | Provide a case study page for each project (added by RC-04). | Mandatory |
 
 ### 2.2 Acceptance criteria
 
-Each criterion is written to be checked as pass or fail. "The page" means the single page, `index.html`.
+Each criterion is written to be checked as pass or fail. Originally "the page" meant the single page, `index.html`; after RC-04 a criterion applies to every page of the site unless it names a page.
 
 **FR-01 — Professional introduction** (Mandatory)
-- FR-01.1 The introduction is the first main section after the site header and navigation.
+- FR-01.1 The introduction is the first section of the Home page after the site header and navigation (RC-04).
 - FR-01.2 It contains the owner's approved name, a professional focus or title, and a summary of at most 100 words, all from approved content.
-- FR-01.3 The page has exactly one `h1`, and it is in the site header or the introduction.
+- FR-01.3 Every page has exactly one `h1`. On Home it is in the introduction (RC-04).
 
 **FR-02 — Education and experience** (Mandatory)
 - FR-02.1 Education entries show, from approved content: degree, institution, concentration, and dates or expected graduation.
@@ -126,11 +129,15 @@ Each criterion is written to be checked as pass or fail. "The page" means the si
 - FR-09.2 When storage is unavailable or throws an error: the toggle still switches modes for the current page view, no uncaught error is reported in the console, and all content remains available.
 - FR-09.3 The site stores only the theme preference, under a single key, with a value of either light or dark. Any other stored value is ignored and the default applies.
 
-**FR-10 — Anchor navigation** (Mandatory)
-- FR-10.1 The site navigation contains a link to each main section.
-- FR-10.2 Each navigation link points to a fragment (`#id`) that matches exactly one element on the page.
-- FR-10.3 Activating a link scrolls the target section into view, and the section heading is not hidden behind any fixed or sticky header (WCAG 2.4.11).
-- FR-10.4 Navigation works with JavaScript disabled.
+**FR-10 — Site navigation between pages** (Mandatory; revised by RC-04, originally "anchor-based navigation between website sections")
+- FR-10.1 Every page has the same global navigation, in the same position, with one link to each main page in this order: Home, Projects, Skills, Experience, About & Contact. A future Showcase link is added only when the showcase exists.
+- FR-10.2 Each navigation link loads its page (an ordinary link to the page's folder, relative URL); no link depends on client-side routing.
+- FR-10.3 The link to the current page carries `aria-current="page"` and is visibly marked by more than color alone. On a case study page, Projects is marked.
+- FR-10.4 The owner's name or logo in the header links to Home.
+- FR-10.5 Navigation works with JavaScript disabled.
+- FR-10.6 Every page loads correctly when opened directly by its URL (not only through navigation), including nested pages, and all of its stylesheets, icons, and links resolve.
+- FR-10.7 In-page targets that remain (for example `about/#contact`) are not hidden behind a fixed or sticky header (WCAG 2.4.11).
+- *Superseded original (single page):* FR-10.1 link to each main section; FR-10.2 fragment links matching one element; FR-10.3 heading not hidden after scrolling; FR-10.4 works without JavaScript.
 
 **FR-11 — Responsive mobile navigation** (Mandatory)
 - FR-11.1 At every viewport width from 320 to 767 px, every navigation link is reachable and operable by touch and by keyboard, without causing horizontal page overflow (NFR-01).
@@ -152,7 +159,7 @@ Each criterion is written to be checked as pass or fail. "The page" means the si
 - FR-13.3 If the condition does not hold at release: the page contains no résumé link, no placeholder, and no broken link.
 
 **FR-14 — Content without JavaScript** (Mandatory)
-- FR-14.1 With JavaScript disabled, every main section, every project card with its summary, technologies, and `<details>` content, and every contact link is present and readable.
+- FR-14.1 With JavaScript disabled, on every page, all content is present and readable: every project card with its summary, technologies, and `<details>` content, every case study, and every contact link (RC-04: applies to every page).
 - FR-14.2 With JavaScript disabled, no JavaScript-dependent control is shown (filter controls, theme toggle, menu toggle).
 - FR-14.3 With JavaScript disabled, no loading indicator or "requires JavaScript" message replaces content.
 
@@ -161,6 +168,12 @@ Each criterion is written to be checked as pass or fail. "The page" means the si
 - FR-15.2 After each filter selection, including All, the region's text states the number of projects shown and the selected category (for example, "Showing 3 of 8 projects: Networking").
 - FR-15.3 The announcement does not move focus.
 - FR-15.4 With a screen reader (NVDA or Windows Narrator on the owner's Windows machine), the announcement is spoken after a selection.
+
+**FR-16 — Project case study pages** (Mandatory; added by RC-04)
+- FR-16.1 Each project on the Projects page has a dedicated case study page at `projects/<slug>/`, and its card links to it with link text that identifies the project.
+- FR-16.2 A case study page shows the project title, summary, role, timeframe, categories, technologies, and sections for overview, problem, architecture, implementation, results, and lessons learned, from approved content; sections without approved content are removed before release.
+- FR-16.3 A case study page offers a way back to the Projects page (breadcrumb and a back link).
+- FR-16.4 Project cards keep a short summary and native `<details>` (FR-04, FR-05); the extended description lives on the case study page.
 
 ---
 
@@ -181,9 +194,9 @@ All NFRs are **Mandatory engineering targets**. They are verified in Phases 6 an
 | NFR-09 | Third-party and development dependencies | (1) The page loads zero resources (scripts, stylesheets, fonts, images, frames) from origins other than its own; navigation to external links the visitor activates is not counted. (2) No runtime package dependency exists. (3) The application never requests or references development-only files (for example, Playwright tests and configuration, package manifests, `node_modules`). This requirement covers runtime loading only: files in the published source may still be publicly reachable by URL on GitHub Pages even if the page never loads them. Which files are published (the publication boundary) is decided in Phase 3 (OD-17). | A, R |
 | NFR-10 | Separation of concerns | Structure is in HTML files, presentation in CSS files, and behavior in JavaScript files. The HTML contains no `style` attributes, no `<style>` blocks, no inline `<script>` code, and no inline event-handler attributes (such as `onclick`). Any exception (for example, a pre-paint theme script, OD-08) requires owner approval in Phase 3. | R, A |
 | NFR-11 | Reliability without JavaScript or storage | With JavaScript disabled, and with the script request blocked (simulating a failed load), FR-14 passes. With storage blocked, FR-09.2 passes. During the automated test run, no uncaught JavaScript error is reported. | A |
-| NFR-12 | Navigation and typography | One navigation, in the same position, containing every main section; navigation labels match the section headings they point to; the heading structure has one `h1` and no skipped levels; paragraph and list text is at least 16 CSS px, and secondary labels (technology tags, eyebrow text, footer metadata) are at least 14 CSS px (RC-02); text can be zoomed to 200% with no loss of content or function (WCAG 1.4.4); WCAG 1.4.12 text-spacing overrides cause no loss of content; type sizes and spacing come from a single defined set (specified in Phase 3). | R, M, A (partial) |
+| NFR-12 | Navigation and typography | One global navigation, in the same position on every page, containing every main page; navigation labels match the `h1` of the page they load (RC-04; originally "section headings"); header, footer, and styling are consistent across pages; the heading structure has one `h1` and no skipped levels; paragraph and list text is at least 16 CSS px, and secondary labels (technology tags, eyebrow text, footer metadata) are at least 14 CSS px (RC-02); text can be zoomed to 200% with no loss of content or function (WCAG 1.4.4); WCAG 1.4.12 text-spacing overrides cause no loss of content; type sizes and spacing come from a single defined set (specified in Phase 3). | R, M, A (partial) |
 | NFR-13 | Privacy | No analytics, tracking scripts, tracking pixels, cookies, forms, or other collection of visitor information. The only data the site stores in the browser is the theme preference (FR-09.3). | A, R |
-| NFR-14 | Static hosting compatibility | Every served file is static; no server-side code, build step, or server configuration is required; every internal URL is relative (no root-relative `/` paths) so the site works from the `/professional-portfolio/` subpath; every file reference matches the file name's case exactly; the site works when served from a subpath by a local static server and from GitHub Pages. | A, R, M (after deployment) |
+| NFR-14 | Static hosting compatibility | Every served file is static; no server-side code, build step, or server configuration is required; every internal URL is relative (no root-relative `/` paths) so the site works from the `/professional-portfolio/` subpath, including from nested pages such as `projects/<slug>/` (RC-04); every file reference matches the file name's case exactly; the site works when served from a subpath by a local static server and from GitHub Pages. | A, R, M (after deployment) |
 
 ### 3.1 Applicable WCAG 2.2 success criteria (NFR-03)
 
@@ -279,7 +292,7 @@ Format: *As a [user], I want [capability], so that [benefit].* Each story's acce
 | US-10 | P1 | As a recruiter, I want to open the candidate's résumé as a PDF when one is offered, so that I can save it or share it with my team. | If a public-safe résumé is approved: FR-13.1–FR-13.2 pass and the PDF opens in the browser. If not: FR-13.3 passes. | FR-13 |
 | US-11 | P2, P3 | As a visitor whose browser has JavaScript disabled or failing, I want all content still to be readable, so that I do not miss information. | FR-14.1–FR-14.3 pass with JavaScript disabled and with the script request blocked. | FR-14, NFR-11 |
 | US-12 | P2 | As a screen-reader user, I want to hear how many projects are shown after I filter, so that I know the filter worked without searching the page. | FR-15.1–FR-15.4 pass. | FR-15, FR-06 |
-| US-13 | P2 | As a hiring manager, I want to move between sections from the navigation, so that I can go straight to what I need. | FR-10.1–FR-10.4 pass; every main section is one activation away from the navigation. | FR-10 |
+| US-13 | P2 | As a hiring manager, I want to move between pages from the navigation, so that I can go straight to what I need. | FR-10.1–FR-10.7 pass; every main page is one activation away from the navigation on every page (RC-04; originally "between sections"). | FR-10 |
 | US-14 | P3 | As an academic evaluator, I want to review the repository, documentation, and AI evidence alongside the live site, so that I can assess the application and the AI-assisted engineering process. | US-14.1 to US-14.4 in section 6.1. | NFR-07, NFR-14, all (traceability) |
 
 ### 6.1 Acceptance criteria for US-14
@@ -305,14 +318,15 @@ Planned test IDs are placeholders for Phase 6. **No test has been written or run
 | FR-06 | US-05, US-12 | A, M | T-A-05 (filter by category), T-A-06 (controls hidden without JS) |
 | FR-07 | US-05 | A | T-A-07 (All restores every project) |
 | FR-08 | US-06, US-08 | A, T | T-A-08 (toggle), T-T-02 (contrast in both modes) |
-| FR-09 | US-06 | A | T-A-09 (persistence across reload), T-A-10 (storage blocked) |
-| FR-10 | US-02, US-09, US-13 | A, M | T-A-11 (anchor targets), T-M-01 |
+| FR-09 | US-06 | A | T-A-09 (persistence across reload), T-A-10 (storage blocked), T-A-26 (Iteration 2: a theme chosen on one page applies on every other page, including nested pages; RC-04) |
+| FR-10 | US-02, US-09, US-13 | A, M | T-A-11 (revised by RC-04: each navigation link loads the right page from every page, brand returns Home, exactly one `aria-current="page"`), T-A-24 (every page and case study loads directly by URL, including nested pages, with stylesheet and favicon), T-A-25 (header, navigation, footer, CSP, and stylesheet identical across pages), T-M-01 |
+| FR-16 | US-04, US-13 | A, R | T-A-03 (card links to its case study), T-A-24, T-R-01 |
 | FR-11 | US-07 | A, M | T-A-12 (mobile navigation at 320 and 375 px), T-M-02 (touch on phone viewport) |
 | FR-12 | US-09 | A, M, R | T-A-13 (link presence, accessible names, `https://` and `mailto:` format, approved address; FR-12.1, .2, .4–.6), T-M-03 (website links load the intended page; no email sent; FR-12.3), T-R-01 |
 | FR-13 | US-10 | A, R | T-A-14 (résumé link present and file exists, or absent), T-R-02 (PDF metadata review) |
-| FR-14 | US-11 | A | T-A-06, T-A-15 (content with JS disabled and script blocked) |
+| FR-14 | US-11 | A | T-A-06, T-A-15 (content with JS disabled and script blocked, on every page) |
 | FR-15 | US-12 | A, M | T-A-16 (status region text), T-M-04 (screen reader announcement) |
-| NFR-01 | US-07 | A, M | T-A-17 (no horizontal overflow at seven widths) |
+| NFR-01 | US-07 | A, M | T-A-17 (no horizontal overflow at seven widths, on every page) |
 | NFR-02 | All | A, M | Automated suite on Chromium, Firefox, WebKit; T-M-05 (desktop Chrome, Edge, Firefox) |
 | NFR-03 | US-08, US-12 | M, T | T-M-06 (WCAG 2.2 checklist, section 3.1), T-T-01 (Lighthouse accessibility, information only) |
 | NFR-04 | US-08 | M, A, T | T-M-01 (keyboard-only pass; NFR-04.1–.5), T-A-18 (focus order and skip link; NFR-04.2, .6), T-T-02 (focus indicator contrast; NFR-04.4) |
@@ -325,7 +339,7 @@ Planned test IDs are placeholders for Phase 6. **No test has been written or run
 | NFR-11 | US-11 | A | T-A-10, T-A-15, console-error check in every automated test |
 | NFR-12 | US-02, US-13 | R, M, A | T-A-01, T-A-23 (computed font sizes: paragraph and list text at least 16 px, secondary labels at least 14 px; RC-02), T-M-08 (zoom 200% and text spacing) |
 | NFR-13 | US-14 | A, R | T-A-21 (no cookies; storage holds only the theme key), T-R-05 |
-| NFR-14 | US-14 | A, R, M | T-A-22 (served from a subpath), T-M-07 (live site) |
+| NFR-14 | US-14 | A, R, M | T-A-22 (served from a subpath, including nested pages), T-A-24, T-M-07 (live site) |
 | CR-01–CR-08 | US-01–US-03, US-09, US-10 | R | T-R-01 (owner content approval), T-R-03 (no placeholders at release) |
 | US-14 (academic evidence) | US-14 | R | T-R-06 (repository, documentation, screenshot status, and traceability completeness; US-14.1–US-14.4) |
 
@@ -335,7 +349,7 @@ Coverage check: every FR and NFR above has at least one user story and at least 
 
 ## 8. Out of scope
 
-Not required for the MVP and not to be implemented without explicit owner authorization (D-012): JSON-based content management, project search, separate project pages, contact forms, backend services, databases, CI pipelines, axe-core, analytics, blogging, and custom domains.
+Not required for the MVP and not to be implemented without explicit owner authorization (D-012): JSON-based content management, project search, contact forms, backend services, databases, CI pipelines, axe-core, analytics, blogging, and custom domains.
 
 ---
 
@@ -372,3 +386,4 @@ This document became the approved requirements baseline when the owner merged PR
 | 2026-12-06 | **RC-02:** NFR-12 minimum text size split into paragraph and list text (16 px) and secondary labels (14 px). Traceability: NFR-12 adds planned test T-A-23. | Owner, Phase 3 design review (D-026); effective on merge of PR #3 |
 | 2026-12-06 | **RC-03 (conditional):** motion accessibility criteria (section 3.1) apply only when animated enhancements are authorized, evaluated against the actual animations introduced. No change to the MVP criteria. | Owner, conditional approval (D-026) |
 | 2026-12-06 | Main-section names recorded in section 1.3 from the approved design. | Owner, Phase 3 design review (D-026) |
+| 2026-12-06 | **RC-04 (multi-page architecture):** after reviewing the implemented v0.1 site, the owner replaced the single-page information architecture with a multi-page static site (Home, Projects with case study pages, Skills, Experience, About & Contact). Revised: terms (section 1.3), FR-01.1, FR-01.3, FR-10 (anchor navigation → navigation between pages, current-page indicator, direct page access), FR-14.1, NFR-12, NFR-14, traceability. Added FR-16 (case study pages) and planned tests T-A-24 (direct access and nested paths), T-A-25 (cross-page consistency), T-A-26 (cross-page theme persistence, Iteration 2). "Separate project pages" removed from the out-of-scope list. Superseded wording is kept beside the revised criteria. | Owner, Iteration 1 visual review (D-030); effective when PR #4 is merged |
