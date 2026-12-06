@@ -1396,3 +1396,43 @@ Run in the cloud environment with the pre-installed Chromium through Playwright,
 - **Rendered contrast:** 554 text elements per theme across all pages: minimum 7.99:1 (Twilight) and 4.91:1 (Sunset), none below its threshold (gradients approximated by base colors).
 - **Previews:** desktop (1280, 1920) and mobile (320, 375) screenshots of both themes, captured with reduced motion so content is in its final state.
 - **Not performed:** Firefox and WebKit, real Safari and mobile devices, screen readers, 200% zoom and text-spacing checks, Lighthouse, a manual review of motion comfort, and GitHub Pages. `(scripting: enabled)` support was observed in Chromium only; in browsers without it, content is not pre-hidden (it may then appear and animate once).
+
+### 23.11 Owner acceptance refinements: performance, theme crossfade, reversible reveals (D-042)
+
+- **Investigation first.** The branch was profiled before any change (Chrome DevTools Protocol metrics and traces in headless Chromium). Findings: color transitions on hundreds of elements during a theme switch repainted large areas every frame; the hero parallax wrote `--hero-progress` on the hero every scroll frame, restyling every descendant; masked decorative layers dominated raster time when repainted.
+- **Scroll-driven reveals.** `[data-reveal]` elements animate opacity and a small translation on `animation-timeline: view()`, from the moment the top edge enters to `min(60%, 8rem)` inside, plus a per-sibling offset (0.75rem, capped at five) for the stagger. Because the scroll position is the clock, the effect plays down, reverses up, and replays, with no script per frame. Gated by `prefers-reduced-motion: no-preference`, `(scripting: enabled)`, and `@supports (animation-timeline: view())`. `:focus-within` cancels the animation. The opening screen (hero and page heroes) uses a one-time 520 ms entrance instead. A percentage of the entry range is always reachable, so the last element on a page is never left translucent (checked on every page).
+- **Fallback.** Where scroll-driven animations are unsupported (for example, Firefox without the feature), `js/modules/reveal.js` toggles `.is-revealed` with an IntersectionObserver: reveal on entering, hide again only after leaving through the bottom edge. The CSS failsafe and `motion-off` behavior of 23.4 remain for this path.
+- **Hero drift.** `.hero` defines a named view timeline (`--hero`); the three artwork layers animate on its exit range. Each layer is promoted (`will-change: transform`). `js/modules/hero-parallax.js` was removed.
+- **Theme crossfade.** `theme-toggle.js` wraps a deliberate change in `document.startViewTransition()`; `motion.css` sets the root crossfade to 420 ms and makes the transition overlay ignore the pointer. The `theme-changing` color transitions were removed. Reduced motion, missing support, page load, and the storage event without support change instantly; a new click during a crossfade finishes the previous one.
+- **Measured before and after** (indicative only):
+
+| Scenario (1280x800, headless Chromium, software rendering) | Before (bc5229b) | After |
+| --- | --- | --- |
+| Theme switch x4: style recalculation | 0.69–0.71 s | 0.10–0.11 s |
+| Theme switch x4: main-thread task time | 1.07–1.10 s | 0.27–0.34 s |
+| Theme switch (trace): raster time per switch | 945–985 ms | 240–249 ms |
+| Theme switch x4: frames over 20 ms | 22–27 | 57–62 (see note) |
+| Home scroll (trace): raster time | 357–385 ms | 46–48 ms |
+| Home scroll: frames over 20 ms of about 180 | 3–4 | 0–2 |
+| Skills scroll: frames over 20 ms | 0 | 0 |
+| Idle 3 s with ambient motion running | 0 work (no ambient motion before) | 0.07–0.10 s task time; about 0.15 ms style work per frame; 0–1 frames over 20 ms |
+
+Note: the crossfade composites two full-page snapshots per frame; in this software-rendered headless browser that is slow, so frame intervals during the 420 ms crossfade got longer even though main-thread and raster work fell by about 75–85 %. These numbers are indicative, not real-device frame rates; no frame rate is claimed. The owner's check on real hardware is needed.
+
+### 23.12 Project search: prefix matching and the tag filter (D-043)
+
+`project-filter.js` keeps one state `{ query, tags, year }` and one `applyFilters()`. Title terms match word beginnings at every length. The tag panel is a disclosure (`aria-expanded`, `aria-controls`) with a "Find a tag" field and native checkboxes generated from the cards (technology list items and `[data-category-label]` text), ordered by project count then alphabetically (an `Intl.Collator`, computed once). Selected tags are shown as chip buttons; Clear tags and Reset are separate. Generated text is written with `textContent` only.
+
+### 23.13 Rotating experience highlights (D-045)
+
+`js/modules/experience-showcase.js`: static list of highlights in the HTML; when enhanced, the slides share one grid area (stable height), the inactive slide is `inert` and `aria-hidden`, and the controls (Previous, Next, indicators with `aria-current`, Pause/Resume) are revealed. A single `setTimeout` (6 s) is rescheduled on every state change and runs only when not paused by the visitor, the pointer, focus, visibility, being off screen (IntersectionObserver), or reduced motion. Slides move with opacity and transform transitions; the incoming slide is placed on its entry side through a `--slide-offset` custom property.
+
+### 23.14 Ambient atmosphere (D-046)
+
+- **Shared layer.** `js/modules/ambient.js` prepends one `aria-hidden` `.ambient` element to `<body>` on every page: fixed, `z-index: -1`, `contain: strict`, `pointer-events: none`, `display` bound to the Twilight switch token. Inside: `.ambient-sky` (static `assets/decor/stars.svg`, rasterized once) and 18 `.star` elements whose size, color, brightness range, duration, and delay are random custom properties; they twinkle with an opacity and scale keyframe animation (compositor). One `.shooting-star` at a time is animated with the Web Animations API (transform and opacity), at random intervals (7–16 s), positions, and down-left or down-right angles, and removed on finish.
+- **Sunset tree.** Generated once by a seeded script (kept outside the repository) into `assets/decor/tree/`: a trunk image with a faint ground shadow and five crown images (irregular lobed foliage masses and small pointed leaves along tapered, curved branches; no circles or ellipses). Each crown is an `<img>` stacked in `.sunset-tree`; three uneven "gust" keyframe sets with different durations and offsets rotate them by at most 1.6 degrees around their branch base. Placed in the Experience highlights band from 75em (see D-046); `loading="lazy"` plus `display: none` elsewhere means no download where it is not shown. A leaf (inline SVG created with `createElementNS`) starts at a stored branch-tip position, rocks along a curved path while drifting left, rotates, and fades out before the ground, every 9–17 s, one at a time.
+- **Pausing.** The header toggle sets `.ambient-paused` on `<html>` (CSS animations paused) and pauses running Web Animations; spawners check pause, reduced motion, `document.hidden`, the layer's computed display (theme), and, for the tree, an IntersectionObserver (`.is-offscreen` also pauses the sway). Under reduced motion all of this is inactive, the static sky remains, and the toggle is hidden.
+
+### 23.15 Verification performed for the refinements
+
+Chromium only, ad-hoc scripts outside the repository (copies in `iteration-3-previews/refinement-scripts/` in the project files): **491 checks, 491 passed, no console errors or warnings** (previous suite updated for the new search, contact, reveal, and theme behavior, plus new tag-filter, showcase, ambient, fallback-path, and reachability checks). Rendered contrast: 568 (Twilight) and 562 (Sunset) text elements, minimum 7.99:1 and 4.91:1, none below threshold (the closed tag panel was not included; its colors are existing token pairs). Compositor check: tracing showed no failed compositing for the star and crown animations (only the one-time line drawing and the slide visibility switch). Not performed: Firefox, WebKit, real devices, screen readers, a human review of motion comfort, Lighthouse, GitHub Pages.

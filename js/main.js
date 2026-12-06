@@ -4,19 +4,20 @@
  * Initializes each feature in isolation, so a failure in one does not stop the
  * others. Each feature reveals its own controls only after its handlers are attached;
  * if a feature fails, its controls stay hidden and all static content stays available.
- * The two visual modules (reveal, hero parallax) are decorative: if they fail, content
- * stays visible (see reveal.js for the safety nets).
+ * The visual modules are decorative: if they fail, content stays visible and usable.
  */
 import { initThemeSwitcher } from './modules/theme-toggle.js';
 import { initProjectFilter } from './modules/project-filter.js';
 import { initReveal } from './modules/reveal.js';
-import { initHeroParallax } from './modules/hero-parallax.js';
+import { initExperienceShowcase } from './modules/experience-showcase.js';
+import { initAmbient } from './modules/ambient.js';
 
 const features = [
   ['appearance control', initThemeSwitcher],
   ['project search and filter', initProjectFilter],
   ['scroll reveals', initReveal],
-  ['hero parallax', initHeroParallax],
+  ['experience highlights', initExperienceShowcase],
+  ['background animation', initAmbient],
 ];
 
 for (const [name, init] of features) {

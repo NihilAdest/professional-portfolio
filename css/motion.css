@@ -1,14 +1,20 @@
 /*
- * Motion layer (v0.3; architecture.md section 23.4; requirements.md FR-18 and section 3.1).
+ * Motion layer (v0.3 refinement; architecture.md sections 23.4 and 23.11; requirements.md FR-18).
  *
  * Joins the "motion" cascade layer declared in styles.css. Principles:
- * - Only opacity and transform are animated for entrances; hover adds transform, border and shadow.
- * - Every entrance happens once. Nothing loops, flashes or runs continuously, so WCAG 2.2.2 and
- *   2.3.1 are not triggered (no automatic motion lasting more than five seconds, no flashing).
+ * - Only opacity and transform are animated, so the browser can run every animation on the
+ *   compositor without layout or repaint.
+ * - Section reveals are scroll-driven (CSS animation-timeline: view()): the scroll position itself
+ *   is the animation clock. Content fades and slides in as it enters the viewport from below,
+ *   reverses when it leaves again at the bottom (scrolling back up), and plays again on the next
+ *   pass. It is never hidden while it is on screen being read: once an element is a short distance
+ *   inside the viewport it is fully visible, and leaving at the top changes nothing.
+ * - No JavaScript runs per frame for reveals in supporting browsers. js/modules/reveal.js is only a
+ *   fallback for browsers without scroll-driven animations (an IntersectionObserver class toggle).
  * - All motion is inside @media (prefers-reduced-motion: no-preference). Under reduce, nothing is
- *   hidden, nothing moves, and the global rule in styles.css shortens any remaining transition.
- * - Pre-hidden content (see js/modules/reveal.js) has a CSS failsafe: if the script never takes
- *   over, the content fades in by itself after 1.5 seconds.
+ *   hidden and nothing moves; the global rule in styles.css shortens any remaining transition.
+ * - Keyboard focus inside an element cancels its reveal at once, so focused content is never
+ *   translucent or offset.
  */
 
 @layer motion {
@@ -20,62 +26,175 @@
 
   @media (prefers-reduced-motion: no-preference) {
     /* ------------------------------------------------------------ */
-    /* Scroll-triggered reveals and staggered entrances              */
+    /* Reversible scroll-driven reveals (supporting browsers)        */
     /* ------------------------------------------------------------ */
 
-    /* Pre-hidden only when scripts can run; "motion-off" (set by reveal.js when it cannot run) and
-       the failsafe animation both guarantee the content is shown. */
+    /* Only when scripts can run, like every other enhancement: without JavaScript the page shows
+       all content at once, exactly as before (progressive enhancement, FR-18). */
+    @supports (animation-timeline: view()) {
     @media (scripting: enabled) {
-      :root:not(.motion-off):not(.motion-ready) [data-reveal] {
+      [data-reveal] {
+        --reveal-from: translate3d(0, 1.5rem, 0);
+        /* Short scroll-distance stagger for siblings in a group (set below, capped at 5). */
+        --reveal-offset: calc(var(--reveal-index, 0) * 0.75rem);
+        animation: reveal-in linear both;
+        animation-timeline: view();
+        /* Starts as the top edge enters at the bottom of the viewport; complete after 60 % of the
+           element (at most 8rem) is inside. A percentage of the entry range is always reachable,
+           even for the last element on a page. */
+        animation-range:
+          entry var(--reveal-offset)
+          entry calc(min(60%, 8rem) + var(--reveal-offset));
+      }
+
+      [data-reveal="left"] {
+        --reveal-from: translate3d(-1.25rem, 0, 0);
+      }
+
+      [data-reveal="right"] {
+        --reveal-from: translate3d(1.25rem, 0, 0);
+      }
+
+      [data-reveal="fade"],
+      [data-reveal="photo"] {
+        --reveal-from: none;
+      }
+
+      [data-reveal-group] > [data-reveal]:nth-child(2) { --reveal-index: 1; }
+      [data-reveal-group] > [data-reveal]:nth-child(3) { --reveal-index: 2; }
+      [data-reveal-group] > [data-reveal]:nth-child(4) { --reveal-index: 3; }
+      [data-reveal-group] > [data-reveal]:nth-child(5) { --reveal-index: 4; }
+      [data-reveal-group] > [data-reveal]:nth-child(n + 6) { --reveal-index: 5; }
+
+      /* The opening screen (hero and page heroes) is visible on load, so it gets a short one-time
+         time-based entrance instead of a scroll-linked one. */
+      :is(.hero, .page-hero) [data-reveal] {
+        animation: reveal-in 520ms var(--ease-out-soft) both;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-delay: calc(var(--reveal-index, 0) * 60ms);
+      }
+
+      /* Keyboard focus shows the content immediately, fully opaque and in place. */
+      [data-reveal]:focus-within {
+        animation: none;
+      }
+
+      @keyframes reveal-in {
+        from {
+          opacity: 0;
+          transform: var(--reveal-from);
+        }
+
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* Scroll-linked hero depth: the three artwork layers drift apart as the hero scrolls away.
+         Driven by the hero's own view timeline, so no script runs on scroll. */
+      .hero {
+        view-timeline: --hero block;
+      }
+
+      .hero-layer-back,
+      .hero-layer-mid,
+      .hero-layer-front {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 100%;
+      }
+
+      .hero-layer-back {
+        animation-name: hero-drift-back;
+      }
+
+      .hero-layer-mid {
+        animation-name: hero-drift-mid;
+      }
+
+      .hero-layer-front {
+        animation-name: hero-drift-front;
+      }
+
+      @keyframes hero-drift-back {
+        to {
+          transform: translate3d(0, 30px, 0) scale(1.04);
+        }
+      }
+
+      @keyframes hero-drift-mid {
+        to {
+          transform: translate3d(-18px, -50px, 0);
+        }
+      }
+
+      @keyframes hero-drift-front {
+        to {
+          transform: translate3d(-36px, -110px, 0);
+          opacity: 0.4;
+        }
+      }
+    }
+    }
+
+    /* ------------------------------------------------------------ */
+    /* Fallback: browsers without scroll-driven animations           */
+    /* ------------------------------------------------------------ */
+
+    /* reveal.js toggles .is-revealed with an IntersectionObserver, in both directions. Content is
+       pre-hidden only when scripts run, and a CSS failsafe shows it after 1.5 s if the module never
+       takes over (.motion-ready); .motion-off cancels the pre-hidden state at once. */
+    @supports not (animation-timeline: view()) {
+      @media (scripting: enabled) {
+        :root:not(.motion-off):not(.motion-ready) [data-reveal] {
+          opacity: 0;
+          animation: reveal-failsafe 500ms var(--ease-standard) 1500ms forwards;
+        }
+      }
+
+      .motion-ready [data-reveal] {
+        transition:
+          opacity var(--duration-reveal) var(--ease-out-soft),
+          transform var(--duration-reveal) var(--ease-out-soft);
+        transition-delay: calc(min(var(--reveal-index, 0), 5) * var(--stagger-step));
+      }
+
+      .motion-ready [data-reveal]:not(.is-revealed):not(:focus-within) {
         opacity: 0;
-        animation: reveal-failsafe 500ms var(--ease-standard) 1500ms forwards;
+        transform: translate3d(0, 1.25rem, 0);
+      }
+
+      .motion-ready [data-reveal="left"]:not(.is-revealed):not(:focus-within) {
+        transform: translate3d(-1.25rem, 0, 0);
+      }
+
+      .motion-ready [data-reveal="right"]:not(.is-revealed):not(:focus-within) {
+        transform: translate3d(1.25rem, 0, 0);
+      }
+
+      .motion-ready :is([data-reveal="fade"], [data-reveal="photo"]):not(.is-revealed):not(:focus-within) {
+        transform: none;
+      }
+
+      @keyframes reveal-failsafe {
+        to {
+          opacity: 1;
+        }
       }
     }
 
-    .motion-ready [data-reveal] {
-      transition:
-        opacity var(--duration-reveal) var(--ease-out-soft),
-        transform var(--duration-reveal) var(--ease-out-soft);
-      transition-delay: calc(var(--reveal-index, 0) * var(--stagger-step));
-    }
+    /* ------------------------------------------------------------ */
+    /* Search results                                                */
+    /* ------------------------------------------------------------ */
 
-    .motion-ready [data-reveal]:not(.is-revealed) {
-      opacity: 0;
-      transform: translate3d(0, 1.25rem, 0);
-    }
-
-    .motion-ready [data-reveal="left"]:not(.is-revealed) {
-      transform: translate3d(-1.5rem, 0, 0);
-    }
-
-    .motion-ready [data-reveal="right"]:not(.is-revealed) {
-      transform: translate3d(1.5rem, 0, 0);
-    }
-
-    .motion-ready [data-reveal="fade"]:not(.is-revealed) {
-      transform: none;
-    }
-
-    /* Photographs (future): a soft unmasking from the bottom edge. */
-    .motion-ready [data-reveal="photo"] img {
-      transition: clip-path 900ms var(--ease-out-soft);
-    }
-
-    .motion-ready [data-reveal="photo"]:not(.is-revealed) img {
-      clip-path: inset(18% 0 0 0 round var(--radius-lg));
-    }
-
-    @keyframes reveal-failsafe {
-      to {
-        opacity: 1;
-      }
-    }
-
-    /* Search results: cards that reappear after filtering enter briefly (the reveal does not apply
-       any more once the visitor uses the search; reveal.js marks every card as revealed). A card
-       hidden with the hidden attribute restarts this animation each time it is shown again. */
-    .results-animate > .project-card:not([hidden]) {
-      animation: result-enter 320ms var(--ease-out-soft);
+    /* A card shown again after filtering enters briefly. The animation is on the inner article, not
+       on the list item that carries the scroll reveal, so the two never compete. A card hidden with
+       the hidden attribute restarts this animation each time it is shown again. */
+    .results-animate > .project-card:not([hidden]) > .project {
+      animation: result-enter 260ms var(--ease-out-soft);
     }
 
     @keyframes result-enter {
@@ -86,22 +205,47 @@
     }
 
     /* ------------------------------------------------------------ */
-    /* Hero artwork: one-time line drawing on load (Twilight)        */
+    /* Experience highlights: slide and crossfade within the card    */
+    /* ------------------------------------------------------------ */
+
+    .is-enhanced .showcase-slide {
+      transition:
+        opacity 520ms var(--ease-standard),
+        transform 520ms var(--ease-out-soft),
+        visibility 0s linear 0s;
+    }
+
+    .is-enhanced .showcase-slide:not(.is-active) {
+      transform: translate3d(var(--slide-offset, -2.5rem), 0, 0);
+      transition:
+        opacity 360ms var(--ease-standard),
+        transform 520ms var(--ease-standard),
+        visibility 0s linear 520ms;
+    }
+
+    /* Set for one frame by experience-showcase.js to place the incoming slide on the side it
+       enters from, without animating that jump. */
+    .is-enhanced .showcase-slide.is-instant {
+      transition: none;
+    }
+
+    /* ------------------------------------------------------------ */
+    /* Hero artwork: one-time line drawing on load                   */
     /* ------------------------------------------------------------ */
 
     .art-edges,
     .art-sweep {
       stroke-dasharray: 1;
       stroke-dashoffset: 0;
-      animation: art-draw 2400ms var(--ease-out-soft) 200ms backwards;
+      animation: art-draw 2000ms var(--ease-out-soft) 150ms backwards;
     }
 
     .art-halo {
-      animation: art-glow 1800ms var(--ease-out-soft) 900ms backwards;
+      animation: art-glow 1600ms var(--ease-out-soft) 700ms backwards;
     }
 
     .art-sun {
-      animation: art-rise 2000ms var(--ease-out-soft) 100ms backwards;
+      animation: art-rise 1800ms var(--ease-out-soft) 100ms backwards;
     }
 
     @keyframes art-draw {
@@ -124,6 +268,111 @@
     }
 
     /* ------------------------------------------------------------ */
+    /* Ambient motion: Twilight stars, Sunset tree (section 23.14)     */
+    /* ------------------------------------------------------------ */
+
+    /* Every ambient animation changes only opacity or transform of small elements or of separate
+       images, so the compositor runs it without repainting. Each star and crown has its own
+       duration and offset (set below or through the CSSOM by ambient.js), so nothing moves in
+       step. They stop when the theme is inactive (display: none), when the visitor presses Pause
+       (.ambient-paused), when the hero is off screen (.is-offscreen), and when the tab is hidden
+       (browsers do not animate hidden tabs). Under reduced motion none of this applies. */
+    .star {
+      animation: star-twinkle var(--twinkle-duration, 5s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+    }
+
+    @keyframes star-twinkle {
+      0% {
+        opacity: var(--star-low, 0.2);
+        transform: scale(0.8);
+      }
+
+      55% {
+        opacity: var(--star-low, 0.2);
+        transform: scale(0.85);
+      }
+
+      100% {
+        opacity: var(--star-high, 0.85);
+        transform: scale(1.1);
+      }
+    }
+
+    .tree-crown {
+      animation: crown-sway-a 7.4s ease-in-out infinite;
+    }
+
+    .tree-crown-2 {
+      animation-name: crown-sway-b;
+      animation-duration: 8.6s;
+      animation-delay: -2.1s;
+    }
+
+    .tree-crown-3 {
+      animation-name: crown-sway-c;
+      animation-duration: 9.3s;
+      animation-delay: -5.4s;
+    }
+
+    .tree-crown-4 {
+      animation-duration: 6.8s;
+      animation-delay: -3.3s;
+    }
+
+    .tree-crown-5 {
+      animation-name: crown-sway-b;
+      animation-duration: 7.9s;
+      animation-delay: -6.2s;
+    }
+
+    /* Gusts rather than a pendulum: uneven steps, slight lift, never the same rhythm twice. */
+    @keyframes crown-sway-a {
+      0%, 100% { transform: rotate(0deg); }
+      22% { transform: rotate(-1.1deg) translate3d(-0.4px, 0, 0); }
+      38% { transform: rotate(-0.5deg); }
+      61% { transform: rotate(-1.6deg) translate3d(-0.6px, -0.3px, 0); }
+      80% { transform: rotate(0.4deg); }
+    }
+
+    @keyframes crown-sway-b {
+      0%, 100% { transform: rotate(0.2deg); }
+      30% { transform: rotate(-0.9deg) translate3d(-0.3px, 0, 0); }
+      47% { transform: rotate(-0.3deg); }
+      72% { transform: rotate(-1.3deg) translate3d(-0.5px, -0.2px, 0); }
+    }
+
+    @keyframes crown-sway-c {
+      0%, 100% { transform: rotate(-0.2deg); }
+      18% { transform: rotate(0.5deg); }
+      44% { transform: rotate(-1.2deg) translate3d(-0.5px, 0, 0); }
+      66% { transform: rotate(-0.6deg); }
+      85% { transform: rotate(-1deg) translate3d(-0.3px, -0.2px, 0); }
+    }
+
+    .ambient-paused :is(.star, .tree-crown),
+    .sunset-tree.is-offscreen .tree-crown {
+      animation-play-state: paused;
+    }
+
+    /* ------------------------------------------------------------ */
+    /* Theme crossfade (View Transitions API)                        */
+    /* ------------------------------------------------------------ */
+
+    /* theme-toggle.js wraps a deliberate theme change in document.startViewTransition(): the browser
+       captures the old page once and crossfades it into the new one on the compositor, instead of
+       transitioning the colors of hundreds of elements (which repainted the page every frame).
+       The page stays interactive during the crossfade. */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 420ms;
+      animation-timing-function: var(--ease-standard);
+    }
+
+    ::view-transition {
+      pointer-events: none;
+    }
+
+    /* ------------------------------------------------------------ */
     /* Interaction feedback: elevation, borders, controls            */
     /* ------------------------------------------------------------ */
 
@@ -134,9 +383,8 @@
     .contact-link,
     .milestone-card {
       transition:
-        transform var(--duration-base) var(--ease-standard),
-        box-shadow var(--duration-base) var(--ease-standard),
-        border-color var(--duration-base) var(--ease-standard);
+        transform 200ms var(--ease-standard),
+        border-color 200ms var(--ease-standard);
     }
 
     .project:hover,
@@ -153,7 +401,7 @@
     }
 
     .project-visual::after {
-      transition: transform 600ms var(--ease-out-soft), opacity var(--duration-base) var(--ease-standard);
+      transition: transform 500ms var(--ease-out-soft), opacity 200ms var(--ease-standard);
     }
 
     .project:hover .project-visual::after,
@@ -167,12 +415,17 @@
     .search-input,
     .filter-select,
     .button-text,
-    .nav-list a {
+    .nav-list a,
+    .tag-picker-toggle,
+    .tag-picker-option,
+    .tag-chip,
+    .showcase-button,
+    .ambient-toggle {
       transition:
-        background-color var(--duration-base) var(--ease-standard),
-        border-color var(--duration-base) var(--ease-standard),
-        color var(--duration-base) var(--ease-standard),
-        box-shadow var(--duration-base) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard),
         transform var(--duration-fast) var(--ease-standard);
     }
 
@@ -181,25 +434,14 @@
     }
 
     .button:active,
-    .theme-option:active {
+    .theme-option:active,
+    .showcase-button:active {
       transform: scale(0.97);
     }
 
     .search-input:focus-visible,
     .filter-select:focus-visible {
       box-shadow: 0 0 0 4px var(--color-glow-soft);
-    }
-
-    /* Smooth color change when the visitor switches theme (class set briefly by theme-toggle.js,
-       never on page load). */
-    .theme-changing,
-    .theme-changing body,
-    .theme-changing :is(.site-header, .site-footer, .card, .section-band, .page-hero, .intro-panel, .tag-list > li, .theme-switcher, .skill-area, .diagram-node) {
-      transition:
-        background-color 500ms var(--ease-standard),
-        border-color 500ms var(--ease-standard),
-        color 500ms var(--ease-standard),
-        box-shadow 500ms var(--ease-standard);
     }
   }
 
@@ -219,5 +461,14 @@
 
   .contact-link:hover {
     box-shadow: 0 0 22px -10px var(--color-glow);
+  }
+
+  @media print {
+    [data-reveal],
+    .hero-layer {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 }

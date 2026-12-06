@@ -85,7 +85,7 @@ The plan distinguishes what the **assignment requires** from what **we chose** t
 - Static HTML project cards with category data attributes.
 - Native expandable project details using `<details>` elements.
 - ~~JavaScript category filtering with an **All** option~~ (superseded by RC-07, D-037) and accessible result announcements.
-- Project title search on the Projects page with an Include tags option and a year filter, a clear control, a reset control, result counts, and a no-results message (D-032, revised by D-037; `requirements.md` FR-17).
+- Project title search on the Projects page with a multi-select tag filter (D-043, replacing the Include tags option) and a year filter, a clear control, a reset control, result counts, and a no-results message (D-032, revised by D-037; `requirements.md` FR-17).
 - Filter controls hidden until JavaScript initializes.
 - Persistent appearance preference with Twilight (default), Sunset, and System modes (D-040, superseding the Light/Dark/System model of D-034) and defensive `localStorage` handling.
 - Responsive desktop and mobile layouts.

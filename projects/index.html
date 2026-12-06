@@ -39,30 +39,38 @@
           <!-- Reserved: a Showcase link is added here only when the showcase exists (architecture.md section 22). -->
         </ul>
       </nav>
-      <!-- Appearance control (Twilight, Sunset, System): revealed only by js/modules/theme-toggle.js after its handlers are attached.
-           Without JavaScript the default appearance, Twilight, applies. -->
-      <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
-        <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
-        <button class="theme-option" type="button" data-theme-option="twilight" aria-pressed="true">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M17 3.5v3M15.5 5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-          <span class="theme-option-text">Twilight</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-option="sunset" aria-pressed="false">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M6.5 16a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <path d="M2.5 16h19M6 20h12M12 4.5v2.5M4.6 8.6l1.7 1.7M19.4 8.6l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="theme-option-text">Sunset</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="false">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="theme-option-text">System</span>
+      <div class="header-controls">
+        <!-- Appearance control (Twilight, Sunset, System): revealed only by js/modules/theme-toggle.js after its handlers are attached.
+             Without JavaScript the default appearance, Twilight, applies. -->
+        <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
+          <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
+          <button class="theme-option" type="button" data-theme-option="twilight" aria-pressed="true">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M17 3.5v3M15.5 5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">Twilight</span>
+          </button>
+          <button class="theme-option" type="button" data-theme-option="sunset" aria-pressed="false">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M6.5 16a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M2.5 16h19M6 20h12M12 4.5v2.5M4.6 8.6l1.7 1.7M19.4 8.6l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">Sunset</span>
+          </button>
+          <button class="theme-option" type="button" data-theme-option="system" aria-pressed="false">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">System</span>
+          </button>
+        </div>
+        <!-- Pause control for continuous decorative motion (WCAG 2.2.2): revealed by js/modules/ambient.js. -->
+        <button class="ambient-toggle" type="button" data-component="ambient-toggle" aria-pressed="false" hidden>
+          <svg class="ambient-toggle-icon ambient-icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="ambient-toggle-icon ambient-icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8.5 6v12l9.5-6z" fill="currentColor"/></svg>
+          <span class="visually-hidden">Pause background animation</span>
         </button>
       </div>
     </div>
@@ -94,11 +102,26 @@
               <input class="search-input" type="search" id="project-search" autocomplete="off" spellcheck="false" aria-describedby="project-search-hint">
               <button class="button button-secondary search-clear" type="button" data-action="clear-search">Clear search</button>
             </div>
-            <p id="project-search-hint" class="filter-hint">Matches whole words and the beginnings of words in project titles. Include tags to also search technologies and categories.</p>
+            <p id="project-search-hint" class="filter-hint">Matches the beginnings of words in project titles. Use Tags to filter by technology or category.</p>
             <div class="filter-options">
-              <div class="filter-check">
-                <input type="checkbox" id="project-include-tags" data-option="include-tags">
-                <label for="project-include-tags">Include tags</label>
+              <div class="tag-picker" data-tag-picker>
+                <span class="filter-label" aria-hidden="true">Tags</span>
+                <button class="tag-picker-toggle" type="button" data-tag-toggle aria-expanded="false" aria-controls="project-tag-panel">
+                  <span>Filter by tag</span>
+                  <span class="tag-picker-badge" data-tag-toggle-count hidden></span>
+                  <svg class="icon tag-picker-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="tag-picker-panel" id="project-tag-panel" data-tag-panel hidden>
+                  <label class="filter-label" for="project-tag-search">Find a tag</label>
+                  <input class="search-input tag-picker-search" type="search" id="project-tag-search" data-tag-search autocomplete="off" spellcheck="false">
+                  <fieldset class="tag-picker-fieldset">
+                    <legend class="visually-hidden">Technology and category tags, most used first</legend>
+                    <ul class="tag-picker-options" role="list" data-tag-options>
+                      <!-- One checkbox per tag is added by project-filter.js, derived from the project cards. -->
+                    </ul>
+                  </fieldset>
+                  <p class="tag-picker-none" data-tag-none hidden>No tags match.</p>
+                </div>
               </div>
               <div class="filter-year">
                 <label class="filter-label" for="project-year">Year</label>
@@ -108,6 +131,10 @@
                 </select>
               </div>
             </div>
+          </div>
+          <div class="tag-selection">
+            <ul class="tag-chips" role="list" aria-label="Selected tags" data-tag-chips hidden></ul>
+            <button class="button-text" type="button" data-action="clear-tags" hidden>Clear tags</button>
           </div>
           <div class="filter-summary">
             <p class="filter-status" role="status" data-filter-status></p>
@@ -208,7 +235,7 @@
           </li>
         </ul>
 
-        <p class="filter-empty" data-filter-empty hidden>No projects match the current search and filters. Try other keywords, turn on Include tags, choose All years, or reset the search and filters.</p>
+        <p class="filter-empty" data-filter-empty hidden>No projects match the current search and filters. Try other keywords, choose different tags or All years, or reset the search and filters.</p>
       </div>
     </section>
 

@@ -169,19 +169,10 @@
     overflow: visible;
   }
 
-  /* Scroll response: js/modules/hero-parallax.js writes --hero-progress (0 to 1). Each layer drifts
-     at its own rate; with no script or reduced motion the value stays 0 and nothing moves. */
-  .hero-layer-back {
-    transform: translate3d(0, calc(var(--hero-progress, 0) * 30px), 0) scale(calc(1 + var(--hero-progress, 0) * 0.04));
-  }
-
-  .hero-layer-mid {
-    transform: translate3d(calc(var(--hero-progress, 0) * -18px), calc(var(--hero-progress, 0) * -50px), 0);
-  }
-
-  .hero-layer-front {
-    transform: translate3d(calc(var(--hero-progress, 0) * -36px), calc(var(--hero-progress, 0) * -110px), 0);
-    opacity: calc(1 - var(--hero-progress, 0) * 0.6);
+  /* Each layer is its own compositor layer, so the scroll-linked drift in css/motion.css moves
+     already-rasterized pixels instead of repainting the artwork. */
+  .hero-layer {
+    will-change: transform;
   }
 
   .art-twilight {
@@ -972,11 +963,121 @@
   /* 12. Print: no decoration, no fixed layers                         */
   /* ---------------------------------------------------------------- */
 
+  /* ---------------------------------------------------------------- */
+  /* 13. Sunset tree silhouette (Home, Experience highlights band)      */
+  /* ---------------------------------------------------------------- */
+
+  /* Original artwork generated for this site (assets/decor/tree/): a trunk image (with a faint
+     ground shadow) and five crown images stacked in one box. Each crown is its own image so it can
+     sway on the compositor without repainting; the trunk never moves. It stands in the empty right
+     side of the Experience highlights band, under that band's warm glow, behind the content
+     (z-index -1 inside the band's isolated stacking context). Shown only in Sunset and only where
+     there is room beside the highlight card (75em and wider); display: none elsewhere, so nothing
+     runs and the lazy images are not downloaded. */
+  .sunset-tree {
+    display: none;
+  }
+
+  @media (min-width: 75em) {
+    .sunset-tree {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-end: max(var(--space-5), calc((100% - var(--container-max)) / 2 + var(--space-5)));
+      z-index: -1;
+      display: var(--show-sunset);
+      block-size: min(90%, 23rem);
+      aspect-ratio: 284 / 334;
+      opacity: 0.88;
+      pointer-events: none;
+    }
+  }
+
+  .tree-part {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+  }
+
+  .tree-crown-1 { transform-origin: 44.5% 64.2%; }
+  .tree-crown-2 { transform-origin: 47.5% 55.0%; }
+  .tree-crown-3 { transform-origin: 52.2% 49.6%; }
+  .tree-crown-4 { transform-origin: 58.5% 51.8%; }
+  .tree-crown-5 { transform-origin: 63.0% 62.4%; }
+
+  /* Drifting leaves (created by ambient.js): small umber leaf shapes, never more than one or two. */
+  .drifting-leaf {
+    position: absolute;
+    inset-block-start: var(--leaf-y, 30%);
+    inset-inline-start: var(--leaf-x, 50%);
+    inline-size: 0.6rem;
+    block-size: 0.6rem;
+    fill: #5A3D2F;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 14. Shared ambient layer: Twilight night sky (v0.3 refinement)     */
+  /* ---------------------------------------------------------------- */
+
+  /* Created by js/modules/ambient.js as the first child of <body> on every page: fixed, behind all
+     content (z-index -1, like the grain), never receives pointer events and never affects layout.
+     A static field of faint stars (one image, rasterized once) plus a few twinkling stars and an
+     occasional shooting star. Twilight only: in Sunset the layer is display: none, so nothing in
+     it is painted or animated. The top band under the sticky header is left empty, so nothing
+     animates behind the header's backdrop blur. */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: var(--show-twilight);
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  .ambient-sky {
+    position: absolute;
+    inset: 5.5rem 0 0;
+    background-image: url("../assets/decor/stars.svg");
+    background-size: 1400px 900px;
+    opacity: 0.75;
+  }
+
+  .star {
+    position: absolute;
+    inset-block-start: calc(5.5rem + var(--star-y, 50%) * 0.94);
+    inset-inline-start: var(--star-x, 50%);
+    inline-size: var(--star-size, 2px);
+    block-size: var(--star-size, 2px);
+    border-radius: 50%;
+    background-color: var(--star-color, #E8F0FF);
+    box-shadow: 0 0 6px 1px var(--star-glow, rgb(191 217 230 / 0.35));
+    opacity: var(--star-low, 0.35);
+  }
+
+  /* Shooting star: a thin trail that brightens toward its head; moved and faded by ambient.js with
+     the Web Animations API (transform and opacity only), then removed. */
+  .shooting-star {
+    position: absolute;
+    inset-block-start: var(--streak-y, 20%);
+    inset-inline-start: var(--streak-x, 50%);
+    inline-size: 9rem;
+    block-size: 1px;
+    border-radius: 1px;
+    background-image: linear-gradient(90deg, rgb(191 217 230 / 0), rgb(207 224 245 / 0.35) 70%, rgb(240 246 255 / 0.95));
+    opacity: 0;
+    transform-origin: 100% 50%;
+  }
+
   @media print {
     body::before,
     .hero::before,
     .hero::after,
     .hero-art,
+    .ambient,
     .section-band::before,
     .page-hero::before,
     .page-hero::after,

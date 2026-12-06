@@ -39,30 +39,38 @@
           <!-- Reserved: a Showcase link is added here only when the showcase exists (architecture.md section 22). -->
         </ul>
       </nav>
-      <!-- Appearance control (Twilight, Sunset, System): revealed only by js/modules/theme-toggle.js after its handlers are attached.
-           Without JavaScript the default appearance, Twilight, applies. -->
-      <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
-        <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
-        <button class="theme-option" type="button" data-theme-option="twilight" aria-pressed="true">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M17 3.5v3M15.5 5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-          <span class="theme-option-text">Twilight</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-option="sunset" aria-pressed="false">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M6.5 16a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <path d="M2.5 16h19M6 20h12M12 4.5v2.5M4.6 8.6l1.7 1.7M19.4 8.6l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="theme-option-text">Sunset</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="false">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="theme-option-text">System</span>
+      <div class="header-controls">
+        <!-- Appearance control (Twilight, Sunset, System): revealed only by js/modules/theme-toggle.js after its handlers are attached.
+             Without JavaScript the default appearance, Twilight, applies. -->
+        <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
+          <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
+          <button class="theme-option" type="button" data-theme-option="twilight" aria-pressed="true">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M17 3.5v3M15.5 5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">Twilight</span>
+          </button>
+          <button class="theme-option" type="button" data-theme-option="sunset" aria-pressed="false">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M6.5 16a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M2.5 16h19M6 20h12M12 4.5v2.5M4.6 8.6l1.7 1.7M19.4 8.6l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">Sunset</span>
+          </button>
+          <button class="theme-option" type="button" data-theme-option="system" aria-pressed="false">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">System</span>
+          </button>
+        </div>
+        <!-- Pause control for continuous decorative motion (WCAG 2.2.2): revealed by js/modules/ambient.js. -->
+        <button class="ambient-toggle" type="button" data-component="ambient-toggle" aria-pressed="false" hidden>
+          <svg class="ambient-toggle-icon ambient-icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="ambient-toggle-icon ambient-icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8.5 6v12l9.5-6z" fill="currentColor"/></svg>
+          <span class="visually-hidden">Pause background animation</span>
         </button>
       </div>
     </div>
@@ -70,7 +78,7 @@
 
   <main id="main" tabindex="-1">
 
-    <section class="intro hero" aria-labelledby="intro-title" data-component="hero-parallax">
+    <section class="intro hero" aria-labelledby="intro-title">
         <div class="hero-art" aria-hidden="true">
           <svg class="hero-layer hero-layer-back" viewBox="0 0 660 620" preserveAspectRatio="xMidYMid meet" focusable="false"><defs><linearGradient id="hero-sun" x1="0" y1="0" x2="0" y2="1"><stop class="art-sun-stop-1" offset="0"/><stop class="art-sun-stop-2" offset="1"/></linearGradient></defs><g class="art-sunset"><circle class="art-sun" cx="330" cy="250" r="150" fill="url(#hero-sun)"/><circle class="art-sun-ring" cx="330" cy="250" r="196"/><circle class="art-sun-ring art-orbit-dashed" cx="330" cy="250" r="244"/></g><g class="art-twilight"><ellipse class="art-orbit" cx="330" cy="300" rx="75.6" ry="70"/><ellipse class="art-orbit art-orbit-dashed" cx="330" cy="300" rx="162" ry="150"/><ellipse class="art-orbit" cx="330" cy="300" rx="253.8" ry="235"/><ellipse class="art-orbit art-orbit-dashed" cx="330" cy="300" rx="324" ry="300"/><path class="art-sweep" pathLength="1" d="M330 300L605.1 106.3"/></g></svg>
           <svg class="hero-layer hero-layer-mid" viewBox="0 0 660 620" preserveAspectRatio="xMidYMid meet" focusable="false"><g class="art-sunset"><path class="art-ridge art-ridge-far" d="M-20 408.5Q7.5 408.5 35 395.6Q62.5 395.6 90 385.8Q117.5 385.8 145 399.7Q172.5 399.7 200 419.1Q227.5 419.1 255 423Q282.5 423 310 420.2Q337.5 420.2 365 418.7Q392.5 418.7 420 390.4Q447.5 390.4 475 383.4Q502.5 383.4 530 406.9Q557.5 406.9 585 416.7Q612.5 416.7 640 436.7L640 620L-20 620Z"/><path class="art-ridge art-ridge-mid" d="M-20 434.5Q7.5 434.5 35 446.8Q62.5 446.8 90 463.1Q117.5 463.1 145 474.2Q172.5 474.2 200 466.7Q227.5 466.7 255 454.7Q282.5 454.7 310 428.3Q337.5 428.3 365 432.3Q392.5 432.3 420 449.9Q447.5 449.9 475 461.3Q502.5 461.3 530 473.6Q557.5 473.6 585 457.4Q612.5 457.4 640 447.9L640 620L-20 620Z"/></g><g class="art-twilight"><path class="art-edges" pathLength="1" d="M410.2 336.1L490.6 299.9 M410.2 336.1L442.9 390.7 M410.2 336.1L330 300 M322 357.9L259.9 319.7 M322 357.9L302.1 445.5 M322 357.9L330 300 M259.9 319.7L198.6 398.5 M259.9 319.7L181.6 293.2 M259.9 319.7L330 300 M292 251.9L365.7 240 M292 251.9L239.3 172.7 M292 251.9L330 300 M365.7 240L355.9 148.5 M365.7 240L330 300 M490.6 299.9L467.3 227.9 M490.6 299.9L566.4 233.7 M442.9 390.7L537.1 429.4 M442.9 390.7L434.7 519 M302.1 445.5L301.4 521.8 M198.6 398.5L142.3 467.1 M198.6 398.5L78.9 322.3 M181.6 293.2L78.9 322.3 M239.3 172.7L122 181.6 M239.3 172.7L198.4 104.9 M355.9 148.5L402.2 83.6 M467.3 227.9L481.1 125.4 M467.3 227.9L566.4 233.7 M537.1 429.4L434.7 519 M434.7 519L301.4 521.8 M142.3 467.1L78.9 322.3 M122 181.6L198.4 104.9 M402.2 83.6L481.1 125.4"/></g></svg>
@@ -199,6 +207,9 @@
     </section>
 
     <section class="section-band band-raised" aria-labelledby="experience-highlights-title">
+      <!-- Sunset tree silhouette (decorative): original procedurally generated artwork in assets/decor/tree/. The crowns sway
+         (css/motion.css) and an occasional leaf drifts down (js/modules/ambient.js). Shown in Sunset on wide screens only. -->
+      <div class="sunset-tree" aria-hidden="true" data-sunset-tree data-leaf-origins="23.6,43.2;62.4,22.3;36.0,17.8;20.6,29.6;31.4,22.8;82.1,24.5;18.6,51.3;69.4,33.3;31.5,23.2;42.2,24.7"><img class="tree-part tree-trunk" src="assets/decor/tree/tree-trunk.svg" alt="" width="284" height="334" loading="lazy" decoding="async"><img class="tree-part tree-crown tree-crown-1" src="assets/decor/tree/tree-crown-1.svg" alt="" width="284" height="334" loading="lazy" decoding="async"><img class="tree-part tree-crown tree-crown-2" src="assets/decor/tree/tree-crown-2.svg" alt="" width="284" height="334" loading="lazy" decoding="async"><img class="tree-part tree-crown tree-crown-3" src="assets/decor/tree/tree-crown-3.svg" alt="" width="284" height="334" loading="lazy" decoding="async"><img class="tree-part tree-crown tree-crown-4" src="assets/decor/tree/tree-crown-4.svg" alt="" width="284" height="334" loading="lazy" decoding="async"><img class="tree-part tree-crown tree-crown-5" src="assets/decor/tree/tree-crown-5.svg" alt="" width="284" height="334" loading="lazy" decoding="async"></div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div>
@@ -207,11 +218,35 @@
           </div>
           <a class="text-link" href="experience/">View full experience<span class="link-arrow" aria-hidden="true"></span></a>
         </div>
-        <div class="card highlight-card milestone-card" data-reveal="right">
-          <p class="entry-type">Internship</p>
-          <h3 class="card-title">Cybersecurity Intern · Crystal Window &amp; Door</h3>
-          <p class="entry-meta"><time datetime="2026-07">July 2026</time> – <time datetime="2026-08">August 2026</time></p>
-          <p>Supported endpoint protection, security alert investigation, firewall configuration and vulnerability remediation in an enterprise environment.</p>
+        <!-- Rotating highlights (js/modules/experience-showcase.js). Without JavaScript both cards are listed in full. -->
+        <div class="experience-showcase" data-component="experience-showcase" data-reveal="right">
+          <ul class="showcase-track" role="list" data-showcase-track>
+            <li class="showcase-slide" data-showcase-slide>
+              <div class="card highlight-card milestone-card">
+                <p class="entry-type">Internship</p>
+                <h3 class="card-title">Cybersecurity Intern · Crystal Window &amp; Door</h3>
+                <p class="entry-meta"><time datetime="2026-07">July 2026</time> – <time datetime="2026-08">August 2026</time></p>
+                <p>Supported endpoint protection, security alert investigation, firewall configuration and vulnerability remediation in an enterprise environment.</p>
+              </div>
+            </li>
+            <li class="showcase-slide" data-showcase-slide>
+              <div class="card highlight-card milestone-card">
+                <p class="entry-type">Employment</p>
+                <h3 class="card-title">IT Assistant · ThorsmexUSA</h3>
+                <p class="entry-meta"><time datetime="2025-08">August 2025</time> – <time datetime="2026-06">June 2026</time></p>
+                <p>Provided PC and network support, assisted with security alert review and vulnerability remediation, and supported account provisioning, password resets and MFA.</p>
+              </div>
+            </li>
+          </ul>
+          <div class="showcase-controls" data-showcase-controls hidden>
+            <button class="showcase-button" type="button" data-showcase-action="previous"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">Previous highlight</span></button>
+            <ol class="showcase-dots" role="list" data-showcase-dots>
+              <!-- One button per highlight is added by experience-showcase.js. -->
+            </ol>
+            <button class="showcase-button" type="button" data-showcase-action="next"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">Next highlight</span></button>
+            <button class="showcase-button showcase-pause" type="button" data-showcase-action="pause"><svg class="icon showcase-icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="icon showcase-icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg><span class="visually-hidden" data-showcase-pause-label>Pause automatic rotation</span></button>
+            <p class="showcase-position" aria-hidden="true" data-showcase-position></p>
+          </div>
         </div>
       </div>
     </section>
@@ -224,8 +259,7 @@
           <p class="section-lead">I enjoy understanding how systems work, troubleshooting technical problems and making infrastructure more secure and dependable. Explore my background, technical interests and professional experience.</p>
         </div>
         <ul class="cta-list" role="list">
-          <li><a class="button button-primary" href="about/#contact">Contact me</a></li>
-          <li><a class="button button-secondary" href="about/">More about me</a></li>
+          <li><a class="button button-primary" href="about/">About &amp; Contact</a></li>
         </ul>
       </div>
     </section>

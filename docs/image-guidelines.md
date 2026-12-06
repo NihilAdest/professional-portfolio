@@ -58,6 +58,9 @@ Every image file in the repository has one row. A third-party image row must nam
 | `assets/decor/particles.svg` | Original, generated during v0.3 | Claude (Opus 5.5) | Same terms as the repository | Fine particle field tile, CSS mask |
 | `assets/decor/grain.svg` | Original (SVG `feTurbulence` noise) | Claude (Opus 5.5) | Same terms as the repository | Film grain texture, Sunset only |
 | `assets/decor/motif-firewall.svg`, `motif-cloud.svg`, `motif-portfolio.svg` | Original line art | Claude (Opus 5.5) | Same terms as the repository | Abstract project card motifs, CSS masks; conceptual, not architecture diagrams |
+| `assets/decor/stars.svg` | Original, generated from a seeded script during the v0.3 refinement | Claude (Opus 5.5) | Same terms as the repository | Static faint star field for the Twilight night sky (D-046) |
+| `assets/decor/tree/tree-trunk.svg`, `tree-crown-1.svg` to `tree-crown-5.svg` | Original, procedurally generated from a seeded script during the v0.3 refinement (no reference image or third-party artwork) | Claude (Opus 5.5) | Same terms as the repository | Sunset deciduous tree silhouette in six layers so the crowns can sway (D-046) |
+| Contact icons (inline SVG in `about/index.html`) | Original generic line icons (envelope, briefcase card, branch); not the LinkedIn or GitHub logos | Claude (Opus 5.5) | Same terms as the repository | Decorative, `aria-hidden` (D-044) |
 | Home hero artwork (inline SVG in `index.html`) | Original, generated during v0.3 | Claude (Opus 5.5) | Same terms as the repository | Abstract network (Twilight) and sun with ridgelines (Sunset); decorative, `aria-hidden` |
 
 **Photographs:** none. **Third-party images:** none.

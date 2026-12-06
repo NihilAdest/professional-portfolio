@@ -451,6 +451,29 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 
 ---
 
+## AI-024 — Owner acceptance review of v0.3: motion performance and interactive refinements
+
+- **Date:** 2026-12-06 (request 15:41 UTC)
+- **Phase:** 5 — Implementation, Iteration 3 (refinement on the same PR #6)
+- **Tools:** owner's refinement brief (prepared with ChatGPT according to the owner's workflow); Claude (Opus 5.5) in the cloud work thread; Chromium through Playwright, Chrome DevTools Protocol metrics and tracing.
+- **Owner input:** approval of the v0.3 visual design, the revised Sunset colors, and Sunset serif headings; the owner identified **stuttering animations** and set priorities: performance first, then a smooth theme crossfade, reversible scroll animations, search prefix matching with a multi-select tag filter, an approved public email address and one About & Contact button, a rotating experience showcase, Twilight stars and shooting stars, a Sunset tree (explicitly rejecting simplistic geometric trees), and shared background integration with a pause control.
+- **Claude's evaluation before implementing:** profiled the branch first instead of adding motion (owner instruction). Root causes found: color transitions across the page during theme switches (about 170 ms style recalculation per switch and heavy repaint) and a per-frame custom property in the hero parallax (one style recalculation per scroll frame for all hero descendants). Flagged that persisting the pause choice conflicts with the storage rule (NFR-13), so it is not stored (OD-25); flagged that brand logos for LinkedIn and GitHub would be unapproved third-party artwork, so generic icons were used.
+- **Result:** D-042 to D-046, RC-09 (FR-17, FR-12.1, FR-18 revised; FR-19, FR-20 added). CSS scroll-driven reveals and hero drift, View Transitions crossfade, rewritten fallback `reveal.js`, removed `hero-parallax.js`, rewritten `project-filter.js`, new `experience-showcase.js` and `ambient.js`, original star and tree SVG assets, markup changes on all pages (header pause control) and on Home, Projects, and About.
+- **Measured performance (indicative, headless software rendering):** theme switch style recalculation 0.69–0.71 s → 0.10–0.11 s per four switches; raster per switch about 945–985 ms → 240–249 ms; Home scroll raster 357–385 ms → 46–48 ms. Frame intervals during the crossfade got longer in this software-rendered browser (frames over 20 ms 22–27 → 57–62), which is not representative of GPU hardware; reported as is, not hidden.
+- **AI mistakes and corrections during the work:**
+  1. *Tree placement.* The tree was first placed in the Home hero artwork; screenshots showed it hidden behind the profile card at 1280 px and drawn behind the text on mobile. Moved to the Experience highlights band on wide screens (owner to confirm, OD-26).
+  2. *Tree shape.* The first generated tree read as a flat-topped acacia rather than a deciduous tree; branch angles and foliage distribution were changed. The first image box also clipped the crown; the box was refitted to the measured geometry.
+  3. *Shooting-star direction.* The rotation for down-right streaks pointed the trail the wrong way; fixed before testing.
+  4. *Slide direction.* An `@starting-style` approach could not set the entry side of an already-rendered slide; replaced with a custom property set before activation.
+  5. *No-JavaScript regression.* Scroll-driven reveals are pure CSS, so they also hid below-fold content without JavaScript; the checks caught it and the reveals are now gated by `(scripting: enabled)`.
+  6. *Mobile tag panel* overflowed the 320 px viewport by 9 px; the control and panel now span the row on narrow screens.
+  7. *Test-script errors (not product defects):* selectors that matched page-header elements, smooth scrolling and transition timing read too early, and a leaf wait shorter than the spawn interval.
+- **Verification actually performed:** 491 checks, 491 passed, no console errors; rendered contrast minimum 7.99:1 (Twilight) and 4.91:1 (Sunset); compositor tracing; previews of both themes on desktop and mobile in the project files. **Not verified:** Firefox (fallback path only simulated in Chromium), WebKit, real devices and GPUs, screen readers, motion comfort reviewed by a person, GitHub Pages.
+- **Practice demonstrated:** loop engineering driven by the owner's acceptance review; measurement before optimization; critical evaluation of AI-generated artwork through screenshots; honest reporting of a worse metric.
+- **Screenshots:** Unverified.
+
+---
+
 ## Screenshot checklist (owner)
 
 Screenshots are stored in the approved phase folders (`screenshots/00-setup/` through `screenshots/08-final-application/`) with descriptive filenames containing the phase number, a sequential identifier, the AI tool or activity, and the subject (D-022). All AI prompts must be captured: ChatGPT prompts, Claude coordinator prompts, visible work-thread interactions, follow-up prompts, and corrective prompts.

@@ -23,8 +23,6 @@ const LEGACY_MODES = new Map([
   ['light', 'sunset'],
 ]);
 const DEFAULT_MODE = 'twilight';
-const TRANSITION_CLASS = 'theme-changing';
-const TRANSITION_MS = 700;
 
 /** Returns { mode, raw }: mode is a valid mode or null when nothing usable is stored. */
 function readStored() {
@@ -69,8 +67,7 @@ export function initThemeSwitcher() {
   if (buttons.length === 0) {
     return;
   }
-  const root = document.documentElement;
-  let transitionTimer = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function render(mode) {
     const pressed = mode ?? DEFAULT_MODE;
@@ -80,17 +77,26 @@ export function initThemeSwitcher() {
   }
 
   function setMode(mode, { persist, animate }) {
-    if (animate) {
-      // Smooth color change only for a deliberate switch; motion.css limits it to no-preference.
-      root.classList.add(TRANSITION_CLASS);
-      window.clearTimeout(transitionTimer);
-      transitionTimer = window.setTimeout(() => root.classList.remove(TRANSITION_CLASS), TRANSITION_MS);
-    }
-    applyMode(mode);
     if (persist && mode !== null) {
       writeStored(mode);
     }
-    render(mode);
+    const update = () => {
+      applyMode(mode);
+      render(mode);
+    };
+    // A deliberate change crossfades through the View Transitions API (motion.css sets its timing):
+    // one snapshot, then a compositor crossfade. A new click during a crossfade simply finishes the
+    // previous one and starts again, so rapid switching is safe. Without support, under reduced
+    // motion, or on page load, the change is instant.
+    if (animate && !reducedMotion.matches && typeof document.startViewTransition === 'function') {
+      try {
+        document.startViewTransition(update);
+        return;
+      } catch {
+        // Fall through to an instant change.
+      }
+    }
+    update();
   }
 
   group.addEventListener('click', (event) => {
