@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Living document; updated in Phase 5, Iteration 1 (visual and structural foundation) |
+| **Status** | Living document; updated in Phase 5, Iteration 2 (professional content and interactive functionality, v0.2) |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Maintained by** | Claude (implementation agent), updated with each authorized task |
 | **Last updated** | 2026-12-06 |
@@ -42,11 +42,15 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-025 | Phase 3 system architecture, UI/UX design, and security design | Approved by the owner with refinements (D-026); effective (PR #3 merged 2026-12-06 09:53) | 2026-12-06 |
 | D-026 | Phase 3 design review: approvals, requirement clarifications, Trusted Types, security corrections, enhancement priorities | Approved; effective (PR #3 merged 2026-12-06 09:53) | 2026-12-06 |
 | D-027 | Phase 4 implementation readiness and Iteration 1 scope | Approved | 2026-12-06 |
-| D-028 | Neutral card borders with restrained accent color | Approved (card rule); dark hover token pending PR review | 2026-12-06 |
-| D-029 | Iteration 1 implementation decisions | Proposed; pending owner review of the Iteration 1 PR | 2026-12-06 |
-| D-030 | Multi-page static site (supersedes D-003); separate project pages no longer deferred | Approved; navigation amended by D-031; effective when PR #4 is merged | 2026-12-06 |
-| D-031 | Navigation refinements: no Home link; breadcrumbs and back links on every non-home page | Approved; effective when PR #4 is merged | 2026-12-06 |
-| D-032 | Project keyword search promoted to Iteration 2 (amends D-012) | Approved (feature); design pending PR review | 2026-12-06 |
+| D-028 | Neutral card borders with restrained accent color | Approved; dark hover token accepted with the merge of PR #4 | 2026-12-06 |
+| D-029 | Iteration 1 implementation decisions | Accepted by the owner's merge of PR #4 (items 2, 4, 5 later changed by D-033 and D-034) | 2026-12-06 |
+| D-030 | Multi-page static site (supersedes D-003); separate project pages no longer deferred | Approved; navigation amended by D-031; **effective** (PR #4 merged) | 2026-12-06 |
+| D-031 | Navigation refinements: no Home link; breadcrumbs and back links on every non-home page | Approved; **effective** (PR #4 merged) | 2026-12-06 |
+| D-032 | Project keyword search promoted to Iteration 2 (amends D-012) | Approved; design accepted with PR #4; implemented in Iteration 2 (D-036) | 2026-12-06 |
+| D-033 | Owner-approved professional content and presentation (`portfolio-content.md`) | Approved | 2026-12-06 |
+| D-034 | Appearance modes: Light, Dark, and System (clarifies FR-08) | Approved (owner instruction); implementation pending PR review | 2026-12-06 |
+| D-035 | Revised implementation roadmap v0.1 to v1.0 | Approved | 2026-12-06 |
+| D-036 | Iteration 2 implementation decisions | Proposed; pending owner review of the Iteration 2 PR | 2026-12-06 |
 
 ## 2. Decisions
 
@@ -336,7 +340,7 @@ Claude's implementation choices within the approved design, pending the owner's 
 - **Effect on earlier decisions:** **D-003 is superseded** (kept below as history). D-012: "separate project pages" is no longer deferred; the owner authorized project case study pages. D-029 items about the single page (2: hidden controls; 3: hero; 5: placeholders) still apply per page.
 - **Documents updated:** `requirements.md` (RC-04: FR-01, FR-10, FR-14, NFR-12, NFR-14, US-13 revised; FR-16 added; planned tests T-A-24 to T-A-26), `architecture.md` (new section 22; superseded notes on sections 2.3, 3.2, 10, 11, 12, 15.4), `security.md` (CSP on every page; server allow-list; "published versus executed" correction), `planning.md`, `CLAUDE.md` section 4, `README.md`.
 - **Significance:** an example of stakeholder feedback from a working increment leading to requirements evolution and architectural refinement under human control.
-- **Status:** Approved by the owner; effective when PR #4 is merged. The Home navigation link and case-study-only breadcrumbs were later amended by D-031.
+- **Status:** Approved by the owner; **effective** since the owner merged PR #4 (merge commit `7a5e2aa`). The Home navigation link and case-study-only breadcrumbs were later amended by D-031.
 - **Source:** Owner's "Phase 5 — Iteration 1: Owner Visual Review and Navigation Redesign" message.
 
 ### D-031 — Navigation refinements: no Home link, breadcrumbs and back links on every non-home page (amends D-030)
@@ -347,7 +351,7 @@ Claude's implementation choices within the approved design, pending the owner's 
   3. **An explicit back link on every non-home page**: "Back to home", or "Back to projects" on case studies. Ordinary links to the parent page, not browser history, so they work without JavaScript and after arriving from another website.
 - **Implementation choices (Claude):** on Home, the brand link carries `aria-current="page"` because no navigation link is current there. The breadcrumb stays at the top of the page header; the back link sits in a thin band at the end of the page, above the footer, so the two are not adjacent. The case study "All projects" link was replaced by the same "Back to projects" component for consistency. No new colors or tokens.
 - **Superseded:** the Home navigation item and the case-study-only breadcrumb of D-030 (D-030 otherwise stands). `requirements.md` RC-05 revises FR-10.1, FR-10.3, FR-10.4 and adds FR-10.8 and FR-10.9; `architecture.md` sections 22.4 and 22.8 document the distinction between breadcrumbs, parent links, and browser history.
-- **Status:** Approved by the owner; effective when PR #4 is merged.
+- **Status:** Approved by the owner; **effective** since the owner merged PR #4.
 - **Source:** Owner's "Phase 5 — Iteration 1: Final Owner Navigation Refinements" message.
 
 ### D-032 — Project keyword search promoted to Iteration 2 (amends D-012)
@@ -359,15 +363,50 @@ Claude's implementation choices within the approved design, pending the owner's 
 - **Status:** Approved by the owner (feature and requirements); detailed design pending review in PR #4.
 - **Source:** Owner's "Phase 5 — Iteration 1: Final Owner Navigation Refinements" message.
 
+### D-033 — Owner-approved professional content and presentation
+
+- **Decision (owner, 2026-12-06 12:09 UTC, Phase 5 Iteration 2 authorization):** the owner supplied `portfolio-content.md` as the authorized public-facing content and stated the presentation rules. Stored in the repository as `docs/portfolio-content.md` (public-safe; the original résumé and private source materials are not committed).
+- **Presentation:** Gray Gonzalez is presented as a Computer Science graduate pursuing professional opportunities, not as a current student or as someone expecting to graduate. Education, used consistently and without qualifiers: University of North Carolina at Charlotte; Bachelor's degree in Computer Science; concentration Cybersecurity; graduation December 2026; GPA 3.45/4.00. Career interests: cybersecurity, security engineering, network security, systems administration, IT infrastructure. This replaces the D-027 wording "expected completion December 2026 (not yet awarded)".
+- **Contact:** LinkedIn `https://www.linkedin.com/in/gg24/` and GitHub `https://github.com/NihilAdest` only. No phone number, private email, home address, original résumé, photograph, or placeholder/disabled links. Email is deferred until the owner approves a public address (RC-06, FR-12.1).
+- **Projects:** three initial projects with meaningful slugs (`linux-firewall`, `aws-cloud-networking`, `ai-assisted-portfolio`); the AWS project is presented as guided AWS Academy coursework, not a production system; no unsupported metrics, grades, security claims, or deployment results; the portfolio case study describes only milestones actually completed.
+- **Skills:** presented as skills, hands-on experience, or fundamentals, with coursework distinguished from professional work; no proficiency ratings; no certifications displayed (none supplied), with a maintainable place left for them.
+- **Omitted for lack of content:** the Experience page's Professional development section, the certifications section, the résumé link, and a photograph.
+- **Source:** Owner's "Phase 5 — Iteration 2" message and `portfolio-content.md`.
+
+### D-034 — Appearance modes: Light, Dark, and System
+
+- **Decision (owner, Iteration 2 authorization):** shared appearance controls on every page supporting Light, Dark, and System. System uses the operating-system preference and is the behavior when no explicit preference exists; explicit choices are stored under `professional-portfolio:theme`; returning to System clears the explicit override. To be documented as a clarification of the earlier appearance requirements.
+- **Effect:** requirements RC-06 adds FR-08.5; `architecture.md` section 14.1 item 4 and section 14.4 are superseded by section 22.10. FR-09.3 is unchanged because System is represented by the absence of the key, not a third stored value.
+- **Source:** Owner's Iteration 2 message, section 6.
+
+### D-035 — Revised implementation roadmap
+
+- **Decision (owner, Iteration 2 authorization):** v0.1 completed visual and structural foundation; **v0.2** professional content and interactive functionality (current); **v0.3** visual enhancement iteration (scroll-triggered reveals, staggered skill cards, restrained slide-in effects, enhanced visual presentation, optional owner-provided photography); **v0.4** interactive showcase integration, subject to source review and available time; **v1.0** formal testing, security verification, deployment, and final documentation. The optional enhancements (v0.3, v0.4) must not prevent completion of the mandatory application and academic deliverables.
+- **Effect:** replaces the three-iteration plan of D-002 and `planning.md` section 8.1 (Iteration 3 "Release" becomes v1.0). RC-03 (motion accessibility criteria) becomes applicable when v0.3 is authorized.
+- **Source:** Owner's Iteration 2 message, section 10.
+
+### D-036 — Iteration 2 implementation decisions
+
+Claude's implementation choices within the owner's requirements, pending the owner's review of the Iteration 2 pull request:
+
+1. **Derived category buttons.** The owner asked that available categories be derived from existing projects. The module creates one button per category found on the cards (slug from `data-category`, label from a marked `<span data-category-label>` in the visible categories line), in order of first appearance, with `createElement` and `textContent`. This replaces the static buttons plus pruning of `architecture.md` section 13.3. Category content stays in the static HTML; only the control is generated.
+2. **Status count from load** ("Showing all 3 projects"), written while the group is hidden; debounced (400 ms) only while typing (FR-15.1 clarified in RC-06).
+3. **Reset control:** a "Reset search and filters" button that clears the query, selects All, and focuses the search field; Clear search keeps the category.
+4. **Appearance control** as a segmented group of three `aria-pressed` buttons (icons with visible text from 64em), consistent with the filter chips; the header wraps so the control fits from 320 px. A `<select>` was considered and not used, because the toggle-button pattern already exists on the site and shows all three options at once.
+5. **Diagrams as HTML/CSS nested lists** rather than SVG or raster images: no image request, theme-aware, responsive, and readable without CSS. Only the two networking case studies have one; the portfolio architecture is stated in text.
+6. **Wording adjustments to the supplied content, without changing facts:** project 3 role "Project owner and lead engineer (university final project)" instead of "...software engineering student (role during the academic project)" (owner confirmation requested, OD-23); the project 1 results sentence "the unapproved test connection" rewritten as "a test connection to a port that the rules did not allow"; the firewall implementation's SSH-server sentence split for readability; a one-sentence note on the Skills page explaining that items marked "academic labs" or "concepts" come from coursework.
+7. **Contact links** open in the same tab (architecture section 15.5), so no `target="_blank"` or `rel` handling is needed; link text names the destination ("LinkedIn linkedin.com/in/gg24").
+8. **Page titles:** Home keeps "Gray Gonzalez | Cybersecurity Portfolio"; other pages use "<Page> | Gray Gonzalez"; case studies "<Project> | Case study | Gray Gonzalez". Footer reads "Gray Gonzalez · Cybersecurity Portfolio".
+
 ## 3. Outstanding decisions
 
 None of the open items is approved. Each needs an owner decision at the indicated phase. Resolved items are kept for traceability.
 
 | ID | Decision needed | Phase |
 | --- | --- | --- |
-| OD-01 | Site name, visual identity, and aesthetic. Visual identity **resolved** (D-026, effective on merge of PR #3); the site name is not yet decided | 5 |
-| OD-02 | Authentic content: introduction, education, experience, skills, projects, project categories, contact and profile links. **Partly resolved** (D-027): name, professional focus, and degree, institution, and expected completion approved; everything else pending for Iteration 2 | 2 / 5 |
-| OD-03 | Whether a public-safe résumé PDF is available (controls the résumé link) | 5 |
+| OD-01 | ~~Site name, visual identity, and aesthetic~~ — **Resolved:** visual identity (D-026); site name "Gray Gonzalez \| Cybersecurity Portfolio" supplied in `portfolio-content.md` (D-033) | — |
+| OD-02 | Authentic content. **Resolved for v0.2** (D-033): all content supplied in `portfolio-content.md`. Still open: a public email address (FR-12.1), certifications (none supplied), an optional photograph | 5 / later |
+| OD-03 | Whether a public-safe résumé PDF is available (controls the résumé link). **Not authorized in v0.2** (D-033): no résumé link is shown | Later |
 | OD-04 | ~~Target browsers and devices; accessibility target and thresholds~~ — **Resolved** (D-024; `requirements.md` NFR-02, NFR-03) | — |
 | OD-05 | ~~Whether to enable branch protection on `main`~~ — **Resolved:** deferred until after MVP (D-019) | — |
 | OD-06 | ~~GitHub Pages publishing source~~ — **Resolved** (D-026): branch `main`, root, `.nojekyll`, no Actions. The live-site testing procedure is still to be defined in `testing.md` (Phase 6/7) | 7 |
@@ -386,4 +425,5 @@ None of the open items is approved. Each needs an owner decision at the indicate
 | OD-19 | ~~Requirement clarifications RC-01 and RC-02~~ — **Resolved:** approved and applied; RC-03 approved conditionally (D-026) | — |
 | OD-20 | Signature visual enhancement: skills-to-projects network approved as a *potential* signature enhancement; owner priority order recorded in D-026. Implementation needs a separate authorization after the MVP | After MVP |
 | OD-21 | Interactive showcase: approach approved (section plus app subdirectories, D-026). Still open: inspection of the flashcard and Pomodoro source, build-output policy, showcase requirements, and authorization to integrate | After MVP |
-| OD-22 | Project images: whether any owner-approved, public-safe project images are used (otherwise cards have no image area) | 5 |
+| OD-22 | Project images: whether any owner-approved, public-safe project images are used (otherwise cards have no image area). v0.2 uses none; the case studies use HTML/CSS conceptual diagrams instead (D-036) | v0.3 |
+| OD-23 | Project 3 role wording: the content file proposes "Project owner and software engineering student (role during the academic project)"; the site uses "Project owner and lead engineer (university final project)" to respect the instruction not to describe the owner as a current student (D-036 item 6). Owner to confirm or replace | v0.2 review |

@@ -47,6 +47,8 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-017 | 2026-12-06 10:32 | 5 | Claude | Iteration 1: visual and structural foundation (v0.1) | Static page, styles, favicon, local server built and checked in Chromium; PR opened | Unverified |
 | AI-018 | 2026-12-06 11:05 | 5 | Owner, Claude | Owner visual review of v0.1 and multi-page redesign | Single page replaced by a multi-page site; requirements and architecture revised; PR #4 updated | Unverified |
 | AI-019 | 2026-12-06 11:37 | 5 | Owner, Claude | Final navigation refinements and project search requirement | Home link removed; breadcrumbs and back links on every non-home page; FR-17 search specified for Iteration 2; PR #4 updated | Unverified |
+| AI-020 | Before 2026-12-06 12:09 | 5 | Owner | Iteration 1 closed: owner merge of PR #4 and local synchronization | v0.1 merged (`7a5e2aa`); multi-page foundation approved | Unverified |
+| AI-021 | 2026-12-06 12:09 | 5 | ChatGPT (content preparation, as reported), Claude | Iteration 2: professional content and interactive functionality (v0.2) | Content populated, search, filter, and Light/Dark/System implemented and checked in Chromium; PR opened | Unverified |
 
 ---
 
@@ -362,6 +364,50 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 - **Practice demonstrated:** iterative refinement from owner evaluation of a working increment; requirements evolution (a deferred feature promoted with explicit acceptance criteria); preserving superseded decisions.
 - **Screenshots:** Unverified. Suggested captures: the owner's preview of the multi-page site, the refinement prompt, Claude's report, the updated PR, the breadcrumb and back-link previews.
 
+## AI-020 — Iteration 1 closed: owner merge of PR #4 and local synchronization
+
+- **Date:** before 2026-12-06 12:09 (reported in the Iteration 2 authorization).
+- **Phase:** 5 — Implementation, Iteration 1
+- **Tools:** none (owner action).
+- **What happened (as reported by the owner):** the owner merged PR #4 (merge commit `7a5e2aa`), synchronized the local VS Code repository with `origin/main`, confirmed a clean working tree and that the Home and Projects page files exist, and approved the multi-page architecture, visual identity, navigation, breadcrumbs, and parent-page back links as the foundation for further development. D-028 to D-031 became effective; D-032's search design was accepted.
+- **Practice demonstrated:** human-controlled merge; owner approval as the gate between iterations.
+- **Screenshots:** Unverified.
+
+## AI-021 — Iteration 2: professional content and interactive functionality (v0.2)
+
+- **Date:** 2026-12-06 12:09 (owner prompt); work began immediately.
+- **Phase:** 5 — Implementation, Iteration 2
+- **Tools:** Claude (Opus 5.5) in a new cloud work thread, started by the project coordinator with `portfolio-content.md` attached so the thread received the content file; Chromium through the environment's pre-installed Playwright for development checks. The owner reports the content file was prepared from the most recent résumé; whether ChatGPT helped prepare it is to be confirmed by the owner.
+- **Context engineering:** the owner supplied the content as a separate structured context file (`portfolio-content.md`) with governance rules (what may not be published, how to present education, how to distinguish coursework from professional work, which sections to omit). Claude read `CLAUDE.md`, `requirements.md`, `architecture.md`, `security.md`, `planning.md`, `decisions.md`, and the content file before writing code. The file is now committed as `docs/portfolio-content.md` so later threads get the same context.
+- **Conflicts identified and how they were handled (reported, not silently resolved):**
+  1. FR-12.1 requires an email link; the owner's newer instruction omits email. Followed the owner's latest instruction and recorded RC-06 (email conditional on an approved address).
+  2. FR-08.1 and architecture section 14 describe a two-state toggle; the owner required Light, Dark, and System. Recorded as clarification FR-08.5 (D-034); FR-09.3 still holds because System removes the key.
+  3. Architecture 13.3 specified static category buttons; the owner asked for categories derived from the projects. Implemented derivation (D-036 item 1).
+  4. Architecture F-2 kept the status empty at load; the owner asked to display the current count. Implemented the count from load (D-036 item 2).
+  5. The content file's project 3 role includes "software engineering student", while the owner instructed not to describe them as a current student. Used "Project owner and lead engineer (university final project)" and raised OD-23 for confirmation.
+- **Result (Claude):**
+  - Content: all 8 pages populated from the content file; every `[PLACEHOLDER:` removed; Experience "Professional development" and the Skills certifications section removed (no content), with a commented certification template kept; About & Contact shows education, coursework, career direction, and LinkedIn and GitHub links only.
+  - Slugs: `projects/project-1..3` renamed (with `git mv`) to `linux-firewall`, `aws-cloud-networking`, `ai-assisted-portfolio`; Home and Projects links, breadcrumbs, and back links updated. The server allow-list already covers any `index.html` under `projects/`, so it needed no change.
+  - New files: `js/theme-init.js`, `js/main.js`, `js/modules/theme-toggle.js`, `js/modules/project-filter.js`. CSS: appearance control, search row, reset button, no-results message, diagrams, contact links, education facts, wrapping header.
+  - Diagrams: HTML/CSS conceptual diagrams on the firewall and AWS case studies, generic components only.
+  - As in earlier iterations, the 8 pages were written by a throwaway authoring script (not committed) from one shared shell, so the head, header, appearance control, and footer are identical.
+- **Verification actually performed (Chromium only, cloud environment, local server):** an ad-hoc Playwright script (run from outside the repository; the formal Playwright setup was not installed, as instructed) made 296 checks, all passing on the final run:
+  - Every page: HTTP 200 by direct URL, including the renamed case studies; one `h1`, no skipped heading levels; CSP second in `<head>`; stylesheet and favicon load at every depth; no inline styles, scripts, or handlers; no placeholder text; no "student"/"expected" wording; every internal link returns 200; only the three approved external URLs appear; only same-origin requests; no console errors or warnings.
+  - Navigation: correct `aria-current` on each page (none on Home), breadcrumbs and back links as specified (output recorded in the PR).
+  - Education on About: university, degree, concentration, graduation, GPA present; no `mailto:`, `tel:`, or résumé link.
+  - Filter and search: All plus 6 derived buttons; status "Showing all 3 projects" at load; Cloud shows 1, Networking 2 (multi-category); All restores 3; focus stays on the chip; `aria-pressed` updates; hidden cards are `display: none`; query "  FIREWALL  " matches 1 card immediately and the status updates after the debounce; queries for a technology, two-word technology, category, multi-keyword, and nonsense return the expected counts; no-results message shows; search + category combine; Clear keeps the category and focuses the field; Reset restores everything; markup in the query is shown as text; regex characters are literal; Escape clears the field; Enter and Space activate chips; nothing stored except the theme key; the query never reaches the URL.
+  - Theme: System by default; Dark applies and stores `dark`, keeps focus, persists after reload and on nested pages; Light persists across navigation; System removes the key and then follows emulated OS dark and light live; an invalid stored value is ignored; the stored theme is already on `<html>` when the document becomes interactive (pre-paint script ran); Trusted Types blocked `insertAdjacentHTML` with a `TypeError`.
+  - Storage blocked (property access throws): the control still shows and works for the page view, search works, no console error.
+  - JavaScript disabled, on every page: appearance and filter controls not displayed, all 3 project cards visible; `main.js` blocked: controls stay hidden, content intact.
+  - No horizontal overflow on any page at 320, 375, 768, 1024, 1280, 1440, and 1920 px in both color schemes; control and link targets at least 24 px at 320 px.
+  - Server: `.git`, `CLAUDE.md`, `README.md`, `docs/` (including `portfolio-content.md`), `tests/`, a non-index file in a case study folder, and the old `project-1` URL return 404; traversal variants 400; folder without slash 301; POST 405.
+  - Desktop and mobile screenshots reviewed by Claude (saved to the project's `iteration-2-previews/` folder, not committed).
+- **Mistake and correction:** the first dark-mode screenshot of About showed "Concentration" breaking mid-word in the education facts, because the shared 6.5rem label column was too narrow. Fixed with a wider label column for the education list; the full check run was repeated afterward.
+- **Not verified:** other browsers (Firefox, WebKit, Edge, Safari), screen-reader announcements (NVDA/Narrator, T-M-04), 200% zoom and text spacing, contrast measurements with a tool, Lighthouse, GitHub Pages behavior, and whether the LinkedIn and GitHub URLs load the intended profiles (the cloud network proxy refused both requests, so only the URL text was checked against the content file). Theme flash avoidance was checked by attribute timing, not by watching a real first paint.
+- **Owner evaluation:** pending review of the Iteration 2 pull request.
+- **Practice demonstrated:** context engineering with a dedicated content file; specification conflicts surfaced and documented rather than silently resolved; progressive enhancement verified with JavaScript disabled, a blocked script, and blocked storage; honest separation of verified and unverified results.
+- **Screenshots:** Unverified. Suggested captures: the content file, the Iteration 2 prompt, Claude's report, the PR, and the previews.
+
 ---
 
 ## Screenshot checklist (owner)
@@ -391,4 +437,6 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-017 | Iteration 1 authorization; Claude's report; pull request; desktop and mobile previews | Unverified |
 | AI-018 | Owner's local preview of v0.1; redesign prompt; Claude's report; updated PR #4; new page previews | Unverified |
 | AI-019 | Owner's preview of the multi-page site; refinement prompt; Claude's report; updated PR #4; breadcrumb and back-link previews | Unverified |
+| AI-020 | Merged PR #4; local VS Code synchronization | Unverified |
+| AI-021 | Preparation of `portfolio-content.md` (and any ChatGPT help with it); Iteration 2 authorization prompt; Claude's report; pull request; desktop and mobile previews | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |

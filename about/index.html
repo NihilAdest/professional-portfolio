@@ -6,10 +6,12 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About &amp; Contact | Gray Gonzalez</title>
-  <meta name="description" content="About Gray Gonzalez, education, career direction, and professional contact information.">
+  <meta name="description" content="About Gray Gonzalez: background, interests, education at the University of North Carolina at Charlotte, career direction and professional profile links.">
   <meta name="color-scheme" content="light dark">
+  <script src="../js/theme-init.js"></script>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <script type="module" src="../js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -35,14 +37,30 @@
           <!-- Reserved: a Showcase link is added here only when the showcase exists (architecture.md section 22). -->
         </ul>
       </nav>
-      <!-- Theme toggle: revealed only by js/modules/theme-toggle.js (Iteration 2). Stays hidden until then. -->
-      <button class="theme-toggle" type="button" aria-pressed="false" data-component="theme-toggle" hidden>
-        <span class="visually-hidden">Dark theme</span>
-        <svg class="theme-toggle-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 3 A9 9 0 0 1 12 21 Z" fill="currentColor"/>
-        </svg>
-      </button>
+      <!-- Appearance control: revealed only by js/modules/theme-toggle.js after its handlers are attached. -->
+      <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
+        <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
+        <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false">
+          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="theme-option-text">Light</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false">
+          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span class="theme-option-text">Dark</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="true">
+          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="theme-option-text">System</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -57,46 +75,71 @@
         </nav>
         <p class="eyebrow">About &amp; contact</p>
         <h1 id="page-title" class="page-title">About &amp; Contact</h1>
-        <p class="page-lead">[PLACEHOLDER: One-sentence introduction from the owner.]</p>
+        <p class="page-lead">My background, technical interests and professional direction.</p>
       </div>
     </section>
 
     <div class="section-band section-band-tight">
       <div class="container about-layout">
         <div class="prose">
-          <!-- Optional photograph: add an owner-approved, public-safe image here (img with alt text, width, and height), or leave this out. -->
+          <!-- Optional photograph: add an owner-provided, public-safe image here (img with alt text, width and height) only when the owner supplies one. -->
           <section aria-labelledby="bio-title">
             <h2 id="bio-title">About me</h2>
-            <p>[PLACEHOLDER: Biography supplied by the owner.]</p>
+            <p>I am a Computer Science graduate of UNC Charlotte with a concentration in Cybersecurity. My academic work and professional experience have given me a foundation in securing endpoints, configuring networks, administering systems and investigating security issues. I enjoy hands-on work, particularly understanding why a system behaves the way it does and finding practical ways to improve it.</p>
           </section>
           <section aria-labelledby="interests-title">
             <h2 id="interests-title">Interests and motivations</h2>
-            <p>[PLACEHOLDER: Professional interests and motivations.]</p>
+            <p>I am particularly interested in security engineering, network security and IT infrastructure. I enjoy configuring and hardening systems, troubleshooting connectivity problems, evaluating security alerts and working with technologies that help organizations maintain secure, reliable environments. I also enjoy developing small applications and exploring how AI can support software engineering.</p>
           </section>
           <section aria-labelledby="education-title">
             <h2 id="education-title">Education</h2>
             <div class="card entry">
-              <p class="entry-title">Computer Science, Concentration in Cybersecurity</p>
+              <p class="entry-title">Bachelor's degree in Computer Science</p>
               <p class="entry-meta">University of North Carolina at Charlotte</p>
-              <p class="entry-meta">Expected completion: <time datetime="2026-12">December 2026</time></p>
-              <p class="entry-note">[PLACEHOLDER: Exact degree title, for example the degree type, to be confirmed by the owner.]</p>
+              <dl class="profile-list education-facts">
+                <div class="profile-row">
+                  <dt>Concentration</dt>
+                  <dd>Cybersecurity</dd>
+                </div>
+                <div class="profile-row">
+                  <dt>Graduation</dt>
+                  <dd><time datetime="2026-12">December 2026</time></dd>
+                </div>
+                <div class="profile-row">
+                  <dt>GPA</dt>
+                  <dd>3.45/4.00</dd>
+                </div>
+              </dl>
+              <h3 class="entry-subtitle" id="coursework-title">Selected coursework</h3>
+              <ul class="tag-list" role="list" aria-labelledby="coursework-title">
+                <li>Computer Forensics</li>
+                <li>AWS Solutions Architect</li>
+                <li>Secured Cloud Computing</li>
+                <li>Operating Systems and Networking</li>
+                <li>Computer Systems</li>
+                <li>Information Security and Privacy</li>
+                <li>IT Infrastructure and Security</li>
+                <li>Secure Programming and Penetration Testing</li>
+                <li>AI-Assisted Software Development</li>
+                <li>Software Engineering</li>
+              </ul>
             </div>
           </section>
           <section aria-labelledby="direction-title">
             <h2 id="direction-title">Career direction</h2>
-            <p>[PLACEHOLDER: Career direction and the roles the owner is pursuing.]</p>
+            <p>I am pursuing early-career opportunities in cybersecurity, security engineering, network security and IT infrastructure, where I can apply my technical background and continue developing practical engineering skills.</p>
           </section>
         </div>
 
         <section id="contact" class="card contact-card" aria-labelledby="contact-title">
           <p class="eyebrow">Get in touch</p>
           <h2 id="contact-title" class="contact-card-title">Contact</h2>
-          <p>[PLACEHOLDER: One-line invitation to get in touch.]</p>
-          <!-- Contact links are added only once the owner approves each destination (FR-12). No link is shown before that. -->
+          <p>I welcome professional connections, opportunities and conversations about cybersecurity, networking and technology.</p>
+          <!-- Only owner-approved destinations are listed (FR-12). Email and a résumé are added only after the owner approves
+               a public email address and a public-safe résumé; no placeholder or disabled link is shown until then. -->
           <ul class="contact-list" role="list">
-            <li>Email: [PLACEHOLDER: approved public email address]</li>
-            <li>GitHub: [PLACEHOLDER: approved profile link]</li>
-            <li>LinkedIn: [PLACEHOLDER: approved profile link]</li>
+            <li><a class="contact-link" href="https://www.linkedin.com/in/gg24/"><span class="contact-link-label">LinkedIn</span> <span class="contact-link-value">linkedin.com/in/gg24</span></a></li>
+            <li><a class="contact-link" href="https://github.com/NihilAdest"><span class="contact-link-label">GitHub</span> <span class="contact-link-value">github.com/NihilAdest</span></a></li>
           </ul>
           <!-- Résumé (FR-13, conditional): if the owner approves a public-safe PDF, add here
                <p><a href="../assets/documents/resume.pdf">Résumé (PDF, [size])</a></p>
@@ -115,7 +158,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer-inner">
-      <p>Gray Gonzalez · Professional portfolio</p>
+      <p>Gray Gonzalez · Cybersecurity Portfolio</p>
       <p><a href="https://github.com/NihilAdest/professional-portfolio">Source code on GitHub</a></p>
     </div>
   </footer>

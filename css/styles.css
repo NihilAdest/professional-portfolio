@@ -7,8 +7,9 @@
  * design tokens in the tokens layer (architecture.md section 9).
  *
  * Theme selection (architecture.md section 14.2): light by default, dark when
- * the operating system prefers dark, and an explicit data-theme attribute on
- * <html> wins once the Iteration 2 theme module sets it.
+ * the operating system prefers dark (System mode), and an explicit data-theme
+ * attribute on <html>, set by js/theme-init.js and js/modules/theme-toggle.js
+ * for an explicit Light or Dark choice, wins over the system preference.
  */
 
 @layer tokens, base, layout, components, utilities;
@@ -90,7 +91,7 @@
     }
   }
 
-  /* Dark theme colors: explicit choice (set by the Iteration 2 theme module). */
+  /* Dark theme colors: explicit choice (set by theme-init.js and the theme module). */
   :root[data-theme="dark"] {
     color-scheme: dark;
     --color-bg: #0F172A;
@@ -213,9 +214,10 @@
 
   .site-header-inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--space-2) var(--space-4);
     padding-block: var(--space-3);
   }
 
@@ -510,7 +512,7 @@
     text-decoration: none;
   }
 
-  /* Breadcrumb on case study pages */
+  /* Breadcrumb on every non-home page */
   .breadcrumb {
     margin-block-end: var(--space-5);
     font-size: var(--text-sm);
@@ -616,19 +618,75 @@
     transform: rotate(-135deg);
   }
 
-  /* Theme toggle (revealed in Iteration 2). */
-  .theme-toggle {
-    display: inline-grid;
-    place-items: center;
+  /* Appearance control: Light, Dark, System (section 14). A segmented group of toggle buttons;
+     the pressed option uses the accent fill plus a heavier weight and an outline, not color alone. */
+  .theme-switcher {
+    display: inline-flex;
     flex: none;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-    padding: 0;
+    gap: 2px;
+    padding: 2px;
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+  }
+
+  .theme-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-inline-size: 2.5rem;
+    min-block-size: 2.5rem;
+    padding: 0 var(--space-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
     background-color: transparent;
-    color: var(--color-accent);
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 500;
     cursor: pointer;
+  }
+
+  .theme-option:hover {
+    color: var(--color-text);
+  }
+
+  .theme-option[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+  }
+
+  .theme-option-icon {
+    flex: none;
+  }
+
+  /* Text labels are always the accessible names; they are visible from 64em, icons only below. */
+  .theme-option-text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 64em) {
+    .theme-option {
+      padding-inline: var(--space-3);
+    }
+
+    .theme-option-text {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+    }
   }
 
   /* Eyebrow and section headings */
@@ -651,6 +709,12 @@
   .section-lead {
     max-inline-size: var(--measure);
     margin-block-end: var(--space-6);
+    color: var(--color-text-muted);
+  }
+
+  .section-intro {
+    max-inline-size: var(--measure);
+    margin-block-start: var(--space-3);
     color: var(--color-text-muted);
   }
 
@@ -811,6 +875,49 @@
 
   .entry-meta {
     color: var(--color-text-muted);
+  }
+
+  .entry-org {
+    font-weight: 600;
+  }
+
+  .card > .entry-org {
+    margin-block-start: var(--space-1);
+  }
+
+  .entry > .entry-subtitle {
+    margin-block-start: var(--space-5);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+    font-size: var(--text-base);
+  }
+
+  .entry > .education-facts {
+    margin-block-start: var(--space-4);
+  }
+
+  @media (min-width: 30em) {
+    .education-facts .profile-row {
+      grid-template-columns: 8.5rem minmax(0, 1fr);
+    }
+  }
+
+  .entry > .entry-subtitle + .tag-list {
+    margin-block-start: var(--space-3);
+  }
+
+  .skill-tools-label {
+    padding-block-start: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .card > .skill-tools-label + .tag-list {
+    margin-block-start: var(--space-2);
   }
 
   .entry-note {
@@ -1012,9 +1119,86 @@
   }
 
   .filter-status {
-    margin-block-start: var(--space-3);
     color: var(--color-text-muted);
     font-size: var(--text-sm);
+  }
+
+  /* Project keyword search (FR-17) */
+  .project-search {
+    margin-block-end: var(--space-5);
+  }
+
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    max-inline-size: 40rem;
+  }
+
+  .search-input {
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-base);
+  }
+
+  .search-input:focus-visible {
+    border-color: var(--color-accent);
+  }
+
+  .search-clear {
+    flex: 0 0 auto;
+    inline-size: auto;
+  }
+
+  .filter-hint {
+    margin-block-start: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .filter-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+    margin-block-start: var(--space-3);
+  }
+
+  /* A button that looks like a text link (in-page action, so it is a real button). */
+  .button-text {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .button-text:hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .filter-empty {
+    padding: var(--space-6) var(--space-5);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    text-align: center;
   }
 
   /* Long-form text: case studies and About */
@@ -1034,16 +1218,132 @@
   }
 
   .prose p + p,
-  .prose p + .figure-placeholder {
+  .prose p + .diagram,
+  .prose p + .bullet-list {
     margin-block-start: var(--space-4);
   }
 
-  .figure-placeholder {
-    padding: var(--space-6) var(--space-5);
-    border: 1px dashed var(--color-border-strong);
+  /* Conceptual architecture diagrams: HTML and CSS only (no image request, theme-aware, readable
+     as nested lists by assistive technology and without CSS). Containment shows network zones. */
+  .diagram {
+    margin: var(--space-5) 0 0;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+  }
+
+  .diagram-flow {
+    display: grid;
+    justify-items: stretch;
+    padding: 0;
+    list-style: none;
+  }
+
+  .diagram-node {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+  }
+
+  .diagram-zone {
+    border-style: dashed;
+    background-color: var(--color-surface);
+  }
+
+  .diagram-node > * + * {
+    margin-block-start: var(--space-3);
+  }
+
+  .diagram-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .diagram-note {
     color: var(--color-text-muted);
-    text-align: center;
+    font-size: var(--text-sm);
+  }
+
+  .prose .diagram-note,
+  .prose .diagram-label {
+    margin-block-start: 0;
+  }
+
+  .diagram-node > .diagram-note {
+    margin-block-start: var(--space-1);
+  }
+
+  .diagram-node > .diagram-node,
+  .diagram-node > .diagram-columns,
+  .diagram-node > .diagram-tags {
+    margin-block-start: var(--space-3);
+  }
+
+  .diagram-node > .diagram-columns + .diagram-note {
+    margin-block-start: var(--space-3);
+  }
+
+  /* Connector between stacked nodes: a vertical line, an arrowhead, and the link's label. */
+  .diagram-link {
+    position: relative;
+    padding: var(--space-3) 0 var(--space-3) var(--space-6);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .diagram-link::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--space-4);
+    border-inline-start: 2px solid var(--color-accent);
+  }
+
+  .diagram-link::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 2px;
+    inset-inline-start: calc(var(--space-4) - 0.25rem + 1px);
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-block-end: 2px solid var(--color-accent);
+    border-inline-end: 2px solid var(--color-accent);
+    transform: rotate(45deg);
+  }
+
+  .diagram-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .diagram-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .diagram-tags > li {
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  .diagram figcaption {
+    margin-block-start: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
   }
 
   .case-meta-title,
@@ -1092,6 +1392,34 @@
     overflow-wrap: anywhere;
   }
 
+  .contact-link {
+    display: grid;
+    gap: var(--space-1);
+    min-block-size: 2.75rem;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+  }
+
+  .contact-link:hover {
+    border-color: var(--color-accent);
+  }
+
+  .contact-link-label {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .contact-link-value {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .contact-link:hover .contact-link-value {
+    text-decoration: underline;
+  }
+
   /* Footer links */
   .site-footer a {
     color: var(--color-accent);
@@ -1135,7 +1463,7 @@
     position: static;
   }
 
-  .theme-toggle,
+  .theme-switcher,
   .project-filter,
   .skip-link,
   .intro::before,

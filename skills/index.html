@@ -6,10 +6,12 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skills | Gray Gonzalez</title>
-  <meta name="description" content="Technical skills of Gray Gonzalez in cybersecurity, networking, systems administration, cloud computing, programming, and digital forensics.">
+  <meta name="description" content="Technical skills of Gray Gonzalez in cybersecurity, networking, systems administration, cloud computing, programming and scripting, and digital forensics.">
   <meta name="color-scheme" content="light dark">
+  <script src="../js/theme-init.js"></script>
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <script type="module" src="../js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -35,14 +37,30 @@
           <!-- Reserved: a Showcase link is added here only when the showcase exists (architecture.md section 22). -->
         </ul>
       </nav>
-      <!-- Theme toggle: revealed only by js/modules/theme-toggle.js (Iteration 2). Stays hidden until then. -->
-      <button class="theme-toggle" type="button" aria-pressed="false" data-component="theme-toggle" hidden>
-        <span class="visually-hidden">Dark theme</span>
-        <svg class="theme-toggle-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 3 A9 9 0 0 1 12 21 Z" fill="currentColor"/>
-        </svg>
-      </button>
+      <!-- Appearance control: revealed only by js/modules/theme-toggle.js after its handlers are attached. -->
+      <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
+        <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
+        <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false">
+          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="theme-option-text">Light</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false">
+          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span class="theme-option-text">Dark</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="true">
+          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="theme-option-text">System</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -57,76 +75,105 @@
         </nav>
         <p class="eyebrow">Technical skills</p>
         <h1 id="page-title" class="page-title">Skills</h1>
-        <p class="page-lead">[PLACEHOLDER: One-sentence introduction to the owner's skills.]</p>
+        <p class="page-lead">Technical capabilities developed through academic labs, professional experience and personal software projects.</p>
       </div>
     </section>
 
     <section class="section-band section-band-tight" aria-label="Skill categories">
       <div class="container">
+        <p class="section-lead">Skills are listed as hands-on experience, working knowledge or fundamentals, not as ratings of expertise. Items marked “academic labs” or “concepts” come from coursework rather than professional work.</p>
         <ul class="skills-grid" role="list">
           <li class="card skill-card" data-skill-category="cybersecurity">
             <h2 class="card-title">Cybersecurity</h2>
             <ul class="bullet-list">
-              <li>[PLACEHOLDER: Skill]</li>
-              <li>[PLACEHOLDER: Skill]</li>
+              <li>Endpoint Detection and Response (EDR)</li>
+              <li>Security alert monitoring and investigation</li>
+              <li>Vulnerability remediation and patch management</li>
+              <li>Secure configuration baselines</li>
+              <li>Account provisioning, access management and MFA</li>
+              <li>SIEM and log analysis concepts</li>
+              <li>Malware and indicator of compromise (IOC) analysis</li>
+              <li>Penetration testing in controlled virtual lab environments</li>
+            </ul>
+            <p class="skill-tools-label" id="cybersecurity-tools-label">Tools</p>
+            <ul class="tag-list" role="list" aria-labelledby="cybersecurity-tools-label">
+              <li>SentinelOne</li>
+              <li>Darktrace</li>
+              <li>ThreatLocker</li>
+              <li>Action1</li>
             </ul>
           </li>
           <li class="card skill-card" data-skill-category="networking">
             <h2 class="card-title">Networking</h2>
             <ul class="bullet-list">
-              <li>[PLACEHOLDER: Skill]</li>
-              <li>[PLACEHOLDER: Skill]</li>
+              <li>TCP/IP, DNS and DHCP</li>
+              <li>NAT, VLANs, routing and switching fundamentals</li>
+              <li>Firewall configuration and port forwarding</li>
+              <li>Network connectivity troubleshooting</li>
+              <li>VPN and LAN/Wi-Fi support</li>
+              <li>Wireshark packet analysis</li>
             </ul>
           </li>
           <li class="card skill-card" data-skill-category="systems-administration">
             <h2 class="card-title">Systems administration</h2>
             <ul class="bullet-list">
-              <li>[PLACEHOLDER: Skill]</li>
-              <li>[PLACEHOLDER: Skill]</li>
+              <li>Windows and Linux administration fundamentals</li>
+              <li>Virtual machine environments and virtualization</li>
+              <li>Endpoint imaging, deployment and support</li>
+              <li>LXD containers and Linux services (academic labs)</li>
+              <li>System troubleshooting and patch management</li>
             </ul>
           </li>
           <li class="card skill-card" data-skill-category="cloud-computing">
             <h2 class="card-title">Cloud computing</h2>
             <ul class="bullet-list">
-              <li>[PLACEHOLDER: Skill]</li>
-              <li>[PLACEHOLDER: Skill]</li>
+              <li>AWS infrastructure and networking (academic labs)</li>
+              <li>Amazon VPC, public and private subnets, route tables</li>
+              <li>Amazon EC2, security groups, internet and NAT gateways</li>
+              <li>AWS storage and database service fundamentals</li>
             </ul>
           </li>
           <li class="card skill-card" data-skill-category="programming-scripting">
             <h2 class="card-title">Programming and scripting</h2>
             <ul class="bullet-list">
-              <li>[PLACEHOLDER: Skill]</li>
-              <li>[PLACEHOLDER: Skill]</li>
+              <li>PowerShell, Bash, Python</li>
+              <li>Java, C, C++</li>
+              <li>HTML, CSS, JavaScript</li>
+              <li>R and MySQL</li>
+              <li>AI-assisted software development</li>
             </ul>
           </li>
           <li class="card skill-card" data-skill-category="digital-forensics">
             <h2 class="card-title">Digital forensics</h2>
             <ul class="bullet-list">
-              <li>[PLACEHOLDER: Skill]</li>
-              <li>[PLACEHOLDER: Skill]</li>
+              <li>FTK Imager and Autopsy</li>
+              <li>Digital evidence examination fundamentals</li>
+              <li>Malware and IOC analysis concepts</li>
             </ul>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="section-band" aria-labelledby="certifications-title">
-      <div class="container">
-        <p class="eyebrow">Credentials</p>
-        <h2 id="certifications-title" class="section-title">Certifications and professional training</h2>
-        <p class="section-lead">[PLACEHOLDER: Certifications and training are listed here only when supplied by the owner. If none are supplied, this section is removed before release.]</p>
-        <!--
-          To add a credential, copy this entry into the list below. Use only credentials the owner actually holds,
-          with the exact name, issuer, and date the owner supplies. Add a verification link only if the owner approves it.
-          <li class="card credential">
-            <h3 class="card-title">[Credential name]</h3>
-            <p class="entry-meta">[Issuer] · <time datetime="YYYY-MM">[Month Year]</time></p>
-          </li>
-        -->
-        <ul class="credential-list" role="list">
-        </ul>
-      </div>
-    </section>
+    <!--
+      Certifications and professional training: no credentials have been supplied, so no section is shown.
+      To add credentials, insert this section here (inside main, before the back link) and fill the list with
+      credentials the owner actually holds, using the exact name, issuer and date the owner supplies.
+      Add a verification link only if the owner approves it. Never present coursework as a certification.
+
+      <section class="section-band" aria-labelledby="certifications-title">
+        <div class="container">
+          <p class="eyebrow">Credentials</p>
+          <h2 id="certifications-title" class="section-title">Certifications and professional training</h2>
+          <ul class="credential-list" role="list">
+            <li class="card credential">
+              <h3 class="card-title">[Credential name]</h3>
+              <p class="entry-meta">[Issuer] · <time datetime="YYYY-MM">[Month Year]</time></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    -->
 
     <div class="page-back">
       <div class="container">
@@ -138,7 +185,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer-inner">
-      <p>Gray Gonzalez · Professional portfolio</p>
+      <p>Gray Gonzalez · Cybersecurity Portfolio</p>
       <p><a href="https://github.com/NihilAdest/professional-portfolio">Source code on GitHub</a></p>
     </div>
   </footer>

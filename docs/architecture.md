@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
+| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
 | **Last updated** | 2026-12-06 |
@@ -10,7 +10,7 @@
 
 This document specifies **how** the MVP will be structured, presented, and deployed, and how it can grow. It covers system architecture, component design, UI/UX design (visual identity, layout, wireframes, interaction behavior), deployment architecture, extensibility, and traceability to `requirements.md`. Security and privacy design is in [`security.md`](security.md).
 
-**Nothing in this document has been implemented or tested.** No application code exists. Every "will" below describes intended behavior to be built in Phase 5 and verified in Phase 6. Contrast ratios in section 9.2 are calculated from the hexadecimal values with the WCAG 2.x relative-luminance formula; they are design calculations, not measurements of a rendered page.
+*Originally written before implementation:* "Nothing in this document has been implemented or tested." **Updated in Iteration 2:** the static site (Iteration 1) and the theme, filter, and search scripts (Iteration 2) now exist; section 22.10 records what was actually built and how it was checked. Formal verification is still Phase 6, so "will" statements below remain design intent until then. Contrast ratios in section 9.2 are calculated from the hexadecimal values with the WCAG 2.x relative-luminance formula; they are design calculations, not measurements of a rendered page.
 
 ---
 
@@ -774,6 +774,8 @@ The filter group is written in static HTML with the `hidden` attribute, so butto
 </div>
 ```
 
+> **Iteration 2 (D-036):** the category buttons other than All are no longer static markup; `project-filter.js` creates them from the categories on the cards (section 22.10). F-1 therefore never needs to remove a button. F-2 changed: the status shows "Showing all N projects" from initialization (FR-15.1, RC-06).
+
 ### 13.4 Behavior specification
 
 | # | Behavior | Requirement |
@@ -800,7 +802,7 @@ The filter group is written in static HTML with the `hidden` attribute, so butto
 1. **Default:** follow the operating-system preference (`prefers-color-scheme`); light if the system has no preference. This works without JavaScript because it is pure CSS (resolves OD-08, D-026; FR-08.4 still holds: one readable mode is shown).
 2. **Explicit choice:** the theme button switches to the other theme and stores `light` or `dark` under `professional-portfolio:theme` (FR-09.3). The key is namespaced because every GitHub Pages project site of the account shares the origin `https://nihiladest.github.io` and therefore one `localStorage` (`security.md` section 6).
 3. **Following system changes:** while no explicit preference is stored, the CSS media query keeps the page in sync with system changes automatically; the module listens to `matchMedia('(prefers-color-scheme: dark)')` only to keep `aria-pressed` accurate.
-4. **Returning to the system default:** the MVP toggle is two-state; once a visitor chooses, the choice persists. A three-state control (Light, Dark, System) is a possible later refinement; not required by FR-08 or FR-09.
+4. **Returning to the system default:** the MVP toggle is two-state; once a visitor chooses, the choice persists. A three-state control (Light, Dark, System) is a possible later refinement; not required by FR-08 or FR-09. **Superseded in Iteration 2 (D-034, FR-08.5):** the owner required Light, Dark, and System modes. System removes the stored key and the `data-theme` attribute, so the CSS media query applies again; see section 22.10.
 
 ### 14.2 CSS token selection
 
@@ -833,6 +835,8 @@ The dark token block appears twice (about ten declarations). This small duplicat
 - Visitors who never choose a theme get no flash at all, because CSS alone selects their theme.
 
 ### 14.4 Theme button
+
+> **Superseded in Iteration 2 (D-034):** the single toggle button below was replaced by a three-option appearance control; see section 22.10. Kept as the design history.
 
 - Native `<button type="button" class="theme-toggle" aria-pressed="false|true" hidden>` placed at the end of the header.
 - Accessible name: visually hidden text **"Dark theme"**; `aria-pressed="true"` when dark is active. Screen readers announce, for example, "Dark theme, toggle button, pressed" (FR-08.1).
@@ -1139,9 +1143,9 @@ professional-portfolio/
 ├── index.html                    # Home
 ├── projects/
 │   ├── index.html                # Projects: full collection, cards, filter (Iteration 2)
-│   ├── project-1/index.html      # Case study (placeholder slug; renamed when content is approved)
-│   ├── project-2/index.html
-│   └── project-3/index.html
+│   ├── linux-firewall/index.html         # Case study (slugs renamed in Iteration 2; were project-1 to project-3)
+│   ├── aws-cloud-networking/index.html
+│   └── ai-assisted-portfolio/index.html
 ├── skills/index.html             # Skills, including certifications and training
 ├── experience/index.html         # Experience
 ├── about/index.html              # About & Contact (contact block at about/#contact)
@@ -1152,7 +1156,7 @@ professional-portfolio/
 ```
 
 - **Folder URLs** (`projects/`, `skills/`) instead of `.html` file names: clean URLs that do not change if the implementation changes. GitHub Pages serves a folder's `index.html` and redirects a folder URL without its trailing slash to the slash form; the local server does the same (section 22.7).
-- **Case study slugs** are placeholders (`project-1` to `project-3`) until approved project names exist. Renaming a slug means renaming its folder and updating the links that point to it (Home featured cards, the Projects card); all are relative.
+- **Case study slugs** were placeholders (`project-1` to `project-3`) in Iteration 1 and were renamed in Iteration 2 to `linux-firewall`, `aws-cloud-networking`, and `ai-assisted-portfolio` (the slugs suggested in `portfolio-content.md`). The local server's allow-list covers any `index.html` below `projects/`, so it needed no change; the old URLs now return 404. Renaming a slug means renaming its folder and updating the links that point to it (Home featured cards, the Projects card); all are relative.
 - **A future Showcase** fits as `showcase/index.html` plus one navigation link and, if wanted, a Home preview section. Comments in the markup mark both places. No restructuring is needed.
 
 ### 22.3 Shared page template
@@ -1211,7 +1215,7 @@ Three different mechanisms answer three different questions; the site uses the f
 
 ### 22.9 Project keyword search (Iteration 2, D-032)
 
-Planned design only; **not implemented in Iteration 1.** Requirement FR-17.
+Designed in Iteration 1; **implemented in Iteration 2** as described here, with the differences listed in section 22.10. Requirement FR-17.
 
 - **Placement and markup:** inside the existing hidden `[data-component="project-filter"]` group on the Projects page, above the category chips, so one `hidden` attribute still hides every enhancement control until the module is ready. A `role="search"` wrapper holds a `<label for="project-search">Search projects</label>`, an `<input type="search" id="project-search" autocomplete="off" spellcheck="false">`, and a `<button type="button">Clear search</button>`. No `<form>` element (nothing is submitted; the CSP also sets `form-action 'none'`), so Enter never reloads the page. A `<p>` for the no-results message, `hidden` by default, follows the project list. The existing `role="status"` element announces counts for both search and category.
 - **Module:** search extends `js/modules/project-filter.js` (no new module or dependency). On init it reads each card once and builds an in-memory list of `{ card, text }`, where `text` is the lower-cased `textContent` of the card's title, summary, technology list, and categories line, joined by spaces. The static cards remain the only source of content (D-004).
@@ -1222,4 +1226,35 @@ Planned design only; **not implemented in Iteration 1.** Requirement FR-17.
 - **Clear:** the Clear button empties the field, re-applies the category, hides the no-results message, announces the new count, and moves focus back to the field. The native search-field clear (Escape) is handled through the same `input` event.
 - **Progressive enhancement:** without JavaScript, or if the module fails, the group stays hidden and every card is visible (FR-14, FR-17.8). The query is not stored, not added to the URL, and never sent anywhere (NFR-13).
 - **Tests (planned):** T-A-27 to T-A-29 and updated T-A-16, T-M-04 (`requirements.md` section 7).
+
+### 22.10 Iteration 2 implementation (v0.2)
+
+What was actually built in Iteration 2, and where it differs from the earlier design. Decisions D-033 to D-036.
+
+**Scripts on every page.** Every page's `<head>` now loads `js/theme-init.js` (classic, before the stylesheet) and `js/main.js` (module, after the favicon), with `../` prefixes by depth, exactly as sections 6.1 and 22.3 specified. `main.js` imports `modules/theme-toggle.js` and `modules/project-filter.js` and starts each in its own `try`/`catch`. No new dependency, no inline code, and the CSP is unchanged.
+
+**Appearance control (D-034, FR-08.5).** A segmented group (`role="group"`, accessible name "Appearance") of three native toggle buttons, Light, Dark, and System, replaces the single toggle of section 14.4, at the end of the header on every page and `hidden` until the module has attached its handler.
+
+| Mode | `<html data-theme>` | `localStorage["professional-portfolio:theme"]` | Colors |
+| --- | --- | --- | --- |
+| System (default) | absent | absent (key removed) | CSS `prefers-color-scheme`, follows OS changes live |
+| Light | `light` | `light` | light tokens |
+| Dark | `dark` | `dark` | dark tokens |
+
+- `theme-init.js` is unchanged in purpose: it applies a stored `light` or `dark` before first paint and ignores anything else.
+- The module marks the active mode with `aria-pressed`, writes or removes the key inside `try`/`catch` (if storage is blocked, the mode applies to the current page view only), and listens for the `storage` event so other open tabs stay in step.
+- Visible text labels appear from 64em; below that the buttons show icons, and the text stays as the accessible name. The pressed option uses the accent fill and a heavier weight. Targets are 40 × 40 px inside the group (above the 24 px minimum of FR-11.2).
+- The header now wraps (`flex-wrap`), so at narrow widths the control moves to its own row under the navigation instead of overflowing.
+
+**Search and filter (FR-06, FR-07, FR-15, FR-17).** Implemented as section 22.9 describes, with these differences:
+
+1. **Derived category buttons (D-036).** Each card keeps `data-category` (slugs) and its visible categories line marks each label, for example `<span data-category-label="cloud">Cloud</span>`. At start the module collects the slugs in document order, validates them with the fixed pattern `^[a-z][a-z0-9-]*$`, takes each label from the card, and creates one `<button class="chip" aria-pressed="false">` per category with `createElement` and `textContent`. Only categories that some project uses can therefore appear (FR-06.2).
+2. **One state, one update function.** State is `{ category, query }`; the chips, the search field, Clear search, and "Reset search and filters" all call `applyFilters()`, which sets `hidden` on each card, `aria-pressed` on each chip, the no-results message, and the status.
+3. **Status from initialization.** The visible `role="status"` paragraph reads "Showing all 3 projects" from start (written while the group is still hidden). Chip, clear, and reset actions update it at once; while typing, the cards update at once and the status text 400 ms after the last keystroke.
+4. **Reset.** A "Reset search and filters" text button (a real `<button>`) clears the query, selects All, and returns focus to the search field. Clear search keeps the category.
+5. **No results.** A dashed message below the list: "No projects match the current search and category. Try other keywords, choose All, or reset the search and filters."
+
+**Conceptual diagrams.** The firewall and AWS case studies have architecture diagrams built from nested HTML lists styled by CSS (`.diagram`, `.diagram-node`, `.diagram-zone`, `.diagram-link`). Containment shows network zones (VM inside host connection, container inside bridge; subnets inside the VPC). They need no image request (so `img-src 'self'` is not involved), follow the theme tokens, reflow to 320 px, and read as nested lists to assistive technology and without CSS. Captions state that they are conceptual and contain no real addresses or identifiers. The portfolio case study has no diagram; its architecture is short enough to state in text.
+
+**Content.** All placeholders were replaced from `portfolio-content.md` (D-033). The Experience page's Professional development section and the Skills page's certifications section were removed because no content was supplied; the Skills page keeps the certification markup as an HTML comment template.
 

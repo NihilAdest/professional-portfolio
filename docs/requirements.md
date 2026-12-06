@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved requirements baseline** (owner merged PR #2 on 2026-12-06), with clarifications RC-01 and RC-02 approved by the owner in the Phase 3 design review (D-026) and applied here (PR #3 merged). RC-03 is approved conditionally (section 3.1). **RC-05 (2026-12-06, D-031, D-032):** Home link removed from the navigation; breadcrumbs and back links on every non-home page; project keyword search added as FR-17 for Iteration 2. **RC-04 (2026-12-06, D-030):** the owner replaced the single-page architecture with a multi-page static site after reviewing the v0.1 implementation; the terms, FR-01, FR-10, FR-14, NFR-12, NFR-14, and US-13 were revised and FR-16 added (section 11). These revisions take effect when the owner merges the Iteration 1 pull request (PR #4). |
+| **Status** | **Approved requirements baseline** (owner merged PR #2 on 2026-12-06). **RC-06 (2026-12-06, Iteration 2, D-033, D-034):** System appearance mode clarified (FR-08.5); email link deferred until the owner approves a public address (FR-12.1); content requirements CR-01 to CR-06 supplied by the owner in `portfolio-content.md`; category buttons derived from the cards (FR-06.1); the status shows the count from initialization (FR-15.1). RC-04 and RC-05 took effect when the owner merged PR #4. Earlier: with clarifications RC-01 and RC-02 approved by the owner in the Phase 3 design review (D-026) and applied here (PR #3 merged). RC-03 is approved conditionally (section 3.1). **RC-05 (2026-12-06, D-031, D-032):** Home link removed from the navigation; breadcrumbs and back links on every non-home page; project keyword search added as FR-17 for Iteration 2. **RC-04 (2026-12-06, D-030):** the owner replaced the single-page architecture with a multi-page static site after reviewing the v0.1 implementation; the terms, FR-01, FR-10, FR-14, NFR-12, NFR-14, and US-13 were revised and FR-16 added (section 11). These revisions take effect when the owner merges the Iteration 1 pull request (PR #4). |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 2 task specification and approved decisions |
 | **Last updated** | 2026-12-06 (Phase 5, Iteration 1: RC-04 multi-page revision; earlier RC-01 to RC-03; see section 11) |
@@ -18,7 +18,7 @@ This document is the single source for the MVP's functional and non-functional r
 
 - The functional requirement baseline **FR-01 to FR-15** and the list of non-functional requirement areas were supplied by the owner as the approved baseline (D-023).
 - The acceptance criteria, measurable thresholds, personas, user stories, and traceability below were drafted by Claude, reviewed by the owner with ChatGPT (GPT-6.2), and corrected. The owner approved the eight proposals in section 9 (D-024). This document becomes the **approved requirements baseline when the owner merges PR #2**; until then it is not approved.
-- Nothing in this document claims that any requirement has been implemented, tested, or verified. No application code exists yet. Browser compatibility, accessibility, security, and performance are **engineering targets**, not verified compliance. Verification results will be recorded only in `testing.md` (Phase 6) as they actually occur.
+- Nothing in this document claims that any requirement has been implemented, tested, or verified. Application code now exists (Iterations 1 and 2); the checks run so far are development checks in Chromium recorded in `ai-interaction-log.md`, not the formal Phase 6 tests. Browser compatibility, accessibility, security, and performance are **engineering targets**, not verified compliance. Verification results will be recorded only in `testing.md` (Phase 6) as they actually occur.
 
 ### 1.2 Requirement classification
 
@@ -108,7 +108,7 @@ Each criterion is written to be checked as pass or fail. Originally "the page" m
 - FR-05.4 Opening one project's details does not open, close, or hide any other project's details.
 
 **FR-06 — Category filtering** (Mandatory, enhancement)
-- FR-06.1 Filter controls are native `<button>` elements, one for each category plus All (FR-07).
+- FR-06.1 Filter controls are native `<button>` elements, one for each category plus All (FR-07). *RC-06:* the category buttons are derived at initialization from the categories written on the static project cards (slug in `data-category`, visible label in the card's categories line), so adding a project with a new category needs no separate button markup. The All button is static markup.
 - FR-06.2 Only categories assigned to at least one project are offered, so no category returns zero projects.
 - FR-06.3 Selecting a category shows every card that has that category and hides every card that does not. Hidden cards are not visible, not focusable, and not exposed to assistive technology.
 - FR-06.4 The selected control is indicated programmatically (for example, `aria-pressed="true"`) and visually by a means other than color alone.
@@ -123,7 +123,8 @@ Each criterion is written to be checked as pass or fail. Originally "the page" m
 - FR-08.1 A native `<button>` switches between light and dark modes. Its accessible name or state identifies the current or target mode.
 - FR-08.2 Switching changes the page's colors without a reload and without moving focus.
 - FR-08.3 Both modes meet the contrast requirements in NFR-05.
-- FR-08.4 Without JavaScript, the page displays in one readable default mode and the theme toggle is not shown. (Whether the default follows the operating-system preference is open decision OD-08.)
+- FR-08.4 Without JavaScript, the page displays in one readable default mode and the theme toggle is not shown. (Whether the default follows the operating-system preference is open decision OD-08.) *Resolved (D-026): the default follows the operating-system preference through CSS.*
+- FR-08.5 *(RC-06, clarification, D-034)* The appearance control offers three modes: **Light**, **Dark**, and **System**, as native toggle buttons in one labelled group with `aria-pressed` on the active mode. System is the default when no explicit choice is stored; it follows the operating-system preference and keeps following it if that preference changes. Choosing System removes the stored preference, so FR-09.3 (only `light` or `dark` is ever stored) still holds. The control is on every page and usable at 320 px. This clarifies FR-08.1 ("switches between light and dark modes"): the two explicit modes are still the ones switched between; System represents "no explicit choice".
 
 **FR-09 — Theme persistence** (Conditional: browser storage available)
 - FR-09.1 When storage is available: after the visitor selects a mode, reloading the page or opening it again in the same browser profile shows the selected mode.
@@ -150,7 +151,7 @@ Each criterion is written to be checked as pass or fail. Originally "the page" m
 - FR-11.4 The 768 px threshold is a planning value; Phase 3 may set a different breakpoint, and the criteria then apply below that breakpoint.
 
 **FR-12 — Contact and profile links** (Mandatory)
-- FR-12.1 The Contact section contains an email link (`mailto:`) and the profile links the owner approves (for example, GitHub and LinkedIn).
+- FR-12.1 The Contact section contains an email link (`mailto:`) and the profile links the owner approves (for example, GitHub and LinkedIn). *RC-06 (D-033):* the email link is conditional on the owner approving a public email address; until then the Contact section contains only the approved LinkedIn and GitHub links and no placeholder or disabled email link. FR-12.4 applies only once an address is approved.
 - FR-12.2 Each link has descriptive text or an accessible name that identifies the destination (not "click here", not an icon alone).
 - FR-12.3 Every website link (for example, a profile URL) uses `https://` and, when opened at verification time, loads the intended, owner-approved page.
 - FR-12.4 The email link's `href` is `mailto:` followed by exactly the owner-approved address, with no other parameters unless approved, and the visible or accessible text identifies it as email. Verification inspects the address and link format only: no email is sent, and email delivery is not tested or claimed.
@@ -168,7 +169,7 @@ Each criterion is written to be checked as pass or fail. Originally "the page" m
 - FR-14.3 With JavaScript disabled, no loading indicator or "requires JavaScript" message replaces content.
 
 **FR-15 — Filter result announcements** (Mandatory, enhancement)
-- FR-15.1 A status region (`role="status"` or `aria-live="polite"`) exists in the page when filtering initializes, before any selection.
+- FR-15.1 A status region (`role="status"` or `aria-live="polite"`) exists in the page when filtering initializes, before any selection. *RC-06:* it shows the current count from initialization ("Showing all 3 projects"); the text is written while the control group is still hidden, so it is not intended to be announced on page load (screen-reader behavior on load is unverified, T-M-04).
 - FR-15.2 After each filter selection, including All, the region's text states the number of projects shown and the selected category (for example, "Showing 3 of 8 projects: Networking").
 - FR-15.3 The announcement does not move focus.
 - FR-15.4 With a screen reader (NVDA or Windows Narrator on the owner's Windows machine), the announcement is spoken after a selection.
@@ -242,12 +243,12 @@ All personal and professional content is **pending owner approval** (OD-02). AI 
 
 | ID | Content | Used by | Status |
 | --- | --- | --- | --- |
-| CR-01 | Professional introduction: name, focus, summary | FR-01 | Pending owner content |
-| CR-02 | Education: Computer Science with a Cybersecurity concentration, institution, dates | FR-02 | Pending owner approval of exact wording and dates |
-| CR-03 | Experience: Security Operations experience; role, organization or generic description, dates, responsibilities | FR-02 | Pending owner content; confidential details excluded |
-| CR-04 | Skills in security, networking, systems administration, cloud, and programming; final categories and items | FR-03 | Pending owner content |
-| CR-05 | Academic and technical projects: titles, summaries, technologies, categories, extended details; public-safe only | FR-04–FR-07 | Pending owner content; project categories define the filter |
-| CR-06 | Contact email and profile links | FR-12 | Pending owner choice of public email address and profiles |
+| CR-01 | Professional introduction: name, focus, summary | FR-01 | **Supplied** by the owner (`portfolio-content.md` section 2, D-033) and implemented in Iteration 2 |
+| CR-02 | Education: Computer Science with a Cybersecurity concentration, institution, dates | FR-02 | **Supplied** (D-033): Bachelor's degree in Computer Science, Cybersecurity concentration, University of North Carolina at Charlotte, December 2026, GPA 3.45/4.00 |
+| CR-03 | Experience: Security Operations experience; role, organization or generic description, dates, responsibilities | FR-02 | **Supplied** (D-033): two positions with responsibilities and technologies; no confidential details |
+| CR-04 | Skills in security, networking, systems administration, cloud, and programming; final categories and items | FR-03 | **Supplied** (D-033): six categories; no certifications supplied, so none are shown |
+| CR-05 | Academic and technical projects: titles, summaries, technologies, categories, extended details; public-safe only | FR-04–FR-07 | **Supplied** (D-033): three projects and case studies; categories Security, Networking, Systems, Cloud, Software Engineering, Web Development |
+| CR-06 | Contact email and profile links | FR-12 | **Partly supplied** (D-033): LinkedIn and GitHub approved; public email address not yet approved (FR-12.1, RC-06) |
 | CR-07 | Public-safe résumé PDF | FR-13 | Pending; OD-03 |
 | CR-08 | No placeholder text remains at release | All | Verified at release (T-R-03) |
 
@@ -335,7 +336,7 @@ Planned test IDs are placeholders for Phase 6. **No test has been written or run
 | FR-05 | US-04, US-08 | A, M | T-A-04 (details toggle, keyboard), T-M-01 (keyboard pass) |
 | FR-06 | US-05, US-12 | A, M | T-A-05 (filter by category), T-A-06 (controls hidden without JS) |
 | FR-07 | US-05 | A | T-A-07 (All restores every project) |
-| FR-08 | US-06, US-08 | A, T | T-A-08 (toggle), T-T-02 (contrast in both modes) |
+| FR-08 | US-06, US-08 | A, T | T-A-08 (Light, Dark, and System modes; System removes the stored key and follows the OS preference; RC-06), T-T-02 (contrast in both modes) |
 | FR-09 | US-06 | A | T-A-09 (persistence across reload), T-A-10 (storage blocked), T-A-26 (Iteration 2: a theme chosen on one page applies on every other page, including nested pages; RC-04) |
 | FR-10 | US-02, US-09, US-13 | A, M | T-A-30 (RC-05: no Home navigation link; brand returns Home from every page; breadcrumbs on every non-home page with correct links and `aria-current`; back link destinations, with and without JavaScript and after direct entry), T-A-11 (revised by RC-04: each navigation link loads the right page from every page, brand returns Home, exactly one `aria-current="page"`), T-A-24 (every page and case study loads directly by URL, including nested pages, with stylesheet and favicon), T-A-25 (header, navigation, footer, CSP, and stylesheet identical across pages), T-M-01 |
 | FR-16 | US-04, US-13 | A, R | T-A-03 (card links to its case study), T-A-24, T-R-01 |
@@ -406,5 +407,6 @@ This document became the approved requirements baseline when the owner merged PR
 | 2026-12-06 | **RC-03 (conditional):** motion accessibility criteria (section 3.1) apply only when animated enhancements are authorized, evaluated against the actual animations introduced. No change to the MVP criteria. | Owner, conditional approval (D-026) |
 | 2026-12-06 | Main-section names recorded in section 1.3 from the approved design. | Owner, Phase 3 design review (D-026) |
 | 2026-12-06 | **RC-04 (multi-page architecture):** after reviewing the implemented v0.1 site, the owner replaced the single-page information architecture with a multi-page static site (Home, Projects with case study pages, Skills, Experience, About & Contact). Revised: terms (section 1.3), FR-01.1, FR-01.3, FR-10 (anchor navigation → navigation between pages, current-page indicator, direct page access), FR-14.1, NFR-12, NFR-14, traceability. Added FR-16 (case study pages) and planned tests T-A-24 (direct access and nested paths), T-A-25 (cross-page consistency), T-A-26 (cross-page theme persistence, Iteration 2). "Separate project pages" removed from the out-of-scope list. Superseded wording is kept beside the revised criteria. | Owner, Iteration 1 visual review (D-030); effective when PR #4 is merged |
+| 2026-12-06 | **RC-06 (Iteration 2 clarifications):** FR-08.5 added (Light, Dark, System; System clears the stored preference); FR-08.4 OD-08 note resolved; FR-12.1 email link made conditional on an approved public address; FR-06.1 category buttons derived from the cards; FR-15.1 status shows the count from initialization; content requirements CR-01 to CR-06 marked supplied; section 1.1 no longer says no code exists. | Owner, Iteration 2 authorization (D-033, D-034); takes effect when the Iteration 2 PR is merged |
 | 2026-12-06 | **RC-05 (navigation refinements and project search):** after independently previewing the multi-page site, the owner removed the Home link from the global navigation (the name and logo are the Home link), required breadcrumbs and an explicit back link to the parent page on every non-home page, and promoted project keyword search from deferred to an Iteration 2 requirement. Revised: FR-10.1, FR-10.3, FR-10.4; added FR-10.8, FR-10.9, FR-17, US-15, planned tests T-A-27 to T-A-30; out-of-scope list now defers only global search, autocomplete, and fuzzy search. | Owner, final Iteration 1 navigation review (D-031, D-032); effective when PR #4 is merged |
 
