@@ -39,6 +39,9 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-009 | 2026-12-06 02:44–02:59 | 1 | Owner (with ChatGPT review earlier) | Phase 1 correction cycle closed: owner merge and local synchronization | PR #1 merged by the owner; Phase 1 complete | Unverified |
 | AI-010 | 2026-12-06 02:59 | 2 | Claude | Phase 2 requirements engineering | `requirements.md` drafted; issues raised; PR opened for owner review | Unverified |
 | AI-011 | 2026-12-06 03:13 | 2 | ChatGPT, Claude | Cross-model review of PR #2 and owner corrections | Eight proposals approved; corrections applied to PR #2 | Unverified |
+| AI-012 | 2026-12-06 03:15–04:22 | 2 | Owner (with ChatGPT review earlier) | Phase 2 correction cycle closed: owner merge and local synchronization | PR #2 merged by the owner; Phase 2 complete | Unverified |
+| AI-013 | 2026-12-06 04:22 | 3 | ChatGPT (design references), Claude | Phase 3 system architecture, UI/UX, and security design | `architecture.md` and `security.md` proposed; PR opened for owner review | Unverified |
+| AI-014 | 2026-12-06 04:43 | 3 | ChatGPT, Claude | Cross-model review of PR #3 and owner design approval with refinements | Design approved with refinements; RC-01/RC-02 applied; Trusted Types added; security wording corrected | Unverified |
 
 ---
 
@@ -196,7 +199,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
   - Updated `decisions.md` (D-023, OD-04, OD-08, OD-15, OD-16), `planning.md` (Phase 1 complete, Phase 2 in progress), `README.md` (status and document table), and this log.
   - Branch: the cloud environment supplied its own default branch name; Claude used the owner-specified `docs/requirements`.
 - **Testing:** None. This task contains no application code.
-- **Owner evaluation:** Pending review of the pull request.
+- **Owner evaluation:** Reviewed with ChatGPT and corrected (AI-011); merged by the owner as [PR #2](https://github.com/NihilAdest/professional-portfolio/pull/2) (AI-012).
 - **Practice demonstrated:** Specification engineering (testable acceptance criteria and traceability); critical evaluation (requirements that are hard to verify were flagged with alternatives rather than silently changed).
 - **Screenshots:** Unverified. Suggested captures: the Phase 2 authorization prompt, Claude's report, the pull request.
 
@@ -212,6 +215,57 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 - **Claude's evaluation of the table finding:** Claude could not reproduce a broken table: both rows had the correct number of columns and rendered as table rows in a GFM renderer (pandoc). Both rows were very long, which may have caused display problems in some viewers. Claude moved their criteria into numbered lists (NFR-04.1–NFR-04.6 in section 3.2, US-14.1–US-14.4 in section 6.1), which keeps the rows short and gives each criterion its own ID. Recorded as a reviewer finding that was addressed but not confirmed as a defect.
 - **Practice demonstrated:** Loop engineering (second review cycle); cross-model evaluation; Claude checked a reviewer finding against the evidence rather than accepting it unexamined.
 - **Screenshots:** Unverified. Suggested captures: ChatGPT's review of PR #2, the owner's correction prompt, Claude's report.
+
+## AI-012 — Phase 2 correction cycle closed: owner review, merge, and local synchronization
+
+- **Date:** Corrections pushed 2026-12-06 03:15 (commit `9f5b24b`); PR #2 merged 2026-12-06 03:26 UTC (merge commit `2e137bf`, per the GitHub API); owner reported completion at 04:22 in the Phase 3 authorization.
+- **Phase:** 2 — Requirements Engineering
+- **Participants:** Owner; Claude (corrections, AI-011); ChatGPT (GPT-6.2) review earlier in the cycle (AI-011).
+- **What happened:**
+  1. Claude pushed the review corrections to the existing PR #2 (AI-011).
+  2. **Human merge approval:** the owner reviewed the corrected pull request and merged [PR #2](https://github.com/NihilAdest/professional-portfolio/pull/2) into `main` personally. Claude did not merge it.
+  3. **Local synchronization (as reported by the owner):** the owner verified that the local VS Code repository was synchronized: `requirements.md` present locally, branch `main`, working tree clean.
+  4. The owner declared Phase 2 complete and authorized Phase 3.
+- **Status of the Markdown table finding:** ChatGPT's report of broken table rows for NFR-04 and US-14 (AI-011) was **not reproduced** by Claude. It remains an **unconfirmed review finding**, not a verified defect. The rows were restructured anyway, which addresses the concern if it was a rendering problem in a particular viewer.
+- **Significance:** Second complete review loop (Claude draft → ChatGPT cross-model review → owner corrective prompt → Claude corrections → owner merge).
+- **Practice demonstrated:** Loop engineering; human oversight of merges and phase advancement; recording a reviewer finding at its true confidence level.
+- **Screenshots:** Unverified. Suggested captures: the merged PR #2 page, the local VS Code synchronization, the Phase 3 authorization prompt.
+
+## AI-013 — Phase 3: system architecture, UI/UX design, and security design
+
+- **Date:** 2026-12-06 04:22 (owner authorization); work began immediately.
+- **Phase:** 3 — System Architecture, UI/UX Design, and Security Design
+- **Tools:** ChatGPT (GPT-6.2) for the owner's design discussion and visual references (as reported by the owner); Claude (Opus 5.5), one cloud work thread started from the project chat, for the design documents.
+- **Prompt (owner):** A structured task specification covering system architecture (proposed file structure to evaluate), visual identity (proposed palette to validate for contrast), page layout and wireframes, project card and filter design, theme design (evaluate an external `theme-init.js`), GitHub Pages deployment (publication boundary), a threat model and security specification (evaluate a proposed meta CSP and distinguish meta from header policies), requirements traceability, and authorized files. Additional direction: plan for future visual sophistication (scroll-driven effects, network visualizations, timelines) without speculative infrastructure; evaluate four near-term enhancements and recommend a signature feature; design an extension strategy for an interactive showcase of the owner's existing applications. Seven visual references were attached (palette, desktop dark wireframe, showcase concept, architecture diagram, and three ChatGPT notes on inspiration, showcase integration, and foundation structure). Restrictions: design and documentation only; no source code, dependencies, Pages configuration, deferred features, push to `main`, or merge.
+- **Result (Claude):**
+  - Created `docs/architecture.md` and `docs/security.md`; updated `decisions.md` (proposed D-025; OD-01, OD-06, OD-07, OD-08, OD-17 given proposed resolutions; OD-18 to OD-22 added), `planning.md`, `requirements.md` (status line only), `README.md`, `CLAUDE.md`, and this log.
+  - **Contrast:** calculated every intended combination; all proposed colors meet NFR-05 unchanged. Added border and hover tokens because the light surface and background differ by only 1.04:1. Calculations, not rendered measurements.
+  - **Structure adjustments:** ES module entry with two feature modules; dependency-free `node:http` test server serving the `/professional-portfolio/` subpath; `.gitignore`; `assets/` subfolders only when needed.
+  - **Design choices with alternatives documented:** controls revealed by their own module (not a generic `.js` class) so a failed module never leaves a dead control; theme default from CSS `prefers-color-scheme` (works without JavaScript); `theme-init.js` before the stylesheet with no NFR-10 or CSP exception, without claiming that flashes are eliminated; wrapping mobile navigation with no JavaScript recommended over a disclosure menu.
+  - **CSP:** the owner's proposed policy adopted unchanged; documented which directives a meta policy cannot enforce (`frame-ancestors`, reporting, `sandbox`) and which headers GitHub Pages cannot set; proposed optional Trusted Types directives separately.
+  - **Findings raised for the owner:** all GitHub Pages project sites of an account share the `nihiladest.github.io` origin, so separate repositories do not isolate showcase apps and storage keys must be namespaced; navigation labels in the reference wireframe differ from its headings (NFR-12); the reference wireframe's filter chips show selection by color only (FR-06.4); the mobile and light-mode wireframes mentioned in the prompt were not among the attachments; US-02 wording is ambiguous with the owner's layout (RC-01); 14 px secondary labels need an NFR-12 clarification (RC-02); animated enhancements would make WCAG 2.2.2 applicable.
+  - **Signature feature:** recommended the interactive skills-to-projects network (agreeing with ChatGPT's preference in the references) with a scope cap; did not recommend an animated canvas hero before submission (performance and WCAG 2.2.2).
+  - Browser support facts for scroll-driven animations and Trusted Types were checked against the web-features data at the time of writing.
+  - Branch: the cloud environment supplied its own default branch name; Claude used the owner-specified `docs/system-design`.
+- **Testing:** None. This task contains no application code. No contrast measurement of a rendered page was performed.
+- **Owner evaluation:** Reviewed with ChatGPT and approved with refinements (AI-014) in [pull request #3](https://github.com/NihilAdest/professional-portfolio/pull/3).
+- **Practice demonstrated:** Specification engineering (component contracts, behavior tables, traceability); critical evaluation of AI-generated design references (discrepancies identified against written requirements rather than copied); AI orchestration (ChatGPT design discussion feeding Claude's design work).
+- **Screenshots:** Unverified. Suggested captures: the owner's ChatGPT design discussion and the seven references, the Phase 3 authorization prompt, Claude's report, the pull request.
+
+## AI-014 — Cross-model review of PR #3 and owner design approval with refinements
+
+- **Date:** 2026-12-06 04:43 (owner prompt; the ChatGPT review happened shortly before, exact time not recorded)
+- **Phase:** 3
+- **Tools:** ChatGPT (GPT-6.2) for independent review; Claude (Opus 5.5) for corrections
+- **What happened:**
+  1. **ChatGPT review (as reported by the owner):** the owner reviewed PR #3 with ChatGPT, including `architecture.md` and `security.md`. ChatGPT identified five points needing clarification in the security documentation: (a) the referrer-policy statement was too broad, because `strict-origin-when-cross-origin` sends the full URL on same-origin requests; (b) the documents should not guarantee that every committed file is published as a site resource, only that all committed content is public through the repository and potentially through GitHub Pages; (c) separate application documents and namespaced storage must be distinguished from security isolation; (d) the proposed local HTTP server must prevent directory traversal, must not expose `.git`, credentials, unrelated local files, or development directories, and should bind to loopback; (e) proposed controls, calculated contrast ratios, and verified behavior must stay clearly distinguished.
+  2. **Owner decisions:** approved the design decisions listed in D-026, applied RC-01 and RC-02, approved RC-03 conditionally, approved adding Trusted Types directives as a defense-in-depth control whose enforcement must be verified, set an enhancement evaluation order, and confirmed that the written mobile and light-mode specifications are authoritative.
+  3. **Claude's corrections (pushed to the existing PR #3):** corrected the referrer statements (`security.md` sections 4.4 and 7.7); reworded the publication boundary in `architecture.md` (sections 5 and 19.3), `security.md`, and `CLAUDE.md`; added an explicit "namespacing is not isolation" statement (`security.md` section 6, `architecture.md` section 18.1); specified the hardened development server (`security.md` section 8.3, SC-16); added a statement-type legend and "Proposed; not verified" status to the controls; added Trusted Types to the approved CSP with per-browser verification (SC-01a); applied RC-01 and RC-02 to `requirements.md` with traceability (T-A-11 for FR-02, new planned test T-A-23 for NFR-12) and recorded RC-03 as conditional; recorded the enhancement priorities (`architecture.md` section 17.4, `planning.md` section 5.3); updated `decisions.md` (D-025 status, new D-026, outstanding decisions) and this log.
+- **Claude's evaluation of the findings:** all five findings were correct. Finding (a) was a genuine inaccuracy in Claude's draft: `security.md` said destinations receive "at most the origin, never the full URL", which is wrong for same-origin requests. Findings (b) and (c) tightened wording that overstated certainty (that every file is served) or could be misread (that namespacing isolates apps). Finding (d) identified a security requirement Claude had not specified for the test server. Finding (e) was already partly addressed (contrast ratios labeled as calculations) and is now explicit for every control.
+- **Shared-origin finding:** Claude's finding that all GitHub Pages project sites of the account share one origin (AI-013) was accepted by the owner and is reflected in the decisions.
+- **Testing:** None. Documentation only.
+- **Practice demonstrated:** Loop engineering (third review cycle); cross-model evaluation catching an AI inaccuracy; owner control over requirement changes.
+- **Screenshots:** Unverified. Suggested captures: ChatGPT's review of PR #3, the owner's approval and correction prompt, Claude's report.
 
 ---
 
@@ -234,4 +288,7 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-009 | Merged PR #1; local VS Code synchronization | Unverified |
 | AI-010 | Phase 2 authorization prompt (and any ChatGPT preparation of it); Claude's report; pull request | Unverified |
 | AI-011 | ChatGPT review of PR #2; owner correction prompt; Claude's report | Unverified |
+| AI-012 | Merged PR #2; local VS Code synchronization | Unverified |
+| AI-013 | ChatGPT design discussion and visual references; Phase 3 authorization prompt; Claude's report; pull request | Unverified |
+| AI-014 | ChatGPT review of PR #3; owner approval and correction prompt; Claude's report | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |
