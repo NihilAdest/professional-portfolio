@@ -492,6 +492,24 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 - **Practice demonstrated:** loop engineering from owner acceptance feedback; measurement-driven simplification; honest reporting of an approximation and a regression; critical evaluation of AI-generated artwork through screenshots.
 - **Screenshots:** Unverified.
 
+## AI-026 — Iteration 3 final Sunset atmospheric refinements
+
+- **Date:** 2026-12-06 (request 18:09 UTC)
+- **Phase:** 5 — Implementation, Iteration 3 (same PR #6)
+- **Tools:** owner's refinement brief (prepared with ChatGPT according to the owner's workflow) with two attached images; Claude (Opus 5.5) in the cloud work thread; Chromium through Playwright; Pillow for pixel comparison and contrast.
+- **Owner direction recorded:** website and Twilight approved and frozen (D-053); refine only the Sunset atmosphere and its animations; do not restore the pause button or add controls; the attached images are visual references only and must not be embedded.
+- **Claude's evaluation before implementing:** the attachments did not show heat distortion (one is the earlier palette reference, the other a watermarked third-party illustration), so they were used for color and mood only and the haze was designed from the written description; real refraction needs an animated displacement filter, which conflicts with the lightweight requirement, so an approximation was chosen and is reported (D-055).
+- **Result:** D-053 to D-056; regenerated tree (15 clusters, upper part, bushes, grass), new flow and stipple layers, richer wash and page depth, heat haze, redrawn clouds, varied birds; `heat-line.svg` removed.
+- **AI mistakes and corrections during the work:**
+  1. *Twilight changed by accident.* A new body background rule applied to both themes; the pixel comparison found small differences in Twilight at 390 and 1280 px. The rule was scoped to Sunset and the comparison then showed 0 differing pixels.
+  2. *Contrast regression.* The first richer palette pushed muted and accent text below 4.5:1 in many places. The earlier full-page contrast method under-reported this because fixed layers and `100vh` gradients stretch over the whole page in a full-page screenshot; a viewport-by-viewport method found it. Background strengths were reduced and two Sunset text tokens deepened (D-056).
+  3. *Tree generation.* Visible seams at branch joins and at the trunk split, scattered-looking bushes, and grass leaning the wrong way were each found in previews and fixed.
+  4. *Clouds.* Intermediate versions were too flat, then too spiky, before the final rounded irregular shapes.
+  5. *Test-script errors (not product defects):* the bird variety check first used a wrong class name and a too-short window.
+- **Verification actually performed:** 514 automated checks, 514 passed, no console errors or warnings; Twilight pixel comparison (0 differing pixels, 18 cases); viewport contrast check of 1,474 Sunset text boxes, none worse than before beyond the threshold (remaining flagged items exist in the previous version too and are measurement artifacts such as chip borders); performance before and after at 1280 and 2400 px (`architecture.md` 23.17); Sunset previews at 2400, 1440, and 390 px. **Not verified:** Firefox, WebKit, real devices and GPUs, screen readers, motion comfort reviewed by a person, GitHub Pages.
+- **Practice demonstrated:** scoped change under a frozen baseline with pixel-level regression evidence; honest reporting of a technical approximation; measurement-method critique (full-page versus viewport contrast).
+- **Screenshots:** Unverified.
+
 ---
 
 ## Screenshot checklist (owner)
@@ -527,4 +545,5 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-023 | Owner's merge of PR #5; v0.3 authorization prompt (and any ChatGPT preparation of it); Claude's report; v0.3 pull request; desktop and mobile previews of both themes | Unverified |
 | AI-024 | Owner acceptance review prompt for v0.3; Claude's report; updated PR #6; refinement previews | Unverified |
 | AI-025 | Final targeted corrections prompt with the Final Design Addendum and reference images; Claude's report; updated PR #6; final previews | Unverified |
+| AI-026 | Final Sunset refinement prompt with its attached images; Claude's report; updated PR #6; Sunset refinement previews | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |

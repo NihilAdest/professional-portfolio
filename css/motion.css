@@ -343,7 +343,9 @@
       }
     }
 
-    /* Sunset: the sun's warm glow breathes, and heat lines rise and fade over its lower half. */
+    /* Sunset: the sun's warm glow breathes; the heat haze shimmers (two slice sets drift out of
+       phase, slow and back and forth, so the lower sun wobbles as if seen through warm air). The
+       copies appear after the sun's one-time rise has finished. */
     .sun-glow {
       animation: sun-breathe 11s ease-in-out infinite alternate;
     }
@@ -358,70 +360,123 @@
       }
     }
 
-    .heat-line {
-      animation: heat-rise 7.5s ease-in-out infinite;
+    .sun-shimmer-a {
+      animation: sun-appear 600ms ease-out 1900ms backwards, haze-wobble-a 3.8s ease-in-out 1900ms infinite;
     }
 
-    .heat-line-2 { animation-duration: 8.8s; animation-delay: -2.6s; }
-    .heat-line-3 { animation-duration: 6.9s; animation-delay: -4.8s; }
-    .heat-line-4 { animation-duration: 9.6s; animation-delay: -6.9s; }
+    .sun-shimmer-b {
+      animation: sun-appear 600ms ease-out 1900ms backwards, haze-wobble-b 4.6s ease-in-out 1900ms infinite;
+    }
 
-    @keyframes heat-rise {
-      0% {
+    @keyframes sun-appear {
+      from {
         opacity: 0;
-        transform: translate3d(0, 0, 0) scaleX(0.9);
-      }
-
-      30% {
-        opacity: 0.55;
-      }
-
-      60% {
-        opacity: 0.35;
-        transform: translate3d(4%, -160%, 0) scaleX(1);
-      }
-
-      100% {
-        opacity: 0;
-        transform: translate3d(-3%, -340%, 0) scaleX(0.94);
       }
     }
 
-    /* Sunset tree: each foliage group sways on its own rhythm, always leaning with a breeze from
-       the left (positive rotation tips the foliage to the right), with uneven gusts rather than a
-       pendulum. The trunk never moves. */
+    @keyframes haze-wobble-a {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(2.5px, -0.5px, 0); }
+      50% { transform: translate3d(-1.5px, 0, 0); }
+      75% { transform: translate3d(3px, 0.5px, 0); }
+    }
+
+    @keyframes haze-wobble-b {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      30% { transform: translate3d(-3px, 0.5px, 0); }
+      55% { transform: translate3d(1.5px, 0, 0); }
+      80% { transform: translate3d(-2px, -0.5px, 0); }
+    }
+
+    .sun-haze {
+      animation: haze-breathe 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes haze-breathe {
+      from {
+        opacity: 0.5;
+        transform: translate3d(-1.5%, 0, 0);
+      }
+
+      to {
+        opacity: 0.85;
+        transform: translate3d(1.5%, -2%, 0);
+      }
+    }
+
+    /* Sunset tree: a gentle but visible breeze from the left (Iteration 3, Sunset refinement).
+       Three levels move differently: the upper trunk and branches bend slightly from a pivot low on
+       the trunk (the lower trunk stays rooted); each foliage group sways around its branch joint on
+       its own rhythm and strength; the grass groups bend at their base. Positive rotation tips
+       everything to the right, the direction the wind blows. Gust keyframes are uneven, so nothing
+       swings like a pendulum and no two parts move in step. */
+    .tree-upper {
+      animation: tree-bend 9.5s ease-in-out infinite;
+    }
+
+    @keyframes tree-bend {
+      0%, 100% { transform: rotate(0.2deg); }
+      18% { transform: rotate(0.9deg); }
+      34% { transform: rotate(0.5deg); }
+      58% { transform: rotate(1.4deg); }
+      76% { transform: rotate(0.7deg); }
+    }
+
     .tree-crown {
-      animation: crown-sway-a 7.4s ease-in-out infinite;
+      animation: crown-sway-a 6.4s ease-in-out infinite;
     }
 
-    .tree-crown-2 { animation-name: crown-sway-b; animation-duration: 8.6s; animation-delay: -2.1s; }
-    .tree-crown-3 { animation-name: crown-sway-c; animation-duration: 9.3s; animation-delay: -5.4s; }
-    .tree-crown-4 { animation-duration: 6.4s; animation-delay: -3.3s; }
-    .tree-crown-5 { animation-name: crown-sway-b; animation-duration: 5.9s; animation-delay: -1.2s; }
-    .tree-crown-6 { animation-name: crown-sway-c; animation-duration: 8.1s; animation-delay: -6.2s; }
-    .tree-crown-7 { animation-duration: 10.4s; animation-delay: -4.4s; }
+    .tree-crown-1 { animation-name: crown-sway-a; animation-duration: 5.8s; animation-delay: -1.2s; }
+    .tree-crown-2 { animation-name: crown-sway-b; animation-duration: 7.1s; animation-delay: -0.6s; }
+    .tree-crown-3 { animation-name: crown-sway-c; animation-duration: 6.6s; animation-delay: -2.9s; }
+    .tree-crown-4 { animation-name: crown-sway-a; animation-duration: 4.8s; animation-delay: -4.1s; }
+    .tree-crown-5 { animation-name: crown-sway-b; animation-duration: 4.7s; animation-delay: -3.5s; }
+    .tree-crown-6 { animation-name: crown-sway-c; animation-duration: 4.9s; animation-delay: -0.7s; }
+    .tree-crown-7 { animation-name: crown-sway-a; animation-duration: 6.2s; animation-delay: -6.6s; }
+    .tree-crown-8 { animation-name: crown-sway-b; animation-duration: 5.1s; animation-delay: -1.8s; }
+    .tree-crown-9 { animation-name: crown-sway-c; animation-duration: 7.0s; animation-delay: -7.6s; }
+    .tree-crown-10 { animation-name: crown-sway-a; animation-duration: 6.8s; animation-delay: -3.2s; }
+    .tree-crown-11 { animation-name: crown-sway-b; animation-duration: 8.3s; animation-delay: -0.4s; }
+    .tree-crown-12 { animation-name: crown-sway-c; animation-duration: 7.9s; animation-delay: -2.3s; }
+    .tree-crown-13 { animation-name: crown-sway-a; animation-duration: 5.1s; animation-delay: -0.9s; }
+    .tree-crown-14 { animation-name: crown-sway-b; animation-duration: 5.8s; animation-delay: -6.5s; }
+    .tree-crown-15 { animation-name: crown-sway-c; animation-duration: 5.3s; animation-delay: -4.7s; }
 
     @keyframes crown-sway-a {
-      0%, 100% { transform: rotate(0.3deg); }
-      22% { transform: rotate(1.6deg) translate3d(0.6px, 0, 0); }
-      38% { transform: rotate(0.9deg); }
-      61% { transform: rotate(2.2deg) translate3d(0.9px, -0.3px, 0); }
-      80% { transform: rotate(0.5deg); }
+      0%, 100% { transform: rotate(0.5deg); }
+      22% { transform: rotate(3.2deg) translate3d(1.5px, 0, 0); }
+      38% { transform: rotate(1.6deg); }
+      61% { transform: rotate(4.2deg) translate3d(2px, -0.5px, 0); }
+      80% { transform: rotate(1deg); }
     }
 
     @keyframes crown-sway-b {
-      0%, 100% { transform: rotate(0.5deg); }
-      30% { transform: rotate(1.4deg) translate3d(0.5px, 0, 0); }
-      47% { transform: rotate(0.7deg); }
-      72% { transform: rotate(2deg) translate3d(0.8px, -0.2px, 0); }
+      0%, 100% { transform: rotate(0.8deg); }
+      30% { transform: rotate(2.8deg) translate3d(1px, 0, 0); }
+      47% { transform: rotate(1.3deg); }
+      72% { transform: rotate(3.8deg) translate3d(1.8px, -0.4px, 0); }
     }
 
     @keyframes crown-sway-c {
-      0%, 100% { transform: rotate(0.2deg); }
-      18% { transform: rotate(1.1deg); }
-      44% { transform: rotate(2.4deg) translate3d(1px, 0, 0); }
-      66% { transform: rotate(1.2deg); }
-      85% { transform: rotate(1.9deg) translate3d(0.6px, -0.2px, 0); }
+      0%, 100% { transform: rotate(0.3deg); }
+      18% { transform: rotate(2deg); }
+      44% { transform: rotate(4.6deg) translate3d(2px, 0, 0); }
+      66% { transform: rotate(2.2deg); }
+      85% { transform: rotate(3.4deg) translate3d(1.2px, -0.4px, 0); }
+    }
+
+    .tree-grass {
+      animation: grass-sway 3.6s ease-in-out infinite;
+    }
+
+    .tree-grass-2 { animation-duration: 4.3s; animation-delay: -1.4s; }
+    .tree-grass-3 { animation-duration: 3.1s; animation-delay: -2.2s; }
+
+    @keyframes grass-sway {
+      0%, 100% { transform: skewX(-4deg); }
+      30% { transform: skewX(-12deg); }
+      55% { transform: skewX(-7deg); }
+      78% { transform: skewX(-14deg); }
     }
 
     /* Sunset clouds: drift left to right across the whole viewport at different speeds. Negative
@@ -456,6 +511,8 @@
     .breeze-4 { animation-duration: 14s; animation-delay: -2.1s; }
     .breeze-5 { animation-duration: 12s; animation-delay: -9.4s; }
     .breeze-6 { animation-duration: 15s; animation-delay: -11.6s; }
+    .breeze-7 { animation-duration: 12.5s; animation-delay: -6.1s; }
+    .breeze-8 { animation-duration: 16s; animation-delay: -3.3s; }
 
     @keyframes breeze-flow {
       0% {
@@ -480,12 +537,8 @@
 
     /* Birds: a quick, slightly uneven wing beat. */
     .bird {
-      animation: bird-flap 0.42s ease-in-out infinite alternate;
+      animation: bird-flap var(--flap, 0.42s) ease-in-out var(--flap-delay, 0s) infinite alternate;
     }
-
-    .bird:nth-child(2) { animation-duration: 0.47s; animation-delay: -0.2s; }
-    .bird:nth-child(3) { animation-duration: 0.39s; animation-delay: -0.1s; }
-    .bird:nth-child(4) { animation-duration: 0.45s; animation-delay: -0.3s; }
 
     @keyframes bird-flap {
       from {
@@ -493,11 +546,11 @@
       }
 
       to {
-        transform: scaleY(0.35);
+        transform: scaleY(var(--flap-depth, 0.35));
       }
     }
 
-    .hero.is-offscreen :is(.tree-crown, .node-pulse, .sun-glow, .heat-line),
+    .hero.is-offscreen :is(.tree-upper, .tree-crown, .tree-grass, .node-pulse, .sun-glow, .sun-haze, .sun-shimmer),
     .hero.is-offscreen .edge-glint::before {
       animation-play-state: paused;
     }

@@ -1469,3 +1469,19 @@ Chromium only, ad-hoc scripts outside the repository (copies in `iteration-3-pre
 | Theme switch ×4 (Twilight / Sunset) | 60 / 54 → 67 / 66 | 50 / 52 → 40 / 45 (average 66 / 64 → 95 / 80 ms) |
 
 Interpretation: at 1280 px the new atmosphere costs almost nothing measurable in this environment. At 2400 px with the hero in view, frame intervals roughly doubled; isolation tests showed no single cause (each of stars, sun effects, tree, clouds, and the profile card's backdrop blur contributes), consistent with a software compositor redrawing large damaged areas. With the hero scrolled away (Experience band) the full atmosphere runs at the 16.7 ms cadence at both sizes. A GPU-composited browser was not measured, so no frame rate is claimed. Simplifications made because of these measurements: D-052.
+
+### 23.17 Final Sunset atmospheric refinement (D-053 to D-056)
+
+*Twilight is frozen (D-053); every change below is Sunset-only. Section 23.16 is superseded where it differs.*
+
+**Shared layer.** `.ambient-dusk` now holds `.dusk-wash` (six radial concentrations plus a linear base; lighter, 0.6 opacity, below 48em), `.dusk-flow` (`sunset-flow.svg`, masked to three areas), and `.dusk-stipple` (two offset dot patterns, masked), then five clouds, eight breeze lines, and birds. A Sunset-only rule adds `--page-depth` to `<body>`, a page-length gradient that deepens slightly toward the bottom.
+
+**Tree.** `.hero-tree` contains the static trunk (`tree-trunk.svg`, clipped below the split), the static bushes and three grass images (`.tree-ground`, faded toward the bottom), and `.tree-upper` (upper trunk and branches plus fifteen `.tree-crown` images). `.tree-upper` bends 0.2–1.4° around a point on the trunk (9.5 s); crowns use three gust keyframe sets with individual durations (4.6–8.4 s) and negative delays, nested inside the bend; grass skews to the right on three rhythms (3.1–4.3 s). All pause with the hero off screen. Assets: about 523 KB uncompressed, about 161 KB gzip, loaded lazily and only where the tree is shown.
+
+**Heat haze (D-055).** The sun circle uses a static SVG mask that fades its lower edge. `.sun-shimmer-a` and `-b` repeat the sun's gradient and geometry in the unmasked fx box, each masked to the lower band and to alternating 3 px slices; they translate ±1.5–3 px out of phase. `.sun-haze` breathes over the base. Transform and opacity only; no filter. Hidden below 48em with the rest of the fx box.
+
+**Birds.** `flock()` in `ambient.js`: 35 % singles, 35 % pairs, otherwise three or four birds; per-bird size, opacity, flap period, phase, and depth as custom properties; height 6–78 %; 14–30 s; next group in 7–16 s; at most two groups.
+
+**Contrast (D-056).** A viewport-by-viewport check (each page scrolled in 60 % steps at 390, 768, 1440, and 2400 px; text made transparent; 10th-percentile contrast of each text box) replaced the full-page method for this change, because full-page screenshots stretch fixed layers and `100vh` gradients. After tuning: 1,474 Sunset text boxes, none below threshold that was not also below it before (17 flagged items remain, versus 38 in the previous version; they are measurement artifacts such as chip borders, cards captured mid-reveal, and figure overlays).
+
+**Performance (headless Chromium, software rendering, DPR 1; before = 968913b).** At 1280 × 800 (tree hidden) the Sunset and Twilight scenarios are unchanged within noise (Sunset idle with the hero in view: 1 → 0 frames over 20 ms of about 180). At 2400 × 1300 with the hero in view, Sunset idle produced about 8 % fewer frames (172 → 158 frames in 5 s, mean of three runs each); single runs vary by about ±15 % (Twilight, with identical code, measured 115 and 107 frames in two runs). Isolation tests attribute most of the Sunset difference to the tree layers. No GPU-composited browser was measured, so no frame rate is claimed.

@@ -6,8 +6,9 @@
  * - Twilight (ambient-night): a static field of faint stars, stars that twinkle on their own
  *   clocks (CSS) and shooting stars that cross large parts of the viewport (here, up to two at a
  *   time, at irregular intervals, so one or two are visible most of the time).
- * - Sunset (ambient-dusk): a static warm wash, clouds and breeze lines that drift left to right
- *   (CSS), and now and then a small distant flock of birds (here).
+ * - Sunset (ambient-dusk): a static warm wash, flowing contour lines and fine stippling, clouds
+ *   and breeze lines that drift left to right (CSS), and distant birds (here): singles, pairs and
+ *   small groups at varied heights, speeds and wing beats.
  * In the Home hero:
  * - Twilight: occasional meteor showers (several parallel streaks) in the empty upper-left area.
  * - Sunset: leaves detach from the windswept tree on the far left and travel across the whole
@@ -27,7 +28,7 @@
  * - Elements are created with createElement/createElementNS and styled with classes and CSSOM
  *   custom properties only (allowed by the CSP; no style attribute is ever written); transient
  *   effects use the Web Animations API (transform and opacity only) and are removed when they
- *   finish. Hard limits: 2 shooting stars, 1 meteor shower, 2 leaves and 1 flock at a time.
+ *   finish. Hard limits: 2 shooting stars, 1 meteor shower, 2 leaves and 2 bird groups at a time.
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -40,7 +41,8 @@ const STAR_COLORS = [
   ['#DCEFF7', 'rgb(220 239 247 / 0.3)'],
 ];
 const CLOUD_COUNT = 5;
-const BREEZE_COUNT = 6;
+const BREEZE_COUNT = 8;
+const MAX_FLOCKS = 2;
 const LEAF_PATH = 'M5 0.5C8.6 2.4 9.6 6.2 5.4 9.6L5 9.4 4.6 9.6C0.4 6.2 1.4 2.4 5 0.5Z';
 const LEAF_COLORS = ['#654638', '#4E2F23', '#7A4A34', '#A85F45'];
 const MAX_LEAVES = 2;
@@ -100,7 +102,7 @@ export function initAmbient() {
 
   const dusk = document.createElement('div');
   dusk.className = 'ambient-dusk';
-  dusk.append(span('dusk-wash'));
+  dusk.append(span('dusk-wash'), span('dusk-flow'), span('dusk-stipple'));
   for (let i = 1; i <= CLOUD_COUNT; i += 1) {
     dusk.append(span(`cloud cloud-${i}`));
   }
@@ -305,47 +307,55 @@ export function initAmbient() {
     return random(5000, 11000);
   }
 
-  // ---- Sunset: an occasional small, distant flock of birds ----
-  let flockActive = false;
+  // ---- Sunset: distant birds across the whole background ----
+  // Singles, pairs and small groups (at most four), at different heights and speeds, each bird
+  // with its own wing beat; at most two groups at a time, every 7-16 s, always left to right.
+  let flocks = 0;
   function flock() {
-    if (flockActive || !motionAllowed() || !isShown(dusk)) {
+    if (flocks >= MAX_FLOCKS || !motionAllowed() || !isShown(dusk)) {
       return random(3000, 5000);
     }
     const group = document.createElement('span');
     group.className = 'bird-flock';
-    group.style.setProperty('--flock-y', `${random(12, 45).toFixed(1)}%`);
-    const count = randomInt(2, 4);
+    group.style.setProperty('--flock-y', `${random(6, 78).toFixed(1)}%`);
+    const roll = Math.random();
+    const count = roll < 0.35 ? 1 : roll < 0.7 ? 2 : randomInt(3, 4);
+    const size = random(0.6, 0.95);
     for (let i = 0; i < count; i += 1) {
       const bird = span('bird');
       setProps(bird, {
-        '--bird-x': `${(i * random(1.1, 1.6) + random(0, 0.4)).toFixed(2)}rem`,
-        '--bird-y': `${(Math.abs(i - 1) * random(0.4, 0.8) + random(0, 0.3)).toFixed(2)}rem`,
-        '--bird-size': `${random(0.65, 1).toFixed(2)}rem`,
+        '--bird-x': `${(i * random(1.1, 1.8) + random(0, 0.5)).toFixed(2)}rem`,
+        '--bird-y': `${(Math.abs(i - 1) * random(0.3, 0.9) + random(0, 0.35)).toFixed(2)}rem`,
+        '--bird-size': `${(size * random(0.85, 1.12)).toFixed(2)}rem`,
+        '--bird-opacity': random(0.5, 0.72).toFixed(2),
+        '--flap': `${random(0.32, 0.56).toFixed(2)}s`,
+        '--flap-delay': `${(-random(0, 0.5)).toFixed(2)}s`,
+        '--flap-depth': random(0.28, 0.5).toFixed(2),
       });
       group.append(bird);
     }
     dusk.append(group);
     const width = window.innerWidth;
-    const rise = random(-60, 30);
-    flockActive = true;
+    const rise = random(-70, 40);
+    flocks += 1;
     const animation = track(
       group.animate(
         [
           { transform: 'translate3d(-7rem, 0, 0)', opacity: 0 },
-          { transform: `translate3d(${width * 0.25}px, ${rise * 0.4}px, 0)`, opacity: 1, offset: 0.25 },
-          { transform: `translate3d(${width * 0.6}px, ${rise * 0.9}px, 0)`, opacity: 1, offset: 0.6 },
+          { transform: `translate3d(${width * 0.2}px, ${rise * 0.3}px, 0)`, opacity: 1, offset: 0.2 },
+          { transform: `translate3d(${width * 0.6}px, ${rise * 0.85}px, 0)`, opacity: 1, offset: 0.6 },
           { transform: `translate3d(${width + 32}px, ${rise}px, 0)`, opacity: 1 },
         ],
-        { duration: random(19000, 28000), easing: 'linear' },
+        { duration: random(14000, 30000), easing: 'linear' },
       ),
       group,
     );
     const settle = () => {
-      flockActive = false;
+      flocks -= 1;
     };
     animation.addEventListener('finish', settle);
     animation.addEventListener('cancel', settle);
-    return random(16000, 34000);
+    return random(7000, 16000);
   }
 
   reducedMotion.addEventListener('change', (event) => {
@@ -361,5 +371,5 @@ export function initAmbient() {
   }
   loop(meteorShower, random(2500, 5000));
   loop(leaf, random(1500, 3500));
-  loop(flock, random(4000, 9000));
+  loop(flock, random(2000, 5000));
 }

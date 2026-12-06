@@ -125,7 +125,9 @@
    * when the operating system prefers light. The block appears twice because CSS cannot share a
    * declaration block between a selector and a media query without a build step (section 14.2).
    * Adjusted from the owner's starting values for contrast: muted text #654C40 -> #5C4438 and
-   * accent text #99563D -> #723A25 (the original terracotta stays as the button fill).
+   * accent text #99563D -> #723A25 (the original terracotta stays as the button fill). Deepened
+   * again in the Sunset atmospheric refinement (D-056), because the richer background is darker:
+   * muted text #5C4438 -> #503A2F and accent text #723A25 -> #66331F.
    */
   :root[data-theme="sunset"] {
     color-scheme: light;
@@ -137,8 +139,8 @@
     --color-surface: #EEE3D4;
     --color-surface-raised: #F3EADF;
     --color-text: #382820;
-    --color-text-muted: #5C4438;
-    --color-accent: #723A25;
+    --color-text-muted: #503A2F;
+    --color-accent: #66331F;
     --color-accent-hover: #552A1A;
     --color-accent-fill: #99563D;
     --color-accent-fill-hover: #7F432D;
@@ -146,15 +148,15 @@
     --color-border: #CDB59E;
     --color-border-strong: #7E6152;
     --color-glow: rgb(180 126 118 / 0.4);
-    --color-glow-soft: rgb(216 178 157 / 0.35);
-    --color-decor-1: #B47E76;
-    --color-decor-2: #D8B29D;
+    --color-glow-soft: rgb(236 172 132 / 0.28);
+    --color-decor-1: #B9705E;
+    --color-decor-2: #CF8E78;
     --color-decor-3: #99563D;
-    --color-decor-line: rgb(153 86 61 / 0.22);
+    --color-decor-line: rgb(168 95 69 / 0.3);
     --color-header: rgb(228 213 194 / 0.82);
     --gradient-surface: linear-gradient(165deg, #F3EADF 0%, #EEE3D4 60%, #E9DAC6 100%);
     --gradient-band: linear-gradient(180deg, #E4D5C2 0%, #E2CDB8 55%, #DDC3AE 100%);
-    --gradient-deep: radial-gradient(110% 90% at 80% 0%, rgb(216 178 157 / 0.85) 0%, rgb(228 213 194 / 0) 62%), linear-gradient(180deg, #E8DAC8 0%, #E4D5C2 100%);
+    --gradient-deep: radial-gradient(110% 90% at 80% 0%, rgb(232 172 118 / 0.45) 0%, rgb(228 213 194 / 0) 62%), linear-gradient(180deg, #EDD3BC 0%, #E8D1BD 100%);
     --shadow-card: 0 1px 0 rgb(255 250 240 / 0.6) inset, 0 14px 30px -20px rgb(56 40 32 / 0.45);
     --shadow-lift: 0 0 0 1px rgb(153 86 61 / 0.45), 0 20px 36px -20px rgb(56 40 32 / 0.55);
     --texture-opacity: 0.55;
@@ -162,8 +164,10 @@
     --show-twilight: none;
     --show-sunset: inline;
     --grain-opacity: 0.5;
-    --particles-opacity: 0.2;
-    --contour-opacity: 0.45;
+    --particles-opacity: 0.38;
+    --contour-opacity: 0.62;
+    --hero-stipple-opacity: 0.34;
+    --page-depth: linear-gradient(180deg, rgb(226 160 120 / 0) 0%, rgb(214 140 118 / 0.06) 45%, rgb(190 112 92 / 0.1) 80%, rgb(166 96 78 / 0.13) 100%);
   }
 
   @media (prefers-color-scheme: light) {
@@ -177,8 +181,8 @@
       --color-surface: #EEE3D4;
       --color-surface-raised: #F3EADF;
       --color-text: #382820;
-      --color-text-muted: #5C4438;
-      --color-accent: #723A25;
+      --color-text-muted: #503A2F;
+      --color-accent: #66331F;
       --color-accent-hover: #552A1A;
       --color-accent-fill: #99563D;
       --color-accent-fill-hover: #7F432D;
@@ -186,15 +190,15 @@
       --color-border: #CDB59E;
       --color-border-strong: #7E6152;
       --color-glow: rgb(180 126 118 / 0.4);
-      --color-glow-soft: rgb(216 178 157 / 0.35);
-      --color-decor-1: #B47E76;
-      --color-decor-2: #D8B29D;
+      --color-glow-soft: rgb(236 172 132 / 0.28);
+      --color-decor-1: #B9705E;
+      --color-decor-2: #CF8E78;
       --color-decor-3: #99563D;
-      --color-decor-line: rgb(153 86 61 / 0.22);
+      --color-decor-line: rgb(168 95 69 / 0.3);
       --color-header: rgb(228 213 194 / 0.82);
       --gradient-surface: linear-gradient(165deg, #F3EADF 0%, #EEE3D4 60%, #E9DAC6 100%);
       --gradient-band: linear-gradient(180deg, #E4D5C2 0%, #E2CDB8 55%, #DDC3AE 100%);
-      --gradient-deep: radial-gradient(110% 90% at 80% 0%, rgb(216 178 157 / 0.85) 0%, rgb(228 213 194 / 0) 62%), linear-gradient(180deg, #E8DAC8 0%, #E4D5C2 100%);
+      --gradient-deep: radial-gradient(110% 90% at 80% 0%, rgb(232 172 118 / 0.45) 0%, rgb(228 213 194 / 0) 62%), linear-gradient(180deg, #EDD3BC 0%, #E8D1BD 100%);
       --shadow-card: 0 1px 0 rgb(255 250 240 / 0.6) inset, 0 14px 30px -20px rgb(56 40 32 / 0.45);
       --shadow-lift: 0 0 0 1px rgb(153 86 61 / 0.45), 0 20px 36px -20px rgb(56 40 32 / 0.55);
       --texture-opacity: 0.55;
@@ -202,8 +206,10 @@
       --show-twilight: none;
       --show-sunset: inline;
       --grain-opacity: 0.5;
-      --particles-opacity: 0.2;
-      --contour-opacity: 0.45;
+      --particles-opacity: 0.38;
+      --contour-opacity: 0.62;
+    --hero-stipple-opacity: 0.34;
+    --page-depth: linear-gradient(180deg, rgb(226 160 120 / 0) 0%, rgb(214 140 118 / 0.06) 45%, rgb(190 112 92 / 0.1) 80%, rgb(166 96 78 / 0.13) 100%);
     }
   }
 }
