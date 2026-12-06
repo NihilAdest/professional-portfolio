@@ -1,6 +1,6 @@
 # Professional Cybersecurity Portfolio
 
-> **Status: In development — Phase 2 (Requirements Engineering).**
+> **Status: In development — Phase 3 (System Architecture, UI/UX Design, and Security Design).**
 > The application has **not** been implemented, tested, or deployed yet. This README is a preliminary skeleton containing the six sections required by the assignment. Sections marked *To be completed* will be filled in as the project progresses, based only on actual project events.
 
 An AI-assisted professional cybersecurity portfolio website developed through a structured software development life cycle (SDLC), as a university final project in AI-assisted software engineering.
@@ -28,9 +28,11 @@ See [`docs/planning.md`](docs/planning.md) for full scope, deferred features, an
 
 ## 2. Architecture Summary
 
-*To be completed after Phase 3 (System and UI Design).*
+*Proposed design, pending owner approval; nothing is implemented yet.*
 
-Approved direction so far: a static, client-side site built with HTML5, CSS3, and vanilla JavaScript, hosted on GitHub Pages, with no backend, database, or framework. Essential content is static HTML; JavaScript adds category filtering and theme switching as progressive enhancement. Playwright is planned for automated testing. See [`docs/decisions.md`](docs/decisions.md).
+Approved direction: a static, client-side site built with HTML5, CSS3, and vanilla JavaScript, hosted on GitHub Pages, with no backend, database, or framework. Essential content is static HTML; JavaScript adds category filtering and theme switching as progressive enhancement. Playwright is planned for automated testing.
+
+Proposed in Phase 3 ([`docs/architecture.md`](docs/architecture.md), [`docs/security.md`](docs/security.md)): one `index.html`; one stylesheet organized with cascade layers and design tokens; a tiny `theme-init.js` that applies a saved theme before first paint; an ES module entry (`main.js`) that initializes independent theme and project-filter modules; a strict meta Content Security Policy with no inline code; GitHub Pages publishing from `main` root with `.nojekyll`. See [`docs/decisions.md`](docs/decisions.md) (D-025).
 
 ## 3. AI Models and Tools Used
 
@@ -65,8 +67,8 @@ Additional AI tools are optional and will be added only when justified.
 | [`docs/planning.md`](docs/planning.md) | Project plan and risk assessment | Approved (Phase 1) |
 | [`docs/decisions.md`](docs/decisions.md) | Engineering decision log | Living document |
 | [`docs/ai-interaction-log.md`](docs/ai-interaction-log.md) | AI interactions, orchestration, evaluations, corrections, evidence references | Living document |
-| [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Reviewed; approved baseline upon owner merge of PR #2 |
-| `docs/architecture.md` | System architecture and UI/UX design | Planned (Phase 3) |
-| `docs/security.md` | Security and privacy requirements | Planned (Phase 3) |
+| [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Approved (PR #2 merged) |
+| [`docs/architecture.md`](docs/architecture.md) | System architecture, UI/UX design, wireframes, extensibility, showcase and deployment architecture | Proposed (Phase 3); approved on owner merge |
+| [`docs/security.md`](docs/security.md) | Threat model, Content Security Policy, security and privacy controls, residual risks | Proposed (Phase 3); approved on owner merge |
 | `docs/testing.md` | Testing strategy, actual results, production verification | Planned (Phase 6) |
 | `screenshots/` | Screenshots of all AI prompts and interactions and of the application, in phase folders `00-setup/` through `08-final-application/` | Planned; no screenshots committed yet |

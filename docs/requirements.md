@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| **Status** | Reviewed by the owner with corrections applied (Phase 2 — Requirements Engineering). Becomes the approved requirements baseline when the owner merges PR #2. |
+| **Status** | **Approved requirements baseline** (owner merged PR #2 on 2026-12-06). Proposed clarifications from Phase 3 (RC-01 to RC-03 in [`architecture.md`](architecture.md) section 21.1) are not applied and need owner approval. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 2 task specification and approved decisions |
-| **Last updated** | 2026-12-06 |
-| **Related** | [`planning.md`](planning.md) · [`decisions.md`](decisions.md) · [`assignment.md`](assignment.md) · [`ai-interaction-log.md`](ai-interaction-log.md) · [`../CLAUDE.md`](../CLAUDE.md) |
+| **Last updated** | 2026-12-06 (status line only, Phase 3) |
+| **Related** | [`architecture.md`](architecture.md) · [`security.md`](security.md) · [`planning.md`](planning.md) · [`decisions.md`](decisions.md) · [`assignment.md`](assignment.md) · [`ai-interaction-log.md`](ai-interaction-log.md) · [`../CLAUDE.md`](../CLAUDE.md) |
 
 This document is the single source for the MVP's functional and non-functional requirements, content requirements, user personas, user stories, acceptance criteria, and requirements traceability (D-013). It specifies **what** the site must do and how each requirement will be judged. It does **not** specify layout, visual design, file structure, or code; those belong to Phase 3 (`architecture.md`, `security.md`).
 

@@ -27,8 +27,8 @@ Before any implementation or documentation task, read the files that apply:
 | `docs/decisions.md` | Approved decisions and outstanding (unapproved) decisions |
 | `docs/planning.md` | Approved MVP scope, deferred features, roadmap, risks, completion criteria |
 | `docs/requirements.md` | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability (Phase 2) |
-| `docs/architecture.md` | System architecture and UI/UX design (Phase 3) |
-| `docs/security.md` | Security and privacy requirements (Phase 3) |
+| `docs/architecture.md` | System architecture and UI/UX design (Phase 3; approved only once merged) |
+| `docs/security.md` | Threat model and security and privacy controls (Phase 3; approved only once merged) |
 | `docs/testing.md` | Test strategy, actual results, production verification (Phase 6) |
 | `docs/project-context.md` | Preliminary Phase 0 baseline; superseded where later decisions differ |
 | `docs/ai-interaction-log.md` | Record of AI interactions |
@@ -44,13 +44,13 @@ Precedence: the owner's latest explicit instruction → approved decisions in `d
 - **Project details** use native `<details>`/`<summary>` elements.
 - **Category filtering** with an **All** option and accessible result announcements. Filter controls stay hidden until JavaScript initializes.
 - **Theme:** light/dark with the preference persisted in `localStorage`. All storage access must be defensive (for example, wrapped in `try`/`catch`); the site must work when storage is unavailable. Store nothing except the theme preference.
-- **Separation of concerns:** structure in HTML, presentation in CSS files, behavior in JavaScript files. No inline scripts, inline styles, or inline event handlers (`requirements.md` NFR-10). How to apply the saved theme before first paint is a Phase 3 decision.
+- **Separation of concerns:** structure in HTML, presentation in CSS files, behavior in JavaScript files. No inline scripts, inline styles, or inline event handlers (`requirements.md` NFR-10). The pre-paint theme mechanism is specified in `docs/architecture.md` section 14 (an external `js/theme-init.js`, no exception to this rule).
 - **Navigation without JavaScript:** all navigation links, including on mobile, stay available without JavaScript; any menu toggle is hidden until JavaScript initializes (`requirements.md` FR-11.3).
 - **Contact:** email and professional profile links only. **Résumé:** a PDF link only if the owner provides a public-safe résumé.
 - **Stack:** HTML5, CSS3, vanilla JavaScript. No front-end framework, build step, or CSS preprocessor. Playwright is a development-only test dependency, added only when authorized.
 - **Deferred (do not implement without explicit authorization):** JSON content management, project search, separate project pages, contact forms, backend services, databases, CI pipelines, axe-core, analytics, blogging, custom domains, and other nonessential enhancements.
 
-Known GitHub Pages considerations (from Claude's Phase 0 evaluation; to be confirmed in Phase 3, not yet approved constraints): the site is served from a repository subpath, so relative URLs are needed; file names are case-sensitive; HTTP security headers cannot be set.
+GitHub Pages considerations (detailed in `docs/architecture.md` section 19 and `docs/security.md`; binding once the Phase 3 design is merged): the site is served from a repository subpath, so relative URLs are needed; file names are case-sensitive; HTTP security headers cannot be set, so the CSP is a `<meta>` element; every file committed to `main` is publicly reachable on the site, linked or not; all `*.github.io` project sites of the account share one origin, so storage keys are namespaced (`professional-portfolio:`).
 
 ## 5. Development permissions
 

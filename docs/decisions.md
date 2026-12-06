@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Living document; updated in Phase 2 (Requirements Engineering) |
+| **Status** | Living document; updated in Phase 3 (System Architecture, UI/UX Design, and Security Design) |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Maintained by** | Claude (implementation agent), updated with each authorized task |
 | **Last updated** | 2026-12-06 |
@@ -38,7 +38,8 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-021 | Additional AI tools optional, introduced only when justified | Approved | 2026-12-06 |
 | D-022 | Screenshot organization and naming | Approved | 2026-12-06 |
 | D-023 | Phase 2 functional requirement baseline and non-functional requirement areas | Approved | 2026-12-06 |
-| D-024 | Phase 2 requirements proposals, review corrections, and stable `CLAUDE.md` phase wording | Approved (proposals); `requirements.md` baseline effective on merge of PR #2 | 2026-12-06 |
+| D-024 | Phase 2 requirements proposals, review corrections, and stable `CLAUDE.md` phase wording | Approved; `requirements.md` baseline effective (PR #2 merged 2026-12-06 03:26) | 2026-12-06 |
+| D-025 | Phase 3 system architecture, UI/UX design, and security design | **Proposed** — approved only when the owner merges the Phase 3 design PR | 2026-12-06 |
 
 ## 2. Decisions
 
@@ -247,20 +248,38 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 - **Effective:** `requirements.md` becomes the approved requirements baseline when the owner merges PR #2.
 - **Source:** Owner's "Phase 2 — Requirements Review and Approval" message. Resolves OD-04, OD-15, OD-16.
 
+### D-025 — Phase 3 system architecture, UI/UX design, and security design (Proposed)
+
+- **Status:** **Proposed, not approved.** The owner stated that the design, including the palette, becomes approved when the owner merges the Phase 3 design pull request. Until then, nothing below is approved.
+- **Proposed decisions** (details in `architecture.md` and `security.md`):
+  1. **Structure:** the owner's proposed file structure with four adjustments: `main.js` as an ES module entry importing `js/modules/theme-toggle.js` and `js/modules/project-filter.js`; `assets/` subfolders created only when needed; a dependency-free `node:http` static server in `tests/support/` that serves the site under `/professional-portfolio/`; a `.gitignore` for `node_modules/`, `test-results/`, `playwright-report/` (`architecture.md` section 3).
+  2. **Enhancement pattern:** every JavaScript-dependent control carries the HTML `hidden` attribute and is revealed by its own module after its handlers are attached; each module is initialized in its own `try`/`catch` (section 8).
+  3. **Visual identity (OD-01):** the proposed palette unchanged; all intended text and control combinations calculated to meet NFR-05; added tokens for borders (`#334155`/`#64748B` dark, `#E2E8F0`/`#64748B` light) and light accent hover (`#115E59`); system fonts; rem-based type scale; 1200 px container (section 9).
+  4. **Section names:** `h2` headings equal navigation labels: About (with Education), Experience, Skills, Projects, Contact; brand link to the introduction (section 10.2).
+  5. **Theme (OD-08):** default follows the OS preference through CSS (works without JavaScript); explicit choice stored under `professional-portfolio:theme`; stored theme applied before first paint by an external classic script `js/theme-init.js` placed before the stylesheet; no inline script and no CSP exception. Complete elimination of theme flashes is not claimed (section 14).
+  6. **Mobile navigation:** Option A, a wrapping navigation with no JavaScript and no toggle; header sticky only at 48em and wider. Option B (JavaScript disclosure menu) documented as an alternative (section 12).
+  7. **Project filter:** `data-category` holds space-separated lowercase slugs; static filter buttons with `aria-pressed`; empty categories pruned; cards hidden with the `hidden` attribute; visible `role="status"` count (section 13).
+  8. **Deployment (OD-06, OD-17):** GitHub Pages from `main` root with `.nojekyll`; no Actions workflow; every committed file is treated as public (section 19). Pages is enabled only by the owner in Phase 7.
+  9. **CSP (OD-07):** the owner's proposed meta CSP adopted unchanged; meta-versus-header limits documented; optional Trusted Types directives proposed separately (`security.md` section 4).
+  10. **Extensions:** signature enhancement recommended (skills-to-projects network) and showcase approach recommended (Showcase section plus app subdirectories), both post-MVP and requiring explicit authorization (`architecture.md` sections 17 and 18).
+- **Proposed requirement clarifications (not applied):** RC-01 (US-02 wording), RC-02 (NFR-12 minimum size for secondary labels), RC-03 (future WCAG criteria for motion) in `architecture.md` section 21.1.
+- **Alternatives considered:** see the option tables in `architecture.md` sections 3.1, 12.1, 14.3, 17.2, 18.1, 19.3 and `security.md` section 4.1.
+- **Source:** Owner's Phase 3 authorization (2026-12-06 04:22 UTC) and visual references prepared with ChatGPT (GPT-6.2); Claude's design documents.
+
 ## 3. Outstanding decisions
 
 None of the open items is approved. Each needs an owner decision at the indicated phase. Resolved items are kept for traceability.
 
 | ID | Decision needed | Phase |
 | --- | --- | --- |
-| OD-01 | Site name, visual identity, and aesthetic | 3 |
+| OD-01 | Site name, visual identity, and aesthetic. **Proposed resolution** in D-025 item 3 (palette and visual identity); the site name is not yet decided | 3 |
 | OD-02 | Authentic content: introduction, education, experience, skills, projects, project categories, contact and profile links | 2 / 5 |
 | OD-03 | Whether a public-safe résumé PDF is available (controls the résumé link) | 5 |
 | OD-04 | ~~Target browsers and devices; accessibility target and thresholds~~ — **Resolved** (D-024; `requirements.md` NFR-02, NFR-03) | — |
 | OD-05 | ~~Whether to enable branch protection on `main`~~ — **Resolved:** deferred until after MVP (D-019) | — |
-| OD-06 | GitHub Pages publishing source (branch or GitHub Actions) and live-site testing procedure; note that an Actions workflow may overlap with the deferred CI item | 7 |
-| OD-07 | Security measures given GitHub Pages header limits (for example, a `<meta>` content security policy, no third-party scripts, safe DOM APIs). Recommended by Claude in Phase 0; not yet approved | 3 |
-| OD-08 | Theme defaults: follow the operating-system preference; apply the theme before first paint. Interacts with the no-inline-code rule (`requirements.md` NFR-10, I-08) | 3 |
+| OD-06 | GitHub Pages publishing source (branch or GitHub Actions) and live-site testing procedure. **Proposed resolution** in D-025 item 8 (branch `main`, root, no Actions); live-site procedure to be defined in `testing.md` | 3 / 7 |
+| OD-07 | Security measures given GitHub Pages header limits. **Proposed resolution** in D-025 item 9 and `security.md` | 3 |
+| OD-08 | Theme defaults and pre-paint application. **Proposed resolution** in D-025 item 5 (no NFR-10 exception needed) | 3 |
 | OD-09 | ~~Screenshot folder structure and naming~~ — **Resolved** (D-022) | — |
 | OD-10 | ~~Where deployment and AI-workflow documentation lives~~ — **Resolved:** deployment instructions in `README.md`, AI workflow in `CLAUDE.md` (D-013) | — |
 | OD-11 | ~~Whether Gemini or another AI tool will be used~~ — **Resolved:** optional, only when justified (D-021) | — |
@@ -269,4 +288,9 @@ None of the open items is approved. Each needs an owner decision at the indicate
 | OD-14 | ~~Whether commits and PRs keep Claude's attribution lines~~ — **Resolved:** kept (D-018) | — |
 | OD-15 | ~~Approval of the Phase 2 draft criteria in `requirements.md`, including the recommended alternatives I-01 to I-11 (Lighthouse measurement method, Safari verification, mobile navigation without JavaScript, WCAG target wording, project category model, card presentation, inline-script rule, email exposure)~~ — **Resolved** (D-024) | — |
 | OD-16 | ~~Update `CLAUDE.md` for Phase 2~~ — **Resolved:** authorized and updated in PR #2 (D-024) | — |
-| OD-17 | Publication boundary: which repository files GitHub Pages publishes (for example, whether tests, package files, and documentation are reachable on the live site), given that NFR-09 governs runtime loading only | 3 |
+| OD-17 | Publication boundary. **Proposed resolution** in D-025 item 8: everything committed to `main` is published and treated as public | 3 |
+| OD-18 | Add Trusted Types directives (`require-trusted-types-for 'script'; trusted-types 'none'`) to the CSP (`security.md` section 4.3). Recommended by Claude; beyond the owner's proposed policy | 3 |
+| OD-19 | Requirement clarifications RC-01 (US-02) and RC-02 (NFR-12 secondary label size) (`architecture.md` section 21.1) | 3 |
+| OD-20 | Signature visual enhancement and its timing (recommended: skills-to-projects network after MVP deployment) | After MVP |
+| OD-21 | Interactive showcase: which existing apps, after source inspection; section versus landing page; build-output policy; showcase requirements | After MVP |
+| OD-22 | Project images: whether any owner-approved, public-safe project images are used (otherwise cards have no image area) | 5 |

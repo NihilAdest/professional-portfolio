@@ -1,0 +1,1089 @@
+# System Architecture and UI/UX Design — Professional Cybersecurity Portfolio
+
+| | |
+| --- | --- |
+| **Status** | Proposed (Phase 3 — System Architecture, UI/UX Design, and Security Design). Becomes the approved design when the owner merges the Phase 3 design pull request. Section 21 lists the choices most worth explicit review. The proposed requirement clarifications in section 21.1 are not applied to `requirements.md` by merging; they need the owner's explicit approval. |
+| **Owner** | Gray (`NihilAdest`) — sole approval authority |
+| **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
+| **Last updated** | 2026-12-06 |
+| **Related** | [`requirements.md`](requirements.md) · [`security.md`](security.md) · [`decisions.md`](decisions.md) · [`planning.md`](planning.md) · [`../CLAUDE.md`](../CLAUDE.md) |
+
+This document specifies **how** the MVP will be structured, presented, and deployed, and how it can grow. It covers system architecture, component design, UI/UX design (visual identity, layout, wireframes, interaction behavior), deployment architecture, extensibility, and traceability to `requirements.md`. Security and privacy design is in [`security.md`](security.md).
+
+**Nothing in this document has been implemented or tested.** No application code exists. Every "will" below describes intended behavior to be built in Phase 5 and verified in Phase 6. Contrast ratios in section 9.2 are calculated from the hexadecimal values with the WCAG 2.x relative-luminance formula; they are design calculations, not measurements of a rendered page.
+
+---
+
+## Contents
+
+1. [Inputs, conventions, and visual references](#1-inputs-conventions-and-visual-references)
+2. [Architecture overview](#2-architecture-overview)
+3. [Application structure](#3-application-structure)
+4. [Component responsibilities](#4-component-responsibilities)
+5. [Application boundaries](#5-application-boundaries)
+6. [Browser execution and loading order](#6-browser-execution-and-loading-order)
+7. [Data and state flow](#7-data-and-state-flow)
+8. [Progressive enhancement and failure behavior](#8-progressive-enhancement-and-failure-behavior)
+9. [Visual identity and design tokens](#9-visual-identity-and-design-tokens)
+10. [Page structure, landmarks, and headings](#10-page-structure-landmarks-and-headings)
+11. [Wireframes](#11-wireframes)
+12. [Navigation design](#12-navigation-design)
+13. [Project card and category filter](#13-project-card-and-category-filter)
+14. [Theme design](#14-theme-design)
+15. [Other components](#15-other-components)
+16. [Responsive behavior](#16-responsive-behavior)
+17. [Extensibility and visual enhancements](#17-extensibility-and-visual-enhancements)
+18. [Interactive application showcase (extension)](#18-interactive-application-showcase-extension)
+19. [Deployment architecture](#19-deployment-architecture)
+20. [Requirements traceability and verification](#20-requirements-traceability-and-verification)
+21. [Proposed requirement clarifications and decisions for the owner](#21-proposed-requirement-clarifications-and-decisions-for-the-owner)
+
+---
+
+## 1. Inputs, conventions, and visual references
+
+### 1.1 Inputs
+
+- Owner's Phase 3 authorization (2026-12-06), including the visual direction, palette, layout, project component, theme, deployment, security, extensibility, and showcase direction.
+- Approved baseline: `requirements.md` (merged in PR #2), `decisions.md` (D-001 to D-024), `planning.md`, `CLAUDE.md`.
+- Seven visual references the owner attached, developed in the owner's design discussion with ChatGPT: the proposed palette and design-element table; a desktop dark-mode wireframe; a conceptual showcase design; a preliminary client-side architecture diagram; an "optional visual inspiration" note; ChatGPT's showcase integration and folder proposal; and ChatGPT's foundation structure and enhancement priority table. They are not committed to the repository (screenshots are committed only after owner review, `CLAUDE.md` section 6).
+
+### 1.2 Conventions
+
+- Requirement IDs (`FR-`, `NFR-`, `CR-`, `US-`) and planned test IDs (`T-A-`, `T-M-`, `T-T-`, `T-R-`) refer to `requirements.md`.
+- Security controls (`SC-`) are defined in `security.md`.
+- **Placeholders:** wireframes use bracketed labels such as `[Owner name]` and `[Project title]`. Personal and professional content is pending owner approval (CR-01 to CR-08, OD-02) and is not invented here. The owner's name appears in the reference wireframe; it is still shown as a placeholder because CR-01 is not yet approved for publication.
+- **Breakpoints** are given in `em` (with the pixel equivalent at the default 16 px font size) so layouts respond to text zoom.
+
+### 1.3 How the visual references were used, and discrepancies
+
+The references are treated as conceptual direction. The overall aesthetic is kept: dark navy and slate surfaces, teal accent, large confident name in the hero, eyebrow text, rounded cards, pill-shaped filter chips, and a compact centered contact block. Where a reference conflicts with a written requirement, the written requirement wins:
+
+| # | Reference shows | Conflict or gap | Design resolution |
+| --- | --- | --- | --- |
+| V-1 | Navigation labels "About", "Skills", "Projects", "Contact" next to headings "About & Education", "Technical Skills", "Featured Projects", "Let's Connect" | NFR-12: navigation labels match the headings they point to | Each `h2` uses the navigation label (section 10.2). Descriptive phrases such as "Featured work" may appear as a short eyebrow line above the heading. |
+| V-2 | Technical Skills as four category tiles with no skills inside | FR-03.2: every skill shown as text | Each category tile is a card with a heading and a text list of skills (section 15.3). |
+| V-3 | Selected filter chip distinguished only by teal fill | FR-06.4: selected state not by color alone | Selected chip adds a check mark and `aria-pressed="true"`; fill color is a secondary cue (section 13.4). |
+| V-4 | Theme toggle as an unlabeled circle | FR-08.1: accessible name or state identifies the mode | Native `<button>` with a visually hidden name and `aria-pressed` (section 14.4). |
+| V-5 | Image area at the top of each project card | No approved project images; images add weight (NFR-06) and screenshot review (NFR-08) | No image area by default. A project may show an owner-approved, public-safe image with alt text; otherwise the card uses a thin category-colored top border (section 13.1). |
+| V-6 | "Project details +" link-style text | FR-05: native `<details>` | Styled `<summary>`; the "+" becomes a CSS marker that rotates when open (no motion under reduced motion). |
+| V-7 | Architecture diagram with a JavaScript "Navigation — mobile controls" component | FR-11.3, FR-14: links must work without JavaScript | Recommended MVP navigation needs no JavaScript (section 12). The alternative with a JavaScript toggle is documented for the owner's choice. |
+| V-8 | The authorization mentions mobile and light-mode wireframes | Only the desktop dark-mode wireframe was among the attachments (one attachment is a note suggesting that missing wireframe screenshots be added) | Mobile and light-mode designs below were derived from the written specification and the desktop reference. The owner may compare them with ChatGPT's versions. |
+| V-9 | Showcase "Launch application" links with an external-link icon | Opening new tabs needs `rel="noopener"` (FR-12.6) and warns users of context change | Showcase apps open in the same tab and each app links back (section 18). |
+
+---
+
+## 2. Architecture overview
+
+The application is a **static, client-side, single-page website**. GitHub Pages serves files from the repository; the browser renders static HTML and CSS; small JavaScript modules enhance the page. There is no server-side code, database, authentication, external API, third-party script, or runtime package (D-009, NFR-09, NFR-13).
+
+### 2.1 System context
+
+```mermaid
+flowchart LR
+    visitor["Visitor<br/>(recruiter, hiring manager, evaluator)"]
+    browser["Visitor's browser<br/>desktop or mobile"]
+    pages["GitHub Pages<br/>static HTTPS hosting<br/>nihiladest.github.io/professional-portfolio/"]
+    repo["GitHub repository<br/>NihilAdest/professional-portfolio<br/>branch main, root folder"]
+    owner["Owner<br/>reviews and merges PRs"]
+    claude["Claude<br/>feature branches and PRs"]
+    ext["External destinations<br/>(email client, GitHub, LinkedIn)<br/>visitor navigates only"]
+
+    visitor --> browser
+    browser -- "HTTPS GET (same origin only)" --> pages
+    pages -- "publishes" --> repo
+    claude -- "pull request" --> repo
+    owner -- "review and merge" --> repo
+    browser -. "user-activated navigation" .-> ext
+```
+
+### 2.2 Component architecture
+
+```mermaid
+flowchart TB
+    subgraph doc["index.html — structure and all essential content"]
+        head["head: meta CSP, viewport, title,<br/>theme-init.js, styles.css, main.js (module)"]
+        hdr["header: skip link, brand, primary nav, theme toggle"]
+        main["main: intro, about, experience, skills, projects, contact"]
+        ftr["footer"]
+    end
+
+    subgraph css["css/styles.css — presentation"]
+        tokens["@layer tokens: colors, type, spacing, motion"]
+        base["@layer base: element defaults, focus, hidden"]
+        layout["@layer layout: container, grid, header, sections"]
+        comps["@layer components: buttons, cards, chips, tags, details"]
+        utils["@layer utilities: visually-hidden"]
+    end
+
+    subgraph js["js/ — behavior (enhancement only)"]
+        init["theme-init.js<br/>classic script, runs before paint"]
+        entry["main.js<br/>ES module entry point"]
+        theme["modules/theme-toggle.js"]
+        filter["modules/project-filter.js"]
+    end
+
+    subgraph assets["assets/ — local static files"]
+        icons["icons (SVG), favicon"]
+        img["approved images (optional)"]
+        pdf["resume PDF (conditional, FR-13)"]
+    end
+
+    storage[("localStorage<br/>key: professional-portfolio:theme")]
+
+    head --> init
+    head --> css
+    head --> entry
+    entry --> theme
+    entry --> filter
+    init -- "read (defensive)" --> storage
+    theme -- "read / write (defensive)" --> storage
+    init -- "sets data-theme on html" --> doc
+    theme -- "toggles data-theme, aria-pressed" --> hdr
+    filter -- "hidden attribute, aria-pressed, status text" --> main
+    main -- "links" --> pdf
+    hdr -- "uses" --> icons
+```
+
+### 2.3 Architectural principles
+
+1. **Content first.** Every piece of essential content is static HTML in `index.html` (FR-04.3, FR-14). JavaScript never generates essential content.
+2. **Enhancement is additive and isolated.** Each JavaScript feature is a separate module that finds its own elements, reveals its own controls only after its handlers are attached, and fails without affecting other features (section 8).
+3. **Strict separation of concerns.** No inline scripts, inline styles, or inline event handlers (NFR-10). This also allows a strict content security policy without `'unsafe-inline'` (`security.md` SC-01).
+4. **One source of truth per piece of state.** Theme state lives on `<html data-theme>`; filter state lives in `aria-pressed` on the filter buttons and the `hidden` attribute on cards. No duplicated state objects.
+5. **Design tokens, not literal values.** Colors, type sizes, spacing, radii, and motion come from CSS custom properties (NFR-12 "single defined set").
+6. **No speculative infrastructure.** Files are created only when a feature needs them. Extension points are documented conventions (section 17), not empty modules.
+
+---
+
+## 3. Application structure
+
+### 3.1 Evaluation of the proposed structure
+
+The proposed structure is sound and is adopted with four justified adjustments:
+
+| Proposed | Assessment | Adjustment |
+| --- | --- | --- |
+| `index.html` | Correct: single page (D-003). | None. |
+| `css/styles.css` | One stylesheet is right for the MVP: one render-blocking request, no build step. | Organize it with CSS cascade layers (`@layer tokens, base, layout, components, utilities`) so later files such as `css/enhancements.css` can join a defined layer without specificity conflicts. Do not split into several files now. |
+| `js/theme-init.js` | Correct mechanism for applying a stored theme before first paint without inline script (section 14.3). | Keep it a **classic** (non-module) script, under 1 KB, with no dependencies. |
+| `js/main.js` | A single file would mix theme and filter logic. | **Adjustment 1:** `main.js` becomes a small ES module entry point that imports feature modules from `js/modules/`: `theme-toggle.js` and `project-filter.js`. Both modules have real MVP responsibilities; no empty modules are created. |
+| `assets/` | Correct. | **Adjustment 2:** use subfolders only when files exist: `assets/icons/` (SVG, favicon), `assets/images/` (approved images), `assets/documents/` (résumé PDF, FR-13). All file names lowercase with hyphens (NFR-14 case sensitivity). |
+| `tests/` | Correct. | Use `tests/e2e/` for Playwright specs and `tests/support/` for helpers. |
+| `package.json`, `package-lock.json` | Correct for a development-only dependency. | `"private": true`; `@playwright/test` as the only `devDependency`; no `dependencies` section (NFR-09). Added only when Phase 5/6 authorizes it. |
+| `playwright.config.js` | Required: it defines browsers (NFR-02), the base URL, and the web server for tests. | **Adjustment 3:** serve the site under the `/professional-portfolio/` subpath during tests (NFR-14, T-A-22) using a small static server written with Node's built-in `node:http` module in `tests/support/static-server.js`. This avoids adding a second package (for example `http-server`) and reproduces the GitHub Pages path structure. |
+| `.nojekyll` | Correct (section 19). | None. |
+| (missing) | `node_modules/`, `test-results/`, and `playwright-report/` must never be committed (they would be published, section 19.3). | **Adjustment 4:** add a `.gitignore` with those entries when the test tooling is added. |
+
+### 3.2 Target structure (MVP)
+
+Files marked † are created only when their condition is met. Nothing here is created during Phase 3.
+
+```text
+professional-portfolio/
+├── index.html                  # Structure and all essential content
+├── .nojekyll                   # Disable Jekyll processing on GitHub Pages
+├── .gitignore                  # node_modules/, test-results/, playwright-report/
+├── css/
+│   └── styles.css              # Tokens, base, layout, components, utilities (cascade layers)
+├── js/
+│   ├── theme-init.js           # Classic script in <head>: apply stored theme before paint
+│   ├── main.js                 # ES module entry: initializes each feature in isolation
+│   └── modules/
+│       ├── theme-toggle.js     # Theme button, storage write, OS-change sync
+│       └── project-filter.js   # Category filter, card visibility, status announcements
+├── assets/
+│   ├── icons/                  # favicon.svg, sun/moon/check icons (or inline SVG in HTML)
+│   ├── images/                 # † Owner-approved, public-safe images only
+│   └── documents/              # † resume.pdf, only if FR-13 condition holds
+├── tests/                      # Development only (never loaded by the page, NFR-09)
+│   ├── e2e/                    # Playwright specs, named by requirement area
+│   └── support/
+│       └── static-server.js    # node:http server mounting the repo at /professional-portfolio/
+├── package.json                # † private; devDependencies: @playwright/test only
+├── package-lock.json           # † committed for reproducible installs
+├── playwright.config.js        # † browsers, base URL, webServer
+├── docs/                       # Project documentation (public)
+├── screenshots/                # † Owner-reviewed evidence (public)
+├── README.md
+└── CLAUDE.md
+```
+
+### 3.3 Why ES modules for `main.js`
+
+| Consideration | Effect |
+| --- | --- |
+| Modularity | Each feature in its own file with explicit imports and exports; no globals (extensibility requirement). |
+| Loading | `type="module"` scripts are deferred by default: they run after the document is parsed, so they never block rendering. |
+| Security | Module scripts are same-origin and allowed by `script-src 'self'`; module code always runs in strict mode. |
+| Requests | Three small files instead of one. GitHub Pages serves over HTTP/2, so the cost is small; it will be measured by Lighthouse (NFR-06). If it ever matters, modules can be preloaded with `<link rel="modulepreload">` (no build step). |
+| Limitation | Browsers block ES modules on `file://` URLs. Opening `index.html` directly from disk still shows all content (progressive enhancement) but without the filter and theme toggle. Local review and tests use the static server (section 3.1). This is documented for the owner's local workflow. |
+
+---
+
+## 4. Component responsibilities
+
+| Component | Responsibility | Must not | Requirements |
+| --- | --- | --- | --- |
+| `index.html` | Document structure, landmarks, headings, all essential content (intro, about and education, experience, skills, project cards with `<details>`, contact links, conditional résumé link), filter and theme controls in markup with the `hidden` attribute, meta CSP, metadata | Contain `style` attributes, `<style>`, inline `<script>` code, or `on*` attributes; reference development files | FR-01 to FR-05, FR-10, FR-12 to FR-14, NFR-10, NFR-12, NFR-14 |
+| `css/styles.css` | Design tokens for both themes, typography, spacing, layout grid, responsive behavior, component styles, focus styles, reduced-motion handling, print basics | Hide essential content unconditionally; depend on JavaScript to show content | FR-08.3, FR-11, NFR-01, NFR-04.4, NFR-05, NFR-12 |
+| `js/theme-init.js` | Before first paint: read the stored theme defensively; if it is exactly `light` or `dark`, set `data-theme` on `<html>`. Nothing else | Write storage; show controls; touch the DOM beyond one attribute; throw | FR-09, FR-08.4, NFR-11 |
+| `js/main.js` | Import and initialize each feature module inside its own `try`/`catch`, so one failure does not stop others | Contain feature logic; create global variables | NFR-11 |
+| `js/modules/theme-toggle.js` | Resolve the effective theme; reveal the theme button; toggle `data-theme`; update `aria-pressed`; write the preference defensively; follow operating-system changes while no explicit preference is stored | Store anything other than the theme preference; reveal the button before its handler is attached | FR-08, FR-09, NFR-13 |
+| `js/modules/project-filter.js` | Read categories from existing cards; remove filter buttons for empty categories; reveal the filter; apply selection by toggling `hidden` on cards; update `aria-pressed` and the status text | Create or modify project content; use `innerHTML`; move focus | FR-06, FR-07, FR-15 |
+| `assets/` | Local icons, optional approved images, conditional résumé PDF | Contain unreviewed screenshots, metadata-bearing documents, or third-party-hosted files | FR-13, NFR-08, NFR-09 |
+| `tests/`, `package*.json`, `playwright.config.js` | Development-only verification | Be loaded or referenced by the page | NFR-02, NFR-09 |
+| `.nojekyll` | Tell GitHub Pages to serve files as-is | — | NFR-14 |
+
+---
+
+## 5. Application boundaries
+
+```mermaid
+flowchart TB
+    subgraph runtime["Runtime boundary: what the page loads"]
+        r1["index.html"]
+        r2["css/styles.css"]
+        r3["js/theme-init.js, js/main.js, js/modules/*.js"]
+        r4["assets/icons/*, assets/images/* (approved)"]
+    end
+    subgraph linked["Linked, loaded only when a visitor activates a link"]
+        l1["assets/documents/resume.pdf (conditional)"]
+        l2["External profiles (https://)"]
+        l3["mailto: address"]
+        l4["showcase/* apps (future extension)"]
+    end
+    subgraph published["Publication boundary: everything committed to main is served by GitHub Pages"]
+        p1["docs/*.md, README.md, CLAUDE.md"]
+        p2["tests/*, package.json, playwright.config.js"]
+        p3["screenshots/*"]
+    end
+    subgraph excluded["Never committed"]
+        x1["node_modules/, test-results/, playwright-report/"]
+        x2["secrets, credentials, private data"]
+    end
+    runtime --> linked
+```
+
+| Boundary | Definition | Controls |
+| --- | --- | --- |
+| **Runtime** | Files the page requests during normal loading. All same-origin. | NFR-09 (zero third-party resources); CSP `default-src 'none'` with `'self'` allowances (`security.md`); T-A-19 records every request. |
+| **Linked** | Destinations fetched only after a visitor's action. | `https://` only (FR-12.3); new-tab links need `rel="noopener"` (FR-12.6); the design opens links in the same tab by default (section 15.5). |
+| **Publication** | Every file on the publishing branch and folder (`main`, root) is reachable by URL on the live site, linked or not. | Treated as public. All committed content must be approved for public disclosure. See section 19.3 and `security.md` SC-10 (resolves OD-17, pending owner approval). |
+| **Excluded** | Files that must never enter Git. | `.gitignore`; diff review (NFR-08); `security.md` SC-08. |
+
+---
+
+## 6. Browser execution and loading order
+
+### 6.1 Document head order
+
+The order matters for security (the CSP must come before anything it governs) and for avoiding a theme flash:
+
+1. `<meta charset="utf-8">`
+2. `<meta http-equiv="Content-Security-Policy" content="…">` (`security.md` section 4)
+3. `<meta name="viewport" content="width=device-width, initial-scale=1">` (no `maximum-scale` or `user-scalable=no`, WCAG 1.4.4)
+4. `<title>` (WCAG 2.4.2) and `<meta name="description">`
+5. `<meta name="color-scheme" content="light dark">` (lets the browser render default form controls and scrollbars for either scheme before CSS loads)
+6. `<script src="js/theme-init.js"></script>`: classic, synchronous, **before** the stylesheet so it does not wait for CSS to download
+7. `<link rel="stylesheet" href="css/styles.css">`
+8. `<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">`
+9. `<script type="module" src="js/main.js"></script>` (deferred automatically)
+
+All paths are relative with no leading `/` (NFR-14).
+
+### 6.2 Load sequence
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant B as Browser
+    participant GP as GitHub Pages
+    participant TI as theme-init.js
+    participant LS as localStorage
+    participant M as main.js and modules
+
+    B->>GP: GET /professional-portfolio/ (HTTPS)
+    GP-->>B: index.html
+    Note over B: Parse head: CSP meta takes effect
+    B->>GP: GET js/theme-init.js (blocking, tiny)
+    GP-->>B: theme-init.js
+    B->>TI: execute
+    TI->>LS: getItem("professional-portfolio:theme") inside try/catch
+    LS-->>TI: "light", "dark", null, or exception
+    TI->>B: set html data-theme only if value is valid
+    B->>GP: GET css/styles.css (render-blocking)
+    B->>GP: GET js/main.js (module, deferred, fetched in parallel)
+    GP-->>B: styles.css
+    Note over B: First paint: all content visible, correct theme tokens applied, enhancement controls still hidden
+    GP-->>B: main.js, modules/theme-toggle.js, modules/project-filter.js
+    Note over B: Document parsed: deferred modules execute
+    B->>M: init theme toggle (try/catch)
+    M->>B: attach handler, then remove hidden from theme button
+    B->>M: init project filter (try/catch)
+    M->>B: prune empty categories, attach handlers, then remove hidden from filter group
+```
+
+### 6.3 Execution rules
+
+- `theme-init.js` does one thing and cannot fail visibly: all storage access is in `try`/`catch`, and invalid values are ignored (FR-09.3).
+- Modules run after parsing; they never use `document.write`, never block rendering, and never insert content as HTML strings (`security.md` SC-02).
+- Each module's init function receives nothing global, queries its own root element (for example `document.querySelector('[data-component="project-filter"]')`), returns early if the element is missing, and reveals its controls **only after** all handlers are attached (FR-06.6, FR-08.4).
+- `main.js` wraps each init in `try`/`catch` and reports failures with `console.error`, which makes Playwright's console check fail visibly in testing (NFR-11) while leaving visitors with the full static content.
+
+---
+
+## 7. Data and state flow
+
+The site has no data store other than one `localStorage` key. All other state is derived from the DOM.
+
+| State | Source of truth | Written by | Read by | Persistence |
+| --- | --- | --- | --- | --- |
+| Explicit theme preference | `localStorage["professional-portfolio:theme"]` = `light` or `dark` | `theme-toggle.js` on activation | `theme-init.js`, `theme-toggle.js` | Across visits, when storage is available (FR-09) |
+| Effective theme | `<html data-theme>` if set; otherwise `prefers-color-scheme` | `theme-init.js`, `theme-toggle.js` | CSS token selectors | Page view only |
+| Selected category | `aria-pressed="true"` on exactly one filter button | `project-filter.js` | `project-filter.js`, CSS, assistive technology | Page view only (not stored, not in the URL) |
+| Card visibility | `hidden` attribute on each project card | `project-filter.js` | Browser rendering, accessibility tree, focus order | Page view only |
+| Filter announcement | Text content of the status element | `project-filter.js` (via `textContent`) | Screen readers (polite live region), sighted users | Page view only |
+| Project details open/closed | Native `open` attribute on each `<details>` | Browser | Browser | Page view only |
+
+### 7.1 Theme resolution
+
+```mermaid
+flowchart TD
+    start["Page load"] --> js{"JavaScript runs?"}
+    js -- "no" --> os1["CSS follows prefers-color-scheme<br/>(light if no preference)"]
+    js -- "yes" --> read{"Stored value readable<br/>and exactly light or dark?"}
+    read -- "yes" --> set["theme-init.js sets html data-theme = stored value"]
+    read -- "no / storage blocked / invalid" --> os2["No attribute: CSS follows prefers-color-scheme"]
+    set --> paint["First paint"]
+    os2 --> paint
+    os1 --> paintNoJs["First paint, no theme button"]
+    paint --> toggle["theme-toggle.js reveals button<br/>aria-pressed reflects effective theme"]
+    toggle --> activate{"Visitor activates button"}
+    activate --> flip["Set data-theme to the other theme<br/>update aria-pressed, keep focus"]
+    flip --> save{"setItem succeeds?"}
+    save -- "yes" --> persisted["Preference persists (FR-09.1)"]
+    save -- "no" --> session["Theme applies for this page view only<br/>no uncaught error (FR-09.2)"]
+```
+
+### 7.2 Filter state
+
+```mermaid
+stateDiagram-v2
+    [*] --> Static: HTML parsed, filter group hidden, all cards visible
+    Static --> Ready: project-filter.js initializes<br/>prunes empty categories, attaches handlers,<br/>reveals group, All pressed, status empty
+    Static --> Static: JavaScript disabled or module fails<br/>(all projects remain visible, no controls)
+    Ready --> Filtered: activate category C<br/>show cards whose data-category contains C,<br/>hide others, announce count
+    Filtered --> Filtered: activate another category
+    Filtered --> Ready: activate All<br/>show every card, announce total
+    Ready --> Ready: activate All again (no change, re-announce)
+```
+
+---
+
+## 8. Progressive enhancement and failure behavior
+
+| Condition | Content | Navigation | Project details | Filter | Theme | Requirements |
+| --- | --- | --- | --- | --- | --- | --- |
+| Full support | All | Anchor links; sticky header at desktop widths | Native `<details>` | Shown after init | Button shown; preference persisted | All FRs |
+| JavaScript disabled | All | All links visible (no toggle exists) | Works (native) | Not shown; all projects visible | No button; OS preference via CSS | FR-14, FR-06.6, FR-08.4, FR-11.3 |
+| Script request blocked or 404 | All | Same | Works | Not shown | No button; if `theme-init.js` loaded, a stored preference still applies | NFR-11, FR-14 |
+| One module throws | All | Same | Works | Not shown if the filter failed | Not shown if the toggle failed | Each control is revealed only after its own successful init |
+| Storage blocked or throws | All | Same | Works | Works | Button works for the page view; nothing persisted; no uncaught error | FR-09.2 |
+| CSS fails to load | All, in document order with browser defaults | Links work | Works | Hidden by the `hidden` attribute (no CSS needed) | Same | FR-14 (degraded presentation only) |
+| Older browser without ES module support | All | Same | Works | Not shown (module never runs) | `theme-init.js` may apply the stored preference; no button | Graceful; not a target browser (NFR-02) |
+
+The key design choice: **controls carry the HTML `hidden` attribute in the markup and are revealed by the module that owns them.** They are not hidden by a generic `.js` class, because a generic class would reveal controls even when the module that makes them work failed to load. A base CSS rule `[hidden] { display: none !important; }` guarantees that component styles never override `hidden`.
+
+---
+
+## 9. Visual identity and design tokens
+
+### 9.1 Direction
+
+Professional, minimalist, technical. Clean hierarchy, generous whitespace, native system fonts, subtle borders, restrained decoration, teal accent. No stereotypical "hacker" imagery (no green-on-black terminal effects, hooded figures, matrix rain, padlock clip art, or glitch text). A technical character comes from a monospace eyebrow and tag style, precise spacing, and, later, network-inspired line work (section 17).
+
+### 9.2 Color tokens and contrast validation
+
+The proposed palette is adopted **without changing any proposed color**. Every intended text and control combination meets NFR-05. Supporting tokens are added for borders and states, because the proposed palette has no border colors and the light surface (`#FFFFFF`) is almost indistinguishable from the light background (`#F8FAFC`, ratio 1.04:1).
+
+Contrast ratios are calculated with the WCAG 2.x relative-luminance formula. They are design calculations; rendered contrast will be verified with a contrast checker in Phase 6 (T-T-02).
+
+**Dark theme**
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--color-bg` | `#0F172A` | Page background |
+| `--color-surface` | `#1E293B` | Cards, header, chips |
+| `--color-text` | `#F1F5F9` | Primary text, headings |
+| `--color-text-muted` | `#94A3B8` | Secondary text, metadata |
+| `--color-accent` | `#2DD4BF` | Links, eyebrow, focus ring, selected chip fill, primary button fill |
+| `--color-on-accent` | `#0F172A` | Text and icons on accent fill |
+| `--color-border` *(added)* | `#334155` | Decorative card and divider borders |
+| `--color-border-strong` *(added)* | `#64748B` | Outlined control boundaries (secondary button, unselected chip outline) |
+
+**Light theme**
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--color-bg` | `#F8FAFC` | Page background |
+| `--color-surface` | `#FFFFFF` | Cards, header, chips |
+| `--color-text` | `#0F172A` | Primary text, headings |
+| `--color-text-muted` | `#475569` | Secondary text, metadata |
+| `--color-accent` | `#0F766E` | Links, eyebrow, focus ring, selected chip fill, primary button fill |
+| `--color-on-accent` | `#FFFFFF` | Text and icons on accent fill |
+| `--color-accent-hover` *(added)* | `#115E59` | Hover state for accent fill and links |
+| `--color-border` *(added)* | `#E2E8F0` | Decorative card and divider borders (needed: surface vs. background is 1.04:1) |
+| `--color-border-strong` *(added)* | `#64748B` | Outlined control boundaries |
+
+**Calculated contrast (text: 4.5:1 normal, 3:1 large; non-text: 3:1)**
+
+| Combination | Dark | Light | Requirement | Result |
+| --- | --- | --- | --- | --- |
+| Primary text on background | 16.30:1 | 17.06:1 | 4.5:1 | Meets |
+| Primary text on surface | 13.35:1 | 17.85:1 | 4.5:1 | Meets |
+| Muted text on background | 6.96:1 | 7.24:1 | 4.5:1 | Meets |
+| Muted text on surface | 5.71:1 | 7.58:1 | 4.5:1 | Meets |
+| Accent text (links, eyebrow) on background | 9.59:1 | 5.23:1 | 4.5:1 | Meets |
+| Accent text on surface | 7.86:1 | 5.47:1 | 4.5:1 | Meets |
+| On-accent text on accent fill (primary button, selected chip) | 9.59:1 | 5.47:1 | 4.5:1 | Meets |
+| Focus ring (accent) against background | 9.59:1 | 5.23:1 | 3:1 | Meets (NFR-04.4) |
+| Focus ring (accent) against surface | 7.86:1 | 5.47:1 | 3:1 | Meets |
+| Strong border against background | 3.75:1 | 4.55:1 | 3:1 | Meets |
+| Strong border against surface | 3.07:1 | 4.76:1 | 3:1 | Meets (dark is close to the limit; do not lighten the dark surface) |
+| Accent hover fill with white text | — | 7.25:1 (`#F8FAFC` on `#115E59`) | 4.5:1 | Meets |
+| Decorative border against background | 1.72:1 | 1.18:1 | None (decorative) | Not required |
+
+**Rules that keep these results valid**
+
+1. Text uses only `--color-text`, `--color-text-muted`, `--color-accent`, or `--color-on-accent` on the backgrounds listed. Combinations not in the table must be calculated before use.
+2. Never use the dark accent (`#2DD4BF`) in the light theme: it is 1.78:1 on the light background. Tokens are scoped per theme so this cannot happen by accident.
+3. Light accent text must not sit on a `#E2E8F0` fill (4.44:1, fails). Unselected chips therefore use `--color-surface` with primary text.
+4. The focus indicator is an outline with an offset (`outline: 2px solid var(--color-accent); outline-offset: 2px`) so it is always adjacent to the background or surface, never to an accent-filled button.
+5. No information is conveyed by color alone (WCAG 1.4.1): selected chips add a check mark; links in body text are underlined.
+
+### 9.3 Typography
+
+- **Families:** `--font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`; `--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace` (eyebrows, technology tags). No web fonts are downloaded (NFR-06, NFR-09).
+- **Scale (rem, so it follows browser text size):**
+
+| Token | Size | Use |
+| --- | --- | --- |
+| `--text-sm` | 0.875rem (14 px) | Tags, eyebrow, footer metadata (not paragraph text; see section 21.1, RC-02) |
+| `--text-base` | 1rem (16 px) | Body text minimum (NFR-12) |
+| `--text-lg` | 1.25rem (20 px) | Hero subtitle, lead paragraphs |
+| `--text-xl` | 1.5rem (24 px) | `h3` (card titles) |
+| `--text-2xl` | 2rem (32 px) | `h2` section headings |
+| `--text-hero` | `clamp(2.5rem, 1.5rem + 4vw, 4rem)` | `h1` name in the hero |
+
+- **Line height:** 1.6 for body, 1.2 for headings. **Measure:** prose limited to about 65 characters (`max-inline-size: 65ch`).
+- **Weights:** 400 body, 600 headings and buttons, 700 hero name.
+- The hero `clamp()` grows with `rem`, so text zoom still enlarges it (WCAG 1.4.4); this will be checked at 200% zoom (T-M-08).
+
+### 9.4 Spacing, shape, and elevation
+
+- **Spacing scale:** `--space-1` 0.25rem, `--space-2` 0.5rem, `--space-3` 0.75rem, `--space-4` 1rem, `--space-5` 1.5rem, `--space-6` 2rem, `--space-7` 3rem, `--space-8` 4rem, `--space-9` 6rem. Section vertical padding uses `--space-8` (mobile) and `--space-9` (desktop).
+- **Radii:** `--radius-sm` 0.375rem (tags), `--radius-md` 0.75rem (cards, buttons), `--radius-pill` 999px (filter chips).
+- **Borders:** 1px `--color-border` on cards; 1px `--color-border-strong` on outlined controls.
+- **Elevation:** no heavy shadows. Cards are separated by surface color and border; hover adds a border-color change, not motion.
+- **Container:** `--container-max: 75rem` (1200 px) with `--space-5` inline padding (`--space-4` below 40em).
+
+### 9.5 Motion
+
+- `--duration-fast: 150ms`, `--duration-base: 250ms`, `--ease-standard: cubic-bezier(0.2, 0, 0, 1)`.
+- MVP motion is limited to color and border transitions on hover and focus, the `<details>` marker rotation, and smooth anchor scrolling.
+- Under `@media (prefers-reduced-motion: reduce)`, durations become effectively zero and `scroll-behavior` is `auto`. Smooth scrolling is enabled only inside `@media (prefers-reduced-motion: no-preference)`.
+- No animation runs automatically or loops in the MVP, so WCAG 2.2.2 (Pause, Stop, Hide) is not triggered. Section 17 explains when it would be.
+
+---
+
+## 10. Page structure, landmarks, and headings
+
+### 10.1 Landmarks and outline
+
+```text
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>          ← first focusable element (NFR-04.6, WCAG 2.4.1)
+  <header class="site-header">                                          ← banner landmark
+    <nav aria-label="Primary">                                          ← navigation landmark
+      <a class="brand" href="#intro">[Owner name]</a>                    ← link to Introduction (FR-10.1)
+      <ul> About · Experience · Skills · Projects · Contact </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed hidden>      ← FR-08
+  </header>
+  <main id="main" tabindex="-1">                                        ← main landmark; skip-link target
+    <section id="intro" aria-labelledby="intro-title">                  ← h1 [Owner name]          (FR-01)
+    <section id="about" aria-labelledby="about-title">                  ← h2 About; h3 Education   (FR-02, CR-01/02)
+    <section id="experience" aria-labelledby="experience-title">        ← h2 Experience; h3 per role (FR-02, CR-03)
+    <section id="skills" aria-labelledby="skills-title">                ← h2 Skills; h3 per category (FR-03)
+    <section id="projects" aria-labelledby="projects-title">            ← h2 Projects; h3 per project (FR-04 to FR-07, FR-15)
+    <section id="contact" aria-labelledby="contact-title">              ← h2 Contact (FR-12, FR-13)
+  </main>
+  <footer class="site-footer">                                          ← contentinfo landmark
+</body>
+```
+
+- `<html lang="en">` (WCAG 3.1.1).
+- Exactly one `h1`: the owner's name in the introduction (FR-01.3). The header brand is a link, not a heading.
+- Headings never skip levels (NFR-12): `h1` → `h2` per section → `h3` per item → `h4` only inside project details if needed.
+- Every section `id` is unique and lowercase (FR-10.2). `aria-labelledby` makes each section a named region for assistive technology.
+- `tabindex="-1"` on `<main>` lets the skip link move focus reliably across browsers.
+
+### 10.2 Section names and navigation labels
+
+Each navigation label equals its target heading (NFR-12). Final names are proposed here and approved on merge.
+
+| Requirement term (`requirements.md` 1.3) | Section `id` | Navigation label = heading | Reference wireframe heading |
+| --- | --- | --- | --- |
+| Introduction | `intro` | Brand link `[Owner name]` = `h1` `[Owner name]` | Hero with name |
+| Education and Experience | `about` | About (`h3` Education inside) | About & Education |
+| Education and Experience | `experience` | Experience | Experience |
+| Skills | `skills` | Skills | Technical Skills |
+| Projects | `projects` | Projects | Featured Projects |
+| Contact | `contact` | Contact | Let's Connect |
+
+The reference wireframe's longer phrases may be used as eyebrow text above a heading (for example "Featured work" above "Projects") without changing the heading. Splitting "Education and Experience" into About and Experience follows the owner's Phase 3 layout list; see RC-01 in section 21 for the related user-story wording.
+
+---
+
+## 11. Wireframes
+
+Labels in brackets are placeholders for owner-approved content. Both themes use the same layout; only tokens change. ▢ marks a control that is hidden until its JavaScript module initializes.
+
+### 11.1 Desktop (≥ 64em / 1024 px; container max 1200 px)
+
+```text
+┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│ [Skip to main content]  ← visible only on keyboard focus                                 │
+├──────────────────────────────────────────────────────────────────────────────────────────┤
+│ HEADER (sticky, surface color, bottom border)                                            │
+│  [Owner name]          About   Experience   Skills   Projects   Contact          ▢ ◐     │
+│  brand link → #intro   primary nav links (≥ 24×24 px targets)                 theme btn  │
+├──────────────────────────────────────────────────────────────────────────────────────────┤
+│ INTRO #intro                                                                             │
+│  CYBERSECURITY & TECHNOLOGY            ← eyebrow, mono, accent, --text-sm                │
+│  [Owner name]                          ← h1, --text-hero, 700                            │
+│  [Focus: e.g. Security • Networking • Systems]   ← subtitle, muted, --text-lg            │
+│  [Summary ≤ 100 words, max 65ch]                                                         │
+│  ( View projects )  [ Contact me ]     ← primary (accent fill) and secondary (outlined)  │
+│                                           both are links to #projects and #contact       │
+├──────────────────────────────────────────────────────────────────────────────────────────┤
+│  ABOUT #about                                   │  EXPERIENCE #experience                │
+│  h2 About                                       │  h2 Experience                         │
+│  ┌───────────────────────────────────────────┐  │  ┌──────────────────────────────────┐  │
+│  │ [About paragraph]                         │  │  │ h3 [Role] · [Organization]       │  │
+│  │ h3 Education                              │  │  │ [Dates]                          │  │
+│  │ [Degree] · [Institution]                  │  │  │ • [Responsibility]               │  │
+│  │ [Concentration] · [Dates / expected]      │  │  │ • [Responsibility]               │  │
+│  └───────────────────────────────────────────┘  │  └──────────────────────────────────┘  │
+│  (two sections side by side in one grid row; each keeps its own h2 and nav link)         │
+├──────────────────────────────────────────────────────────────────────────────────────────┤
+│ SKILLS #skills       h2 Skills                                                           │
+│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐                     │
+│  │ h3 [Security]│ │h3 [Networking]│ │ h3 [Systems] │ │ h3 [Cloud]   │  ← auto-fit grid   │
+│  │ • [skill]    │ │ • [skill]     │ │ • [skill]    │ │ • [skill]    │    min 14rem       │
+│  │ • [skill]    │ │ • [skill]     │ │ • [skill]    │ │ • [skill]    │                    │
+│  └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘                     │
+├──────────────────────────────────────────────────────────────────────────────────────────┤
+│ PROJECTS #projects   h2 Projects                                                         │
+│  ▢ Filter projects by category                                                           │
+│  ▢ (✓ All) ( [Category A] ) ( [Category B] ) ( [Category C] )   ← chips, aria-pressed    │
+│  ▢ Showing all 6 projects                                        ← visible role="status" │
+│  ┌──────────────────────┐ ┌──────────────────────┐ ┌──────────────────────┐              │
+│  │▔▔▔ category border ▔▔│ │▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔│ │▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔│  3 columns   │
+│  │ h3 [Project title]   │ │ h3 [Project title]   │ │ h3 [Project title]   │              │
+│  │ [1–2 sentence summ.] │ │ [summary]            │ │ [summary]            │              │
+│  │ [Tech] [Tech] [Tech] │ │ [Tech] [Tech]        │ │ [Tech] [Tech]        │  ← mono tags │
+│  │ Categories: [A], [B] │ │ Categories: [B]      │ │ Categories: [C]      │              │
+│  │ ▸ Project details    │ │ ▸ Project details    │ │ ▸ Project details    │  ← <summary> │
+│  └──────────────────────┘ └──────────────────────┘ └──────────────────────┘              │
+│  (cards align to the top; opening one grows only that card, FR-05.4)                     │
+├──────────────────────────────────────────────────────────────────────────────────────────┤
+│ CONTACT #contact     h2 Contact   (centered)                                             │
+│  [One-line invitation]                                                                   │
+│  Email: [address]  ·  GitHub: [profile]  ·  LinkedIn: [profile]                          │
+│  † Résumé (PDF, [size])         ← only if FR-13 condition holds; otherwise nothing       │
+├──────────────────────────────────────────────────────────────────────────────────────────┤
+│ FOOTER   [Owner name] — Professional Portfolio · Source on GitHub                        │
+└──────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+### 11.2 Tablet (48em–63.99em / 768–1023 px)
+
+Same as desktop except: projects in **2 columns**; skills in 2 columns; About and Experience remain side by side; header remains one row and sticky.
+
+### 11.3 Mobile (< 48em / 768 px; designed down to 320 px)
+
+```text
+┌──────────────────────────────┐
+│ [Skip to main content]       │  ← on focus only
+├──────────────────────────────┤
+│ HEADER (not sticky on mobile)│
+│ [Owner name]           ▢ ◐   │  ← brand + theme button
+│ About  Experience  Skills    │  ← all links visible, wrap to
+│ Projects  Contact            │    a second row if needed
+├──────────────────────────────┤  (no menu toggle, no JavaScript
+│ CYBERSECURITY & TECHNOLOGY   │   needed; recommended option A,
+│ [Owner name]                 │   section 12)
+│ [Focus]                      │
+│ [Summary]                    │
+│ ( View projects )            │  ← buttons stack full width
+│ [ Contact me ]               │    below 30em (480 px)
+├──────────────────────────────┤
+│ h2 About                     │
+│ ┌──────────────────────────┐ │
+│ │ [About] · h3 Education   │ │
+│ └──────────────────────────┘ │
+│ h2 Experience                │
+│ ┌──────────────────────────┐ │
+│ │ h3 [Role] …              │ │
+│ └──────────────────────────┘ │
+├──────────────────────────────┤
+│ h2 Skills                    │
+│ ┌──────────────────────────┐ │  ← one column of category cards
+│ │ h3 [Category] • [skill]… │ │
+│ └──────────────────────────┘ │
+├──────────────────────────────┤
+│ h2 Projects                  │
+│ ▢ (✓ All) ([A]) ([B])        │  ← chips wrap onto several rows;
+│ ▢ ([C])                      │    no horizontal scrolling (NFR-01)
+│ ▢ Showing all 6 projects     │
+│ ┌──────────────────────────┐ │
+│ │ h3 [Project title]       │ │  ← one column
+│ │ [summary] [tags]         │ │
+│ │ ▸ Project details        │ │
+│ └──────────────────────────┘ │
+├──────────────────────────────┤
+│ h2 Contact                   │
+│ Email · GitHub · LinkedIn    │  ← stacked list, ≥ 24 px targets
+│ † Résumé (PDF)               │
+├──────────────────────────────┤
+│ FOOTER                       │
+└──────────────────────────────┘
+```
+
+### 11.4 Light and dark appearance
+
+| Element | Dark | Light |
+| --- | --- | --- |
+| Page | Navy `#0F172A` | Off-white `#F8FAFC` |
+| Header, cards, chips | Slate `#1E293B`, border `#334155` | White `#FFFFFF`, border `#E2E8F0` |
+| Headings and body | `#F1F5F9` | `#0F172A` |
+| Subtitle, metadata | `#94A3B8` | `#475569` |
+| Eyebrow, links, focus ring | Teal `#2DD4BF` | Deep teal `#0F766E` |
+| Primary button, selected chip | `#2DD4BF` fill, `#0F172A` text | `#0F766E` fill, `#FFFFFF` text |
+| Secondary button | Transparent, `#64748B` border, `#F1F5F9` text | Transparent, `#64748B` border, `#0F172A` text |
+
+---
+
+## 12. Navigation design
+
+### 12.1 Options for mobile navigation (FR-11, I-04)
+
+| Option | Description | Without JavaScript | Risks |
+| --- | --- | --- | --- |
+| **A. Wrapping navigation (recommended)** | Below 48em the header becomes two rows: brand and theme button on row 1; all five links on row 2, wrapping as needed. No toggle. | Identical (nothing depends on JavaScript) | Header is taller on mobile (about 2 extra lines); solved by making it non-sticky on mobile. |
+| B. Non-modal disclosure menu | Below 48em a "Menu" `<button aria-expanded aria-controls>` collapses the link list. `js/modules/nav-menu.js` adds a `data-enhanced` attribute to the header after attaching handlers; the collapsed style applies only under that attribute. Escape closes the menu and returns focus to the button (NFR-04.1). No focus trap. | All links visible; no toggle (FR-11.3) | Links appear expanded briefly and then collapse when the deferred module runs (layout shift on mobile, which may affect Lighthouse CLS, NFR-06); one more module and more tests. |
+
+**Recommendation: Option A.** Five short labels fit in two rows at 320 px with 16 px text and 24 px targets. Option A has no JavaScript failure mode, no layout shift, and no extra tests, and satisfies FR-11.1 to FR-11.3 directly. Option B remains a documented alternative if the owner prefers the conventional menu or if a future Showcase link makes the list too long (decision D-025 item 6; section 21).
+
+### 12.2 Header and anchor behavior
+
+- **Desktop (≥ 48em):** header is `position: sticky; top: 0`. `html { scroll-padding-top: <header height + space> }` ensures anchor targets and focused elements are not hidden under it (FR-10.3, NFR-04.5, WCAG 2.4.11).
+- **Mobile (< 48em), and at 200% zoom on most desktops:** header is static (not sticky), so it never covers focused content and uses no permanent vertical space.
+- **Active section indicator:** not in the MVP (it would need scroll tracking). Hover and focus styles only. Could be added later with `IntersectionObserver` (section 17).
+- **Skip link:** first element in `<body>`, visually hidden until focused, then shown at the top left with high contrast; targets `#main` (NFR-04.6).
+- **Targets:** links have padding that gives at least 44 × 44 px on mobile (exceeds the 24 × 24 px minimum in FR-11.2).
+- **Smooth scroll:** only under `prefers-reduced-motion: no-preference` (section 9.5).
+
+---
+
+## 13. Project card and category filter
+
+### 13.1 Card markup contract
+
+Each project is one list item. The list item carries the categories; the `<article>` carries the content.
+
+```html
+<ul class="project-list" role="list">
+  <li class="project-card" data-category="network-security cloud">
+    <article aria-labelledby="project-firewall-title">
+      <h3 id="project-firewall-title">[Project title]</h3>
+      <p class="project-summary">[One or two sentence summary]</p>
+      <ul class="tag-list" aria-label="Technologies">
+        <li>[Technology]</li>
+        <li>[Technology]</li>
+      </ul>
+      <p class="project-categories">Categories: [Network Security], [Cloud]</p>
+      <details class="project-details">
+        <summary>Project details<span class="visually-hidden">: [Project title]</span></summary>
+        <div class="project-details-body">
+          <!-- [Extended details: problem, role, approach, outcome, public link] -->
+        </div>
+      </details>
+    </article>
+  </li>
+</ul>
+```
+
+- **Always visible:** title, summary, technologies, and categories (FR-04.1, I-07). Categories are shown as text so the filter's meaning is visible without JavaScript.
+- **Details:** native `<details>`, closed by default (no `open` attribute), with a `<summary>` whose accessible name includes the project title (FR-05.1 to FR-05.4). The visible text "Project details" starts the accessible name, which satisfies WCAG 2.5.3 (Label in Name).
+- **`role="list"`** is kept on lists whose bullets are removed by CSS, because some screen readers (Safari VoiceOver) drop list semantics when `list-style: none` is applied.
+- **Images (optional, V-5):** only owner-approved, public-safe, local images with meaningful `alt` text, explicit `width` and `height` (prevents layout shift), and `loading="lazy"` below the first screen.
+- **IDs:** `project-<slug>-title`, lowercase and unique.
+
+### 13.2 `data-category` format
+
+| Rule | Specification |
+| --- | --- |
+| Attribute | `data-category` on each `li.project-card` |
+| Value | One or more category **slugs** separated by single spaces (an HTML token list) |
+| Slug syntax | Lowercase ASCII letters, digits, and hyphens; starts with a letter; regex `^[a-z][a-z0-9-]*$` |
+| Required | At least one slug per card (FR-04.2) |
+| Vocabulary | Each slug must match exactly one filter button's `data-filter` value; the owner defines the vocabulary from approved project content (CR-05, OD-02) |
+| Reserved | `all` is reserved for the All button and is never used on a card |
+| JavaScript parsing | `card.dataset.category.trim().split(/\s+/)`, compared by exact string equality; no regular expressions are built from content |
+| CSS use | Space-separated values allow `[data-category~="cloud"]` selectors, for example to color the card's top border by its first category |
+
+Example vocabulary (illustrative only; final categories come from the owner's projects): `security`, `networking`, `systems`, `cloud`, `forensics`, `programming`.
+
+### 13.3 Filter markup contract
+
+The filter group is written in static HTML with the `hidden` attribute, so button labels are authored content rather than strings in JavaScript:
+
+```html
+<div class="project-filter" data-component="project-filter" hidden>
+  <p id="project-filter-label" class="filter-label">Filter projects by category</p>
+  <div role="group" aria-labelledby="project-filter-label">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="networking" aria-pressed="false">[Networking]</button>
+    <!-- one button per category in the vocabulary -->
+  </div>
+  <p class="filter-status" role="status"></p>
+</div>
+```
+
+### 13.4 Behavior specification
+
+| # | Behavior | Requirement |
+| --- | --- | --- |
+| F-1 | On init, the module collects every slug used by any card. Any button (other than All) whose `data-filter` matches no card is **removed** from the DOM, so no category can return zero projects. A card slug with no matching button triggers `console.warn` during development (a content error); the card still shows under All. | FR-06.2 |
+| F-2 | Handlers are attached to the group (one delegated `click` listener), then `hidden` is removed from the filter container. All is pressed and every card is visible. The status region is empty at load, so nothing is announced on page load. | FR-06.6, FR-07.1, FR-15.1 |
+| F-3 | Activating a category button (click, tap, Enter, or Space; native `<button>` behavior) sets `aria-pressed="true"` on it and `"false"` on all others; each card is shown if its slug list contains the category and given the `hidden` attribute otherwise. | FR-06.1, FR-06.3, FR-06.4 |
+| F-4 | Activating All removes `hidden` from every card. | FR-07.2 |
+| F-5 | After every activation, including All and re-activating the current selection, the status text is set with `textContent` to `Showing N of T projects: <button label>` or, for All, `Showing all T projects`. | FR-15.2 |
+| F-6 | Focus stays on the activated button; the page does not scroll or reload. | FR-06.5, FR-15.3 |
+| F-7 | Hidden cards use the `hidden` attribute, which removes them from rendering, the focus order, and the accessibility tree. `<details>` inside hidden cards keep their open/closed state. | FR-06.3 |
+| F-8 | The selected chip is indicated by `aria-pressed`, a check-mark icon (`aria-hidden="true"` SVG) before the label, heavier font weight, and the accent fill. Unselected chips have a strong-border outline. | FR-06.4, NFR-05 |
+| F-9 | Filter state is not saved to storage or the URL (NFR-13; avoids conflicts with anchor navigation). Reloading returns to All. | FR-07.1, FR-09.3 |
+| F-10 | The status line is visible text below the chips (not visually hidden), so sighted users get the same count. | FR-15, WCAG 4.1.3 |
+
+**Why `aria-pressed` buttons and not tabs or radio buttons:** the controls filter one list rather than switching panels (so tabs would misrepresent them), and toggle buttons are native, require no arrow-key handling, and match FR-06.1 and FR-06.4 directly.
+
+---
+
+## 14. Theme design
+
+### 14.1 Behavior
+
+1. **Default:** follow the operating-system preference (`prefers-color-scheme`); light if the system has no preference. This works without JavaScript because it is pure CSS (resolves OD-08 part 1, pending approval; FR-08.4 still holds: one readable mode is shown).
+2. **Explicit choice:** the theme button switches to the other theme and stores `light` or `dark` under `professional-portfolio:theme` (FR-09.3). The key is namespaced because every GitHub Pages project site of the account shares the origin `https://nihiladest.github.io` and therefore one `localStorage` (`security.md` section 6).
+3. **Following system changes:** while no explicit preference is stored, the CSS media query keeps the page in sync with system changes automatically; the module listens to `matchMedia('(prefers-color-scheme: dark)')` only to keep `aria-pressed` accurate.
+4. **Returning to the system default:** the MVP toggle is two-state; once a visitor chooses, the choice persists. A three-state control (Light, Dark, System) is a possible later refinement; not required by FR-08 or FR-09.
+
+### 14.2 CSS token selection
+
+```css
+/* Illustrative structure only; not implementation */
+@layer tokens {
+  :root { color-scheme: light; /* light tokens */ }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; /* dark tokens */ }
+  }
+  :root[data-theme="dark"] { color-scheme: dark; /* dark tokens */ }
+}
+```
+
+The dark token block appears twice (about ten declarations). This small duplication is accepted because the alternative, the CSS `light-dark()` function, would need a separate fallback path for browsers that predate it. It can be revisited later.
+
+### 14.3 Pre-paint initialization: evaluation of `theme-init.js`
+
+| Approach | Theme flash | Separation of concerns and CSP | Cost |
+| --- | --- | --- | --- |
+| Apply theme in the deferred module only | A visitor whose stored choice differs from the OS preference sees the OS theme first, then a switch (likely visible) | Clean | None |
+| Inline `<script>` in `<head>` | Prevented in practice | Violates NFR-10; needs a CSP hash or `'unsafe-inline'` | None |
+| **External classic script in `<head>` before the stylesheet (`theme-init.js`) — recommended** | Prevented in typical conditions, because the attribute is set before the stylesheet is applied and before first paint | Clean: external file allowed by `script-src 'self'`; no exception to NFR-10 | One extra small, render-blocking request on first visit (cached afterwards for GitHub Pages' cache lifetime) |
+
+**Recommendation:** adopt `theme-init.js` as specified in section 4. It needs no NFR-10 exception and no CSP exception.
+
+**Tradeoffs and limits (not promises):**
+- It adds a small render-blocking request. Its effect on Lighthouse performance (NFR-06) will be measured, not assumed.
+- A flash can still occur if the script fails to load, if storage is blocked (the OS default is shown, which is the intended fallback), or in unusual browser loading conditions. Complete elimination of theme flashes is **not claimed**; it will be checked manually in Phase 6 by reloading with a stored preference that differs from the OS setting in Chromium, Firefox, and WebKit.
+- Visitors who never choose a theme get no flash at all, because CSS alone selects their theme.
+
+### 14.4 Theme button
+
+- Native `<button type="button" class="theme-toggle" aria-pressed="false|true" hidden>` placed at the end of the header.
+- Accessible name: visually hidden text **"Dark theme"**; `aria-pressed="true"` when dark is active. Screen readers announce, for example, "Dark theme, toggle button, pressed" (FR-08.1).
+- Visible content: a sun or moon SVG icon (`aria-hidden="true"`, `focusable="false"`), 24 px, in the accent color; a 44 × 44 px target; a `title`-free design (tooltips are not relied on).
+- Activation changes colors without reload and without moving focus (FR-08.2). Color transitions are disabled under reduced motion.
+
+---
+
+## 15. Other components
+
+### 15.1 Buttons and calls to action
+
+- Hero calls to action are **links** styled as buttons (they navigate to `#projects` and `#contact`), so they work without JavaScript. Primary: accent fill. Secondary: outlined with `--color-border-strong`.
+- True `<button>` elements are used only for in-page actions (filter chips, theme toggle).
+
+### 15.2 About, education, and experience
+
+- About and Experience are two sections that sit side by side in one grid row at ≥ 48em and stack below it.
+- Experience entries use a semantic list; each entry: `h3` role and organization (or an owner-approved generic description, FR-02.2), dates in `<time>` elements where exact dates are approved, responsibilities as a list. No confidential details (FR-02.3, `security.md` SC-12).
+- The visual structure leaves room for the future animated timeline (section 17) without changing the markup.
+
+### 15.3 Skills
+
+- Category cards in an auto-fit grid (`repeat(auto-fit, minmax(14rem, 1fr))`), each with an `h3` category heading and a text list of skills (FR-03.1, FR-03.2).
+- No progress bars, star ratings, or logos as the only representation.
+- Each category card gets `data-skill-category="<slug>"` so a future visualization can read the categories from the DOM (section 17).
+
+### 15.4 Contact and résumé
+
+- A short list of links: email (`mailto:` with exactly the approved address, FR-12.4), GitHub, LinkedIn, and other approved profiles. Link text names the destination, for example "Email: [address]", "GitHub: [handle]" (FR-12.2).
+- No phone number, address, or form (FR-12.5).
+- **Résumé (conditional, FR-13):** if approved, a link `assets/documents/resume.pdf` with text "Résumé (PDF, [size])". The PDF opens in the browser's viewer in the same tab. If not approved, nothing is rendered: no placeholder, no disabled link (FR-13.3). The hero does not include a résumé button in the MVP, to keep one location to maintain.
+
+### 15.5 External links
+
+- Same-tab navigation by default (no `target="_blank"`), which keeps behavior predictable and removes the reverse-tabnabbing risk. If the owner wants a link to open a new tab, it must include `rel="noopener noreferrer"` and text or an icon with an accessible label indicating "opens in a new tab" (FR-12.6, `security.md` SC-07).
+
+### 15.6 Footer
+
+- Owner name, a one-line description, and a link to the public source repository (supports P3, the academic evaluator). No copyright year that needs manual updates unless the owner wants one.
+
+---
+
+## 16. Responsive behavior
+
+Mobile-first CSS with `min-width` media queries.
+
+| Range | Header | Intro CTAs | About / Experience | Skills grid | Projects grid |
+| --- | --- | --- | --- | --- | --- |
+| < 30em (< 480 px) | Static, two rows, links wrap | Stacked, full width | Stacked | 1 column | 1 column |
+| 30em–47.99em (480–767 px) | Static, two rows | Inline | Stacked | auto-fit (1–2) | 1 column |
+| 48em–63.99em (768–1023 px) | Sticky, one row | Inline | Side by side | auto-fit (2–3) | 2 columns |
+| ≥ 64em (≥ 1024 px) | Sticky, one row | Inline | Side by side | auto-fit (up to 4) | 3 columns |
+
+- **Container:** `max-inline-size: 75rem` centered; content never exceeds about 1200 px.
+- **Overflow protection (NFR-01):** `overflow-wrap: anywhere` on long tokens (email address, URLs, technology names); flexible grids with `minmax(0, 1fr)`; images `max-inline-size: 100%`; chips and tags wrap. No component scrolls horizontally.
+- **Zoom (WCAG 1.4.4, 1.4.10, 1.4.12):** sizes in `rem` and `em`; no fixed heights on text containers; at 200% zoom on a 1280 px window the layout falls to the tablet or mobile range.
+- **Print (optional, low cost):** a small `@media print` block makes the header static and hides the theme and filter controls. Closed `<details>` print closed; forcing them open would need JavaScript and is not planned.
+
+---
+
+## 17. Extensibility and visual enhancements
+
+### 17.1 Extension principles
+
+1. **Essential and decorative layers are separate.** Essential content and behavior live in `index.html`, `styles.css`, and the MVP modules. Visual enhancements live in their own files and can be deleted without affecting any FR.
+2. **Enhancements read the DOM; they never own content.** A visualization or animation reads existing semantic HTML (for example `data-skill-category`, `data-category`, experience list items) and adds a visual layer. No content moves into JavaScript or JSON (D-004).
+3. **Motion is opt-in by preference.** Animation code and styles are gated by `prefers-reduced-motion: no-preference`; content is fully visible without them.
+4. **Hidden-until-revealed states are applied by the enhancement itself** (as with controls, section 8), never by default CSS, so content is never left invisible when a script fails.
+5. **Lazy loading of heavy enhancements.** `main.js` can load a future enhancement with dynamic `import()` after the core features initialize, and only when the browser supports what it needs. The core page weight is unchanged.
+6. **One file per enhancement, created only when built.** Expected names: `css/enhancements.css` (shared enhancement styles, joining a new `@layer enhancements`) and `js/modules/<feature>.js` (for example `reveal.js`, `skills-network.js`, `timeline.js`). No empty placeholder files.
+7. **Security and accessibility rules do not relax for enhancements:** same CSP, safe DOM APIs (`createElement`, `createElementNS` for SVG, `textContent`, `classList`, `setAttribute`), keyboard operability, focus visibility, contrast.
+
+**Extension points already present in the MVP design** (no extra code): section `id`s and `aria-labelledby` (scroll storytelling anchors), `data-component` roots (module discovery), `data-category` and `data-skill-category` (data for visualizations), design tokens including motion tokens, and cascade layers.
+
+**CSP compatibility of future techniques:** CSS animations, scroll-driven animations, the Web Animations API, setting styles through the CSSOM (`element.style.setProperty`), inline SVG created with `createElementNS`, and `<canvas>`/WebGL drawing all work under the proposed CSP. Adding `style="…"` attributes in markup, `setAttribute('style', …)`, CSS or images from other origins, Web Workers (would need `worker-src`), and `data:` image URLs would not, and would need a documented CSP change.
+
+**Accessibility criteria that become applicable when motion is added:** WCAG 2.2.2 Pause, Stop, Hide (any automatic movement lasting more than five seconds next to other content needs a pause control, even when reduced motion is not requested) and 2.3.1 Three Flashes. These are not applicable to the MVP (section 9.5) and would be added to `requirements.md` section 3.1 when such an enhancement is authorized.
+
+### 17.2 Evaluation of near-term visual enhancements
+
+| Opportunity | Visual and professional value | Complexity | Dependencies | Accessibility | Performance | Architecture fit |
+| --- | --- | --- | --- | --- | --- | --- |
+| **1. Scroll-triggered section reveals** | Moderate: adds polish, but common on templates; does not show technical skill on its own | Low: about 30 lines CSS plus a 30-line `IntersectionObserver` module, or **CSS-only** with scroll-driven animations (`animation-timeline: view()`, Baseline since October 2026: Chrome/Edge 115, Safari 26, Firefox 159) inside `@supports` | None | Low risk if content starts visible and the reveal applies only under `no-preference`; avoid hiding content from in-page search and printing | Negligible if limited to `opacity` and `transform` | Excellent: no markup changes |
+| **2. Animated network-inspired hero background** | Moderate to high first impression; on-theme; risk of looking like a stock "cyber" effect | Low–medium (static SVG plus CSS animation) to medium–high (canvas particle system) | None | Continuous motion triggers WCAG 2.2.2 (pause control needed); must stop under reduced motion; purely decorative (`aria-hidden`) | Canvas animation costs CPU and battery on phones and can lower Lighthouse performance (NFR-06); an SVG with a few CSS-animated strokes is cheap | Good as a separate decorative layer |
+| **3. Interactive cybersecurity skills network (SVG + CSS + JS)** | **High and distinctive:** connects the owner's skills to the projects that use them, which turns a list into evidence; directly relevant to the audience (P2) | Medium: about 150–250 lines; layout can be a fixed radial arrangement (no physics engine) | None (hand-written SVG via `createElementNS`) | The text skills list stays the canonical, accessible content (FR-03.2). The network is a supplementary view: category nodes are real `<button>` elements (keyboard operable, `aria-pressed`), lines and decorative nodes are `aria-hidden`. Activating a category highlights its skills and related projects. | Small: one SVG with dozens of elements; no animation loop | Very good: reads `data-skill-category` and project `data-category`; can reuse the project filter's public behavior instead of duplicating it |
+| **4. Animated education and experience timeline** | Moderate: clear chronology helps recruiters (P1); animation adds little information | Low: CSS vertical line and markers on the existing list; optional draw-on-scroll with scroll-driven animations | None | Low risk; the list stays a list; animation decorative only | Negligible | Excellent: pure CSS on existing markup |
+
+### 17.3 Recommendation: signature feature
+
+**Recommend the interactive skills network (opportunity 3) as the signature feature, scoped as a "skills-to-projects map":**
+
+- **Why:** it is the only option that is both original and informative. It shows the owner's actual skill coverage and how skills connect to projects, which is what a technical hiring manager is looking for, and it demonstrates real client-side engineering (DOM reading, SVG generation, accessible interaction) rather than decoration. It also agrees with ChatGPT's preferred signature feature in the owner's references.
+- **Scope cap for the deadline:** fixed radial layout (no force simulation), categories as the inner ring and skills as the outer ring, no zoom or pan, no continuous animation, one 250 ms highlight transition (disabled under reduced motion). Hidden on narrow screens below 48em, where the text list alone is clearer.
+- **Prerequisite:** consistent skill names between the Skills section and project technology tags (an owner content task). Without it, the map can only connect categories, which reduces its value.
+- **Sequencing:** only after the MVP is merged, tested, and deployed, and only with explicit authorization (D-012). If time remains before submission, the lower-cost items can come first: (a) the CSS timeline styling (opportunity 4 without animation) and (b) CSS-only scroll reveals (opportunity 1), each under an hour, then the network.
+- **Not recommended before submission:** an animated canvas hero background (performance and WCAG 2.2.2 risk for limited information value). A static SVG network motif in the hero, which visually foreshadows the skills map, is a cheap alternative.
+- **Stretch goals for after submission:** sticky scroll storytelling for one flagship project; Apple-style pinned sections. These need careful focus and reduced-motion handling and are not near-term.
+
+---
+
+## 18. Interactive application showcase (extension)
+
+The showcase is a **high-priority post-MVP extension**, not part of the MVP. Nothing here authorizes creating files or importing applications. The existing applications have **not been inspected**; their compatibility is unknown.
+
+### 18.1 Integration options
+
+| Option | Isolation | Fit | Assessment |
+| --- | --- | --- | --- |
+| Embed each app inside `index.html` | None: shared CSS, JavaScript, and DOM | Poor | Rejected: style and script conflicts; violates separation from essential functionality. |
+| Embed apps in `<iframe>` on the portfolio page | Document isolation, but same origin | Fair | Not recommended: needs `frame-src 'self'` (CSP change), complicates accessibility, keyboard focus, and responsive sizing. |
+| Separate repository per app, linked | Separate files and deployment; **same origin** on github.io | Good | Viable for apps with their own build or history; no origin isolation gained. |
+| **Subdirectories in this repository, linked from a Showcase section (recommended)** | Separate files, CSS, JavaScript, and tests; **same origin** | Good | Recommended for small static apps: one deployment, relative links, independent code. |
+
+**Important origin fact:** all GitHub Pages project sites of the account are served from `https://nihiladest.github.io`, so apps in subdirectories **and** apps in other repositories share the same origin, `localStorage`, and CSP `'self'` scope with the portfolio. Isolation is therefore by convention (namespacing and separate files), not by browser security boundaries. Because the owner controls all of that code, this is acceptable; it is recorded in `security.md` section 6.
+
+### 18.2 Recommended structure
+
+```text
+showcase/
+├── flashcards/   index.html + own css/ js/ assets/ (and a README with provenance)
+├── pomodoro/     index.html + own files
+└── mini-game/    index.html + own files
+```
+
+- **Entry point:** a Showcase section in `index.html` (a new `h2`, a new navigation link, static cards reusing the project card component) rather than a separate `showcase/index.html` landing page. This keeps the single-page architecture (D-003) and avoids a separate page, which D-012 defers. A landing page can be added later if the number of apps grows.
+- **Launch:** same-tab links (`showcase/pomodoro/`), with a description and technology list on the card. Each app has a visible "Back to portfolio" link to `../../` (relative).
+- **Preview images:** owner-approved screenshots of the actual apps, never mockups presented as real.
+
+### 18.3 Rules for each showcase app
+
+| Concern | Rule |
+| --- | --- |
+| Paths | Only relative URLs; works under `/professional-portfolio/showcase/<app>/`; lowercase file names. |
+| CSS and JavaScript | Self-contained in the app folder. Must not link the portfolio's `js/` modules. May copy design tokens for visual consistency; must not depend on `css/styles.css`. |
+| Storage | Keys prefixed `professional-portfolio:showcase:<app>:`; defensive access; never read or write the portfolio's theme key unless intentionally sharing the theme (documented). Must not use cookies (NFR-13). |
+| CSP | Each app's `index.html` carries its own meta CSP, at least as strict as the portfolio's. Apps with inline scripts, inline styles, `eval`, or third-party resources must be refactored or explicitly approved with a documented exception. |
+| Build step | Preferred: plain static files. If an app requires a build (for example a framework app), commit only its built static output in the app folder, keep the build tool out of the portfolio's `package.json`, and document how to rebuild. This needs owner approval because it introduces build tooling (D-009). |
+| Dependencies | No CDN or third-party runtime resources. Any library must be vendored locally with its license file, reviewed, and approved. |
+| Accessibility | Keyboard operable, visible focus, reduced motion, labeled controls; the game must have keyboard controls and a pause. Each app gets its own accessibility notes. |
+| Testing | Own Playwright spec file under `tests/e2e/showcase/` (smoke test: loads without console errors, back link works, storage keys namespaced). The portfolio's tests must not depend on the apps. |
+| Ownership and licensing | The owner confirms authorship and the right to publish. Third-party code, assets, fonts, or sounds need compatible licenses and attribution. The repository has no license (D-020), so reuse rights for visitors are not granted. |
+| Provenance | Each card and app README states accurately whether the app was developed **before** this course project or **during** it, and what was changed for integration. Previously developed apps are not presented as new final-project work. |
+
+### 18.4 Incremental path
+
+1. Owner shares each app's source; Claude inspects dependencies, build needs, storage, inline code, external resources, and licensing, and reports compatibility (no import).
+2. Owner approves which apps to include and the requirements for the showcase (new requirements in `requirements.md`).
+3. Add one app at a time in its own PR: app folder, app tests, then the Showcase section and navigation link.
+
+The core portfolio needs no structural changes: the Showcase section is one more `<section>`; the nav gets one more link (which may justify navigation option B, section 12).
+
+---
+
+## 19. Deployment architecture
+
+### 19.1 Configuration (to be enabled by the owner in Phase 7; not configured in this task)
+
+| Setting | Value |
+| --- | --- |
+| Source | Deploy from a branch |
+| Branch and folder | `main`, `/ (root)` |
+| Jekyll | Disabled by a committed, empty `.nojekyll` file |
+| HTTPS | "Enforce HTTPS" enabled (NFR-07) |
+| URL | `https://nihiladest.github.io/professional-portfolio/` |
+| Custom domain | None (deferred, D-012) |
+| Pipeline | None: no GitHub Actions workflow (CI deferred, D-012; resolves OD-06 for the MVP, pending approval) |
+
+```mermaid
+flowchart LR
+    dev["Feature branch<br/>(Claude)"] -- "pull request" --> review["Owner review"]
+    review -- "owner merges" --> main["main branch"]
+    main -- "GitHub Pages build<br/>(static copy, no Jekyll)" --> site["https://nihiladest.github.io/<br/>professional-portfolio/"]
+    site -- "HTTPS, cache up to about 10 min" --> visitors["Visitors"]
+    owner["Owner"] -. "enables Pages, Enforce HTTPS<br/>(Phase 7)" .-> site
+```
+
+### 19.2 Why `.nojekyll`
+
+Without it, GitHub Pages runs Jekyll, which ignores files and folders that begin with `_` or `.`, may process Markdown and front matter unexpectedly, and adds build time. With it, files are published exactly as committed, which matches the "no build step" decision (D-009) and keeps behavior identical between local testing and production.
+
+### 19.3 Publication boundary (resolves OD-17, pending approval)
+
+With `main` and root as the source, **every committed file is reachable on the live site**, including `docs/*.md`, `README.md`, `CLAUDE.md`, `tests/`, `package.json`, `playwright.config.js`, and `screenshots/`, even though the page never links or loads them (NFR-09 is about runtime loading only).
+
+| Option | Effect | Assessment |
+| --- | --- | --- |
+| **Publish `main` root and treat every committed file as public (recommended)** | Docs, tests, and screenshots are reachable at site URLs | Adds no new exposure: the repository is already public with full history. Simple; no pipeline. |
+| Publish from `main` `/docs` folder | Only `docs/` is published | Would require moving the site into `docs/` and the documentation elsewhere; conflicts with the established structure. Rejected. |
+| GitHub Actions workflow deploying only site files | Clean boundary | Introduces CI, which is deferred (D-012). Possible post-MVP improvement. |
+
+Consequences the owner should know:
+- Unlinked does not mean private. A screenshot or document committed by mistake is public in the repository and on the site, and can be indexed by search engines.
+- `robots.txt` cannot be used to discourage indexing: crawlers read it only at the origin root (`nihiladest.github.io/robots.txt`), which belongs to a different repository. Exclusion from search is not a security control anyway.
+- `node_modules/`, `test-results/`, and `playwright-report/` must be ignored by Git (section 3.1); otherwise they would be published.
+
+### 19.4 Hosting characteristics that affect the design
+
+- **Subpath:** all URLs relative, no leading `/` (a root-relative `/css/styles.css` would resolve to `nihiladest.github.io/css/styles.css` and fail). Verified by T-A-22 under the test server's subpath.
+- **Case sensitivity:** lowercase hyphenated file names; references must match exactly (NFR-14).
+- **No custom headers:** security headers cannot be set; see `security.md` section 4.4.
+- **Caching:** GitHub Pages sets a short cache lifetime (about 10 minutes at the time of writing). After a deployment, some visitors may briefly receive older files; manual cache-busting is not used in the MVP. Production verification (Phase 7) waits for the deployment to finish and uses a hard reload.
+
+---
+
+## 20. Requirements traceability and verification
+
+Planned verification only. **No test has been written or run.** Test IDs refer to `requirements.md` section 7.
+
+| Design element (section) | Requirements | Planned verification |
+| --- | --- | --- |
+| Static content in `index.html`; enhancement-only JavaScript (2.3, 8) | FR-04.3, FR-14, NFR-11 | T-A-06, T-A-15 (JavaScript disabled and script blocked); T-R-05 |
+| Head order, meta CSP, relative paths (6.1, 19.4) | NFR-09, NFR-10, NFR-14 | T-A-19 (all requests same-origin), T-A-20 (no inline code), T-A-22 (subpath) |
+| Module isolation in `main.js` (6.3) | NFR-11 | Console-error check in every automated test; T-A-15 |
+| Landmarks, single `h1`, heading levels, skip link (10) | FR-01.3, NFR-04.6, NFR-12, WCAG 1.3.1, 2.4.1 | T-A-01, T-A-18, T-M-06 |
+| Section ids and navigation labels (10.2, 12) | FR-10, NFR-12 | T-A-11, T-M-01 |
+| Wrapping mobile navigation (12.1) | FR-11.1–FR-11.3, NFR-01 | T-A-12 (320 and 375 px), T-A-17, T-M-02 |
+| Sticky header with `scroll-padding-top`; static on mobile (12.2) | FR-10.3, NFR-04.5 | T-A-11 (heading not obscured), T-M-01 |
+| Project card contract (13.1) | FR-04, FR-05 | T-A-03, T-A-04, T-M-01 |
+| `data-category` format and pruning (13.2, F-1) | FR-04.2, FR-06.2 | T-A-03, T-A-05 |
+| Filter behavior F-2 to F-10 (13.4) | FR-06, FR-07, FR-15 | T-A-05, T-A-06, T-A-07, T-A-16, T-M-04 (NVDA or Narrator) |
+| Theme tokens and contrast (9.2) | FR-08.3, NFR-05, NFR-04.4 | T-T-02 (contrast checker, both themes, including focus ring) |
+| `theme-init.js` and theme toggle (14) | FR-08, FR-09 | T-A-08, T-A-09, T-A-10, T-A-21; manual flash check in three engines (Phase 6, recorded as observed) |
+| Responsive grid and overflow rules (16) | NFR-01, WCAG 1.4.4, 1.4.10, 1.4.12 | T-A-17 (seven widths), T-M-08 (200% zoom, text spacing) |
+| Reduced-motion handling (9.5) | NFR-03 (design target) | Manual check with the OS reduced-motion setting; Playwright `reducedMotion: 'reduce'` emulation |
+| Contact and résumé (15.4) | FR-12, FR-13 | T-A-13, T-M-03, T-A-14, T-R-02 |
+| Same-tab external links (15.5) | FR-12.6 | T-A-13 |
+| No web fonts, no third-party resources, small JS (9.3, 3.3) | NFR-06, NFR-09 | T-T-03 (Lighthouse mobile median of three on the deployed URL), T-A-19 |
+| GitHub Pages configuration (19) | NFR-07, NFR-14 | T-M-07 (HTTPS and redirect on the live site), T-A-22; production verification in `testing.md` |
+| Browser matrix (Chromium, Firefox, WebKit; desktop Chrome, Edge, Firefox) | NFR-02 | Automated suite in three engines; T-M-05; desktop Safari recorded as not verified unless tested (I-02) |
+| Accessibility checklist overall | NFR-03 | T-M-06 (per-criterion manual results); Lighthouse accessibility for information only (T-T-01). No conformance claim. |
+
+Security controls and their verification are traced in `security.md` section 9.
+
+---
+
+## 21. Proposed requirement clarifications and decisions for the owner
+
+### 21.1 Proposed requirement clarifications (not applied to `requirements.md`)
+
+These would change approved requirement wording, so they are proposed separately and **have not been applied**.
+
+| ID | Requirement | Issue | Proposed wording |
+| --- | --- | --- | --- |
+| RC-01 | US-02 acceptance criteria | "Education and experience are reachable by one navigation link" can be read as one link for both. The owner's Phase 3 layout places Education in About and Experience in its own section, so each has its own link. | "Education and experience are each reachable by a single navigation link (one activation)." |
+| RC-02 | NFR-12 "body text is at least 16 CSS px" | Tags, eyebrows, and footer metadata are designed at 14 px (0.875rem). These are not body text, but the requirement does not say so. | "Paragraph and list text is at least 16 CSS px; secondary labels (technology tags, eyebrow text, footer metadata) are at least 14 CSS px." Alternatively, keep everything at 16 px. |
+| RC-03 | NFR-03 section 3.1 (future) | Applies only if animated enhancements are authorized later. | Add WCAG 2.2.2 Pause, Stop, Hide and 2.3.1 Three Flashes to the applicable list when motion enhancements are authorized. No change for the MVP. |
+
+### 21.2 Decisions requested from the owner
+
+Merging the design PR approves the design as written (D-025). The items below are the choices most worth an explicit look; each lists Claude's recommendation.
+
+| # | Decision | Recommendation |
+| --- | --- | --- |
+| 1 | Palette and added border/hover tokens (OD-01) | Approve as in section 9.2 (no proposed color changed). |
+| 2 | Section names and navigation labels | Approve section 10.2 (`h2` = navigation label). |
+| 3 | Theme default and pre-paint mechanism (OD-08) | OS default via CSS; external `theme-init.js` before the stylesheet; no inline script or CSP exception. |
+| 4 | Module structure | `main.js` ES module entry plus `modules/theme-toggle.js` and `modules/project-filter.js`. |
+| 5 | Test server | `node:http` static server in `tests/support/`, no extra package. |
+| 6 | Mobile navigation | Option A (wrapping, no JavaScript). |
+| 7 | Publication boundary (OD-17) and Pages source (OD-06) | `main` root, everything committed is public; no Actions workflow for the MVP. |
+| 8 | CSP (OD-07) | Approve the proposed policy unchanged; optionally add Trusted Types (`security.md` section 4.3). |
+| 9 | Signature enhancement | Skills-to-projects network, after MVP deployment, with explicit authorization. |
+| 10 | Showcase approach | Showcase section plus app subdirectories, after app inspection and explicit authorization. |
+| 11 | RC-01 and RC-02 | Approve the clarified wording. |
