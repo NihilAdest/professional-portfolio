@@ -135,7 +135,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
   - **Repository access:** Clone, fetch, and branch creation succeeded; the GitHub API reported push permission on the public repository.
   - **Context transfer:** The exact original uploaded files were available. `docs/assignment.md` is a byte-for-byte copy. `docs/project-context.md` is the byte-for-byte original preceded by a status note that marks it as preliminary and points to the approved decisions.
   - **Branch name:** The cloud environment supplied its own default branch name for the thread; Claude used the owner-specified `docs/project-planning` instead.
-  - Created the remaining documents and opened a pull request to `main` for owner review.
+  - Created the remaining documents and opened [pull request #1](https://github.com/NihilAdest/professional-portfolio/pull/1) to `main` for owner review.
   - **Conflicts identified and recorded, not silently resolved:** `project-context.md` proposed separate `user-stories.md`, `ui-design.md`, `ai-workflow.md`, and `deployment.md` files and placed `CLAUDE.md` in Phase 4; the commit workflow in its section 7 predates D-014. See `decisions.md` (D-013, D-015, OD-10).
 - **Testing:** None. This task contains no application code.
 - **Owner evaluation:** Pending pull request review.
