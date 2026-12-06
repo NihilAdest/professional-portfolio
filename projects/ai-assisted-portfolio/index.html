@@ -7,9 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI-Assisted Professional Portfolio | Case study | Gray Gonzalez</title>
   <meta name="description" content="Case study: Designed and developed this professional portfolio using AI-assisted engineering, documented requirements, human-reviewed pull requests and iterative implementation.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <script src="../../js/theme-init.js"></script>
   <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/visuals.css">
+  <link rel="stylesheet" href="../../css/motion.css">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <script type="module" src="../../js/main.js"></script>
 </head>
@@ -37,23 +39,25 @@
           <!-- Reserved: a Showcase link is added here only when the showcase exists (architecture.md section 22). -->
         </ul>
       </nav>
-      <!-- Appearance control: revealed only by js/modules/theme-toggle.js after its handlers are attached. -->
+      <!-- Appearance control (Twilight, Sunset, System): revealed only by js/modules/theme-toggle.js after its handlers are attached.
+           Without JavaScript the default appearance, Twilight, applies. -->
       <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
         <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
-        <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false">
+        <button class="theme-option" type="button" data-theme-option="twilight" aria-pressed="true">
           <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M17 3.5v3M15.5 5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
-          <span class="theme-option-text">Light</span>
+          <span class="theme-option-text">Twilight</span>
         </button>
-        <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false">
+        <button class="theme-option" type="button" data-theme-option="sunset" aria-pressed="false">
           <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M6.5 16a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M2.5 16h19M6 20h12M12 4.5v2.5M4.6 8.6l1.7 1.7M19.4 8.6l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <span class="theme-option-text">Dark</span>
+          <span class="theme-option-text">Sunset</span>
         </button>
-        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="true">
+        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="false">
           <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
             <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
             <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -65,8 +69,8 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container">
+    <section class="page-hero hero-blueprint" aria-labelledby="page-title">
+      <div class="container" data-reveal-group>
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol role="list">
             <li><a href="../../">Home</a></li>
@@ -74,15 +78,15 @@
             <li><a href="./" aria-current="page">AI-Assisted Professional Portfolio</a></li>
           </ol>
         </nav>
-        <p class="eyebrow">Case study</p>
-        <h1 id="page-title" class="page-title">AI-Assisted Professional Portfolio</h1>
-        <p class="page-lead">Designed and developed this professional portfolio using AI-assisted engineering, documented requirements, human-reviewed pull requests and iterative implementation.</p>
+        <p class="eyebrow" data-reveal>Case study</p>
+        <h1 id="page-title" class="page-title" data-reveal>AI-Assisted Professional Portfolio</h1>
+        <p class="page-lead" data-reveal>Designed and developed this professional portfolio using AI-assisted engineering, documented requirements, human-reviewed pull requests and iterative implementation.</p>
       </div>
     </section>
 
     <div class="section-band section-band-tight">
       <div class="container case-layout">
-        <aside class="card case-meta" aria-labelledby="case-meta-title">
+        <aside class="card case-meta" aria-labelledby="case-meta-title" data-reveal="left">
           <h2 id="case-meta-title" class="case-meta-title">Project facts</h2>
           <dl class="profile-list">
             <div class="profile-row">
@@ -114,30 +118,36 @@
           </ul>
         </aside>
 
-        <div class="prose">
-          <section aria-labelledby="overview-title">
+        <div class="prose case-body">
+          <section class="case-section" aria-labelledby="overview-title" data-reveal>
+            <p class="case-index" aria-hidden="true">01</p>
             <h2 id="overview-title">Overview</h2>
             <p>A university final project applying AI throughout the software development life cycle, with ChatGPT supporting planning and review and Claude implementing the application.</p>
           </section>
-          <section aria-labelledby="problem-title">
+          <section class="case-section" aria-labelledby="problem-title" data-reveal>
+            <p class="case-index" aria-hidden="true">02</p>
             <h2 id="problem-title">Problem</h2>
             <p>Establish a maintainable professional website while demonstrating structured prompting, context management, technical decision-making and critical evaluation of AI-generated work.</p>
           </section>
-          <section aria-labelledby="architecture-title">
+          <section class="case-section" aria-labelledby="architecture-title" data-reveal>
+            <p class="case-index" aria-hidden="true">03</p>
             <h2 id="architecture-title">Architecture</h2>
             <p>Static multi-page HTML, one shared stylesheet, progressively enhanced JavaScript and a loopback-only Node.js development server. All essential content is in the HTML, so the site remains readable without JavaScript. GitHub Pages is the intended static hosting platform.</p>
           </section>
-          <section aria-labelledby="implementation-title">
+          <section class="case-section" aria-labelledby="implementation-title" data-reveal>
+            <p class="case-index" aria-hidden="true">04</p>
             <h2 id="implementation-title">Implementation</h2>
             <p>Established requirements and security specifications, built the initial single-page foundation, independently previewed it, and revised it into a multi-page site with case study pages, breadcrumbs and parent-page navigation. Every change was preserved in the version history through human-reviewed pull requests.</p>
             <p>The second iteration added the professional content, project keyword search combined with category filtering, and Light, Dark and System appearance modes that persist between pages.</p>
           </section>
-          <section aria-labelledby="results-title">
+          <section class="case-section" aria-labelledby="results-title" data-reveal>
+            <p class="case-index" aria-hidden="true">05</p>
             <h2 id="results-title">Results</h2>
             <p>The first version of the foundation was merged into the main branch, synchronized locally and previewed in a browser. The search, filtering and appearance features of the second iteration were checked in a Chromium browser during development.</p>
             <p>Formal automated testing and deployment are later milestones and have not taken place yet.</p>
           </section>
-          <section aria-labelledby="lessons-title">
+          <section class="case-section" aria-labelledby="lessons-title" data-reveal>
+            <p class="case-index" aria-hidden="true">06</p>
             <h2 id="lessons-title">Lessons learned</h2>
             <ul class="bullet-list">
               <li>Well-defined context, small scoped implementation iterations, independent review and owner feedback help keep AI-generated software aligned with requirements.</li>

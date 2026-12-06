@@ -1,0 +1,223 @@
+/*
+ * Motion layer (v0.3; architecture.md section 23.4; requirements.md FR-18 and section 3.1).
+ *
+ * Joins the "motion" cascade layer declared in styles.css. Principles:
+ * - Only opacity and transform are animated for entrances; hover adds transform, border and shadow.
+ * - Every entrance happens once. Nothing loops, flashes or runs continuously, so WCAG 2.2.2 and
+ *   2.3.1 are not triggered (no automatic motion lasting more than five seconds, no flashing).
+ * - All motion is inside @media (prefers-reduced-motion: no-preference). Under reduce, nothing is
+ *   hidden, nothing moves, and the global rule in styles.css shortens any remaining transition.
+ * - Pre-hidden content (see js/modules/reveal.js) has a CSS failsafe: if the script never takes
+ *   over, the content fades in by itself after 1.5 seconds.
+ */
+
+@layer motion {
+  /* Horizontal entrance offsets must never widen the page (no horizontal scrolling). overflow: clip
+     does not create a scroll container, so sticky elements inside main keep working. */
+  main {
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* ------------------------------------------------------------ */
+    /* Scroll-triggered reveals and staggered entrances              */
+    /* ------------------------------------------------------------ */
+
+    /* Pre-hidden only when scripts can run; "motion-off" (set by reveal.js when it cannot run) and
+       the failsafe animation both guarantee the content is shown. */
+    @media (scripting: enabled) {
+      :root:not(.motion-off):not(.motion-ready) [data-reveal] {
+        opacity: 0;
+        animation: reveal-failsafe 500ms var(--ease-standard) 1500ms forwards;
+      }
+    }
+
+    .motion-ready [data-reveal] {
+      transition:
+        opacity var(--duration-reveal) var(--ease-out-soft),
+        transform var(--duration-reveal) var(--ease-out-soft);
+      transition-delay: calc(var(--reveal-index, 0) * var(--stagger-step));
+    }
+
+    .motion-ready [data-reveal]:not(.is-revealed) {
+      opacity: 0;
+      transform: translate3d(0, 1.25rem, 0);
+    }
+
+    .motion-ready [data-reveal="left"]:not(.is-revealed) {
+      transform: translate3d(-1.5rem, 0, 0);
+    }
+
+    .motion-ready [data-reveal="right"]:not(.is-revealed) {
+      transform: translate3d(1.5rem, 0, 0);
+    }
+
+    .motion-ready [data-reveal="fade"]:not(.is-revealed) {
+      transform: none;
+    }
+
+    /* Photographs (future): a soft unmasking from the bottom edge. */
+    .motion-ready [data-reveal="photo"] img {
+      transition: clip-path 900ms var(--ease-out-soft);
+    }
+
+    .motion-ready [data-reveal="photo"]:not(.is-revealed) img {
+      clip-path: inset(18% 0 0 0 round var(--radius-lg));
+    }
+
+    @keyframes reveal-failsafe {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Search results: cards that reappear after filtering enter briefly (the reveal does not apply
+       any more once the visitor uses the search; reveal.js marks every card as revealed). A card
+       hidden with the hidden attribute restarts this animation each time it is shown again. */
+    .results-animate > .project-card:not([hidden]) {
+      animation: result-enter 320ms var(--ease-out-soft);
+    }
+
+    @keyframes result-enter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 0.5rem, 0) scale(0.985);
+      }
+    }
+
+    /* ------------------------------------------------------------ */
+    /* Hero artwork: one-time line drawing on load (Twilight)        */
+    /* ------------------------------------------------------------ */
+
+    .art-edges,
+    .art-sweep {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      animation: art-draw 2400ms var(--ease-out-soft) 200ms backwards;
+    }
+
+    .art-halo {
+      animation: art-glow 1800ms var(--ease-out-soft) 900ms backwards;
+    }
+
+    .art-sun {
+      animation: art-rise 2000ms var(--ease-out-soft) 100ms backwards;
+    }
+
+    @keyframes art-draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+
+    @keyframes art-glow {
+      from {
+        opacity: 0;
+      }
+    }
+
+    @keyframes art-rise {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+      }
+    }
+
+    /* ------------------------------------------------------------ */
+    /* Interaction feedback: elevation, borders, controls            */
+    /* ------------------------------------------------------------ */
+
+    .project,
+    .skill-card,
+    .experience-item,
+    .skill-area,
+    .contact-link,
+    .milestone-card {
+      transition:
+        transform var(--duration-base) var(--ease-standard),
+        box-shadow var(--duration-base) var(--ease-standard),
+        border-color var(--duration-base) var(--ease-standard);
+    }
+
+    .project:hover,
+    .project:focus-within,
+    .skill-card:hover,
+    .experience-item:hover,
+    .milestone-card:hover {
+      transform: translate3d(0, -4px, 0);
+    }
+
+    .skill-area:hover,
+    .contact-link:hover {
+      transform: translate3d(0, -2px, 0);
+    }
+
+    .project-visual::after {
+      transition: transform 600ms var(--ease-out-soft), opacity var(--duration-base) var(--ease-standard);
+    }
+
+    .project:hover .project-visual::after,
+    .project:focus-within .project-visual::after {
+      transform: translate3d(-6px, 0, 0);
+      opacity: 1;
+    }
+
+    .button,
+    .theme-option,
+    .search-input,
+    .filter-select,
+    .button-text,
+    .nav-list a {
+      transition:
+        background-color var(--duration-base) var(--ease-standard),
+        border-color var(--duration-base) var(--ease-standard),
+        color var(--duration-base) var(--ease-standard),
+        box-shadow var(--duration-base) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard);
+    }
+
+    .button:hover {
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .button:active,
+    .theme-option:active {
+      transform: scale(0.97);
+    }
+
+    .search-input:focus-visible,
+    .filter-select:focus-visible {
+      box-shadow: 0 0 0 4px var(--color-glow-soft);
+    }
+
+    /* Smooth color change when the visitor switches theme (class set briefly by theme-toggle.js,
+       never on page load). */
+    .theme-changing,
+    .theme-changing body,
+    .theme-changing :is(.site-header, .site-footer, .card, .section-band, .page-hero, .intro-panel, .tag-list > li, .theme-switcher, .skill-area, .diagram-node) {
+      transition:
+        background-color 500ms var(--ease-standard),
+        border-color 500ms var(--ease-standard),
+        color 500ms var(--ease-standard),
+        box-shadow 500ms var(--ease-standard);
+    }
+  }
+
+  /* Elevation and border feedback that is not motion stays for every visitor. */
+  .project:hover,
+  .project:focus-within,
+  .skill-card:hover,
+  .experience-item:hover,
+  .milestone-card:hover {
+    border-color: color-mix(in srgb, var(--color-accent-fill) 55%, var(--color-border));
+    box-shadow: var(--shadow-lift);
+  }
+
+  .skill-area:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .contact-link:hover {
+    box-shadow: 0 0 22px -10px var(--color-glow);
+  }
+}

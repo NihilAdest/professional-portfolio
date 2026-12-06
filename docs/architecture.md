@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Owner acceptance review of v0.2 (D-037):** the category buttons and broad substring search were replaced by title-focused token search, an Include tags option, and a year filter (section 22.11). **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
+| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Owner acceptance review of v0.2 (D-037):** the category buttons and broad substring search were replaced by title-focused token search, an Include tags option, and a year filter (section 22.11). **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). **v0.3 (D-040, D-041):** Twilight and Sunset themes, Twilight as the default, motion, and page-specific visual design are described in section 23, which supersedes sections 9.1, 9.2, 9.5, 14.1, and the theme part of 22.10 once the v0.3 pull request is merged. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
 | **Last updated** | 2026-12-06 |
@@ -1284,3 +1284,115 @@ What was actually built in Iteration 2, and where it differs from the earlier de
 
 **Unchanged:** progressive enhancement (controls hidden until initialized, all cards visible without JavaScript), safe DOM APIs, CSP, no dependency.
 
+
+## 23. v0.3 visual redesign: Twilight and Sunset (D-040, D-041)
+
+**Status:** implemented in Phase 5, Iteration 3, pending the owner's review of the v0.3 pull request. Effective when the owner merges it. Supersedes the visual identity of section 9.1 and 9.2 (palette), the theme behavior of sections 14.1 and 22.10 (System as default), and the "no animation" statement of section 9.5. Sections 17.1 to 17.4 (extension principles and priorities) are followed, not changed. Everything else, including the static multi-page architecture, search, navigation, CSP, and deployment design, is unchanged.
+
+### 23.1 Direction
+
+The owner judged v0.2 functionally solid but visually too minimalist and template-like, and asked for a cinematic, editorial identity with atmospheric backgrounds, layered textures, and tasteful motion, while keeping the site suitable for recruiters and hiring managers: "architectural simplicity must not be confused with visual simplicity". No framework, build step, dependency, font download, or CSP exception was added. Stereotypical hacker imagery, Matrix effects, heavy neon, and stock graphics are avoided; every decorative asset is original.
+
+- **Twilight** (default): near-black midnight navy, cyan-green accent used sparingly for illumination (edge highlights, lit nodes, focus), cool desaturated light-blue text, stippled and halftone transitions, fine particles, topographic contour lines. The page stays genuinely dark; no large bright surfaces.
+- **Sunset**: warm parchment and sand surfaces, terracotta, dusty rose, and peach washes, film grain behind content, a low sun over layered ridgelines on the hero, and serif display headings for an editorial, slightly nostalgic character. No white surfaces, no green, no striped synthwave sun.
+
+### 23.2 Theme model
+
+| Situation | `<html data-theme>` | Stored value (`professional-portfolio:theme`) | Appearance |
+| --- | --- | --- | --- |
+| First visit, no JavaScript, or storage blocked | absent | none | **Twilight** (CSS default on `:root`) |
+| Explicit Twilight | `twilight` | `twilight` | Twilight |
+| Explicit Sunset | `sunset` | `sunset` | Sunset |
+| Explicit System | `system` | `system` | Sunset if the OS prefers light, otherwise Twilight; follows OS changes live |
+| v0.2 value `dark` / `light` | `twilight` / `sunset` | rewritten once to `twilight` / `sunset` | Twilight / Sunset |
+| Any other stored value | absent | ignored | Twilight |
+
+- `js/theme-init.js` (classic script before the stylesheets) maps legacy values and sets the attribute before first paint; `js/modules/theme-toggle.js` renders `aria-pressed`, writes the choice, migrates legacy values, follows the `storage` event for other tabs, and adds a short-lived `theme-changing` class so a deliberate switch crossfades colors (no-preference only, never on load).
+- The `<meta name="color-scheme">` now reads `dark light`; the CSS `color-scheme` property on `:root` decides the final value per theme.
+- Sunset tokens appear twice in `styles.css` (for `[data-theme="sunset"]` and for `[data-theme="system"]` inside `prefers-color-scheme: light`), the same accepted duplication as section 14.2.
+
+### 23.3 Tokens and calculated contrast
+
+Starting values from the owner; adjusted values are marked. Ratios are calculated with the WCAG 2.x formula from the hexadecimal values (design calculations).
+
+| Token | Twilight | Sunset |
+| --- | --- | --- |
+| `--color-bg` | `#080D16` | `#E4D5C2` |
+| `--color-surface` | `#101C2C` | `#EEE3D4` (added: parchment, lighter than the background, not white) |
+| `--color-surface-raised` | `#16313C` | `#F3EADF` (added) |
+| warm tone (decorative bands, washes) | — | `#D8B29D` |
+| `--color-text` | `#DCE8ED` | `#382820` |
+| `--color-text-muted` | `#9EB4C5` | `#5C4438` (adjusted from `#654C40`: 4.05:1 on `#D8B29D` → 4.61:1) |
+| `--color-accent` (text, links, focus ring) | `#39C5B5` | `#723A25` (adjusted: `#99563D` as text is 3.89:1 on the background) |
+| `--color-accent-fill` (buttons, selected option) | `#39C5B5` | `#99563D` (owner's terracotta) |
+| `--color-on-accent` | `#080D16` | `#F7EFE5` |
+| `--color-border-strong` (control boundaries) | `#5F7E94` (added) | `#7E6152` (added) |
+| decorative only | glow `rgb(57 197 181 / .35)`, `#2A6F86` | dusty rose `#B47E76`, peach `#E3B79B` |
+
+| Combination | Twilight | Sunset | Requirement |
+| --- | --- | --- | --- |
+| Text on background / surface / raised | 15.57 / 13.73 / 10.92 | 9.78 / 11.10 / 11.82 (7.22 on `#D8B29D`) | 4.5 |
+| Muted text on background / surface / raised | 9.07 / 7.99 / 6.36 | 6.24 / 7.09 / 7.54 (4.61 on `#D8B29D`) | 4.5 |
+| Accent text on background / surface / raised | 9.10 / 8.03 / 6.39 | 6.22 / 7.06 / 7.52 (4.59 on `#D8B29D`) | 4.5 |
+| On-accent text on accent fill (hover fill) | 9.10 | 4.91 (6.72 on `#7F432D`) | 4.5 |
+| Strong border on background / surface / raised | 4.54 / 4.00 / 3.18 | 3.92 / 4.46 / 4.74 | 3.0 |
+| Focus ring (accent) on background | 9.10 | 6.22 | 3.0 |
+
+Rule kept from section 9.2: text uses only text, muted, accent, or on-accent tokens; dusty rose, peach, glow, and texture colors never carry text. A rendered check (section 23.10) found no text element below its threshold in either theme, treating gradients as their base colors.
+
+**Typography:** system fonts only. Display headings use `--font-display`: the sans stack in Twilight, a system serif stack in Sunset. The hero name grows to 5rem; section titles use a fluid `clamp()`; small uppercase monospace labels carry the technical character.
+
+### 23.4 Motion architecture
+
+| Piece | File | Behavior |
+| --- | --- | --- |
+| Pre-hidden state and failsafe | `css/motion.css` | Under `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)`, `[data-reveal]` starts at opacity 0 with a `reveal-failsafe` animation that shows it after 1.5 s. Pre-hiding in CSS avoids a flash of content that disappears and then animates in. |
+| Reveals and stagger | `js/modules/reveal.js` | Adds `motion-ready` (cancels the failsafe), sets `--reveal-index` per child of `[data-reveal-group]` through the CSSOM, and adds `is-revealed` once per element via `IntersectionObserver` (`threshold 0.08`, bottom margin −8%). Variants: up (default), `left`, `right`, `fade`, `photo`. Delay = index × 70 ms, capped at index 8. |
+| Opt-outs | `reveal.js` | Adds `motion-off` (everything visible) under reduced motion, without `IntersectionObserver`, when nothing is marked, or when it starts later than 1.3 s (the failsafe has then already shown content). Turning reduced motion on mid-visit reveals all and stops. |
+| Safety nets | `reveal.js` | `focusin` reveals the focused element's hidden ancestor; `beforeprint` reveals all; the first search or filter interaction reveals every card and enables `.results-animate`, a 320 ms entrance replayed whenever a card is shown again. |
+| Hero parallax | `js/modules/hero-parallax.js` | Writes `--hero-progress` (0–1) on the hero from passive scroll events, batched in `requestAnimationFrame`, only while the hero intersects the viewport and only under no-preference; removed when reduced motion is turned on. |
+| Hover and controls | `css/motion.css` | Cards rise 2–4 px with transform; borders and an accent glow change for everyone (not motion). Buttons, inputs, and theme options transition colors; focus rings on inputs get a soft glow. |
+| One-time hero drawing | `css/motion.css` | The Twilight network lines draw once (2.4 s, `pathLength="1"`), lit nodes fade in, the Sunset sun rises; nothing loops. |
+
+Animated properties are opacity and transform (plus `stroke-dashoffset` and `clip-path` on decorative SVG and future photographs). `main` uses `overflow-x: clip` so horizontal entrance offsets never cause horizontal scrolling while sticky panels keep working. The global reduced-motion rule from v0.1 still shortens any remaining transition.
+
+### 23.5 Home hero composition
+
+Four layers inside `section.hero` (`data-component="hero-parallax"`): (1) a particle field (CSS mask with `particles.svg`, fading toward the text); (2) the inline SVG artwork in three `svg.hero-layer` elements, `aria-hidden`, each containing a Twilight group (orbit ellipses and a sweep line; network edges; nodes with three lit nodes using an SVG blur filter) and a Sunset group (gradient sun with rings; two ridgelines; a near ridge and a halftone dot field), switched with `--show-twilight` and `--show-sunset`; (3) the content, with a translucent, blurred profile panel lit on its top edge; (4) a stippled halftone strip that dissolves the hero into the next section. The artwork is masked toward the text column so it never sits behind body copy at full strength; on phones it shrinks to a faint corner composition.
+
+### 23.6 Page-specific design
+
+| Page | Treatment |
+| --- | --- |
+| Home | Hero above; numbered sections (01–04) with different backgrounds: featured work on a raised tint with stretched cards and project motifs; skills as icon tiles beside the copy over contour lines; experience highlight on a deep band with a side glow and an accent rule; a closing band with particles and a horizon glow. |
+| Projects | Contour-line page header; search panel as a translucent card; cards with an abstract motif header (firewall, cloud, layered windows), staggered entrances, hover elevation. |
+| Case studies | "Blueprint" header (the only page type with a grid, plus faint contours); numbered sections with dividers; Project facts panel sticky from 64em; the diagram in a dotted plan-like panel with corner marks and lit node borders. Diagram content and captions unchanged. |
+| Skills | Particle header; one, two, then three columns with independent card heights; icon, title, divider, and an accent tick on each card; a bordered note. |
+| Experience | Strata-line header; vertical timeline with a fading rail, milestone markers, decorative years (from 64em), and date chips; dates stay after role and organization in the DOM. |
+| About & Contact | Editorial washes in the header; numbered sections, a larger lead paragraph, the career direction as a highlighted statement; sticky contact card with a lit edge. |
+
+Every page header has a different backdrop, so the v0.1 grid is no longer repeated on every page.
+
+### 23.7 Reusable components added
+
+`.project-visual[data-motif]`, `.skill-area`, `.skill-card-head` with `.skill-icon`, `.timeline-item` / `.timeline-marker` / `.timeline-year` / `.entry-dates`, `.editorial-section` / `.editorial-index` / `.editorial-lead` / `.editorial-quote`, `.case-section` / `.case-index`, `.diagram-feature`, `.split-feature`, `.eyebrow-index`, band variants (`.band-featured`, `.band-contours`, `.band-raised`, `.band-closing`), header variants (`.hero-contours`, `.hero-particles`, `.hero-lines`, `.hero-editorial`, `.hero-blueprint`), and the photograph components in 23.8. Data attributes: `data-reveal`, `data-reveal-group`, `data-component="hero-parallax"`.
+
+### 23.8 Photography strategy
+
+Owner photographs and freely licensed atmospheric photographs may come later. Components are ready (`.media-figure`, `.media-split`, `.media-split-reverse`, `.media-crossfade`, `data-reveal="photo"`, theme-dependent `--photo-filter`) and a markup template is commented in `about/index.html`, but nothing renders without an approved image. Organization, licensing, credits, optimization, and alternative-text rules are in [`image-guidelines.md`](image-guidelines.md).
+
+### 23.9 Accessibility and performance considerations
+
+- Content order, headings, landmarks, and accessible names are unchanged; decorative SVG is `aria-hidden` and non-focusable; icons repeat no text; no generated CSS text is used.
+- Focus indicators are unchanged (accent outline with offset) and meet 3:1 in both themes.
+- Motion criteria of `requirements.md` section 3.1 (RC-08) are met by design: no automatic motion over five seconds, no flashing, scroll effects off under reduced motion.
+- Performance: two extra small stylesheets and two small modules (render cost not yet measured with Lighthouse); SVG assets total about 33 KB uncompressed (`contours.svg` 27 KB is the largest); textures are masks or backgrounds rather than DOM nodes; the fixed grain layer is a single tiled background; `backdrop-filter` is limited to the header and hero panel. The NFR-06 Lighthouse measurement remains a Phase 6 task on the deployed site.
+
+### 23.10 Verification performed (development checks, not formal Phase 6 testing)
+
+Run in the cloud environment with the pre-installed Chromium through Playwright, against the local server, using ad-hoc scripts kept outside the repository (copies in the project files, `iteration-3-previews/`):
+
+- **Regression and v0.3 suite:** 364 checks, final run 364 passed, 0 failed, no console errors or warnings. Covers every page (HTTP 200, one `h1`, heading levels, CSP position, no inline code in the served source, approved external links only, internal links), search (all RC-07 examples, Include tags, year, Clear, Reset, keyboard order, text-only rendering of markup), theme (Twilight on first visit with a light OS; Sunset and System; persistence across reloads and pages; System stored and following the OS live; legacy `dark` and `light` migrated; invalid values ignored; cross-tab sync; attribute set before DOM ready; storage only holds the theme key), storage blocked, Trusted Types blocking an HTML sink, no JavaScript (Twilight, all content and cards visible, controls hidden), script blocked, motion (stagger indexes, below-fold cards wait, filtered cards visible after restore and reset, reveals stay after scrolling back, focus reveals a hidden card, reduced motion mid-visit, reduced motion from start on every page, no `IntersectionObserver`, failsafe when `main.js` is blocked, hero progress on scroll, no scroll hijacking), horizontal overflow at 320, 375, 768, 1024, 1280, 1440, 1920 px in both themes on every page, target sizes at 320 px, and local server refusals.
+- **Rendered contrast:** 554 text elements per theme across all pages: minimum 7.99:1 (Twilight) and 4.91:1 (Sunset), none below its threshold (gradients approximated by base colors).
+- **Previews:** desktop (1280, 1920) and mobile (320, 375) screenshots of both themes, captured with reduced motion so content is in its final state.
+- **Not performed:** Firefox and WebKit, real Safari and mobile devices, screen readers, 200% zoom and text-spacing checks, Lighthouse, a manual review of motion comfort, and GitHub Pages. `(scripting: enabled)` support was observed in Chromium only; in browsers without it, content is not pre-hidden (it may then appear and animate once).

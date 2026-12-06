@@ -6,13 +6,19 @@
  * conflicts. All colors, type sizes, spacing, radii, and motion come from the
  * design tokens in the tokens layer (architecture.md section 9).
  *
- * Theme selection (architecture.md section 14.2): light by default, dark when
- * the operating system prefers dark (System mode), and an explicit data-theme
- * attribute on <html>, set by js/theme-init.js and js/modules/theme-toggle.js
- * for an explicit Light or Dark choice, wins over the system preference.
+ * Theme selection (v0.3, D-040; architecture.md section 23.2): Twilight is the
+ * default (no data-theme attribute, including without JavaScript). data-theme
+ * "sunset" selects Sunset; data-theme "system" follows the operating system
+ * (Sunset for light, Twilight for dark); data-theme "twilight" is an explicit
+ * Twilight choice and needs no rule of its own. The attribute is set by
+ * js/theme-init.js before first paint and by js/modules/theme-toggle.js.
+ *
+ * Companion files: css/visuals.css (layer decor: backgrounds, textures, hero
+ * artwork, page-specific visual components) and css/motion.css (layer motion:
+ * reveals, staggered entrances, hover motion, reduced-motion handling).
  */
 
-@layer tokens, base, layout, components, utilities;
+@layer tokens, base, layout, components, decor, motion, utilities;
 
 /* ------------------------------------------------------------------ */
 /* Tokens                                                              */
@@ -20,17 +26,21 @@
 
 @layer tokens {
   :root {
-    /* Typography (section 9.3) */
+    /* Typography (section 9.3; display families added in v0.3, section 23.3) */
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --font-display: var(--font-sans);
+    --display-weight: 700;
+    --display-tracking: -0.03em;
     --text-sm: 0.875rem;
     --text-base: 1rem;
     --text-lg: 1.25rem;
     --text-xl: 1.5rem;
-    --text-2xl: 2rem;
-    --text-hero: clamp(2.5rem, 1.5rem + 4vw, 4rem);
-    --leading-body: 1.6;
-    --leading-heading: 1.2;
+    --text-2xl: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem);
+    --text-hero: clamp(2.75rem, 1.5rem + 5vw, 5rem);
+    --leading-body: 1.65;
+    --leading-heading: 1.15;
 
     /* Spacing (section 9.4) */
     --space-1: 0.25rem;
@@ -42,31 +52,66 @@
     --space-7: 3rem;
     --space-8: 4rem;
     --space-9: 6rem;
+    --space-10: 8rem;
 
     /* Shape */
     --radius-sm: 0.375rem;
-    --radius-md: 0.75rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
     --radius-pill: 999px;
     --container-max: 75rem;
     --container-pad: var(--space-4);
     --measure: 65ch;
+    --header-offset: 5.5rem;
 
-    /* Motion (section 9.5) */
+    /* Motion (section 9.5, extended in section 23.4) */
     --duration-fast: 150ms;
     --duration-base: 250ms;
+    --duration-reveal: 650ms;
+    --stagger-step: 70ms;
     --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 
-    /* Light theme colors (section 9.2) */
-    color-scheme: light;
-    --color-bg: #F8FAFC;
-    --color-surface: #FFFFFF;
-    --color-text: #0F172A;
-    --color-text-muted: #475569;
-    --color-accent: #0F766E;
-    --color-on-accent: #FFFFFF;
-    --color-accent-hover: #115E59;
-    --color-border: #E2E8F0;
-    --color-border-strong: #64748B;
+    /*
+     * Twilight (default appearance, D-040). Deep midnight navy approaching black, cyan-green accent,
+     * cool desaturated light-blue text. The owner's starting tokens are used unchanged; contrast is
+     * calculated in architecture.md section 23.3. Twilight is also what visitors without JavaScript see.
+     */
+    color-scheme: dark;
+    --color-bg: #080D16;
+    --color-bg-deep: #05090F;
+    --color-surface: #101C2C;
+    --color-surface-raised: #16313C;
+    --color-text: #DCE8ED;
+    --color-text-muted: #9EB4C5;
+    --color-accent: #39C5B5;
+    --color-accent-hover: #6FDCCE;
+    --color-accent-fill: #39C5B5;
+    --color-accent-fill-hover: #6FDCCE;
+    --color-on-accent: #080D16;
+    --color-border: #1E3247;
+    --color-border-strong: #5F7E94;
+    /* Decorative only (never used for text): glows, washes, texture tints. */
+    --color-glow: rgb(57 197 181 / 0.35);
+    --color-glow-soft: rgb(57 197 181 / 0.12);
+    --color-decor-1: #39C5B5;
+    --color-decor-2: #2A6F86;
+    --color-decor-3: #16313C;
+    --color-decor-line: rgb(110 175 190 / 0.22);
+    --color-header: rgb(8 13 22 / 0.78);
+    --gradient-surface: linear-gradient(160deg, #13233A 0%, #101C2C 55%, #0E1826 100%);
+    --gradient-band: linear-gradient(180deg, #080D16 0%, #0B1522 45%, #0D1D2A 100%);
+    --gradient-deep: radial-gradient(120% 90% at 85% 0%, rgb(22 49 60 / 0.9) 0%, rgb(8 13 22 / 0) 60%), linear-gradient(180deg, #070B13 0%, #080D16 100%);
+    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -18px rgb(0 0 0 / 0.8);
+    --shadow-lift: 0 0 0 1px rgb(57 197 181 / 0.35), 0 18px 40px -18px rgb(0 0 0 / 0.9), 0 0 28px -8px rgb(57 197 181 / 0.35);
+    --texture-opacity: 0.5;
+    /* Switch tokens for theme-specific decoration (used by css/visuals.css). */
+    --photo-filter: saturate(0.88) contrast(1.03);
+    --show-twilight: inline;
+    --show-sunset: none;
+    --grain-opacity: 0;
+    --particles-opacity: 0.55;
+    --contour-opacity: 0.55;
   }
 
   @media (min-width: 40em) {
@@ -75,34 +120,91 @@
     }
   }
 
-  /* Dark theme colors: operating-system preference, unless light was chosen explicitly. */
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --color-bg: #0F172A;
-      --color-surface: #1E293B;
-      --color-text: #F1F5F9;
-      --color-text-muted: #94A3B8;
-      --color-accent: #2DD4BF;
-      --color-on-accent: #0F172A;
-      --color-accent-hover: #5EEAD4;
-      --color-border: #334155;
-      --color-border-strong: #64748B;
-    }
+  /*
+   * Sunset: warm, muted, editorial (D-040). Applied for an explicit Sunset choice, and for System
+   * when the operating system prefers light. The block appears twice because CSS cannot share a
+   * declaration block between a selector and a media query without a build step (section 14.2).
+   * Adjusted from the owner's starting values for contrast: muted text #654C40 -> #5C4438 and
+   * accent text #99563D -> #723A25 (the original terracotta stays as the button fill).
+   */
+  :root[data-theme="sunset"] {
+    color-scheme: light;
+    --font-display: var(--font-serif);
+    --display-weight: 600;
+    --display-tracking: -0.015em;
+    --color-bg: #E4D5C2;
+    --color-bg-deep: #DCC8B2;
+    --color-surface: #EEE3D4;
+    --color-surface-raised: #F3EADF;
+    --color-text: #382820;
+    --color-text-muted: #5C4438;
+    --color-accent: #723A25;
+    --color-accent-hover: #552A1A;
+    --color-accent-fill: #99563D;
+    --color-accent-fill-hover: #7F432D;
+    --color-on-accent: #F7EFE5;
+    --color-border: #CDB59E;
+    --color-border-strong: #7E6152;
+    --color-glow: rgb(180 126 118 / 0.4);
+    --color-glow-soft: rgb(216 178 157 / 0.35);
+    --color-decor-1: #B47E76;
+    --color-decor-2: #D8B29D;
+    --color-decor-3: #99563D;
+    --color-decor-line: rgb(153 86 61 / 0.22);
+    --color-header: rgb(228 213 194 / 0.82);
+    --gradient-surface: linear-gradient(165deg, #F3EADF 0%, #EEE3D4 60%, #E9DAC6 100%);
+    --gradient-band: linear-gradient(180deg, #E4D5C2 0%, #E2CDB8 55%, #DDC3AE 100%);
+    --gradient-deep: radial-gradient(110% 90% at 80% 0%, rgb(216 178 157 / 0.85) 0%, rgb(228 213 194 / 0) 62%), linear-gradient(180deg, #E8DAC8 0%, #E4D5C2 100%);
+    --shadow-card: 0 1px 0 rgb(255 250 240 / 0.6) inset, 0 14px 30px -20px rgb(56 40 32 / 0.45);
+    --shadow-lift: 0 0 0 1px rgb(153 86 61 / 0.45), 0 20px 36px -20px rgb(56 40 32 / 0.55);
+    --texture-opacity: 0.55;
+    --photo-filter: sepia(0.14) saturate(0.9) contrast(0.97);
+    --show-twilight: none;
+    --show-sunset: inline;
+    --grain-opacity: 0.5;
+    --particles-opacity: 0.2;
+    --contour-opacity: 0.45;
   }
 
-  /* Dark theme colors: explicit choice (set by theme-init.js and the theme module). */
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --color-bg: #0F172A;
-    --color-surface: #1E293B;
-    --color-text: #F1F5F9;
-    --color-text-muted: #94A3B8;
-    --color-accent: #2DD4BF;
-    --color-on-accent: #0F172A;
-    --color-accent-hover: #5EEAD4;
-    --color-border: #334155;
-    --color-border-strong: #64748B;
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] {
+      color-scheme: light;
+      --font-display: var(--font-serif);
+      --display-weight: 600;
+      --display-tracking: -0.015em;
+      --color-bg: #E4D5C2;
+      --color-bg-deep: #DCC8B2;
+      --color-surface: #EEE3D4;
+      --color-surface-raised: #F3EADF;
+      --color-text: #382820;
+      --color-text-muted: #5C4438;
+      --color-accent: #723A25;
+      --color-accent-hover: #552A1A;
+      --color-accent-fill: #99563D;
+      --color-accent-fill-hover: #7F432D;
+      --color-on-accent: #F7EFE5;
+      --color-border: #CDB59E;
+      --color-border-strong: #7E6152;
+      --color-glow: rgb(180 126 118 / 0.4);
+      --color-glow-soft: rgb(216 178 157 / 0.35);
+      --color-decor-1: #B47E76;
+      --color-decor-2: #D8B29D;
+      --color-decor-3: #99563D;
+      --color-decor-line: rgb(153 86 61 / 0.22);
+      --color-header: rgb(228 213 194 / 0.82);
+      --gradient-surface: linear-gradient(165deg, #F3EADF 0%, #EEE3D4 60%, #E9DAC6 100%);
+      --gradient-band: linear-gradient(180deg, #E4D5C2 0%, #E2CDB8 55%, #DDC3AE 100%);
+      --gradient-deep: radial-gradient(110% 90% at 80% 0%, rgb(216 178 157 / 0.85) 0%, rgb(228 213 194 / 0) 62%), linear-gradient(180deg, #E8DAC8 0%, #E4D5C2 100%);
+      --shadow-card: 0 1px 0 rgb(255 250 240 / 0.6) inset, 0 14px 30px -20px rgb(56 40 32 / 0.45);
+      --shadow-lift: 0 0 0 1px rgb(153 86 61 / 0.45), 0 20px 36px -20px rgb(56 40 32 / 0.55);
+      --texture-opacity: 0.55;
+      --photo-filter: sepia(0.14) saturate(0.9) contrast(0.97);
+      --show-twilight: none;
+      --show-sunset: inline;
+      --grain-opacity: 0.5;
+      --particles-opacity: 0.2;
+      --contour-opacity: 0.45;
+    }
   }
 }
 
@@ -137,6 +239,9 @@
     margin: 0;
     min-block-size: 100vh;
     background-color: var(--color-bg);
+    background-image: var(--gradient-deep);
+    background-repeat: no-repeat;
+    background-size: 100% 100vh;
     color: var(--color-text);
     font-family: var(--font-sans);
     font-size: var(--text-base);
@@ -152,6 +257,17 @@
     line-height: var(--leading-heading);
     font-weight: 600;
     text-wrap: balance;
+  }
+
+  /* Display headings use the theme's display family: sans for Twilight, serif for Sunset (section 23.3). */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-fill);
+    color: var(--color-on-accent);
   }
 
   p,
@@ -208,8 +324,12 @@
 
   /* Header: static on mobile, sticky from 48em (section 12.2). */
   .site-header {
-    background-color: var(--color-surface);
+    position: relative;
+    z-index: 10;
+    background-color: var(--color-header);
     border-block-end: 1px solid var(--color-border);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
   }
 
   .site-header-inner {
@@ -263,22 +383,8 @@
     padding-block: var(--space-7) var(--space-6);
   }
 
-  /* Static, decorative grid texture behind the hero and page headers. No animation, no image request. */
-  .intro::before,
-  .page-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
-    background-size: 3rem 3rem;
-    background-position: center top;
-    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 0%, transparent 75%);
-    mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 0%, transparent 75%);
-    opacity: 0.7;
-  }
+  /* v0.3: the single shared grid texture was replaced by page-specific backdrops in css/visuals.css
+     (owner direction: do not repeat the same background grid on every page). */
 
   .intro-grid {
     display: grid;
@@ -290,12 +396,28 @@
     min-inline-size: 0;
   }
 
+  /* Skills (v0.3, section 23.6): one column, two from 40em, three from 64em. Cards keep their own
+     height (align-items: start) instead of stretching to the tallest card in the row; items stay in
+     document order, so visual and keyboard order match (no masonry). */
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
+    align-items: start;
     padding: 0;
     list-style: none;
+  }
+
+  @media (min-width: 40em) {
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64em) {
+    .skills-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   .project-list {
@@ -307,7 +429,7 @@
     list-style: none;
   }
 
-  .experience-list,
+  .experience-timeline,
   .credential-list {
     display: grid;
     gap: var(--space-5);
@@ -334,9 +456,10 @@
   }
 
   .site-footer {
-    padding-block: var(--space-6);
+    position: relative;
+    padding-block: var(--space-7) var(--space-6);
     border-block-start: 1px solid var(--color-border);
-    background-color: var(--color-surface);
+    background-color: var(--color-bg-deep);
     color: var(--color-text-muted);
     font-size: var(--text-sm);
   }
@@ -351,7 +474,7 @@
   /* 48em (768 px): tablet. Sticky header, side-by-side About and Experience, two project columns. */
   @media (min-width: 48em) {
     html {
-      scroll-padding-top: 5rem;
+      scroll-padding-top: var(--header-offset);
     }
 
     .site-header {
@@ -401,7 +524,7 @@
     }
 
     .case-layout {
-      grid-template-columns: 18rem minmax(0, 1fr);
+      grid-template-columns: 19rem minmax(0, 1fr);
       gap: var(--space-8);
     }
 
@@ -425,7 +548,7 @@
     z-index: 100;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-sm);
-    background-color: var(--color-accent);
+    background-color: var(--color-accent-fill);
     color: var(--color-on-accent);
     font-weight: 600;
     text-decoration: none;
@@ -559,10 +682,10 @@
   /* Page header on inner pages */
   .page-title {
     margin-block-end: var(--space-4);
-    font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.25rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
+    font-size: clamp(2.375rem, 1.5rem + 3vw, 3.75rem);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.08;
   }
 
   .page-lead {
@@ -653,8 +776,8 @@
   }
 
   .theme-option[aria-pressed="true"] {
-    border-color: var(--color-accent);
-    background-color: var(--color-accent);
+    border-color: var(--color-accent-fill);
+    background-color: var(--color-accent-fill);
     color: var(--color-on-accent);
     font-weight: 700;
   }
@@ -703,7 +826,8 @@
   .section-title {
     margin-block-end: var(--space-5);
     font-size: var(--text-2xl);
-    letter-spacing: -0.015em;
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
   }
 
   .section-lead {
@@ -722,9 +846,9 @@
   .intro-title {
     margin-block-end: var(--space-4);
     font-size: var(--text-hero);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.02;
   }
 
   .intro-subtitle {
@@ -741,10 +865,13 @@
   }
 
   .intro-panel {
+    position: relative;
     padding: var(--space-5);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background-color: var(--color-surface);
+    background-image: var(--gradient-surface);
+    box-shadow: var(--shadow-card);
   }
 
   .profile-list {
@@ -816,12 +943,13 @@
   }
 
   .button-primary {
-    background-color: var(--color-accent);
+    background-color: var(--color-accent-fill);
     color: var(--color-on-accent);
+    box-shadow: 0 8px 24px -12px var(--color-glow);
   }
 
   .button-primary:hover {
-    background-color: var(--color-accent-hover);
+    background-color: var(--color-accent-fill-hover);
     color: var(--color-on-accent);
   }
 
@@ -842,6 +970,8 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     background-color: var(--color-surface);
+    background-image: var(--gradient-surface);
+    box-shadow: var(--shadow-card);
   }
 
   .card > * + * {

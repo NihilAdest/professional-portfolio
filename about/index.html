@@ -7,9 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About &amp; Contact | Gray Gonzalez</title>
   <meta name="description" content="About Gray Gonzalez: background, interests, education at the University of North Carolina at Charlotte, career direction and professional profile links.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <script src="../js/theme-init.js"></script>
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/visuals.css">
+  <link rel="stylesheet" href="../css/motion.css">
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
   <script type="module" src="../js/main.js"></script>
 </head>
@@ -37,23 +39,25 @@
           <!-- Reserved: a Showcase link is added here only when the showcase exists (architecture.md section 22). -->
         </ul>
       </nav>
-      <!-- Appearance control: revealed only by js/modules/theme-toggle.js after its handlers are attached. -->
+      <!-- Appearance control (Twilight, Sunset, System): revealed only by js/modules/theme-toggle.js after its handlers are attached.
+           Without JavaScript the default appearance, Twilight, applies. -->
       <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
         <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
-        <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false">
+        <button class="theme-option" type="button" data-theme-option="twilight" aria-pressed="true">
           <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M17 3.5v3M15.5 5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
-          <span class="theme-option-text">Light</span>
+          <span class="theme-option-text">Twilight</span>
         </button>
-        <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false">
+        <button class="theme-option" type="button" data-theme-option="sunset" aria-pressed="false">
           <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M6.5 16a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M2.5 16h19M6 20h12M12 4.5v2.5M4.6 8.6l1.7 1.7M19.4 8.6l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <span class="theme-option-text">Dark</span>
+          <span class="theme-option-text">Sunset</span>
         </button>
-        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="true">
+        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="false">
           <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
             <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
             <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -65,33 +69,48 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container">
+    <section class="page-hero hero-editorial" aria-labelledby="page-title">
+      <div class="container" data-reveal-group>
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol role="list">
             <li><a href="../">Home</a></li>
             <li><a href="./" aria-current="page">About &amp; Contact</a></li>
           </ol>
         </nav>
-        <p class="eyebrow">About &amp; contact</p>
-        <h1 id="page-title" class="page-title">About &amp; Contact</h1>
-        <p class="page-lead">My background, technical interests and professional direction.</p>
+        <p class="eyebrow" data-reveal>About &amp; contact</p>
+        <h1 id="page-title" class="page-title" data-reveal>About &amp; Contact</h1>
+        <p class="page-lead" data-reveal>My background, technical interests and professional direction.</p>
       </div>
     </section>
 
     <div class="section-band section-band-tight">
       <div class="container about-layout">
-        <div class="prose">
-          <!-- Optional photograph: add an owner-provided, public-safe image here (img with alt text, width and height) only when the owner supplies one. -->
-          <section aria-labelledby="bio-title">
+        <div class="prose editorial">
+          <!--
+            Optional photographs (docs/image-guidelines.md). Nothing is shown until the owner supplies a public-safe,
+            metadata-stripped photograph; no empty placeholder is ever rendered. Reusable component, ready to use:
+
+            <figure class="media-figure" data-reveal="photo">
+              <img src="../assets/images/photos/[file].webp" width="[w]" height="[h]" alt="[describe the photograph]" loading="lazy" decoding="async">
+              <figcaption>[Caption written or approved by the owner]</figcaption>
+            </figure>
+
+            To alternate image and text, wrap a section and a figure in <div class="media-split"> (add media-split-reverse
+            to put the image first on wide screens). A crossfade between two photographs uses
+            <div class="media-crossfade"> with two figures; it changes on hover or focus only, never on a timer.
+          -->
+          <section class="editorial-section" aria-labelledby="bio-title" data-reveal>
+            <p class="editorial-index" aria-hidden="true">01</p>
             <h2 id="bio-title">About me</h2>
-            <p>I am a Computer Science graduate of UNC Charlotte with a concentration in Cybersecurity. My academic work and professional experience have given me a foundation in securing endpoints, configuring networks, administering systems and investigating security issues. I enjoy hands-on work, particularly understanding why a system behaves the way it does and finding practical ways to improve it.</p>
+            <p class="editorial-lead">I am a Computer Science graduate of UNC Charlotte with a concentration in Cybersecurity. My academic work and professional experience have given me a foundation in securing endpoints, configuring networks, administering systems and investigating security issues. I enjoy hands-on work, particularly understanding why a system behaves the way it does and finding practical ways to improve it.</p>
           </section>
-          <section aria-labelledby="interests-title">
+          <section class="editorial-section" aria-labelledby="interests-title" data-reveal>
+            <p class="editorial-index" aria-hidden="true">02</p>
             <h2 id="interests-title">Interests and motivations</h2>
             <p>I am particularly interested in security engineering, network security and IT infrastructure. I enjoy configuring and hardening systems, troubleshooting connectivity problems, evaluating security alerts and working with technologies that help organizations maintain secure, reliable environments. I also enjoy developing small applications and exploring how AI can support software engineering.</p>
           </section>
-          <section aria-labelledby="education-title">
+          <section class="editorial-section" aria-labelledby="education-title" data-reveal>
+            <p class="editorial-index" aria-hidden="true">03</p>
             <h2 id="education-title">Education</h2>
             <div class="card entry">
               <p class="entry-title">Bachelor's degree in Computer Science</p>
@@ -125,13 +144,14 @@
               </ul>
             </div>
           </section>
-          <section aria-labelledby="direction-title">
+          <section class="editorial-section" aria-labelledby="direction-title" data-reveal>
+            <p class="editorial-index" aria-hidden="true">04</p>
             <h2 id="direction-title">Career direction</h2>
-            <p>I am pursuing early-career opportunities in cybersecurity, security engineering, network security and IT infrastructure, where I can apply my technical background and continue developing practical engineering skills.</p>
+            <p class="editorial-quote">I am pursuing early-career opportunities in cybersecurity, security engineering, network security and IT infrastructure, where I can apply my technical background and continue developing practical engineering skills.</p>
           </section>
         </div>
 
-        <section id="contact" class="card contact-card" aria-labelledby="contact-title">
+        <section id="contact" class="card contact-card" aria-labelledby="contact-title" data-reveal="right">
           <p class="eyebrow">Get in touch</p>
           <h2 id="contact-title" class="contact-card-title">Contact</h2>
           <p>I welcome professional connections, opportunities and conversations about cybersecurity, networking and technology.</p>
