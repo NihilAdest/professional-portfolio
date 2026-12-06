@@ -38,7 +38,9 @@ I am a Computer Science graduate from the University of North Carolina at Charlo
 
 **Experience highlights (rotating, owner instruction 2026-12-06):** first Cybersecurity Intern, Crystal Window & Door, July–August 2026. Supported endpoint protection, security alert investigation, firewall configuration and vulnerability remediation in an enterprise environment. Then IT Assistant, ThorsmexUSA, August 2025 – June 2026: Provided PC and network support, assisted with security alert review and vulnerability remediation, and supported account provisioning, password resets and MFA (condensed by Claude from the approved Experience bullets below; owner to confirm).
 
-**About highlight:** I enjoy understanding how systems work, troubleshooting technical problems and making infrastructure more secure and dependable. Explore my background, technical interests and professional experience.
+**About highlight (replaced by the owner, 2026-12-06, Iteration 3 final corrections; exact wording):** My interests lie at the intersection of cybersecurity, network infrastructure and systems administration. I enjoy tackling technical challenges, strengthening security and developing practical solutions that make technology more reliable.
+
+*Previous About highlight (history):* I enjoy understanding how systems work, troubleshooting technical problems and making infrastructure more secure and dependable. Explore my background, technical interests and professional experience.
 
 **Calls to action:** View projects; Contact me (hero); View all projects; View all skills; View full experience; About & Contact (one button in the Home About section, replacing "Contact me" and "More about me", owner instruction 2026-12-06). Use working existing page destinations and the contact section anchor where appropriate.
 

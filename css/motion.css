@@ -100,14 +100,17 @@
 
       .hero-layer-back,
       .hero-layer-mid,
-      .hero-layer-front {
+      .hero-layer-front,
+      .sun-atmosphere,
+      .hero-layer-glints {
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: --hero;
         animation-range: exit 0% exit 100%;
       }
 
-      .hero-layer-back {
+      .hero-layer-back,
+      .sun-atmosphere {
         animation-name: hero-drift-back;
       }
 
@@ -115,7 +118,8 @@
         animation-name: hero-drift-mid;
       }
 
-      .hero-layer-front {
+      .hero-layer-front,
+      .hero-layer-glints {
         animation-name: hero-drift-front;
       }
 
@@ -187,44 +191,24 @@
     }
 
     /* ------------------------------------------------------------ */
-    /* Search results                                                */
-    /* ------------------------------------------------------------ */
-
-    /* A card shown again after filtering enters briefly. The animation is on the inner article, not
-       on the list item that carries the scroll reveal, so the two never compete. A card hidden with
-       the hidden attribute restarts this animation each time it is shown again. */
-    .results-animate > .project-card:not([hidden]) > .project {
-      animation: result-enter 260ms var(--ease-out-soft);
-    }
-
-    @keyframes result-enter {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 0.5rem, 0) scale(0.985);
-      }
-    }
-
-    /* ------------------------------------------------------------ */
     /* Experience highlights: slide and crossfade within the card    */
     /* ------------------------------------------------------------ */
 
     .is-enhanced .showcase-slide {
       transition:
-        opacity 520ms var(--ease-standard),
-        transform 520ms var(--ease-out-soft),
-        visibility 0s linear 0s;
+        opacity 560ms var(--ease-standard),
+        transform 620ms var(--ease-out-soft);
     }
 
     .is-enhanced .showcase-slide:not(.is-active) {
       transform: translate3d(var(--slide-offset, -2.5rem), 0, 0);
       transition:
-        opacity 360ms var(--ease-standard),
-        transform 520ms var(--ease-standard),
-        visibility 0s linear 520ms;
+        opacity 380ms var(--ease-standard),
+        transform 560ms var(--ease-standard);
     }
 
-    /* Set for one frame by experience-showcase.js to place the incoming slide on the side it
-       enters from, without animating that jump. */
+    /* Set by experience-showcase.js to place the incoming slide on the side it enters from
+       without animating that jump, and when keyboard focus shows a slide at once. */
     .is-enhanced .showcase-slide.is-instant {
       transition: none;
     }
@@ -268,15 +252,18 @@
     }
 
     /* ------------------------------------------------------------ */
-    /* Ambient motion: Twilight stars, Sunset tree (section 23.14)     */
+    /* Atmosphere: shared ambient layer and hero (section 23.16)     */
     /* ------------------------------------------------------------ */
 
-    /* Every ambient animation changes only opacity or transform of small elements or of separate
-       images, so the compositor runs it without repainting. Each star and crown has its own
-       duration and offset (set below or through the CSSOM by ambient.js), so nothing moves in
-       step. They stop when the theme is inactive (display: none), when the visitor presses Pause
-       (.ambient-paused), when the hero is off screen (.is-offscreen), and when the tab is hidden
-       (browsers do not animate hidden tabs). Under reduced motion none of this applies. */
+    /* Every atmospheric animation changes only opacity or transform of small elements or of
+       separate images, so the compositor runs it without repainting. Each element has its own
+       duration and offset, so nothing moves in step. Animations stop when their theme is inactive
+       (display: none), when the hero is off screen (.is-offscreen, set by ambient.js), and when the
+       tab is hidden (browsers do not run animations in hidden tabs). Under reduced motion none of
+       this applies: every element keeps a static rest state. There is no pause control (owner
+       direction, Iteration 3 addendum; see requirements.md FR-20 and the accessibility note there). */
+
+    /* Twilight: stars twinkle on their own clocks. */
     .star {
       animation: star-twinkle var(--twinkle-duration, 5s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
     }
@@ -298,59 +285,220 @@
       }
     }
 
+    /* Slow pulses on existing nodes: each node on its own period, mostly at rest; the light
+       drifts a pixel or two while it swells. (A float of the whole composition was tried and
+       removed: animating anything large inside the masked artwork made the browser re-composite
+       the whole masked area every frame; see testing.md, Iteration 3 measurements.) */
+    .node-pulse {
+      animation: node-pulse 6.4s ease-in-out infinite;
+    }
+
+    .node-pulse-1 { animation-duration: 5.2s; animation-delay: -1.1s; }
+    .node-pulse-2 { animation-duration: 6.1s; animation-delay: -3.7s; }
+    .node-pulse-3 { animation-duration: 5.7s; animation-delay: -0.4s; }
+    .node-pulse-4 { animation-duration: 6.8s; animation-delay: -4.9s; }
+    .node-pulse-5 { animation-duration: 8.3s; animation-delay: -2.2s; }
+    .node-pulse-6 { animation-duration: 9.1s; animation-delay: -6.5s; }
+    .node-pulse-7 { animation-duration: 7.6s; animation-delay: -5.1s; }
+    .node-pulse-8 { animation-duration: 10.2s; animation-delay: -1.8s; }
+    .node-pulse-9 { animation-duration: 8.8s; animation-delay: -7.3s; }
+
+    @keyframes node-pulse {
+      0%, 55%, 100% {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+
+      75% {
+        opacity: 0.7;
+        transform: translate3d(1.5px, -1px, 0) scale(1.25);
+      }
+    }
+
+    /* Light travelling along the chain of key edges, one edge after the other, every 9 s. */
+    .edge-glint::before {
+      animation: edge-glint 9s linear infinite;
+    }
+
+    .edge-glint-2::before { animation-delay: 0.9s; }
+    .edge-glint-3::before { animation-delay: 1.7s; }
+
+    @keyframes edge-glint {
+      0% {
+        opacity: 0;
+        transform: translate3d(-100%, 0, 0);
+      }
+
+      2% {
+        opacity: 1;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      12%, 100% {
+        opacity: 0;
+        transform: translate3d(286%, 0, 0);
+      }
+    }
+
+    /* Sunset: the sun's warm glow breathes, and heat lines rise and fade over its lower half. */
+    .sun-glow {
+      animation: sun-breathe 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes sun-breathe {
+      from {
+        opacity: 0.6;
+      }
+
+      to {
+        opacity: 0.95;
+      }
+    }
+
+    .heat-line {
+      animation: heat-rise 7.5s ease-in-out infinite;
+    }
+
+    .heat-line-2 { animation-duration: 8.8s; animation-delay: -2.6s; }
+    .heat-line-3 { animation-duration: 6.9s; animation-delay: -4.8s; }
+    .heat-line-4 { animation-duration: 9.6s; animation-delay: -6.9s; }
+
+    @keyframes heat-rise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scaleX(0.9);
+      }
+
+      30% {
+        opacity: 0.55;
+      }
+
+      60% {
+        opacity: 0.35;
+        transform: translate3d(4%, -160%, 0) scaleX(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(-3%, -340%, 0) scaleX(0.94);
+      }
+    }
+
+    /* Sunset tree: each foliage group sways on its own rhythm, always leaning with a breeze from
+       the left (positive rotation tips the foliage to the right), with uneven gusts rather than a
+       pendulum. The trunk never moves. */
     .tree-crown {
       animation: crown-sway-a 7.4s ease-in-out infinite;
     }
 
-    .tree-crown-2 {
-      animation-name: crown-sway-b;
-      animation-duration: 8.6s;
-      animation-delay: -2.1s;
-    }
+    .tree-crown-2 { animation-name: crown-sway-b; animation-duration: 8.6s; animation-delay: -2.1s; }
+    .tree-crown-3 { animation-name: crown-sway-c; animation-duration: 9.3s; animation-delay: -5.4s; }
+    .tree-crown-4 { animation-duration: 6.4s; animation-delay: -3.3s; }
+    .tree-crown-5 { animation-name: crown-sway-b; animation-duration: 5.9s; animation-delay: -1.2s; }
+    .tree-crown-6 { animation-name: crown-sway-c; animation-duration: 8.1s; animation-delay: -6.2s; }
+    .tree-crown-7 { animation-duration: 10.4s; animation-delay: -4.4s; }
 
-    .tree-crown-3 {
-      animation-name: crown-sway-c;
-      animation-duration: 9.3s;
-      animation-delay: -5.4s;
-    }
-
-    .tree-crown-4 {
-      animation-duration: 6.8s;
-      animation-delay: -3.3s;
-    }
-
-    .tree-crown-5 {
-      animation-name: crown-sway-b;
-      animation-duration: 7.9s;
-      animation-delay: -6.2s;
-    }
-
-    /* Gusts rather than a pendulum: uneven steps, slight lift, never the same rhythm twice. */
     @keyframes crown-sway-a {
-      0%, 100% { transform: rotate(0deg); }
-      22% { transform: rotate(-1.1deg) translate3d(-0.4px, 0, 0); }
-      38% { transform: rotate(-0.5deg); }
-      61% { transform: rotate(-1.6deg) translate3d(-0.6px, -0.3px, 0); }
-      80% { transform: rotate(0.4deg); }
+      0%, 100% { transform: rotate(0.3deg); }
+      22% { transform: rotate(1.6deg) translate3d(0.6px, 0, 0); }
+      38% { transform: rotate(0.9deg); }
+      61% { transform: rotate(2.2deg) translate3d(0.9px, -0.3px, 0); }
+      80% { transform: rotate(0.5deg); }
     }
 
     @keyframes crown-sway-b {
-      0%, 100% { transform: rotate(0.2deg); }
-      30% { transform: rotate(-0.9deg) translate3d(-0.3px, 0, 0); }
-      47% { transform: rotate(-0.3deg); }
-      72% { transform: rotate(-1.3deg) translate3d(-0.5px, -0.2px, 0); }
+      0%, 100% { transform: rotate(0.5deg); }
+      30% { transform: rotate(1.4deg) translate3d(0.5px, 0, 0); }
+      47% { transform: rotate(0.7deg); }
+      72% { transform: rotate(2deg) translate3d(0.8px, -0.2px, 0); }
     }
 
     @keyframes crown-sway-c {
-      0%, 100% { transform: rotate(-0.2deg); }
-      18% { transform: rotate(0.5deg); }
-      44% { transform: rotate(-1.2deg) translate3d(-0.5px, 0, 0); }
-      66% { transform: rotate(-0.6deg); }
-      85% { transform: rotate(-1deg) translate3d(-0.3px, -0.2px, 0); }
+      0%, 100% { transform: rotate(0.2deg); }
+      18% { transform: rotate(1.1deg); }
+      44% { transform: rotate(2.4deg) translate3d(1px, 0, 0); }
+      66% { transform: rotate(1.2deg); }
+      85% { transform: rotate(1.9deg) translate3d(0.6px, -0.2px, 0); }
     }
 
-    .ambient-paused :is(.star, .tree-crown),
-    .sunset-tree.is-offscreen .tree-crown {
+    /* Sunset clouds: drift left to right across the whole viewport at different speeds. Negative
+       delays spread them out on load; each restarts only when fully off screen on the left. */
+    .cloud {
+      animation: cloud-drift 190s linear infinite;
+    }
+
+    .cloud-1 { animation-duration: 210s; animation-delay: -128s; }
+    .cloud-2 { animation-duration: 165s; animation-delay: -22s; }
+    .cloud-3 { animation-duration: 240s; animation-delay: -175s; }
+    .cloud-4 { animation-duration: 150s; animation-delay: -61s; }
+    .cloud-5 { animation-duration: 225s; animation-delay: -112s; }
+
+    @keyframes cloud-drift {
+      from {
+        transform: translate3d(-102%, 0, 0);
+      }
+
+      to {
+        transform: translate3d(100vw, 0, 0);
+      }
+    }
+
+    /* Sunset breeze: thin lines flowing left to right, fading in and out (invisible at the loop). */
+    .breeze {
+      animation: breeze-flow 11s ease-in-out infinite;
+    }
+
+    .breeze-2 { animation-duration: 13s; animation-delay: -4.5s; }
+    .breeze-3 { animation-duration: 10s; animation-delay: -7.2s; }
+    .breeze-4 { animation-duration: 14s; animation-delay: -2.1s; }
+    .breeze-5 { animation-duration: 12s; animation-delay: -9.4s; }
+    .breeze-6 { animation-duration: 15s; animation-delay: -11.6s; }
+
+    @keyframes breeze-flow {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+      }
+
+      25% {
+        opacity: 0.7;
+      }
+
+      65% {
+        opacity: 0.5;
+        transform: translate3d(26vw, -0.4rem, 0);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(42vw, 0.2rem, 0);
+      }
+    }
+
+    /* Birds: a quick, slightly uneven wing beat. */
+    .bird {
+      animation: bird-flap 0.42s ease-in-out infinite alternate;
+    }
+
+    .bird:nth-child(2) { animation-duration: 0.47s; animation-delay: -0.2s; }
+    .bird:nth-child(3) { animation-duration: 0.39s; animation-delay: -0.1s; }
+    .bird:nth-child(4) { animation-duration: 0.45s; animation-delay: -0.3s; }
+
+    @keyframes bird-flap {
+      from {
+        transform: scaleY(1);
+      }
+
+      to {
+        transform: scaleY(0.35);
+      }
+    }
+
+    .hero.is-offscreen :is(.tree-crown, .node-pulse, .sun-glow, .heat-line),
+    .hero.is-offscreen .edge-glint::before {
       animation-play-state: paused;
     }
 
@@ -418,9 +566,7 @@
     .nav-list a,
     .tag-picker-toggle,
     .tag-picker-option,
-    .tag-chip,
-    .showcase-button,
-    .ambient-toggle {
+    .tag-chip {
       transition:
         background-color var(--duration-fast) var(--ease-standard),
         border-color var(--duration-fast) var(--ease-standard),
@@ -434,8 +580,7 @@
     }
 
     .button:active,
-    .theme-option:active,
-    .showcase-button:active {
+    .theme-option:active {
       transform: scale(0.97);
     }
 

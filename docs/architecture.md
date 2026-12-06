@@ -1436,3 +1436,36 @@ Note: the crossfade composites two full-page snapshots per frame; in this softwa
 ### 23.15 Verification performed for the refinements
 
 Chromium only, ad-hoc scripts outside the repository (copies in `iteration-3-previews/refinement-scripts/` in the project files): **491 checks, 491 passed, no console errors or warnings** (previous suite updated for the new search, contact, reveal, and theme behavior, plus new tag-filter, showcase, ambient, fallback-path, and reachability checks). Rendered contrast: 568 (Twilight) and 562 (Sunset) text elements, minimum 7.99:1 and 4.91:1, none below threshold (the closed tag panel was not included; its colors are existing token pairs). Compositor check: tracing showed no failed compositing for the star and crown animations (only the one-time line drawing and the slide visibility switch). Not performed: Firefox, WebKit, real devices, screen readers, a human review of motion comfort, Lighthouse, GitHub Pages.
+
+### 23.16 Iteration 3 final corrections: continuous atmosphere (D-047 to D-052)
+
+*Section 23.13 (controls) and 23.14 (placement of the tree, pause control) are superseded where they differ; kept as history.*
+
+**Owner acceptance feedback recorded:** the owner rejected section-confined atmospheric backgrounds (abrupt boundaries, animations that stopped at section edges) and the tree's placement beside the Experience highlights, and asked for the pause control to be removed.
+
+**Continuous background.** `js/modules/ambient.js` prepends one `aria-hidden` `.ambient` layer to `<body>` on every page: `position: fixed`, `z-index: -2` (under the Sunset grain at −1), `contain: strict`, `pointer-events: none`. It holds two halves bound to the theme switch tokens: `.ambient-night` (static star image, 26 twinkling stars, shooting stars) and `.ambient-dusk` (static warm wash, five clouds, six breeze lines, birds). Because the layer is fixed to the viewport and behind every section, its elements cross section boundaries and keep moving while the page scrolls. On Home (`body.page-home`) the bands lose their full-width backgrounds and hard edges: soft radial tints that fade before the edges, `border-image` separators that fade toward both sides, contour lines extended 6rem into the neighbouring sections with a vertical fade, a translucent footer, and `overflow-x: clip; overflow-y: visible` on the hero so its artwork fades through its own mask over the next section.
+
+**Twilight.** Stars: random size (bright ones up to 3px), color, opacity range, period (2.6–9 s), and phase, as CSSOM custom properties; CSS keyframes animate opacity and scale. Shooting stars: two independent self-rescheduling loops, each spawning a streak (11–20rem trail, 14–36°, mostly down-right) that travels 42–72 % of the viewport width over 2.6–3.8 s with the Web Animations API (translate, rotate, scaleX, opacity) and then waits 0.6–3.2 s; at most two exist. Meteor showers: every 11–22 s while the hero is on screen, four to six parallel streaks (one shared angle of 24–32°) staggered by 140–560 ms in `.hero-meteors`, the empty area left of the text column (at least a third of the hero). Constellation: nine pulse lights on existing nodes and three glints on the existing chain of key edges (each glint box starts at a node, is as long as the edge, and is rotated to its angle; a gradient pseudo-element travels along it). The existing scroll-linked drift stays; the glints layer drifts with the front layer.
+
+**Sunset.** Warm wash: five radial gradients (golden amber near the sun, dusty rose, warm peach, muted orange, terracotta) painted once. Clouds: original SVG images with a baked blur, `left: 0`, animated from `translate3d(-102%)` to `translate3d(100vw)` over 150–240 s with negative delays; the loop restarts off screen on the left. Breeze: thin gradient lines that travel 42vw while fading in and out (invisible at the loop). Birds: a flock of two to four every 16–34 s, moved across the viewport in 19–28 s with the Web Animations API; each bird's wings beat with a CSS `scaleY`. Sun: warmer gradient; `.hero-art-fx`, a second box with the artwork's geometry but no mask, holds a breathing glow (opacity only) and four heat lines that rise and fade; hidden below 48em.
+
+**Tree and leaves.** `.hero-tree` (trunk plus seven cropped foliage images, lazy) is absolutely placed in the hero's left gutter, `inline-size: min(36rem, gutter − 0.75rem)`, bottom-aligned above the stippled edge, `z-index: -2`; shown from 100em in Sunset only. Foliage groups pivot at their branch joints with three uneven gust keyframe sets (0.2–2.4°, positive, so the foliage leans right with a breeze from the left), each with its own duration and phase. Leaves: an SVG leaf created with `createElementNS` in `.hero-leaves` (full hero, `z-index: -1`, behind content) at a stored canopy position; a 13-keyframe path to 48px beyond the hero's right edge (the viewport edge) with a gentle drop, waves, rotation, and a flutter (`scale(x, 1)`), every 5–11 s, at most two.
+
+**Experience highlights.** No controls; each card is `<a class="card … showcase-link" href="experience/">`. The hidden slide is transparent and `pointer-events: none` but stays in the tab order and accessibility tree; `focusin` on it shows it at once (no transition). Rotation every 5.5 s, always forward.
+
+**Search result motion.** `js/modules/results-motion.js` (used by `project-filter.js`): measure visible cards before the update, apply it immediately, then animate entering cards (fade and rise, stagger 45 ms, at most 4 steps) and moved cards (FLIP glide); nothing under reduced motion. The former CSS `results-animate` class and its reveal.js hook were removed.
+
+**Suspension.** Spawners check reduced motion, `document.hidden`, the computed display of their layer (theme), and for the hero an IntersectionObserver (`.hero.is-offscreen` pauses the hero's CSS animations). There is no visitor control (D-050).
+
+**Performance (headless Chromium 1280 × 800 and 2400 × 1300, software rendering, DPR 1; before = commit fb1a26b, after = this change; frames over 20 ms out of about 180 in 3 s unless noted).**
+
+| Scenario | 1280 before → after | 2400 before → after |
+| --- | --- | --- |
+| Twilight, Home idle (hero in view) | 0 → 2 | 18 → 67 (average interval 18.5 → 29.4 ms) |
+| Sunset, Home idle (hero in view) | 0 → 2 | 1 → 68 (16.8 → 28.0 ms) |
+| Twilight, Home scroll down and up | 0 → 2 | 10 → 46 |
+| Sunset, Home scroll down and up | 0 → 3 | 10 → 54 |
+| Twilight / Sunset, idle at Experience band | 0 / 0 → 0 / 0 | 0 / 0 → 0 / 1 |
+| Theme switch ×4 (Twilight / Sunset) | 60 / 54 → 67 / 66 | 50 / 52 → 40 / 45 (average 66 / 64 → 95 / 80 ms) |
+
+Interpretation: at 1280 px the new atmosphere costs almost nothing measurable in this environment. At 2400 px with the hero in view, frame intervals roughly doubled; isolation tests showed no single cause (each of stars, sun effects, tree, clouds, and the profile card's backdrop blur contributes), consistent with a software compositor redrawing large damaged areas. With the hero scrolled away (Experience band) the full atmosphere runs at the 16.7 ms cadence at both sizes. A GPU-composited browser was not measured, so no frame rate is claimed. Simplifications made because of these measurements: D-052.

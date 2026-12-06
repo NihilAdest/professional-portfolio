@@ -24,7 +24,12 @@
  * textContent. Tag labels come from the static cards and are written with textContent. The only
  * regular expressions are fixed literals; none is built from input. Nothing is stored, placed in
  * the URL or sent anywhere.
+ *
+ * Result motion (RC-10): results still change at once; js/modules/results-motion.js only adds
+ * short fade-ins and glides around each change, and does nothing under reduced motion.
  */
+
+import { createResultsMotion } from './results-motion.js';
 
 const ALL_YEARS = 'all';
 const TOKEN_SEPARATOR = /[^\p{L}\p{N}]+/u; // Fixed pattern: any run of non-letters and non-digits.
@@ -161,6 +166,7 @@ export function initProjectFilter() {
   });
 
   const state = { query: '', tags: new Set(), year: ALL_YEARS };
+  const motion = createResultsMotion(entries.map((entry) => entry.card));
   let announceTimer = 0;
 
   function readControls() {
@@ -235,6 +241,7 @@ export function initProjectFilter() {
 
   function applyFilters({ debounceAnnouncement = false } = {}) {
     const terms = tokenize(state.query);
+    const before = motion.measure();
     let visible = 0;
     for (const entry of entries) {
       const show =
@@ -247,6 +254,7 @@ export function initProjectFilter() {
       }
     }
     emptyMessage.hidden = visible !== 0;
+    motion.play(before);
     renderChips();
 
     const text = statusText(visible);

@@ -472,6 +472,26 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 - **Practice demonstrated:** loop engineering driven by the owner's acceptance review; measurement before optimization; critical evaluation of AI-generated artwork through screenshots; honest reporting of a worse metric.
 - **Screenshots:** Unverified.
 
+## AI-025 — Iteration 3 final targeted visual and motion corrections (with the Final Design Addendum)
+
+- **Date:** 2026-12-06 (request 17:01 UTC)
+- **Phase:** 5 — Implementation, Iteration 3 (final corrections on the same PR #6)
+- **Tools:** owner's correction brief and design addendum (prepared with ChatGPT according to the owner's workflow) with seven reference images (four approved baseline screenshots, a Twilight hero concept, a windswept-tree shape reference, a Sunset color reference with a photograph); Claude (Opus 5.5) in the cloud work thread; Chromium through Playwright, Chrome DevTools Protocol metrics; Pillow for pixel-sampled contrast.
+- **Owner acceptance feedback recorded:** the owner **rejected section-confined atmospheric backgrounds** (abrupt boundaries, animations limited to sections) and **rejected the tree placement beside the Experience highlights**, and asked for the pause button to be removed. Approved: current visual identity, palettes, typography, layout, cards, navigation, page architecture, and theme artwork.
+- **Claude's evaluation before implementing:** identified two genuine constraints and reported them instead of substituting a different design: (1) at common laptop widths the space left of the content column is about 80 px, too narrow for the far-left tree without covering the introduction, so the tree is shown from 100em (about 1600 px; the owner's screenshots suggest about 2400 px) and hidden below; (2) removing every pause control means WCAG 2.2.2 is likely no longer met, documented as the owner requested.
+- **Result:** D-047 to D-052, RC-10 (FR-17.15, FR-19, FR-20 revised; Home About text replaced). Rewritten `ambient.js` and `experience-showcase.js`, new `results-motion.js`, regenerated tree, new cloud, breeze, bird, and heat-line SVGs, Home markup changes, pause button removed from all eight pages.
+- **AI mistakes and corrections during the work:**
+  1. *Constellation float.* A slow float of the whole constellation was implemented first; measurement showed that animating a large element inside the masked hero artwork forced the whole masked area to be re-composited every frame. Removed (D-052) and reported as an approximation of "gentle node movement": only the pulse lights drift.
+  2. *Hidden hard edge.* The first wide screenshot showed the sun artwork cut at the hero's bottom edge, an abrupt boundary of exactly the kind the owner rejected; the hero now clips only horizontally.
+  3. *Meteor area.* Meteors first used 62 % of the hero and crossed the heading at 2400 px; the area is now the space left of the text column.
+  4. *Clouds.* The first clouds read as flat dusty-rose smudges; redrawn as layered cream, peach, and rose shapes.
+  5. *Mobile sun glow.* The unmasked glow sat behind the text on phones; hidden below 48em.
+  6. *Large foliage layers.* Full-size foliage images made each sway composite the whole tree box; cropped to their groups.
+  7. *Test-script errors (not product defects):* duplicated variable names, a stagger check that read an older animation, and a full-page screenshot method that misrepresents fixed layers and scroll-driven reveals (replaced by viewport screenshots at scroll positions).
+- **Verification actually performed:** 509 automated checks, 509 passed, no console errors or warnings; pixel-sampled contrast at 390, 768, 1440, and 2400 px in both themes on six pages, no text below threshold; performance before and after at 1280 and 2400 px (`architecture.md` 23.16), including a clear regression at 2400 px with the hero in view in this software-rendered browser; desktop (2400, 1440) and mobile (390) previews of both themes in the project files. **Not verified:** Firefox, WebKit, real devices and GPUs, screen readers, motion comfort reviewed by a person, GitHub Pages.
+- **Practice demonstrated:** loop engineering from owner acceptance feedback; measurement-driven simplification; honest reporting of an approximation and a regression; critical evaluation of AI-generated artwork through screenshots.
+- **Screenshots:** Unverified.
+
 ---
 
 ## Screenshot checklist (owner)
@@ -505,4 +525,6 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-022 | Owner's local preview showing the "AI" search result; acceptance review prompt; Claude's report; updated PR #5; new Projects page preview | Unverified |
 | AI-021 | Preparation of `portfolio-content.md` (and any ChatGPT help with it); Iteration 2 authorization prompt; Claude's report; pull request; desktop and mobile previews | Unverified |
 | AI-023 | Owner's merge of PR #5; v0.3 authorization prompt (and any ChatGPT preparation of it); Claude's report; v0.3 pull request; desktop and mobile previews of both themes | Unverified |
+| AI-024 | Owner acceptance review prompt for v0.3; Claude's report; updated PR #6; refinement previews | Unverified |
+| AI-025 | Final targeted corrections prompt with the Final Design Addendum and reference images; Claude's report; updated PR #6; final previews | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |

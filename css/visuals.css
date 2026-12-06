@@ -222,39 +222,151 @@
   }
 
   /* Sunset: a low sun behind layered ridgelines and a halftone foreground; muted, not synthwave. */
+  /* Iteration 3 addendum: a warmer sun (golden amber into dusty rose) and ridges in dusty rose,
+     terracotta and deep umber, from the owner's Sunset color direction. Shapes are unchanged. */
   .art-sun-stop-1 {
-    stop-color: #E3B79B;
+    stop-color: #E6AE72;
   }
 
   .art-sun-stop-2 {
-    stop-color: #B47E76;
+    stop-color: #C4827C;
   }
 
   .art-sun {
-    opacity: 0.78;
+    opacity: 0.86;
   }
 
   .art-sun-ring {
     fill: none;
-    stroke: rgb(153 86 61 / 0.35);
+    stroke: rgb(168 95 69 / 0.38);
     stroke-width: 1;
   }
 
   .art-ridge-far {
-    fill: rgb(180 126 118 / 0.42);
+    fill: rgb(189 139 137 / 0.5);
   }
 
   .art-ridge-mid {
-    fill: rgb(153 86 61 / 0.32);
+    fill: rgb(168 95 69 / 0.36);
   }
 
   .art-ridge-near {
-    fill: rgb(101 76 64 / 0.28);
+    fill: rgb(101 70 56 / 0.32);
   }
 
   .art-halftone {
-    fill: rgb(153 86 61 / 0.4);
+    fill: rgb(168 95 69 / 0.42);
   }
+
+  /* Sun atmosphere (Sunset): a warm orange and dusty pink glow that breathes slowly, and thin heat
+     lines that rise over the lower half of the sun (animated in css/motion.css). Positions are
+     percentages of the 660 x 620 artwork box, so they stay on the sun at every size. The glow is a
+     gradient painted once; only its opacity and scale change. */
+  /* Below 48em the artwork sits faintly behind the text, so the sun's animated glow is not shown
+     there (it would lower text contrast); the static sun stays. */
+  .hero-art-fx {
+    display: none;
+  }
+
+  @media (min-width: 48em) {
+    .hero-art-fx {
+      display: block;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+
+  .sun-atmosphere {
+    display: var(--show-sunset);
+  }
+
+  .sun-glow {
+    position: absolute;
+    inset-block-start: 40.3%;
+    inset-inline-start: 50%;
+    inline-size: 64%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background-image: radial-gradient(closest-side, rgb(230 150 90 / 0.42) 0%, rgb(214 140 120 / 0.3) 45%, rgb(189 139 137 / 0.12) 70%, rgb(189 139 137 / 0) 100%);
+    opacity: 0.8;
+  }
+
+  .heat-line {
+    position: absolute;
+    inline-size: 30%;
+    block-size: 1.6%;
+    background-image: url("../assets/decor/heat-line.svg");
+    background-size: 100% 100%;
+    opacity: 0;
+  }
+
+  .heat-line-1 { inset-block-start: 52%; inset-inline-start: 31%; }
+  .heat-line-2 { inset-block-start: 57%; inset-inline-start: 41%; inline-size: 26%; }
+  .heat-line-3 { inset-block-start: 61%; inset-inline-start: 28%; inline-size: 34%; }
+  .heat-line-4 { inset-block-start: 55%; inset-inline-start: 46%; inline-size: 22%; }
+
+  /* Constellation (Twilight): slow pulses on existing nodes and light travelling along the
+     existing key edges (motion.css), above the network layers, which still drift apart with
+     scrolling. The pulses and glints are small elements over the artwork, so the artwork itself is
+     never repainted. */
+  .constellation-group {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-layer-glints {
+    display: var(--show-twilight);
+  }
+
+  .node-pulse {
+    position: absolute;
+    inline-size: 2.6%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background-image: radial-gradient(closest-side, rgb(127 230 216 / 0.75), rgb(57 197 181 / 0.25) 55%, rgb(57 197 181 / 0));
+    opacity: 0;
+  }
+
+  .node-pulse-key {
+    inline-size: 4.4%;
+  }
+
+  .node-pulse-1 { inset-inline-start: 50%; inset-block-start: 48.39%; }
+  .node-pulse-2 { inset-inline-start: 39.38%; inset-block-start: 51.56%; }
+  .node-pulse-3 { inset-inline-start: 27.52%; inset-block-start: 47.29%; }
+  .node-pulse-4 { inset-inline-start: 11.95%; inset-block-start: 51.98%; }
+  .node-pulse-5 { inset-inline-start: 62.15%; inset-block-start: 54.21%; }
+  .node-pulse-6 { inset-inline-start: 44.24%; inset-block-start: 40.63%; }
+  .node-pulse-7 { inset-inline-start: 74.33%; inset-block-start: 48.37%; }
+  .node-pulse-8 { inset-inline-start: 36.26%; inset-block-start: 27.85%; }
+  .node-pulse-9 { inset-inline-start: 70.8%; inset-block-start: 36.76%; }
+
+  /* Each glint lies exactly on one existing edge of the chain of lit key nodes (left to right):
+     the box starts at the first node, is as long as the edge and is rotated to its angle. */
+  .edge-glint {
+    position: absolute;
+    block-size: 3px;
+    margin-block-start: -1.5px;
+    transform-origin: 0 50%;
+    overflow: hidden;
+  }
+
+  .edge-glint::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 35%;
+    border-radius: 3px;
+    background-image: linear-gradient(90deg, rgb(127 230 216 / 0), rgb(160 240 228 / 0.85) 70%, rgb(220 255 250 / 0.95));
+    opacity: 0;
+  }
+
+  .edge-glint-1 { inset-inline-start: 11.95%; inset-block-start: 51.98%; inline-size: 16.17%; rotate: -15.82deg; }
+  .edge-glint-2 { inset-inline-start: 27.52%; inset-block-start: 47.29%; inline-size: 12.52%; rotate: 18.7deg; }
+  .edge-glint-3 { inset-inline-start: 39.38%; inset-block-start: 51.56%; inline-size: 11.03%; rotate: -15.7deg; }
 
   /* ---------------------------------------------------------------- */
   /* 4. Section bands: each Home section has its own atmosphere        */
@@ -341,6 +453,59 @@
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
     opacity: calc(var(--particles-opacity) * 0.8);
+  }
+
+  /* Continuous Home background (Iteration 3, owner acceptance feedback): the shared ambient layer
+     (section 14) runs behind the whole page, so on Home the section bands no longer paint their own
+     full-width backgrounds or hard edges. Each band keeps only a soft tint that fades out before
+     its edges, the 1px rules fade out toward both sides, and the contour lines fade in and out
+     vertically, overlapping the neighbouring sections instead of stopping at a boundary. Cards,
+     containers and spacing are unchanged. */
+  /* The hero clips only horizontally on Home, so the artwork fades out over the next section
+     through its own mask instead of being cut at the hero's bottom edge. */
+  .page-home .hero {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .page-home .section-band {
+    border-block-start-color: transparent;
+  }
+
+  .page-home .section-band:not(.band-featured) {
+    border-image: linear-gradient(90deg, transparent 0%, var(--color-border) 22%, var(--color-border) 78%, transparent 100%) 1;
+  }
+
+  .page-home .band-featured {
+    background-image: radial-gradient(70% 55% at 30% 55%, color-mix(in srgb, var(--color-surface) 35%, transparent) 0%, transparent 100%);
+  }
+
+  .page-home .band-raised {
+    background-image: radial-gradient(45% 60% at 88% 50%, var(--color-glow-soft) 0%, transparent 100%);
+  }
+
+  .page-home .band-closing {
+    background-image: radial-gradient(60% 70% at 50% 85%, var(--color-glow-soft) 0%, transparent 100%);
+  }
+
+  .page-home .band-contours::before {
+    inset-block: -6rem;
+    -webkit-mask-image: url("../assets/decor/contours.svg"), linear-gradient(90deg, transparent 25%, #000 75%), linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+    mask-image: url("../assets/decor/contours.svg"), linear-gradient(90deg, transparent 25%, #000 75%), linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+    -webkit-mask-size: cover, 100% 100%, 100% 100%;
+    mask-size: cover, 100% 100%, 100% 100%;
+    -webkit-mask-composite: source-in, source-in;
+    mask-composite: intersect, intersect;
+  }
+
+  .page-home .band-closing::before {
+    -webkit-mask-image: url("../assets/decor/particles.svg"), linear-gradient(to top, transparent 0%, #000 25%, transparent 85%);
+    mask-image: url("../assets/decor/particles.svg"), linear-gradient(to top, transparent 0%, #000 25%, transparent 85%);
+  }
+
+  .page-home .site-footer {
+    background-color: color-mix(in srgb, var(--color-bg-deep) 55%, transparent);
+    border-block-start-color: transparent;
   }
 
   /* Home: skills highlight as icon tiles beside the copy. */
@@ -964,30 +1129,35 @@
   /* ---------------------------------------------------------------- */
 
   /* ---------------------------------------------------------------- */
-  /* 13. Sunset tree silhouette (Home, Experience highlights band)      */
+  /* 13. Hero atmosphere: Sunset tree and leaves, Twilight meteors      */
   /* ---------------------------------------------------------------- */
 
-  /* Original artwork generated for this site (assets/decor/tree/): a trunk image (with a faint
-     ground shadow) and five crown images stacked in one box. Each crown is its own image so it can
-     sway on the compositor without repainting; the trunk never moves. It stands in the empty right
-     side of the Experience highlights band, under that band's warm glow, behind the content
-     (z-index -1 inside the band's isolated stacking context). Shown only in Sunset and only where
-     there is room beside the highlight card (75em and wider); display: none elsewhere, so nothing
-     runs and the lazy images are not downloaded. */
-  .sunset-tree {
+  /* Windswept tree (Iteration 3 addendum; original artwork generated for this site, recreated as
+     local SVG from the owner's shape reference, not copied from it): a trunk image and seven
+     foliage images stacked in one box. Each foliage group is its own image, so it sways on the
+     compositor without repainting; the trunk never moves.
+
+     Placement (owner direction): the far-left decorative area of the Home hero, opposite the sun:
+     tree, introduction, profile card, sun from left to right. The tree is fitted into the space
+     left of the content column (the "gutter") and never overlaps the text or the profile card. It
+     is shown only where that space is wide enough for a recognizable tree (100em, about 1600 px,
+     and wider: the gutter is then at least about 13 rem); on narrower screens it is display: none,
+     so nothing runs and the lazy images are not downloaded (requirements.md FR-20.9). Sunset only. */
+  .hero-tree {
     display: none;
   }
 
-  @media (min-width: 75em) {
-    .sunset-tree {
+  @media (min-width: 100em) {
+    .hero-tree {
+      --hero-gutter: calc((100% - var(--container-max)) / 2 + var(--container-pad));
       position: absolute;
-      inset-block-end: 0;
-      inset-inline-end: max(var(--space-5), calc((100% - var(--container-max)) / 2 + var(--space-5)));
-      z-index: -1;
+      z-index: -2;
+      inset-inline-start: 0.25rem;
+      inset-block-end: var(--space-6);
       display: var(--show-sunset);
-      block-size: min(90%, 23rem);
-      aspect-ratio: 284 / 334;
-      opacity: 0.88;
+      inline-size: min(36rem, calc(var(--hero-gutter) - 0.75rem));
+      aspect-ratio: 810 / 705;
+      opacity: 0.92;
       pointer-events: none;
     }
   }
@@ -1000,42 +1170,105 @@
     max-inline-size: none;
   }
 
-  .tree-crown-1 { transform-origin: 44.5% 64.2%; }
-  .tree-crown-2 { transform-origin: 47.5% 55.0%; }
-  .tree-crown-3 { transform-origin: 52.2% 49.6%; }
-  .tree-crown-4 { transform-origin: 58.5% 51.8%; }
-  .tree-crown-5 { transform-origin: 63.0% 62.4%; }
-
-  /* Drifting leaves (created by ambient.js): small umber leaf shapes, never more than one or two. */
-  .drifting-leaf {
-    position: absolute;
-    inset-block-start: var(--leaf-y, 30%);
-    inset-inline-start: var(--leaf-x, 50%);
-    inline-size: 0.6rem;
-    block-size: 0.6rem;
-    fill: #5A3D2F;
-    opacity: 0;
-    pointer-events: none;
+  /* Each foliage image is cropped to its own group (so only small areas are composited while it
+     sways), placed at its position in the tree box, and pivots where it joins its branch. */
+  .tree-crown {
+    inset: auto;
   }
 
-  /* ---------------------------------------------------------------- */
-  /* 14. Shared ambient layer: Twilight night sky (v0.3 refinement)     */
-  /* ---------------------------------------------------------------- */
+  .tree-crown-1 { inset-inline-start: 3.70%; inset-block-start: 1.42%; inline-size: 20.86%; block-size: 16.31%; transform-origin: 47.4% 95.5%; }
+  .tree-crown-2 { inset-inline-start: 16.42%; inset-block-start: 0.85%; inline-size: 23.95%; block-size: 22.55%; transform-origin: 43.8% 96.9%; }
+  .tree-crown-3 { inset-inline-start: 41.48%; inset-block-start: 18.01%; inline-size: 18.02%; block-size: 18.01%; transform-origin: 57.8% 95.4%; }
+  .tree-crown-4 { inset-inline-start: 58.40%; inset-block-start: 23.26%; inline-size: 11.73%; block-size: 12.91%; transform-origin: 39.3% 83.2%; }
+  .tree-crown-5 { inset-inline-start: 69.88%; inset-block-start: 25.82%; inline-size: 28.77%; block-size: 12.91%; transform-origin: 1.8% 61.9%; }
+  .tree-crown-6 { inset-inline-start: 0.74%; inset-block-start: 33.05%; inline-size: 15.80%; block-size: 9.08%; transform-origin: 85.2% 88.7%; }
+  .tree-crown-7 { inset-inline-start: 32.84%; inset-block-start: 43.97%; inline-size: 16.42%; block-size: 12.06%; transform-origin: 21.7% 82.3%; }
 
-  /* Created by js/modules/ambient.js as the first child of <body> on every page: fixed, behind all
-     content (z-index -1, like the grain), never receives pointer events and never affects layout.
-     A static field of faint stars (one image, rasterized once) plus a few twinkling stars and an
-     occasional shooting star. Twilight only: in Sunset the layer is display: none, so nothing in
-     it is painted or animated. The top band under the sticky header is left empty, so nothing
-     animates behind the header's backdrop blur. */
-  .ambient {
-    position: fixed;
+  /* Leaves (created by ambient.js) travel across the whole hero, behind the introduction and the
+     profile card and across the sun, and leave past the right edge of the viewport. The layer
+     covers the full hero (the hero spans the full viewport width). */
+  .hero-leaves {
+    position: absolute;
     inset: 0;
     z-index: -1;
-    display: var(--show-twilight);
     overflow: hidden;
     pointer-events: none;
     contain: strict;
+  }
+
+  .drifting-leaf {
+    position: absolute;
+    inset-block-start: var(--leaf-y, 30%);
+    inset-inline-start: var(--leaf-x, 10%);
+    inline-size: var(--leaf-size, 0.7rem);
+    block-size: var(--leaf-size, 0.7rem);
+    fill: var(--leaf-color, #654638);
+    opacity: 0;
+  }
+
+  /* Twilight meteor showers (created by ambient.js): several parallel streaks now and then in the
+     empty upper-left part of the hero, behind the content. */
+  .hero-meteors {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: -2;
+    display: var(--show-twilight);
+    /* The empty area left of the text column (at least a third of the hero on narrower screens,
+       where the streaks pass faintly behind the text). */
+    inline-size: max(34%, calc((100% - min(100%, var(--container-max))) / 2 + var(--container-pad) + 4rem));
+    block-size: 72%;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  .meteor {
+    position: absolute;
+    inset-block-start: var(--meteor-y, 10%);
+    inset-inline-start: var(--meteor-x, 10%);
+    inline-size: var(--meteor-length, 8rem);
+    block-size: 1px;
+    border-radius: 1px;
+    background-image: linear-gradient(90deg, rgb(191 217 230 / 0), rgb(191 217 230 / 0.25) 45%, rgb(207 224 245 / 0.6) 85%, rgb(240 246 255 / 0.95));
+    opacity: 0;
+    transform-origin: 100% 50%;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 14. Shared ambient layer (every page, behind all content)          */
+  /* ---------------------------------------------------------------- */
+
+  /* Created by js/modules/ambient.js as the first child of <body>: one fixed layer behind every
+     section (z-index -2, under the Sunset grain), so the atmosphere is continuous from the hero to
+     the footer and its elements are never confined to a section. It never receives pointer events,
+     never affects layout and is hidden from assistive technology. Only the active theme's half is
+     displayed; the other is display: none, so nothing in it is painted or animated.
+
+     Twilight (ambient-night): a static field of faint stars (one image), twinkling stars and
+     shooting stars. Sunset (ambient-dusk): a static warm wash, slow clouds, breeze lines and the
+     occasional flock of distant birds. The top band under the sticky header is left empty, so
+     nothing animates behind the header's backdrop blur. */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  .ambient-night,
+  .ambient-dusk {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ambient-night {
+    display: var(--show-twilight);
+  }
+
+  .ambient-dusk {
+    display: var(--show-sunset);
   }
 
   .ambient-sky {
@@ -1043,7 +1276,7 @@
     inset: 5.5rem 0 0;
     background-image: url("../assets/decor/stars.svg");
     background-size: 1400px 900px;
-    opacity: 0.75;
+    opacity: 0.8;
   }
 
   .star {
@@ -1058,18 +1291,95 @@
     opacity: var(--star-low, 0.35);
   }
 
-  /* Shooting star: a thin trail that brightens toward its head; moved and faded by ambient.js with
-     the Web Animations API (transform and opacity only), then removed. */
+  /* Shooting star: a long, thin trail that brightens toward its head; moved and faded by
+     ambient.js with the Web Animations API (transform and opacity only), then removed. */
   .shooting-star {
     position: absolute;
     inset-block-start: var(--streak-y, 20%);
     inset-inline-start: var(--streak-x, 50%);
-    inline-size: 9rem;
+    inline-size: var(--streak-length, 14rem);
     block-size: 1px;
     border-radius: 1px;
-    background-image: linear-gradient(90deg, rgb(191 217 230 / 0), rgb(207 224 245 / 0.35) 70%, rgb(240 246 255 / 0.95));
+    background-image: linear-gradient(90deg, rgb(191 217 230 / 0), rgb(191 217 230 / 0.12) 35%, rgb(207 224 245 / 0.45) 80%, rgb(240 246 255 / 0.95));
     opacity: 0;
     transform-origin: 100% 50%;
+  }
+
+  /* Sunset warm wash: golden amber near the sun, dusty rose and warm peach across the middle and
+     muted orange and terracotta low on the page, over the existing base color. Painted once (the
+     layer is fixed, so scrolling never repaints it). Strengths stay within the limits that keep
+     muted text at 4.5:1 or more (checked by pixel sampling, testing.md). */
+  .dusk-wash {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(55% 45% at 88% 6%, rgb(212 154 88 / 0.34) 0%, rgb(212 154 88 / 0) 100%),
+      radial-gradient(50% 42% at 6% 34%, rgb(189 139 137 / 0.3) 0%, rgb(189 139 137 / 0) 100%),
+      radial-gradient(48% 38% at 46% 62%, rgb(221 178 154 / 0.32) 0%, rgb(221 178 154 / 0) 100%),
+      radial-gradient(70% 40% at 72% 104%, rgb(198 124 73 / 0.26) 0%, rgb(198 124 73 / 0) 100%),
+      radial-gradient(45% 35% at 10% 100%, rgb(168 95 69 / 0.18) 0%, rgb(168 95 69 / 0) 100%);
+  }
+
+  /* Clouds: soft, layered, warm (original local SVG, a gentle blur baked into the image). Each
+     starts at the left edge and is moved across the viewport by css/motion.css; the loop restarts
+     only when the cloud is fully off screen on the left, so a reset is never visible. Without
+     motion each rests at its own position (--cloud-rest). */
+  .cloud {
+    position: absolute;
+    inset-block-start: var(--cloud-y, 20%);
+    inset-inline-start: 0;
+    inline-size: var(--cloud-width, 28rem);
+    aspect-ratio: 4 / 1;
+    background-size: 100% 100%;
+    opacity: var(--cloud-opacity, 0.7);
+    transform: translate3d(var(--cloud-rest, 20vw), 0, 0);
+  }
+
+  .cloud-1 { --cloud-y: 14%; --cloud-width: 34rem; --cloud-rest: 58vw; --cloud-opacity: 0.75; background-image: url("../assets/decor/cloud-1.svg"); }
+  .cloud-2 { --cloud-y: 31%; --cloud-width: 24rem; --cloud-rest: 8vw; --cloud-opacity: 0.6; background-image: url("../assets/decor/cloud-2.svg"); }
+  .cloud-3 { --cloud-y: 52%; --cloud-width: 30rem; --cloud-rest: 70vw; --cloud-opacity: 0.55; background-image: url("../assets/decor/cloud-3.svg"); }
+  .cloud-4 { --cloud-y: 68%; --cloud-width: 22rem; --cloud-rest: 26vw; --cloud-opacity: 0.5; background-image: url("../assets/decor/cloud-1.svg"); }
+  .cloud-5 { --cloud-y: 84%; --cloud-width: 32rem; --cloud-rest: 48vw; --cloud-opacity: 0.55; background-image: url("../assets/decor/cloud-2.svg"); }
+
+  /* Breeze: thin flowing lines that drift left to right while fading in and out. */
+  .breeze {
+    position: absolute;
+    inset-block-start: var(--breeze-y, 30%);
+    inset-inline-start: var(--breeze-x, 10%);
+    inline-size: var(--breeze-width, 18rem);
+    aspect-ratio: 12 / 1;
+    background-image: url("../assets/decor/breeze.svg");
+    background-size: 100% 100%;
+    opacity: 0;
+  }
+
+  .breeze-1 { --breeze-y: 22%; --breeze-x: -6%; }
+  .breeze-2 { --breeze-y: 41%; --breeze-x: 18%; --breeze-width: 14rem; }
+  .breeze-3 { --breeze-y: 58%; --breeze-x: 4%; --breeze-width: 20rem; }
+  .breeze-4 { --breeze-y: 76%; --breeze-x: 30%; --breeze-width: 16rem; }
+  .breeze-5 { --breeze-y: 33%; --breeze-x: 46%; --breeze-width: 12rem; }
+  .breeze-6 { --breeze-y: 88%; --breeze-x: 12%; --breeze-width: 18rem; }
+
+  /* Birds (created by ambient.js): a small, distant flock now and then, flying left to right. The
+     flock is moved with the Web Animations API; each bird's wings beat with a CSS scale. */
+  .bird-flock {
+    position: absolute;
+    inset-block-start: var(--flock-y, 20%);
+    inset-inline-start: 0;
+    inline-size: 6rem;
+    block-size: 3rem;
+  }
+
+  .bird {
+    position: absolute;
+    inset-block-start: var(--bird-y, 0);
+    inset-inline-start: var(--bird-x, 0);
+    inline-size: var(--bird-size, 0.9rem);
+    aspect-ratio: 2 / 1;
+    background-image: url("../assets/decor/bird.svg");
+    background-size: 100% 100%;
+    opacity: 0.62;
+    transform-origin: 50% 70%;
   }
 
   @media print {
@@ -1077,6 +1387,9 @@
     .hero::before,
     .hero::after,
     .hero-art,
+    .hero-tree,
+    .hero-leaves,
+    .hero-meteors,
     .ambient,
     .section-band::before,
     .page-hero::before,

@@ -19,27 +19,11 @@
 
 const READY_CLASS = 'motion-ready';
 const REVEALED_CLASS = 'is-revealed';
-const RESULTS_CLASS = 'results-animate';
 const OFF_CLASS = 'motion-off';
 // Must stay below the failsafe delay in motion.css (1.5 s): after that, content is already shown.
 const LATE_START_MS = 1300;
 
-function markResultsOnInteraction() {
-  const filter = document.querySelector('[data-component="project-filter"]');
-  const list = document.querySelector('[data-project-list]');
-  if (!filter || !list) {
-    return;
-  }
-  const activate = () => list.classList.add(RESULTS_CLASS);
-  for (const type of ['input', 'change', 'click']) {
-    filter.addEventListener(type, activate, { once: true });
-  }
-}
-
 export function initReveal() {
-  // Search results get a short entrance once the visitor filters, in every browser.
-  markResultsOnInteraction();
-
   if (window.CSS && CSS.supports('animation-timeline: view()')) {
     return; // motion.css handles reveals with scroll-driven animations.
   }
