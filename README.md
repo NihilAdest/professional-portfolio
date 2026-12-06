@@ -1,7 +1,7 @@
 # Professional Cybersecurity Portfolio
 
-> **Status: In development — Phase 5, Iteration 1 (visual and structural foundation, v0.1) in review.**
-> The page structure and styling exist with clearly marked placeholder content. Interactive features (filtering, theme switching), approved personal content, formal automated tests, and deployment have **not** been done yet. The MVP is not complete. This README is a preliminary skeleton containing the six sections required by the assignment. Sections marked *To be completed* will be filled in as the project progresses, based only on actual project events.
+> **Status: In development — Phase 5, v0.2 (professional content and interactive functionality) in review.**
+> v0.1 (multi-page structure and styling) was merged by the owner. v0.2 adds the owner-approved content, project search with category filtering, and Light/Dark/System appearance modes; these were checked in Chromium during development only. Formal automated tests, cross-browser and screen-reader verification, and deployment have **not** been done yet. The MVP is not complete. This README is a preliminary skeleton containing the six sections required by the assignment. Sections marked *To be completed* will be filled in as the project progresses, based only on actual project events.
 
 An AI-assisted professional cybersecurity portfolio website developed through a structured software development life cycle (SDLC), as a university final project in AI-assisted software engineering.
 
@@ -13,14 +13,14 @@ An AI-assisted professional cybersecurity portfolio website developed through a 
 
 **Purpose:** A professional portfolio website presenting the owner's education, technical skills, experience, projects, and contact information to recruiters, technical hiring managers, employers, and academic evaluators. The project also demonstrates disciplined, AI-assisted engineering across all six SDLC areas.
 
-**Planned MVP features** (approved scope, not yet implemented):
+**MVP features** (approved scope; implementation status in brackets):
 
-- Multi-page static site (Home, Projects with case study pages, Skills, Experience, About & Contact) with consistent navigation, breadcrumbs, and back links (D-030, D-031; originally a single page)
-- Introduction, education, experience, technical skills, projects, and contact sections
-- Project cards with expandable details, category filtering, and keyword search (search added by D-032)
-- Persistent light/dark theme
-- Responsive and accessible desktop and mobile layouts
-- Professional contact and profile links; résumé PDF link if a public-safe résumé is available
+- Multi-page static site (Home, Projects with three case study pages, Skills, Experience, About & Contact) with consistent navigation, breadcrumbs, and back links (D-030, D-031) [implemented, v0.1]
+- Introduction, education, experience, technical skills, projects, and contact content from the owner's `docs/portfolio-content.md` [implemented, v0.2]
+- Project cards with expandable details; project title search with an optional Include tags setting and a year filter (D-032, revised by D-037 after owner acceptance testing; the earlier category buttons were removed) [implemented, v0.2]
+- Light, Dark, and System appearance modes with a persisted explicit choice (D-034) [implemented, v0.2]
+- Responsive and accessible desktop and mobile layouts [implemented; formal verification pending]
+- LinkedIn and GitHub profile links [implemented]; email and résumé links only when the owner approves them [not shown]
 
 See [`docs/planning.md`](docs/planning.md) for full scope, deferred features, and milestones.
 
@@ -28,11 +28,13 @@ See [`docs/planning.md`](docs/planning.md) for full scope, deferred features, an
 
 ## 2. Architecture Summary
 
-*Design approved by the owner (PR #3 merged, D-026). Iteration 1 implements the static structure, styles, CSP, and local development server (D-027 to D-029). After reviewing v0.1, the owner changed the site from one page to several pages (D-030). JavaScript modules come in Iteration 2.*
+*Design approved by the owner (PR #3 merged, D-026). v0.1 implemented the static multi-page structure, styles, CSP, and local development server (D-027 to D-031; PR #4 merged). v0.2 adds the JavaScript enhancements and real content (D-033 to D-036).*
 
 Approved direction: a static, client-side site built with HTML5, CSS3, and vanilla JavaScript, hosted on GitHub Pages, with no backend, database, or framework. Essential content is static HTML; JavaScript adds category filtering and theme switching as progressive enhancement. Playwright is planned for automated testing.
 
-Proposed in Phase 3 ([`docs/architecture.md`](docs/architecture.md), [`docs/security.md`](docs/security.md)): one `index.html`; one stylesheet organized with cascade layers and design tokens; a tiny `theme-init.js` that applies a saved theme before first paint; an ES module entry (`main.js`) that initializes independent theme and project-filter modules; a strict meta Content Security Policy with no inline code, plus Trusted Types as defense in depth (enforcement to be verified); GitHub Pages publishing from `main` root with `.nojekyll`. See [`docs/decisions.md`](docs/decisions.md) (D-025, D-026).
+As built: ordinary HTML pages in folders (`projects/<slug>/`, `skills/`, `experience/`, `about/`); one stylesheet; `js/theme-init.js` applies a saved Light or Dark choice before first paint; `js/main.js` (ES module) starts `js/modules/theme-toggle.js` (Light/Dark/System) and `js/modules/project-filter.js` (title search, Include tags, and year filter over the static cards) independently; the same strict meta CSP with Trusted Types on every page; no inline code. Without JavaScript every page shows all content and no controls. See [`docs/architecture.md`](docs/architecture.md) section 22.10.
+
+Originally proposed in Phase 3 ([`docs/architecture.md`](docs/architecture.md), [`docs/security.md`](docs/security.md)): one `index.html`; one stylesheet organized with cascade layers and design tokens; a tiny `theme-init.js` that applies a saved theme before first paint; an ES module entry (`main.js`) that initializes independent theme and project-filter modules; a strict meta Content Security Policy with no inline code, plus Trusted Types as defense in depth (enforcement to be verified); GitHub Pages publishing from `main` root with `.nojekyll`. See [`docs/decisions.md`](docs/decisions.md) (D-025, D-026).
 
 **Local preview (development only):** with Node.js installed, run `node tests/support/static-server.js` from the repository root and open `http://127.0.0.1:8000/professional-portfolio/`. The server needs no packages, listens on the loopback address only, and serves only the site files (the pages' `index.html` files, `css/`, `js/`, `assets/`).
 
@@ -68,6 +70,7 @@ Additional AI tools are optional and will be added only when justified.
 | [`docs/project-context.md`](docs/project-context.md) | Original Phase 0 project context (historical preliminary baseline) | Original, with status note |
 | [`docs/planning.md`](docs/planning.md) | Project plan and risk assessment | Approved (Phase 1) |
 | [`docs/decisions.md`](docs/decisions.md) | Engineering decision log | Living document |
+| [`docs/portfolio-content.md`](docs/portfolio-content.md) | Owner-supplied public-facing content and content rules for v0.2 (context file) | Supplied by the owner (D-033) |
 | [`docs/ai-interaction-log.md`](docs/ai-interaction-log.md) | AI interactions, orchestration, evaluations, corrections, evidence references | Living document |
 | [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Approved (PR #2 merged); RC-01 and RC-02 applied (PR #3 merged) |
 | [`docs/architecture.md`](docs/architecture.md) | System architecture, UI/UX design, wireframes, extensibility, showcase and deployment architecture | Approved (PR #3 merged) |

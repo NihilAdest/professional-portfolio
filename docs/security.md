@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Reviewed by the owner with ChatGPT (GPT-6.2); approved decisions and corrections applied (D-026). **Approved security specification** (owner merged PR #3 on 2026-12-06). Iteration 1 implemented SC-01 (meta CSP with Trusted Types) and SC-16 (local server); see `ai-interaction-log.md` AI-017 for the Chromium-only checks run so far. |
+| **Status** | Reviewed by the owner with ChatGPT (GPT-6.2); approved decisions and corrections applied (D-026). **Approved security specification** (owner merged PR #3 on 2026-12-06). Iteration 1 implemented SC-01 (meta CSP with Trusted Types) and SC-16 (local server); see `ai-interaction-log.md` AI-017 for the Chromium-only checks run so far. Iteration 2 implemented SC-02 and SC-05 in the theme and project-filter scripts and the search control of section 8.5 (AI-021); the CSP is unchanged. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, `requirements.md`, `decisions.md`, and `CLAUDE.md` |
 | **Last updated** | 2026-12-06 |
@@ -204,7 +204,7 @@ Likelihood (L) and impact (I): High / Medium / Low, judged for this specific sta
 - **Origin fact:** every GitHub Pages project site of the account (`https://nihiladest.github.io/<repository>/`) shares one origin. They share `localStorage` and are all `'self'` for CSP. Any page the owner publishes in another repository could read or overwrite this site's storage key and would be allowed to serve scripts that this page's `script-src 'self'` accepts (only if this page referenced them, which it never does).
 - **Consequences for the design:**
   1. Store only the non-sensitive theme preference (FR-09.3, NFR-13). Never store personal data, tokens, or anything that matters if read or changed.
-  2. Use the namespaced key `professional-portfolio:theme` to avoid collisions with other sites on the origin and with future showcase apps (`professional-portfolio:showcase:<app>:…`).
+  2. Use the namespaced key `professional-portfolio:theme` (Iteration 2: System mode is represented by removing the key, never by a third stored value, D-034) to avoid collisions with other sites on the origin and with future showcase apps (`professional-portfolio:showcase:<app>:…`).
   3. Treat the stored value as untrusted input: accept only the exact strings `light` or `dark`; ignore everything else (SC-05).
   4. Wrap every storage call (`getItem`, `setItem`) in `try`/`catch`. Access to the `localStorage` property itself can throw when storage is disabled (for example, blocked site data), so the property access is inside the `try` too.
   5. No cookies, `sessionStorage`, IndexedDB, or cache storage are used.
@@ -321,10 +321,10 @@ The showcase (`architecture.md` section 18) adds code to the same origin. Securi
 
 ### 8.5 Project keyword search (Iteration 2, D-032)
 
-Planned control for FR-17 (`architecture.md` section 22.9). The search query is untrusted visitor input that stays in the visitor's own browser, so the risks are DOM injection and pathological matching, not data exposure:
+**Implemented in Iteration 2** (`js/modules/project-filter.js`); checked in Chromium (AI-021): a query containing markup is shown as text and creates no element, regular-expression characters are matched literally, nothing is stored or added to the URL. Control for FR-17 (`architecture.md` section 22.9). The search query is untrusted visitor input that stays in the visitor's own browser, so the risks are DOM injection and pathological matching, not data exposure:
 
 - The query is read with `input.value` and is only ever written back to the page with `textContent` (status and no-results text), never as HTML (SC-02; Trusted Types would also block HTML sinks, SC-01a).
-- Matching uses plain `String.prototype.includes` on lower-cased text. No `RegExp` is constructed from the query, which avoids both regular-expression injection and catastrophic backtracking (ReDoS).
+- Matching uses plain `String.prototype.includes` on lower-cased text. No `RegExp` is constructed from the query, which avoids both regular-expression injection and catastrophic backtracking (ReDoS). *Revised (RC-07, D-037):* matching is now token equality or `startsWith`; the only regular expressions are two fixed literals (the token separator `/[^\p{L}\p{N}]+/u` and a four-digit year pattern applied to authored `datetime` values), neither built from input and neither prone to backtracking.
 - The query is not stored (`localStorage` still holds only the theme key, SC-05), not placed in the URL, and not sent anywhere (`connect-src 'none'`).
 - No `<form>` is used, consistent with `form-action 'none'` and FR-12.5.
 

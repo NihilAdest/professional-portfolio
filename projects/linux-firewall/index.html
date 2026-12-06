@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux Firewall &amp; Port Forwarding | Case study | Gray Gonzalez</title>
+  <meta name="description" content="Case study: Configured and verified a default-deny Linux firewall and selective port forwarding for a containerized web service running inside a virtual machine.">
+  <meta name="color-scheme" content="light dark">
+  <script src="../../js/theme-init.js"></script>
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <script type="module" src="../../js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <nav class="site-nav" aria-label="Primary">
+        <a class="brand" href="../../">
+          <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+            <rect class="brand-mark-bg" x="1" y="1" width="30" height="30" rx="8"/>
+            <path class="brand-mark-line" d="M10 11 L22 11 L16 22 Z"/>
+            <circle class="brand-mark-node" cx="10" cy="11" r="3"/>
+            <circle class="brand-mark-node" cx="22" cy="11" r="3"/>
+            <circle class="brand-mark-node" cx="16" cy="22" r="3"/>
+          </svg>
+          <span>Gray Gonzalez</span><span class="visually-hidden">, home</span>
+        </a>
+        <ul class="nav-list" role="list">
+          <li><a href="../../projects/" aria-current="page">Projects</a></li>
+          <li><a href="../../skills/">Skills</a></li>
+          <li><a href="../../experience/">Experience</a></li>
+          <li><a href="../../about/">About &amp; Contact</a></li>
+          <!-- Reserved: a Showcase link is added here only when the showcase exists (architecture.md section 22). -->
+        </ul>
+      </nav>
+      <!-- Appearance control: revealed only by js/modules/theme-toggle.js after its handlers are attached. -->
+      <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
+        <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
+        <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false">
+          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="theme-option-text">Light</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false">
+          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span class="theme-option-text">Dark</span>
+        </button>
+        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="true">
+          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="theme-option-text">System</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol role="list">
+            <li><a href="../../">Home</a></li>
+            <li><a href="../">Projects</a></li>
+            <li><a href="./" aria-current="page">Linux Firewall &amp; Port Forwarding</a></li>
+          </ol>
+        </nav>
+        <p class="eyebrow">Case study</p>
+        <h1 id="page-title" class="page-title">Linux Firewall &amp; Port Forwarding</h1>
+        <p class="page-lead">Configured and verified a default-deny Linux firewall and selective port forwarding for a containerized web service running inside a virtual machine.</p>
+      </div>
+    </section>
+
+    <div class="section-band section-band-tight">
+      <div class="container case-layout">
+        <aside class="card case-meta" aria-labelledby="case-meta-title">
+          <h2 id="case-meta-title" class="case-meta-title">Project facts</h2>
+          <dl class="profile-list">
+            <div class="profile-row">
+              <dt>Role</dt>
+              <dd>Academic networking and security project</dd>
+            </div>
+            <div class="profile-row">
+              <dt>Timeframe</dt>
+              <dd><time datetime="2026-11">November 2026</time></dd>
+            </div>
+            <div class="profile-row">
+              <dt>Categories</dt>
+              <dd>Security, Networking, Systems</dd>
+            </div>
+          </dl>
+          <ul class="tag-list" role="list" aria-label="Technologies">
+            <li>Ubuntu</li>
+            <li>UFW</li>
+            <li>LXD</li>
+            <li>VirtualBox</li>
+            <li>Nginx</li>
+            <li>SSH</li>
+            <li>PowerShell</li>
+          </ul>
+        </aside>
+
+        <div class="prose">
+          <section aria-labelledby="overview-title">
+            <h2 id="overview-title">Overview</h2>
+            <p>This academic project focused on controlling network access while preserving the connectivity required by a containerized service. An Ubuntu virtual machine hosted an LXD container running Nginx and SSH, and a Windows host was used for testing.</p>
+          </section>
+          <section aria-labelledby="problem-title">
+            <h2 id="problem-title">Problem</h2>
+            <p>Permit intended administrative and web traffic while blocking unnecessary inbound connections and retaining the DNS, DHCP and outbound connectivity that the container requires.</p>
+          </section>
+          <section aria-labelledby="architecture-title">
+            <h2 id="architecture-title">Architecture</h2>
+            <p>A Windows host reaches the Ubuntu virtual machine through VirtualBox NAT port forwarding. UFW filters traffic on the virtual machine, and an LXD bridge connects the container that runs Nginx and SSH.</p>
+            <figure class="diagram" aria-labelledby="firewall-diagram-caption">
+              <ol class="diagram-flow" role="list">
+                <li class="diagram-node">
+                  <p class="diagram-label">Windows host</p>
+                  <p class="diagram-note">Test client</p>
+                </li>
+                <li class="diagram-link"><span>VirtualBox NAT with port forwarding</span></li>
+                <li class="diagram-node diagram-zone">
+                  <p class="diagram-label">Ubuntu virtual machine</p>
+                  <p class="diagram-note">UFW: deny incoming by default, allow outgoing, narrowly scoped allow rules</p>
+                  <div class="diagram-node diagram-zone">
+                    <p class="diagram-label">LXD bridge</p>
+                    <div class="diagram-node">
+                      <p class="diagram-label">LXD container</p>
+                      <ul class="diagram-tags" role="list" aria-label="Services">
+                        <li>Nginx</li>
+                        <li>SSH</li>
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+              <figcaption id="firewall-diagram-caption">Conceptual diagram of the lab environment. Generic components only; no real addresses or identifiers.</figcaption>
+            </figure>
+          </section>
+          <section aria-labelledby="implementation-title">
+            <h2 id="implementation-title">Implementation</h2>
+            <p>Established default-deny incoming and allow-outgoing firewall policies, then added narrowly scoped rules for the required services and the container network. Reused the existing web proxy devices, configured the SSH proxy, and used VirtualBox NAT port forwarding to test from the Windows host.</p>
+            <p>The initial plan assumed an SSH server was already available on the virtual machine. That assumption proved incorrect, so the SSH server was installed before testing continued.</p>
+          </section>
+          <section aria-labelledby="results-title">
+            <h2 id="results-title">Results</h2>
+            <p>A test connection to a port that the rules did not allow succeeded before UFW was enabled and timed out afterward. DNS resolution and outbound internet access remained available from the container. The firewall configuration and the connectivity checks were documented.</p>
+          </section>
+          <section aria-labelledby="lessons-title">
+            <h2 id="lessons-title">Lessons learned</h2>
+            <ul class="bullet-list">
+              <li>Inspect existing configurations before adding rules.</li>
+              <li>Distinguish the host, virtual machine and container network boundaries.</li>
+              <li>Verify both intended and denied connections rather than relying on configuration alone.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-back">
+      <div class="container">
+        <a class="text-link" href="../"><span class="link-arrow link-arrow-back" aria-hidden="true"></span>Back to projects</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <p>Gray Gonzalez · Cybersecurity Portfolio</p>
+      <p><a href="https://github.com/NihilAdest/professional-portfolio">Source code on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>

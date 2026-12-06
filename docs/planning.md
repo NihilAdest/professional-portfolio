@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Approved by the owner (PR #1 merged 2026-12-06); maintained as phases progress. Current phase: 5 — Implementation, Iteration 1 (visual and structural foundation, v0.1, revised to a multi-page site, D-030) in review |
+| **Status** | Approved by the owner (PR #1 merged 2026-12-06); maintained as phases progress. Current phase: 5 — Implementation. v0.1 (visual and structural foundation, multi-page, D-030) **completed**: PR #4 merged by the owner (merge commit `7a5e2aa`) and synchronized locally. **v0.2 (professional content and interactive functionality) in review** (D-033 to D-036). Roadmap revised by the owner (D-035, section 8.1) |
 | **Owner** | Gray (GitHub: `NihilAdest`) — project owner, lead engineer, final decision-maker |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from owner-approved decisions |
 | **Last updated** | 2026-12-06 |
@@ -84,10 +84,10 @@ The plan distinguishes what the **assignment requires** from what **we chose** t
 - Professional introduction, education, experience, technical skills, projects, and contact sections.
 - Static HTML project cards with category data attributes.
 - Native expandable project details using `<details>` elements.
-- JavaScript category filtering with an **All** option and accessible result announcements.
-- Project keyword search on the Projects page, combined with category filtering, with a clear control, result counts, and a no-results message (D-032; `requirements.md` FR-17).
+- ~~JavaScript category filtering with an **All** option~~ (superseded by RC-07, D-037) and accessible result announcements.
+- Project title search on the Projects page with an Include tags option and a year filter, a clear control, a reset control, result counts, and a no-results message (D-032, revised by D-037; `requirements.md` FR-17).
 - Filter controls hidden until JavaScript initializes.
-- Persistent light/dark theme preferences with defensive `localStorage` handling.
+- Persistent appearance preference with Light, Dark, and System modes (System follows the OS preference; D-034) and defensive `localStorage` handling.
 - Responsive desktop and mobile layouts.
 - Accessible navigation and interaction controls.
 - Professional contact and profile links.
@@ -173,12 +173,26 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 | 2 — Requirements | Functional and non-functional requirements, personas, user stories, acceptance criteria | `requirements.md` (all four in one file) | **Complete** — owner reviewed and merged PR #2 (2026-12-06) |
 | 3 — Design | System architecture, UI/UX design, security and privacy design | `architecture.md` (includes UI/UX design), `security.md` (security and privacy) | **Complete** — owner reviewed and merged PR #3 (2026-12-06 09:53 UTC) and synchronized the local repository |
 | 4 — Context and specification engineering | Refine agent instructions and AI workflow; write implementation specs | Refined `CLAUDE.md` (created in Phase 1 by design, D-015); iteration specifications | **Complete** — implementation readiness assessment reviewed by the owner with ChatGPT; iteration scope finalized in the Iteration 1 authorization (D-027) |
-| 5 — Implementation | Build the MVP in three iterations | Source code via reviewed PRs | Each iteration's PR reviewed and merged by owner — **in progress** (Iteration 1 pull request open for review) |
+| 5 — Implementation | Build the MVP in versioned iterations (v0.1 to v0.4, D-035) | Source code via reviewed PRs | Each iteration's PR reviewed and merged by owner — **in progress**: v0.1 merged (PR #4); v0.2 pull request open for review |
 | 6 — Testing | Execute test strategy; fix defects | `testing.md` (strategy and actual results), Playwright tests, manual accessibility results | Actual results recorded; MVP tests pass or failures documented |
 | 7 — Deployment | Publish and verify the live site | GitHub Pages site; deployment instructions in `README.md`; production verification recorded in `testing.md` | Owner enables Pages; live checks recorded |
 | 8 — Final documentation and submission | README, screenshots, reflection, rubric check | Complete public repository | Owner submits |
 
 ### 8.1 Implementation iterations (Phase 5)
+
+> **Revised by the owner in Iteration 2 (D-035).** The original three-iteration table is kept below as history. Current roadmap:
+>
+> | Version | Status | Focus |
+> | --- | --- | --- |
+> | v0.1 | **Completed** (PR #4 merged) | Visual and structural foundation: multi-page structure, navigation, breadcrumbs, back links, styling, CSP, local server |
+> | v0.2 | **Current** (in review) | Professional content (D-033) and interactive functionality: category filter, keyword search, Light/Dark/System appearance with persistence |
+> | v0.3 | Planned | Visual redesign and enhancement (owner direction, D-038): two themes, **Twilight** (default for first-time visitors; deep midnight navy and near-black backgrounds, cyan-green accents, subtle gradients and stippled transitions, abstract technical and geometric patterns, desaturated light-blue typography, restrained illumination) and **Sunset** (warm tan, brown, peach, muted orange, dusty pink; no stark white backgrounds or green-dominant palette; tasteful retro-inspired photographic treatments; subtle film grain and atmospheric gradients; professional editorial look); scroll-triggered reveals, staggered card animations, more expressive backgrounds, photographic elements, page-specific refinements. Color values, assets, and animation specifications come with the v0.3 authorization. RC-03 motion criteria then apply |
+> | v0.4 | Planned, conditional | Interactive showcase integration, subject to source review and available time |
+> | v1.0 | Planned | Formal testing (Playwright, manual accessibility), security verification, deployment, final documentation |
+>
+> v0.3 and v0.4 are optional and must not prevent completion of the mandatory application and academic deliverables (v1.0). Under time pressure they are cut first.
+
+*Original plan (superseded by D-035):*
 
 | Iteration | Focus | Indicative content |
 | --- | --- | --- |
