@@ -1,0 +1,1510 @@
+/*
+ * Visual layer (v0.3, Twilight and Sunset redesign; architecture.md section 23).
+ *
+ * Joins the "decor" cascade layer declared in styles.css. Everything here is decorative or
+ * presentational: deleting this file leaves every page complete and usable with the base styles.
+ *
+ * Rules that keep this file inside the approved security policy (security.md section 4):
+ * - Textures are CSS gradients or local SVG files in assets/decor/ (img-src 'self'); no data: URLs,
+ *   no remote images, no inline style attributes.
+ * - SVG masks take their color from the theme tokens, so one asset serves both themes.
+ * - Theme-specific decoration is switched with tokens (--show-twilight, --show-sunset,
+ *   --grain-opacity ...) defined in the tokens layer, so no theme selector is repeated here.
+ *
+ * Contents: 1 page atmosphere and film grain · 2 home hero · 3 hero artwork · 4 section bands ·
+ * 5 inner-page heroes · 6 project cards · 7 skills · 8 experience timeline · 9 about (editorial)
+ * and photograph components · 10 case studies and diagrams · 11 header, footer details · 12 print.
+ */
+
+@layer decor {
+  /* ---------------------------------------------------------------- */
+  /* 1. Page atmosphere and film grain                                 */
+  /* ---------------------------------------------------------------- */
+
+  /* Film grain (Sunset): a fixed texture behind all content. Twilight sets --grain-opacity to 0.
+     It sits below sections and cards (z-index -1 in the root stacking context), so cards stay clean
+     "paper" surfaces and text is never drawn through the grain. */
+  /* Sunset: a page-length warm gradient that deepens toward the lower part of the page (it scrolls
+     with the page, under the fixed atmosphere). The rule is scoped to Sunset, so Twilight's body
+     background is exactly the one in css/styles.css. */
+  :root[data-theme="sunset"] body {
+    background-image: var(--page-depth), var(--gradient-deep);
+    background-size: 100% 100%, 100% 100vh;
+    background-repeat: no-repeat;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] body {
+      background-image: var(--page-depth), var(--gradient-deep);
+      background-size: 100% 100%, 100% 100vh;
+      background-repeat: no-repeat;
+    }
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("../assets/decor/grain.svg");
+    background-size: 180px 180px;
+    opacity: var(--grain-opacity);
+    pointer-events: none;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 2. Home hero: layered cinematic backdrop                          */
+  /* ---------------------------------------------------------------- */
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: var(--space-8) var(--space-9);
+  }
+
+  /* Layer 1: fine particle field, densest on the right, fading toward the text. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background-color: var(--color-decor-1);
+    -webkit-mask-image: url("../assets/decor/particles.svg"), radial-gradient(70% 80% at 78% 40%, #000 0%, transparent 72%);
+    mask-image: url("../assets/decor/particles.svg"), radial-gradient(70% 80% at 78% 40%, #000 0%, transparent 72%);
+    -webkit-mask-size: 320px 320px, 100% 100%;
+    mask-size: 320px 320px, 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    opacity: var(--particles-opacity);
+  }
+
+  /* Layer 4: stippled halftone transition from the hero into the next section. */
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 7rem;
+    z-index: -1;
+    background-image:
+      radial-gradient(circle, var(--color-decor-1) 0.9px, transparent 1.3px),
+      radial-gradient(circle, var(--color-decor-2) 1.3px, transparent 1.8px);
+    background-size: 7px 7px, 11px 11px;
+    background-position: 0 0, 3px 5px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 70%, transparent 100%);
+    opacity: var(--hero-stipple-opacity, 0.22);
+  }
+
+  .hero .intro-grid {
+    position: relative;
+  }
+
+  .hero .intro-panel {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    background-image: linear-gradient(160deg, color-mix(in srgb, var(--color-surface-raised) 70%, transparent), color-mix(in srgb, var(--color-surface) 88%, transparent));
+  }
+
+  /* Accent rule on the profile panel: restrained illumination on one edge only. */
+  .hero .intro-panel::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: var(--space-5);
+    block-size: 2px;
+    border-radius: 2px;
+    background-image: linear-gradient(90deg, transparent, var(--color-accent-fill), transparent);
+    opacity: 0.9;
+  }
+
+  .intro-title {
+    text-wrap: balance;
+  }
+
+  .intro-subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 48em) {
+    .hero {
+      padding-block: var(--space-9) var(--space-10);
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 3. Hero artwork (inline SVG, aria-hidden, three parallax layers)  */
+  /* ---------------------------------------------------------------- */
+
+  .hero-art {
+    position: absolute;
+    z-index: -2;
+    inset-block-start: 0;
+    inset-inline-end: -28%;
+    inline-size: 120%;
+    max-inline-size: 40rem;
+    aspect-ratio: 660 / 620;
+    opacity: 0.4;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+
+  @media (min-width: 48em) {
+    .hero-art {
+      inset-block-start: 50%;
+      inset-inline-end: -6%;
+      inline-size: 62%;
+      max-inline-size: 46rem;
+      opacity: 0.85;
+      translate: 0 -50%;
+      /* Fade the artwork toward the text column and the section edge, so it never has a hard edge. */
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, #000 70%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, #000 70%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .hero-art {
+      inset-inline-end: -4%;
+      inline-size: 54%;
+      opacity: 1;
+    }
+  }
+
+  .hero-layer {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  /* Each layer is its own compositor layer, so the scroll-linked drift in css/motion.css moves
+     already-rasterized pixels instead of repainting the artwork. */
+  .hero-layer {
+    will-change: transform;
+  }
+
+  .art-twilight {
+    display: var(--show-twilight);
+  }
+
+  .art-sunset {
+    display: var(--show-sunset);
+  }
+
+  /* Twilight: an abstract network on orbit lines. Restrained: thin strokes, three lit nodes. */
+  .art-orbit {
+    fill: none;
+    stroke: var(--color-decor-line);
+    stroke-width: 1;
+  }
+
+  .art-orbit-dashed {
+    stroke-dasharray: 2 7;
+  }
+
+  .art-sweep {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    stroke-linecap: round;
+    opacity: 0.35;
+  }
+
+  .art-edges {
+    fill: none;
+    stroke: rgb(57 197 181 / 0.32);
+    stroke-width: 1;
+  }
+
+  .art-node {
+    fill: #7F9AAE;
+  }
+
+  .art-node-key {
+    fill: var(--color-accent);
+  }
+
+  .art-halo {
+    fill: var(--color-accent);
+    opacity: 0.45;
+  }
+
+  /* Sunset: a low sun behind layered ridgelines and a halftone foreground; muted, not synthwave. */
+  /* Iteration 3 addendum: a warmer sun (golden amber into dusty rose) and ridges in dusty rose,
+     terracotta and deep umber, from the owner's Sunset color direction. Shapes are unchanged. */
+  .art-sun-stop-1 {
+    stop-color: #E6AE72;
+  }
+
+  .art-sun-stop-2 {
+    stop-color: #C4827C;
+  }
+
+  .art-sun {
+    opacity: 0.86;
+  }
+
+  .art-sun-ring {
+    fill: none;
+    stroke: rgb(168 95 69 / 0.38);
+    stroke-width: 1;
+  }
+
+  .art-ridge-far {
+    fill: rgb(189 139 137 / 0.5);
+  }
+
+  .art-ridge-mid {
+    fill: rgb(168 95 69 / 0.36);
+  }
+
+  .art-ridge-near {
+    fill: rgb(101 70 56 / 0.32);
+  }
+
+  .art-halftone {
+    fill: rgb(168 95 69 / 0.42);
+  }
+
+  /* Sun atmosphere (Sunset): a warm orange and dusty pink glow that breathes slowly, and a heat
+     haze over the lower part of the sun (animated in css/motion.css). Positions are
+     percentages of the 660 x 620 artwork box, so they stay on the sun at every size. The glow is a
+     gradient painted once; only its opacity and scale change. */
+  /* Below 48em the artwork sits faintly behind the text, so the sun's animated glow is not shown
+     there (it would lower text contrast); the static sun stays. */
+  .hero-art-fx {
+    display: none;
+  }
+
+  @media (min-width: 48em) {
+    .hero-art-fx {
+      display: block;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+
+  .sun-atmosphere {
+    display: var(--show-sunset);
+  }
+
+  .sun-glow {
+    position: absolute;
+    inset-block-start: 40.3%;
+    inset-inline-start: 50%;
+    inline-size: 64%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background-image: radial-gradient(closest-side, rgb(230 150 90 / 0.42) 0%, rgb(214 140 120 / 0.3) 45%, rgb(189 139 137 / 0.12) 70%, rgb(189 139 137 / 0) 100%);
+    opacity: 0.8;
+  }
+
+  /* Heat haze (Iteration 3, Sunset refinement; replaces the heat lines). The sun's lower part
+     fades in the SVG (a static mask), and two copies of that lower part, cut into interleaved
+     3px horizontal slices, drift a few pixels left and right out of phase: the edge and the
+     surface of the lower sun appear to wobble and shimmer, as if seen through rising warm air. A
+     soft warm haze breathes over the sun's base where it meets the ridges. The copies use the
+     sun's own gradient and position (percentages of the 660 x 620 artwork box). Only transform
+     and opacity are animated; no distortion filter is used. */
+  .sun-shimmer {
+    position: absolute;
+    inset-block-start: 16.13%;
+    inset-inline-start: 27.27%;
+    inline-size: 45.45%;
+    block-size: 48.39%;
+    border-radius: 50%;
+    background-image: linear-gradient(180deg, #E6AE72 0%, #C4827C 100%);
+    opacity: 0.86;
+    -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 3px, transparent 3px 6px), linear-gradient(180deg, transparent 52%, #000 70%, #000 84%, transparent 100%);
+    mask-image: repeating-linear-gradient(180deg, #000 0 3px, transparent 3px 6px), linear-gradient(180deg, transparent 52%, #000 70%, #000 84%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .sun-shimmer-b {
+    -webkit-mask-image: repeating-linear-gradient(180deg, transparent 0 3px, #000 3px 6px), linear-gradient(180deg, transparent 52%, #000 70%, #000 84%, transparent 100%);
+    mask-image: repeating-linear-gradient(180deg, transparent 0 3px, #000 3px 6px), linear-gradient(180deg, transparent 52%, #000 70%, #000 84%, transparent 100%);
+  }
+
+  .sun-haze {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 18%;
+    inline-size: 64%;
+    block-size: 22%;
+    border-radius: 50%;
+    background-image: radial-gradient(closest-side, rgb(240 196 160 / 0.6), rgb(232 176 150 / 0.3) 55%, rgb(232 176 150 / 0));
+    opacity: 0.7;
+  }
+
+  /* Constellation (Twilight): slow pulses on existing nodes and light travelling along the
+     existing key edges (motion.css), above the network layers, which still drift apart with
+     scrolling. The pulses and glints are small elements over the artwork, so the artwork itself is
+     never repainted. */
+  .constellation-group {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-layer-glints {
+    display: var(--show-twilight);
+  }
+
+  .node-pulse {
+    position: absolute;
+    inline-size: 2.6%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background-image: radial-gradient(closest-side, rgb(127 230 216 / 0.75), rgb(57 197 181 / 0.25) 55%, rgb(57 197 181 / 0));
+    opacity: 0;
+  }
+
+  .node-pulse-key {
+    inline-size: 4.4%;
+  }
+
+  .node-pulse-1 { inset-inline-start: 50%; inset-block-start: 48.39%; }
+  .node-pulse-2 { inset-inline-start: 39.38%; inset-block-start: 51.56%; }
+  .node-pulse-3 { inset-inline-start: 27.52%; inset-block-start: 47.29%; }
+  .node-pulse-4 { inset-inline-start: 11.95%; inset-block-start: 51.98%; }
+  .node-pulse-5 { inset-inline-start: 62.15%; inset-block-start: 54.21%; }
+  .node-pulse-6 { inset-inline-start: 44.24%; inset-block-start: 40.63%; }
+  .node-pulse-7 { inset-inline-start: 74.33%; inset-block-start: 48.37%; }
+  .node-pulse-8 { inset-inline-start: 36.26%; inset-block-start: 27.85%; }
+  .node-pulse-9 { inset-inline-start: 70.8%; inset-block-start: 36.76%; }
+
+  /* Each glint lies exactly on one existing edge of the chain of lit key nodes (left to right):
+     the box starts at the first node, is as long as the edge and is rotated to its angle. */
+  .edge-glint {
+    position: absolute;
+    block-size: 3px;
+    margin-block-start: -1.5px;
+    transform-origin: 0 50%;
+    overflow: hidden;
+  }
+
+  .edge-glint::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 35%;
+    border-radius: 3px;
+    background-image: linear-gradient(90deg, rgb(127 230 216 / 0), rgb(160 240 228 / 0.85) 70%, rgb(220 255 250 / 0.95));
+    opacity: 0;
+  }
+
+  .edge-glint-1 { inset-inline-start: 11.95%; inset-block-start: 51.98%; inline-size: 16.17%; rotate: -15.82deg; }
+  .edge-glint-2 { inset-inline-start: 27.52%; inset-block-start: 47.29%; inline-size: 12.52%; rotate: 18.7deg; }
+  .edge-glint-3 { inset-inline-start: 39.38%; inset-block-start: 51.56%; inline-size: 11.03%; rotate: -15.7deg; }
+
+  /* ---------------------------------------------------------------- */
+  /* 4. Section bands: each Home section has its own atmosphere        */
+  /* ---------------------------------------------------------------- */
+
+  .section-band {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .eyebrow-index {
+    display: inline-block;
+    margin-inline-end: var(--space-3);
+    padding-inline-end: var(--space-3);
+    border-inline-end: 1px solid var(--color-border-strong);
+    color: var(--color-text-muted);
+  }
+
+  /* Featured work: raised tint with a halftone edge at the top. */
+  .band-featured {
+    background-image: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--color-surface) 55%, transparent) 100%);
+    border-block-start-color: transparent;
+  }
+
+  /* Skills: topographic contour lines drifting in from the left. */
+  .band-contours::before,
+  .hero-contours::before,
+  .hero-blueprint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-decor-line);
+    -webkit-mask-image: url("../assets/decor/contours.svg");
+    mask-image: url("../assets/decor/contours.svg");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    opacity: var(--contour-opacity);
+  }
+
+  .band-contours::before {
+    background-color: var(--color-decor-2);
+    -webkit-mask-image: url("../assets/decor/contours.svg"), linear-gradient(90deg, transparent 25%, #000 75%);
+    mask-image: url("../assets/decor/contours.svg"), linear-gradient(90deg, transparent 25%, #000 75%);
+    -webkit-mask-size: cover, 100% 100%;
+    mask-size: cover, 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    opacity: var(--contour-opacity);
+  }
+
+  .band-featured .project-list {
+    align-items: stretch;
+  }
+
+  .band-featured .project-card > .project {
+    block-size: 100%;
+  }
+
+  /* Experience highlight: deeper surface band with a soft glow on one side. */
+  .band-raised {
+    background-image:
+      radial-gradient(60% 120% at 100% 50%, var(--color-glow-soft) 0%, transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-bg-deep) 80%, transparent), color-mix(in srgb, var(--color-surface) 40%, transparent));
+  }
+
+  /* Closing band: particles and a horizon glow. */
+  .band-closing {
+    background-image: radial-gradient(80% 140% at 50% 120%, var(--color-glow-soft) 0%, transparent 70%);
+  }
+
+  .band-closing::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-decor-1);
+    -webkit-mask-image: url("../assets/decor/particles.svg"), linear-gradient(to top, #000, transparent 85%);
+    mask-image: url("../assets/decor/particles.svg"), linear-gradient(to top, #000, transparent 85%);
+    -webkit-mask-size: 320px 320px, 100% 100%;
+    mask-size: 320px 320px, 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    opacity: calc(var(--particles-opacity) * 0.8);
+  }
+
+  /* Continuous Home background (Iteration 3, owner acceptance feedback): the shared ambient layer
+     (section 14) runs behind the whole page, so on Home the section bands no longer paint their own
+     full-width backgrounds or hard edges. Each band keeps only a soft tint that fades out before
+     its edges, the 1px rules fade out toward both sides, and the contour lines fade in and out
+     vertically, overlapping the neighbouring sections instead of stopping at a boundary. Cards,
+     containers and spacing are unchanged. */
+  /* The hero clips only horizontally on Home, so the artwork fades out over the next section
+     through its own mask instead of being cut at the hero's bottom edge. */
+  .page-home .hero {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .page-home .section-band {
+    border-block-start-color: transparent;
+  }
+
+  .page-home .section-band:not(.band-featured) {
+    border-image: linear-gradient(90deg, transparent 0%, var(--color-border) 22%, var(--color-border) 78%, transparent 100%) 1;
+  }
+
+  .page-home .band-featured {
+    background-image: radial-gradient(70% 55% at 30% 55%, color-mix(in srgb, var(--color-surface) 35%, transparent) 0%, transparent 100%);
+  }
+
+  .page-home .band-raised {
+    background-image: radial-gradient(45% 60% at 88% 50%, var(--color-glow-soft) 0%, transparent 100%);
+  }
+
+  .page-home .band-closing {
+    background-image: radial-gradient(60% 70% at 50% 85%, var(--color-glow-soft) 0%, transparent 100%);
+  }
+
+  .page-home .band-contours::before {
+    inset-block: -6rem;
+    -webkit-mask-image: url("../assets/decor/contours.svg"), linear-gradient(90deg, transparent 25%, #000 75%), linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+    mask-image: url("../assets/decor/contours.svg"), linear-gradient(90deg, transparent 25%, #000 75%), linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+    -webkit-mask-size: cover, 100% 100%, 100% 100%;
+    mask-size: cover, 100% 100%, 100% 100%;
+    -webkit-mask-composite: source-in, source-in;
+    mask-composite: intersect, intersect;
+  }
+
+  .page-home .band-closing::before {
+    -webkit-mask-image: url("../assets/decor/particles.svg"), linear-gradient(to top, transparent 0%, #000 25%, transparent 85%);
+    mask-image: url("../assets/decor/particles.svg"), linear-gradient(to top, transparent 0%, #000 25%, transparent 85%);
+  }
+
+  .page-home .site-footer {
+    background-color: color-mix(in srgb, var(--color-bg-deep) 55%, transparent);
+    border-block-start-color: transparent;
+  }
+
+  /* Home: skills highlight as icon tiles beside the copy. */
+  .split-feature {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .split-feature .section-lead {
+    margin-block-end: var(--space-4);
+  }
+
+  .skill-areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .skill-area {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: 4rem;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    background-image: var(--gradient-surface);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .skill-area-icon,
+  .skill-icon {
+    flex: none;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-raised);
+    color: var(--color-accent);
+    box-shadow: 0 0 18px -6px var(--color-glow);
+  }
+
+  @media (min-width: 64em) {
+    .split-feature {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .milestone-card {
+    position: relative;
+    max-inline-size: 48rem;
+    padding-inline-start: calc(var(--space-5) + 1.25rem);
+  }
+
+  .milestone-card::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--space-5);
+    inset-inline-start: var(--space-5);
+    inline-size: 2px;
+    border-radius: 2px;
+    background-image: linear-gradient(180deg, var(--color-accent-fill), transparent);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 5. Inner-page heroes: a different backdrop on each page           */
+  /* ---------------------------------------------------------------- */
+
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .page-hero::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 1px;
+    background-image: linear-gradient(90deg, transparent, var(--color-border-strong), transparent);
+    opacity: 0.6;
+  }
+
+  /* Projects: contour lines to the right. */
+  .hero-contours::before {
+    -webkit-mask-position: right 20%;
+    mask-position: right 20%;
+    -webkit-mask-size: 70rem auto;
+    mask-size: 70rem auto;
+  }
+
+  /* Skills: particle field with a glow. */
+  .hero-particles {
+    background-image: radial-gradient(60% 120% at 85% 0%, var(--color-glow-soft) 0%, transparent 70%);
+  }
+
+  .hero-particles::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-decor-1);
+    -webkit-mask-image: url("../assets/decor/particles.svg"), radial-gradient(60% 100% at 85% 30%, #000, transparent 75%);
+    mask-image: url("../assets/decor/particles.svg"), radial-gradient(60% 100% at 85% 30%, #000, transparent 75%);
+    -webkit-mask-size: 260px 260px, 100% 100%;
+    mask-size: 260px 260px, 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    opacity: var(--particles-opacity);
+  }
+
+  /* Experience: fine horizontal strata, like a measured timeline. */
+  .hero-lines::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: repeating-linear-gradient(180deg, var(--color-decor-line) 0 1px, transparent 1px 14px);
+    -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 75%);
+    mask-image: linear-gradient(100deg, transparent 35%, #000 75%);
+    opacity: 0.9;
+  }
+
+  /* About: soft editorial washes. */
+  .hero-editorial {
+    background-image:
+      radial-gradient(50% 120% at 95% 10%, var(--color-glow-soft) 0%, transparent 70%),
+      radial-gradient(40% 90% at 60% 120%, color-mix(in srgb, var(--color-decor-2) 35%, transparent) 0%, transparent 70%);
+  }
+
+  /* Case studies: the only place with a grid, a "blueprint" sheet with faint contours. */
+  .hero-blueprint::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(to right, var(--color-decor-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-decor-line) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+    -webkit-mask-image: radial-gradient(ellipse 60% 90% at 85% 20%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 90% at 85% 20%, #000 0%, transparent 75%);
+  }
+
+  .hero-blueprint::after {
+    inset-block-end: auto;
+    block-size: 100%;
+    background-image: none;
+    -webkit-mask-position: right top;
+    mask-position: right top;
+    opacity: calc(var(--contour-opacity) * 0.6);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 6. Project cards                                                  */
+  /* ---------------------------------------------------------------- */
+
+  .project {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .project-visual {
+    position: relative;
+    block-size: 6.5rem;
+    margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-2);
+    border-block-end: 1px solid var(--color-border);
+    background-color: var(--color-surface-raised);
+    background-image:
+      radial-gradient(circle, var(--color-decor-line) 0.8px, transparent 1.2px),
+      linear-gradient(120deg, var(--color-surface-raised) 0%, var(--color-surface) 70%);
+    background-size: 8px 8px, 100% 100%;
+    overflow: hidden;
+  }
+
+  .project-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(45% 120% at 85% 50%, var(--color-glow-soft), transparent 75%);
+  }
+
+  .project-visual::after {
+    content: "";
+    position: absolute;
+    inset-block: 14%;
+    inset-inline-end: var(--space-5);
+    inline-size: 9rem;
+    background-image: linear-gradient(135deg, var(--color-accent), var(--color-decor-2));
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: right center;
+    mask-position: right center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    opacity: 0.85;
+  }
+
+  .project-visual[data-motif="firewall"]::after {
+    -webkit-mask-image: url("../assets/decor/motif-firewall.svg");
+    mask-image: url("../assets/decor/motif-firewall.svg");
+  }
+
+  .project-visual[data-motif="cloud"]::after {
+    -webkit-mask-image: url("../assets/decor/motif-cloud.svg");
+    mask-image: url("../assets/decor/motif-cloud.svg");
+  }
+
+  .project-visual[data-motif="portfolio"]::after {
+    -webkit-mask-image: url("../assets/decor/motif-portfolio.svg");
+    mask-image: url("../assets/decor/motif-portfolio.svg");
+  }
+
+  .project .card-title {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: -0.01em;
+  }
+
+  .project-filter {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: color-mix(in srgb, var(--color-surface) 75%, transparent);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 7. Skills                                                         */
+  /* ---------------------------------------------------------------- */
+
+  .skill-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  /* A short accent line on the top edge of each card. */
+  .skill-card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--space-5);
+    inline-size: 3rem;
+    block-size: 2px;
+    background-color: var(--color-accent-fill);
+  }
+
+  .skill-card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-end: var(--space-4);
+    padding-block-end: var(--space-4);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .skill-card > .skill-card-head + * {
+    margin-block-start: 0;
+  }
+
+  .skill-card .card-title {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+  }
+
+  .skills-note {
+    padding-inline-start: var(--space-4);
+    border-inline-start: 2px solid var(--color-accent-fill);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 8. Experience timeline                                            */
+  /* ---------------------------------------------------------------- */
+
+  .experience-timeline {
+    position: relative;
+    gap: var(--space-7);
+    padding-inline-start: 2.75rem;
+  }
+
+  /* The rail: a fading accent line behind the milestone markers. */
+  .experience-timeline::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.5rem 0;
+    inset-inline-start: 0.875rem;
+    inline-size: 2px;
+    background-image: linear-gradient(180deg, var(--color-accent-fill) 0%, var(--color-border-strong) 60%, transparent 100%);
+  }
+
+  .timeline-item {
+    position: relative;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    inset-block-start: 1.5rem;
+    inset-inline-start: -2.75rem;
+    inline-size: 1.875rem;
+    block-size: 1.875rem;
+    border: 2px solid var(--color-accent-fill);
+    border-radius: 50%;
+    background-color: var(--color-bg);
+    box-shadow: 0 0 0 5px var(--color-bg), 0 0 22px -2px var(--color-glow);
+  }
+
+  .timeline-marker::after {
+    content: "";
+    position: absolute;
+    inset: 0.4rem;
+    border-radius: 50%;
+    background-color: var(--color-accent-fill);
+  }
+
+  /* The year beside each marker is decorative (aria-hidden); the full dates are in the card. */
+  .timeline-year {
+    display: none;
+  }
+
+  .experience-item {
+    border-radius: var(--radius-lg);
+  }
+
+  .entry-dates {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 64em) {
+    .experience-timeline {
+      padding-inline-start: 10rem;
+    }
+
+    .experience-timeline::before {
+      inset-inline-start: 7.25rem;
+    }
+
+    .timeline-marker {
+      inset-inline-start: -3.75rem;
+    }
+
+    .timeline-year {
+      display: block;
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: calc(100% + var(--space-5));
+      translate: 0 -50%;
+      color: var(--color-text-muted);
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: var(--display-weight);
+      letter-spacing: -0.01em;
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 9. About (editorial) and reusable photograph components           */
+  /* ---------------------------------------------------------------- */
+
+  .editorial-section {
+    position: relative;
+  }
+
+  .prose > .editorial-section + .editorial-section {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .editorial-index,
+  .case-index {
+    margin-block-end: var(--space-2);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.12em;
+  }
+
+  .editorial-section h2 {
+    font-size: var(--text-2xl);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+  }
+
+  .editorial-lead {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+
+  .editorial-quote {
+    padding: var(--space-4) var(--space-5);
+    border-inline-start: 3px solid var(--color-accent-fill);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    background-image: linear-gradient(90deg, var(--color-glow-soft), transparent);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: 1.55;
+  }
+
+  .contact-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    background-image:
+      radial-gradient(80% 60% at 100% 0%, var(--color-glow-soft), transparent 70%),
+      var(--gradient-surface);
+  }
+
+  .contact-card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: var(--space-5);
+    block-size: 2px;
+    background-image: linear-gradient(90deg, transparent, var(--color-accent-fill), transparent);
+  }
+
+  @media (min-width: 64em) {
+    .about-layout > .contact-card,
+    .case-layout > .case-meta {
+      position: sticky;
+      inset-block-start: calc(var(--header-offset) + var(--space-4));
+    }
+  }
+
+  /* Photograph components, ready for owner-supplied images (docs/image-guidelines.md). Nothing uses
+     them yet, so no empty frame is ever shown. */
+  .media-figure {
+    margin: 0;
+  }
+
+  .media-figure img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    filter: var(--photo-filter, none);
+  }
+
+  .media-figure figcaption {
+    margin-block-start: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .media-split {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  @media (min-width: 64em) {
+    .media-split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .media-split-reverse > :first-child {
+      order: 2;
+    }
+  }
+
+  /* Crossfade between two photographs: on hover or keyboard focus only, never on a timer. */
+  .media-crossfade {
+    display: grid;
+  }
+
+  .media-crossfade > * {
+    grid-area: 1 / 1;
+  }
+
+  .media-crossfade > :last-child {
+    opacity: 0;
+    transition: opacity 600ms var(--ease-standard);
+  }
+
+  .media-crossfade:is(:hover, :focus-within) > :last-child {
+    opacity: 1;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 10. Case studies and architecture diagrams                        */
+  /* ---------------------------------------------------------------- */
+
+  .case-body {
+    max-inline-size: 48rem;
+  }
+
+  .case-body > p,
+  .case-section > p,
+  .case-section > .bullet-list {
+    max-inline-size: var(--measure);
+  }
+
+  .prose > .case-section + .case-section {
+    margin-block-start: var(--space-7);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .case-section h2 {
+    font-size: var(--text-2xl);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+  }
+
+  .case-meta {
+    border-radius: var(--radius-lg);
+    background-image:
+      radial-gradient(90% 50% at 0% 0%, var(--color-glow-soft), transparent 70%),
+      var(--gradient-surface);
+  }
+
+  .case-meta .profile-row + .profile-row {
+    padding-block-start: var(--space-3);
+    border-block-start: 1px dashed var(--color-border);
+  }
+
+  /* A more prominent diagram: a dotted "blueprint" panel with lit node borders. */
+  .diagram-feature {
+    position: relative;
+    margin-block-start: var(--space-6);
+    padding: var(--space-6) var(--space-5) var(--space-5);
+    border-color: var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-deep);
+    background-image:
+      radial-gradient(circle, var(--color-decor-line) 1px, transparent 1.4px),
+      radial-gradient(70% 60% at 100% 0%, var(--color-glow-soft), transparent 70%);
+    background-size: 16px 16px, 100% 100%;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Corner marks, like registration marks on a printed plan (decorative, no generated text). */
+  .diagram-feature::before {
+    content: "";
+    position: absolute;
+    inset: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-image:
+      linear-gradient(var(--color-accent-fill), var(--color-accent-fill)),
+      linear-gradient(var(--color-accent-fill), var(--color-accent-fill)),
+      linear-gradient(var(--color-accent-fill), var(--color-accent-fill)),
+      linear-gradient(var(--color-accent-fill), var(--color-accent-fill));
+    background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+    background-position: left top, left top, right bottom, right bottom;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .diagram-feature .diagram-node {
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    box-shadow: 0 0 0 1px transparent, 0 10px 24px -18px rgb(0 0 0 / 0.8);
+  }
+
+  .diagram-feature .diagram-node:not(.diagram-zone) {
+    border-color: var(--color-accent-fill);
+    box-shadow: 0 0 20px -10px var(--color-glow);
+  }
+
+  .diagram-feature .diagram-zone {
+    background-color: color-mix(in srgb, var(--color-surface-raised) 45%, transparent);
+  }
+
+  .diagram-feature .diagram-label {
+    font-size: var(--text-base);
+  }
+
+  @media (min-width: 64em) {
+    .diagram-feature {
+      padding: var(--space-7) var(--space-6) var(--space-6);
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 11. Header, footer and small details                              */
+  /* ---------------------------------------------------------------- */
+
+  .brand span:first-of-type {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: -0.01em;
+  }
+
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: 0;
+    block-size: 1px;
+    background-image: linear-gradient(90deg, transparent, var(--color-accent-fill), transparent);
+    opacity: 0.6;
+  }
+
+  .tag-list > li {
+    background-color: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 12. Print: no decoration, no fixed layers                         */
+  /* ---------------------------------------------------------------- */
+
+  /* ---------------------------------------------------------------- */
+  /* 13. Hero atmosphere: Sunset tree and leaves, Twilight meteors      */
+  /* ---------------------------------------------------------------- */
+
+  /* Windswept tree (Iteration 3 addendum; original artwork generated for this site, recreated as
+     local SVG from the owner's shape reference, not copied from it): a trunk image and seven
+     foliage images stacked in one box. Each foliage group is its own image, so it sways on the
+     compositor without repainting; the trunk never moves.
+
+     Placement (owner direction): the far-left decorative area of the Home hero, opposite the sun:
+     tree, introduction, profile card, sun from left to right. The tree is fitted into the space
+     left of the content column (the "gutter") and never overlaps the text or the profile card. It
+     is shown only where that space is wide enough for a recognizable tree (100em, about 1600 px,
+     and wider: the gutter is then at least about 13 rem); on narrower screens it is display: none,
+     so nothing runs and the lazy images are not downloaded (requirements.md FR-20.9). Sunset only. */
+  .hero-tree {
+    display: none;
+  }
+
+  @media (min-width: 100em) {
+    .hero-tree {
+      --hero-gutter: calc((100% - var(--container-max)) / 2 + var(--container-pad));
+      position: absolute;
+      z-index: -2;
+      inset-inline-start: 0.25rem;
+      inset-block-end: var(--space-6);
+      display: var(--show-sunset);
+      inline-size: min(36rem, calc(var(--hero-gutter) - 0.75rem));
+      aspect-ratio: 810 / 705;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+  }
+
+  .tree-part {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+  }
+
+  /* The upper trunk, branches and every foliage group bend together from a pivot low on the trunk
+     (the lower trunk image stays still, so the tree stays rooted); inside that, each foliage image
+     (cropped to its own group, so only small areas are composited) sways around the point where it
+     joins its branch. Ground vegetation (bushes still, three grass groups swaying) anchors the base;
+     its lower edge fades into the background. */
+  .tree-upper {
+    position: absolute;
+    inset: 0;
+    transform-origin: 16.7% 73.8%;
+  }
+
+  .tree-crown,
+  .tree-ground {
+    inset: auto;
+  }
+
+  .tree-ground {
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  }
+
+  .tree-bushes { inset-inline-start: -2.59%; inset-block-start: 90.92%; inline-size: 39.75%; block-size: 9.93%; }
+  .tree-grass-1 { inset-inline-start: -1.23%; inset-block-start: 92.77%; inline-size: 15.19%; block-size: 7.09%; transform-origin: 50% 100%; }
+  .tree-grass-2 { inset-inline-start: 12.84%; inset-block-start: 92.20%; inline-size: 16.67%; block-size: 7.80%; transform-origin: 50% 100%; }
+  .tree-grass-3 { inset-inline-start: 31.98%; inset-block-start: 94.47%; inline-size: 10.00%; block-size: 5.82%; transform-origin: 50% 100%; }
+  .tree-crown-1 { inset-inline-start: 4.20%; inset-block-start: -0.14%; inline-size: 19.88%; block-size: 18.01%; transform-origin: 47.2% 95.3%; }
+  .tree-crown-2 { inset-inline-start: 15.06%; inset-block-start: -2.13%; inline-size: 27.41%; block-size: 25.67%; transform-origin: 43.2% 96.7%; }
+  .tree-crown-3 { inset-inline-start: 37.78%; inset-block-start: 18.16%; inline-size: 21.73%; block-size: 17.87%; transform-origin: 64.8% 95.2%; }
+  .tree-crown-4 { inset-inline-start: 58.77%; inset-block-start: 22.70%; inline-size: 18.52%; block-size: 13.05%; transform-origin: 22.7% 87.0%; }
+  .tree-crown-5 { inset-inline-start: 69.88%; inset-block-start: 25.82%; inline-size: 32.10%; block-size: 14.61%; transform-origin: 1.5% 54.4%; }
+  .tree-crown-6 { inset-inline-start: -0.49%; inset-block-start: 30.78%; inline-size: 20.25%; block-size: 13.48%; transform-origin: 72.6% 76.8%; }
+  .tree-crown-7 { inset-inline-start: 33.09%; inset-block-start: 44.40%; inline-size: 23.21%; block-size: 12.48%; transform-origin: 14.4% 76.1%; }
+  .tree-crown-8 { inset-inline-start: 12.10%; inset-block-start: 3.26%; inline-size: 20.37%; block-size: 13.90%; transform-origin: 47.3% 86.7%; }
+  .tree-crown-9 { inset-inline-start: 28.89%; inset-block-start: 10.92%; inline-size: 21.73%; block-size: 18.30%; transform-origin: 47.7% 95.3%; }
+  .tree-crown-10 { inset-inline-start: 42.96%; inset-block-start: 16.60%; inline-size: 16.05%; block-size: 14.18%; transform-origin: 32.3% 71.0%; }
+  .tree-crown-11 { inset-inline-start: 56.05%; inset-block-start: 19.15%; inline-size: 19.63%; block-size: 13.76%; transform-origin: 39.0% 52.6%; }
+  .tree-crown-12 { inset-inline-start: 65.43%; inset-block-start: 32.77%; inline-size: 18.15%; block-size: 11.49%; transform-origin: 40.8% 60.5%; }
+  .tree-crown-13 { inset-inline-start: 76.91%; inset-block-start: 20.28%; inline-size: 18.27%; block-size: 12.48%; transform-origin: 31.8% 64.8%; }
+  .tree-crown-14 { inset-inline-start: -0.62%; inset-block-start: 43.97%; inline-size: 15.93%; block-size: 13.48%; transform-origin: 72.1% 68.4%; }
+  .tree-crown-15 { inset-inline-start: 26.54%; inset-block-start: 11.21%; inline-size: 20.49%; block-size: 16.31%; transform-origin: 39.2% 79.1%; }
+
+  /* Leaves (created by ambient.js) travel across the whole hero, behind the introduction and the
+     profile card and across the sun, and leave past the right edge of the viewport. The layer
+     covers the full hero (the hero spans the full viewport width). */
+  .hero-leaves {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  .drifting-leaf {
+    position: absolute;
+    inset-block-start: var(--leaf-y, 30%);
+    inset-inline-start: var(--leaf-x, 10%);
+    inline-size: var(--leaf-size, 0.7rem);
+    block-size: var(--leaf-size, 0.7rem);
+    fill: var(--leaf-color, #654638);
+    opacity: 0;
+  }
+
+  /* Twilight meteor showers (created by ambient.js): several parallel streaks now and then in the
+     empty upper-left part of the hero, behind the content. */
+  .hero-meteors {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: -2;
+    display: var(--show-twilight);
+    /* The empty area left of the text column (at least a third of the hero on narrower screens,
+       where the streaks pass faintly behind the text). */
+    inline-size: max(34%, calc((100% - min(100%, var(--container-max))) / 2 + var(--container-pad) + 4rem));
+    block-size: 72%;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  .meteor {
+    position: absolute;
+    inset-block-start: var(--meteor-y, 10%);
+    inset-inline-start: var(--meteor-x, 10%);
+    inline-size: var(--meteor-length, 8rem);
+    block-size: 1px;
+    border-radius: 1px;
+    background-image: linear-gradient(90deg, rgb(191 217 230 / 0), rgb(191 217 230 / 0.25) 45%, rgb(207 224 245 / 0.6) 85%, rgb(240 246 255 / 0.95));
+    opacity: 0;
+    transform-origin: 100% 50%;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 14. Shared ambient layer (every page, behind all content)          */
+  /* ---------------------------------------------------------------- */
+
+  /* Created by js/modules/ambient.js as the first child of <body>: one fixed layer behind every
+     section (z-index -2, under the Sunset grain), so the atmosphere is continuous from the hero to
+     the footer and its elements are never confined to a section. It never receives pointer events,
+     never affects layout and is hidden from assistive technology. Only the active theme's half is
+     displayed; the other is display: none, so nothing in it is painted or animated.
+
+     Twilight (ambient-night): a static field of faint stars (one image), twinkling stars and
+     shooting stars. Sunset (ambient-dusk): a static warm wash, slow clouds, breeze lines and the
+     occasional flock of distant birds. The top band under the sticky header is left empty, so
+     nothing animates behind the header's backdrop blur. */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  .ambient-night,
+  .ambient-dusk {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ambient-night {
+    display: var(--show-twilight);
+  }
+
+  .ambient-dusk {
+    display: var(--show-sunset);
+  }
+
+  .ambient-sky {
+    position: absolute;
+    inset: 5.5rem 0 0;
+    background-image: url("../assets/decor/stars.svg");
+    background-size: 1400px 900px;
+    opacity: 0.8;
+  }
+
+  .star {
+    position: absolute;
+    inset-block-start: calc(5.5rem + var(--star-y, 50%) * 0.94);
+    inset-inline-start: var(--star-x, 50%);
+    inline-size: var(--star-size, 2px);
+    block-size: var(--star-size, 2px);
+    border-radius: 50%;
+    background-color: var(--star-color, #E8F0FF);
+    box-shadow: 0 0 6px 1px var(--star-glow, rgb(191 217 230 / 0.35));
+    opacity: var(--star-low, 0.35);
+  }
+
+  /* Shooting star: a long, thin trail that brightens toward its head; moved and faded by
+     ambient.js with the Web Animations API (transform and opacity only), then removed. */
+  .shooting-star {
+    position: absolute;
+    inset-block-start: var(--streak-y, 20%);
+    inset-inline-start: var(--streak-x, 50%);
+    inline-size: var(--streak-length, 14rem);
+    block-size: 1px;
+    border-radius: 1px;
+    background-image: linear-gradient(90deg, rgb(191 217 230 / 0), rgb(191 217 230 / 0.12) 35%, rgb(207 224 245 / 0.45) 80%, rgb(240 246 255 / 0.95));
+    opacity: 0;
+    transform-origin: 100% 50%;
+  }
+
+  /* Sunset warm wash (Iteration 3, Sunset refinement: richer and less beige). A sunset sky in the
+     fixed layer: golden illumination near the sun (top right), warm peach and muted coral across
+     the upper half, dusty rose on the left, terracotta and reddish brown deepening toward the lower
+     edges, over a soft vertical coral-to-rose base. Different areas carry different colors, but it
+     is one layer, so the background stays continuous. Painted once (fixed: scrolling never
+     repaints it). Strengths are limited by text contrast (pixel-sampled check, PR #6). */
+  .dusk-wash {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(45% 40% at 86% 4%, rgb(244 196 122 / 0.3) 0%, rgb(244 196 122 / 0) 100%),
+      radial-gradient(60% 45% at 62% 16%, rgb(238 170 128 / 0.08) 0%, rgb(238 170 128 / 0) 100%),
+      radial-gradient(48% 45% at 4% 30%, rgb(206 140 138 / 0.22) 0%, rgb(206 140 138 / 0) 100%),
+      radial-gradient(52% 40% at 40% 58%, rgb(232 156 132 / 0.16) 0%, rgb(232 156 132 / 0) 100%),
+      radial-gradient(60% 45% at 92% 72%, rgb(200 126 112 / 0.18) 0%, rgb(200 126 112 / 0) 100%),
+      radial-gradient(70% 38% at 30% 106%, rgb(176 100 76 / 0.18) 0%, rgb(176 100 76 / 0) 100%),
+      linear-gradient(180deg, rgb(238 178 132 / 0.08) 0%, rgb(230 160 140 / 0.1) 50%, rgb(196 120 100 / 0.14) 100%);
+  }
+
+  /* On narrow screens the hero text sits over the faint artwork, so the wash is lighter there to
+     keep text contrast at or above 4.5:1. */
+  @media (max-width: 47.99em) {
+    .dusk-wash {
+      opacity: 0.6;
+    }
+  }
+
+  /* Flowing contour lines, like wind over dunes (original SVG), concentrated in a few areas by a
+     mask so they drift in and out of the atmosphere instead of covering everything. */
+  .dusk-flow {
+    position: absolute;
+    inset: 0;
+    background-image: url("../assets/decor/sunset-flow.svg");
+    background-size: 100% 100%;
+    opacity: 0.27;
+    -webkit-mask-image: radial-gradient(55% 45% at 82% 88%, #000 0%, transparent 100%), radial-gradient(45% 40% at 8% 52%, #000 0%, transparent 100%), radial-gradient(40% 30% at 55% 18%, rgb(0 0 0 / 0.6) 0%, transparent 100%);
+    mask-image: radial-gradient(55% 45% at 82% 88%, #000 0%, transparent 100%), radial-gradient(45% 40% at 8% 52%, #000 0%, transparent 100%), radial-gradient(40% 30% at 55% 18%, rgb(0 0 0 / 0.6) 0%, transparent 100%);
+  }
+
+  /* Fine warm stippling, densest low on the left and on the right edge. */
+  .dusk-stipple {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, rgb(168 95 69 / 0.9) 0.8px, transparent 1.2px),
+      radial-gradient(circle, rgb(189 112 94 / 0.8) 1.1px, transparent 1.6px);
+    background-size: 8px 8px, 13px 13px;
+    background-position: 0 0, 4px 6px;
+    opacity: 0.17;
+    -webkit-mask-image: radial-gradient(40% 35% at 0% 100%, #000 0%, transparent 100%), radial-gradient(30% 50% at 100% 45%, #000 0%, transparent 100%), radial-gradient(35% 25% at 70% 0%, rgb(0 0 0 / 0.7) 0%, transparent 100%);
+    mask-image: radial-gradient(40% 35% at 0% 100%, #000 0%, transparent 100%), radial-gradient(30% 50% at 100% 45%, #000 0%, transparent 100%), radial-gradient(35% 25% at 70% 0%, rgb(0 0 0 / 0.7) 0%, transparent 100%);
+  }
+
+  /* Clouds: distant clouds lit by the sunset (original local SVG): irregular silhouettes with soft
+     but recognizable edges, sunlit cream tops fading to peach and muted rose, no shadow. Each
+     starts at the left edge and is moved across the viewport by css/motion.css; the loop restarts
+     only when the cloud is fully off screen on the left, so a reset is never visible. Without
+     motion each rests at its own position (--cloud-rest). */
+  .cloud {
+    position: absolute;
+    inset-block-start: var(--cloud-y, 20%);
+    inset-inline-start: 0;
+    inline-size: var(--cloud-width, 28rem);
+    aspect-ratio: 4 / 1;
+    background-size: 100% 100%;
+    opacity: var(--cloud-opacity, 0.7);
+    transform: translate3d(var(--cloud-rest, 20vw), 0, 0);
+  }
+
+  .cloud-1 { --cloud-y: 14%; --cloud-width: 34rem; --cloud-rest: 58vw; --cloud-opacity: 0.75; background-image: url("../assets/decor/cloud-1.svg"); }
+  .cloud-2 { --cloud-y: 31%; --cloud-width: 24rem; --cloud-rest: 8vw; --cloud-opacity: 0.6; background-image: url("../assets/decor/cloud-2.svg"); }
+  .cloud-3 { --cloud-y: 52%; --cloud-width: 30rem; --cloud-rest: 70vw; --cloud-opacity: 0.55; background-image: url("../assets/decor/cloud-3.svg"); }
+  .cloud-4 { --cloud-y: 68%; --cloud-width: 22rem; --cloud-rest: 26vw; --cloud-opacity: 0.5; background-image: url("../assets/decor/cloud-4.svg"); }
+  .cloud-5 { --cloud-y: 84%; --cloud-width: 28rem; --cloud-rest: 48vw; --cloud-opacity: 0.55; background-image: url("../assets/decor/cloud-1.svg"); }
+
+  /* Breeze: thin flowing lines that drift left to right while fading in and out. */
+  .breeze {
+    position: absolute;
+    inset-block-start: var(--breeze-y, 30%);
+    inset-inline-start: var(--breeze-x, 10%);
+    inline-size: var(--breeze-width, 18rem);
+    aspect-ratio: 12 / 1;
+    background-image: url("../assets/decor/breeze.svg");
+    background-size: 100% 100%;
+    opacity: 0;
+  }
+
+  .breeze-1 { --breeze-y: 22%; --breeze-x: -6%; }
+  .breeze-2 { --breeze-y: 41%; --breeze-x: 18%; --breeze-width: 14rem; }
+  .breeze-3 { --breeze-y: 58%; --breeze-x: 4%; --breeze-width: 20rem; }
+  .breeze-4 { --breeze-y: 76%; --breeze-x: 30%; --breeze-width: 16rem; }
+  .breeze-5 { --breeze-y: 33%; --breeze-x: 46%; --breeze-width: 12rem; }
+  .breeze-6 { --breeze-y: 88%; --breeze-x: 12%; --breeze-width: 18rem; }
+  .breeze-7 { --breeze-y: 12%; --breeze-x: 58%; --breeze-width: 15rem; }
+  .breeze-8 { --breeze-y: 66%; --breeze-x: 62%; --breeze-width: 19rem; }
+
+  /* Birds (created by ambient.js): a small, distant flock now and then, flying left to right. The
+     flock is moved with the Web Animations API; each bird's wings beat with a CSS scale. */
+  .bird-flock {
+    position: absolute;
+    inset-block-start: var(--flock-y, 20%);
+    inset-inline-start: 0;
+    inline-size: 6rem;
+    block-size: 3rem;
+  }
+
+  .bird {
+    position: absolute;
+    inset-block-start: var(--bird-y, 0);
+    inset-inline-start: var(--bird-x, 0);
+    inline-size: var(--bird-size, 0.9rem);
+    aspect-ratio: 2 / 1;
+    background-image: url("../assets/decor/bird.svg");
+    background-size: 100% 100%;
+    opacity: var(--bird-opacity, 0.62);
+    transform-origin: 50% 70%;
+  }
+
+  @media print {
+    body::before,
+    .hero::before,
+    .hero::after,
+    .hero-art,
+    .hero-tree,
+    .hero-leaves,
+    .hero-meteors,
+    .ambient,
+    .section-band::before,
+    .page-hero::before,
+    .page-hero::after,
+    .project-visual {
+      display: none !important;
+    }
+  }
+}

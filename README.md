@@ -1,7 +1,7 @@
 # Professional Cybersecurity Portfolio
 
-> **Status: In development — Phase 5, v0.2 (professional content and interactive functionality) in review.**
-> v0.1 (multi-page structure and styling) was merged by the owner. v0.2 adds the owner-approved content, project search with category filtering, and Light/Dark/System appearance modes; these were checked in Chromium during development only. Formal automated tests, cross-browser and screen-reader verification, and deployment have **not** been done yet. The MVP is not complete. This README is a preliminary skeleton containing the six sections required by the assignment. Sections marked *To be completed* will be filled in as the project progresses, based only on actual project events.
+> **Status: In development — Phase 5, v0.3 (Twilight and Sunset visual redesign) in review.**
+> v0.1 (multi-page structure and styling) and v0.2 (content, project search, appearance modes) were merged by the owner. v0.3 adds the Twilight (default) and Sunset themes, layered backgrounds, scroll reveals, and page-specific redesigns; these were checked in Chromium during development only. Formal automated tests, cross-browser and screen-reader verification, and deployment have **not** been done yet. The MVP is not complete. This README is a preliminary skeleton containing the six sections required by the assignment. Sections marked *To be completed* will be filled in as the project progresses, based only on actual project events.
 
 An AI-assisted professional cybersecurity portfolio website developed through a structured software development life cycle (SDLC), as a university final project in AI-assisted software engineering.
 
@@ -17,10 +17,11 @@ An AI-assisted professional cybersecurity portfolio website developed through a 
 
 - Multi-page static site (Home, Projects with three case study pages, Skills, Experience, About & Contact) with consistent navigation, breadcrumbs, and back links (D-030, D-031) [implemented, v0.1]
 - Introduction, education, experience, technical skills, projects, and contact content from the owner's `docs/portfolio-content.md` [implemented, v0.2]
-- Project cards with expandable details; project title search with an optional Include tags setting and a year filter (D-032, revised by D-037 after owner acceptance testing; the earlier category buttons were removed) [implemented, v0.2]
-- Light, Dark, and System appearance modes with a persisted explicit choice (D-034) [implemented, v0.2]
+- Project cards with expandable details; project title search (word-beginning matching), a multi-select tag filter with counts and removable chips, and a year filter (D-032, D-037, revised by D-043) [implemented, v0.3 refinement]
+- Twilight (default), Sunset, and System appearance modes with a persisted explicit choice (D-040; Light/Dark/System in v0.2, D-034) [implemented, v0.3]
+- Progressively enhanced motion: reversible scroll-linked reveals, scroll-linked hero, theme crossfade, rotating experience highlights that link to the Experience page, a continuous atmospheric background (Twilight stars, shooting stars, meteor showers, animated constellation; Sunset warm palette, clouds, breeze, birds, sun shimmer, windswept tree with drifting leaves), search result animation; no pause control at the owner's direction (WCAG 2.2.2 likely not met, no conformance claimed); everything visible without JavaScript and static with reduced motion (D-041, D-042, D-045 to D-052) [implemented, v0.3; pending owner review]
 - Responsive and accessible desktop and mobile layouts [implemented; formal verification pending]
-- LinkedIn and GitHub profile links [implemented]; email and résumé links only when the owner approves them [not shown]
+- Email (owner-approved public address, D-044), LinkedIn, and GitHub links [implemented]; résumé link only when the owner approves one [not shown]
 
 See [`docs/planning.md`](docs/planning.md) for full scope, deferred features, and milestones.
 
@@ -30,9 +31,9 @@ See [`docs/planning.md`](docs/planning.md) for full scope, deferred features, an
 
 *Design approved by the owner (PR #3 merged, D-026). v0.1 implemented the static multi-page structure, styles, CSP, and local development server (D-027 to D-031; PR #4 merged). v0.2 adds the JavaScript enhancements and real content (D-033 to D-036).*
 
-Approved direction: a static, client-side site built with HTML5, CSS3, and vanilla JavaScript, hosted on GitHub Pages, with no backend, database, or framework. Essential content is static HTML; JavaScript adds category filtering and theme switching as progressive enhancement. Playwright is planned for automated testing.
+Approved direction: a static, client-side site built with HTML5, CSS3, and vanilla JavaScript, hosted on GitHub Pages, with no backend, database, or framework. Essential content is static HTML; JavaScript adds project search, theme switching, and (from v0.3) motion as progressive enhancement. Playwright is planned for automated testing.
 
-As built: ordinary HTML pages in folders (`projects/<slug>/`, `skills/`, `experience/`, `about/`); one stylesheet; `js/theme-init.js` applies a saved Light or Dark choice before first paint; `js/main.js` (ES module) starts `js/modules/theme-toggle.js` (Light/Dark/System) and `js/modules/project-filter.js` (title search, Include tags, and year filter over the static cards) independently; the same strict meta CSP with Trusted Types on every page; no inline code. Without JavaScript every page shows all content and no controls. See [`docs/architecture.md`](docs/architecture.md) section 22.10.
+As built: ordinary HTML pages in folders (`projects/<slug>/`, `skills/`, `experience/`, `about/`); a shared stylesheet plus `css/visuals.css` (backgrounds, textures, artwork) and `css/motion.css` (v0.3); `js/theme-init.js` applies a saved appearance before first paint (Twilight by default); `js/main.js` (ES module) starts `js/modules/theme-toggle.js` (Twilight/Sunset/System), `js/modules/project-filter.js` (title search, tag filter, and year filter over the static cards), `js/modules/reveal.js` (fallback for scroll reveals), and `js/modules/experience-showcase.js`, `js/modules/ambient.js` independently; original decorative SVGs in `assets/decor/`; the same strict meta CSP with Trusted Types on every page; no inline code. Without JavaScript every page shows all content and no controls. See [`docs/architecture.md`](docs/architecture.md) sections 22.10 and 23.
 
 Originally proposed in Phase 3 ([`docs/architecture.md`](docs/architecture.md), [`docs/security.md`](docs/security.md)): one `index.html`; one stylesheet organized with cascade layers and design tokens; a tiny `theme-init.js` that applies a saved theme before first paint; an ES module entry (`main.js`) that initializes independent theme and project-filter modules; a strict meta Content Security Policy with no inline code, plus Trusted Types as defense in depth (enforcement to be verified); GitHub Pages publishing from `main` root with `.nojekyll`. See [`docs/decisions.md`](docs/decisions.md) (D-025, D-026).
 
@@ -71,6 +72,7 @@ Additional AI tools are optional and will be added only when justified.
 | [`docs/planning.md`](docs/planning.md) | Project plan and risk assessment | Approved (Phase 1) |
 | [`docs/decisions.md`](docs/decisions.md) | Engineering decision log | Living document |
 | [`docs/portfolio-content.md`](docs/portfolio-content.md) | Owner-supplied public-facing content and content rules for v0.2 (context file) | Supplied by the owner (D-033) |
+| [`docs/image-guidelines.md`](docs/image-guidelines.md) | Image organization, licensing, credits register, alternative text | Created in v0.3 |
 | [`docs/ai-interaction-log.md`](docs/ai-interaction-log.md) | AI interactions, orchestration, evaluations, corrections, evidence references | Living document |
 | [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Approved (PR #2 merged); RC-01 and RC-02 applied (PR #3 merged) |
 | [`docs/architecture.md`](docs/architecture.md) | System architecture, UI/UX design, wireframes, extensibility, showcase and deployment architecture | Approved (PR #3 merged) |

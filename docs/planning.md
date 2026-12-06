@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Approved by the owner (PR #1 merged 2026-12-06); maintained as phases progress. Current phase: 5 — Implementation. v0.1 (visual and structural foundation, multi-page, D-030) **completed**: PR #4 merged by the owner (merge commit `7a5e2aa`) and synchronized locally. **v0.2 (professional content and interactive functionality) in review** (D-033 to D-036). Roadmap revised by the owner (D-035, section 8.1) |
+| **Status** | Approved by the owner (PR #1 merged 2026-12-06); maintained as phases progress. Current phase: 5 — Implementation. v0.1 (visual and structural foundation, multi-page, D-030) **completed**: PR #4 merged by the owner (merge commit `7a5e2aa`) and synchronized locally. v0.2 (professional content and interactive functionality) **completed**: PR #5 merged by the owner (merge commit `1670549`) and synchronized locally (D-039). **v0.3 (Twilight and Sunset visual redesign) in review** (D-040, D-041). Roadmap revised by the owner (D-035, section 8.1) |
 | **Owner** | Gray (GitHub: `NihilAdest`) — project owner, lead engineer, final decision-maker |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from owner-approved decisions |
 | **Last updated** | 2026-12-06 |
@@ -85,9 +85,9 @@ The plan distinguishes what the **assignment requires** from what **we chose** t
 - Static HTML project cards with category data attributes.
 - Native expandable project details using `<details>` elements.
 - ~~JavaScript category filtering with an **All** option~~ (superseded by RC-07, D-037) and accessible result announcements.
-- Project title search on the Projects page with an Include tags option and a year filter, a clear control, a reset control, result counts, and a no-results message (D-032, revised by D-037; `requirements.md` FR-17).
+- Project title search on the Projects page with a multi-select tag filter (D-043, replacing the Include tags option) and a year filter, a clear control, a reset control, result counts, and a no-results message (D-032, revised by D-037; `requirements.md` FR-17).
 - Filter controls hidden until JavaScript initializes.
-- Persistent appearance preference with Light, Dark, and System modes (System follows the OS preference; D-034) and defensive `localStorage` handling.
+- Persistent appearance preference with Twilight (default), Sunset, and System modes (D-040, superseding the Light/Dark/System model of D-034) and defensive `localStorage` handling.
 - Responsive desktop and mobile layouts.
 - Accessible navigation and interaction controls.
 - Professional contact and profile links.
@@ -173,7 +173,7 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 | 2 — Requirements | Functional and non-functional requirements, personas, user stories, acceptance criteria | `requirements.md` (all four in one file) | **Complete** — owner reviewed and merged PR #2 (2026-12-06) |
 | 3 — Design | System architecture, UI/UX design, security and privacy design | `architecture.md` (includes UI/UX design), `security.md` (security and privacy) | **Complete** — owner reviewed and merged PR #3 (2026-12-06 09:53 UTC) and synchronized the local repository |
 | 4 — Context and specification engineering | Refine agent instructions and AI workflow; write implementation specs | Refined `CLAUDE.md` (created in Phase 1 by design, D-015); iteration specifications | **Complete** — implementation readiness assessment reviewed by the owner with ChatGPT; iteration scope finalized in the Iteration 1 authorization (D-027) |
-| 5 — Implementation | Build the MVP in versioned iterations (v0.1 to v0.4, D-035) | Source code via reviewed PRs | Each iteration's PR reviewed and merged by owner — **in progress**: v0.1 merged (PR #4); v0.2 pull request open for review |
+| 5 — Implementation | Build the MVP in versioned iterations (v0.1 to v0.4, D-035) | Source code via reviewed PRs | Each iteration's PR reviewed and merged by owner — **in progress**: v0.1 merged (PR #4); v0.2 merged (PR #5); v0.3 pull request open for review |
 | 6 — Testing | Execute test strategy; fix defects | `testing.md` (strategy and actual results), Playwright tests, manual accessibility results | Actual results recorded; MVP tests pass or failures documented |
 | 7 — Deployment | Publish and verify the live site | GitHub Pages site; deployment instructions in `README.md`; production verification recorded in `testing.md` | Owner enables Pages; live checks recorded |
 | 8 — Final documentation and submission | README, screenshots, reflection, rubric check | Complete public repository | Owner submits |
@@ -185,8 +185,8 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 > | Version | Status | Focus |
 > | --- | --- | --- |
 > | v0.1 | **Completed** (PR #4 merged) | Visual and structural foundation: multi-page structure, navigation, breadcrumbs, back links, styling, CSP, local server |
-> | v0.2 | **Current** (in review) | Professional content (D-033) and interactive functionality: category filter, keyword search, Light/Dark/System appearance with persistence |
-> | v0.3 | Planned | Visual redesign and enhancement (owner direction, D-038): two themes, **Twilight** (default for first-time visitors; deep midnight navy and near-black backgrounds, cyan-green accents, subtle gradients and stippled transitions, abstract technical and geometric patterns, desaturated light-blue typography, restrained illumination) and **Sunset** (warm tan, brown, peach, muted orange, dusty pink; no stark white backgrounds or green-dominant palette; tasteful retro-inspired photographic treatments; subtle film grain and atmospheric gradients; professional editorial look); scroll-triggered reveals, staggered card animations, more expressive backgrounds, photographic elements, page-specific refinements. Color values, assets, and animation specifications come with the v0.3 authorization. RC-03 motion criteria then apply |
+> | v0.2 | **Completed** (PR #5 merged, D-039) | Professional content (D-033) and interactive functionality: title search with Include tags and a year filter (D-037), Light/Dark/System appearance with persistence |
+> | v0.3 | **Current** (in review; authorized 2026-12-06, D-039 to D-041) | Visual redesign and enhancement (owner direction, D-038): two themes, **Twilight** (default for first-time visitors; deep midnight navy and near-black backgrounds, cyan-green accents, subtle gradients and stippled transitions, abstract technical and geometric patterns, desaturated light-blue typography, restrained illumination) and **Sunset** (warm tan, brown, peach, muted orange, dusty pink; no stark white backgrounds or green-dominant palette; tasteful retro-inspired photographic treatments; subtle film grain and atmospheric gradients; professional editorial look); scroll-triggered reveals, staggered card animations, more expressive backgrounds, photographic elements, page-specific refinements. Refined after two owner acceptance reviews on the same PR #6 (RC-09, D-042 to D-046; RC-10 final targeted corrections, D-047 to D-052: continuous Home atmosphere, windswept tree in the hero, richer Sunset palette, no pause control, controls removed from the experience highlights). Implemented as specified in the owner's v0.3 authorization: Twilight default for first-time visitors and without JavaScript, System as an explicit stored choice, legacy preference migration, layered backgrounds and textures, a scroll-responsive hero, reveals and staggered cards, a three-column skills grid, an experience timeline, editorial About page, case study refinements, image guidelines (`architecture.md` section 23). RC-03 motion criteria applied as RC-08. The interactive showcase is not part of v0.3 |
 > | v0.4 | Planned, conditional | Interactive showcase integration, subject to source review and available time |
 > | v1.0 | Planned | Formal testing (Playwright, manual accessibility), security verification, deployment, final documentation |
 >
@@ -238,6 +238,7 @@ Likelihood (L) and impact (I): High / Medium / Low.
 | R11 | Playwright cannot run in the cloud environment | M | M | Run tests locally in VS Code and record actual results; report failures accurately. |
 | R12 | AI usage limits or long-session summarization interrupt work | M | M | Small, focused tasks; repository files as the source of truth rather than chat history. |
 | R13 | Direct pushes to `main` (rule is procedural, not technically enforced) | L | M | `CLAUDE.md` prohibition and owner review of every PR. Branch protection is deferred until after MVP completion (D-019); accepted risk. |
+| R14 | Continuous decorative motion without a pause control (owner decision D-050) fails WCAG 2.2.2 and costs frame time on large screens without GPU compositing (measured in software rendering at 2400 px, `architecture.md` 23.16) | M | M | Reduced-motion static version; suspension when hidden, inactive, or off screen; composited properties only; no conformance claimed; owner can restore a control or reduce effects; real-device check in Phase 6 |
 
 ## 10. Definition of project completion
 

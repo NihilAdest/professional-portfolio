@@ -7,9 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Experience | Gray Gonzalez</title>
   <meta name="description" content="Professional experience of Gray Gonzalez in cybersecurity operations, endpoint support and IT infrastructure.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <script src="../js/theme-init.js"></script>
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/visuals.css">
+  <link rel="stylesheet" href="../css/motion.css">
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
   <script type="module" src="../js/main.js"></script>
 </head>
@@ -37,23 +39,25 @@
           <!-- Reserved: a Showcase link is added here only when the showcase exists (architecture.md section 22). -->
         </ul>
       </nav>
-      <!-- Appearance control: revealed only by js/modules/theme-toggle.js after its handlers are attached. -->
+      <!-- Appearance control (Twilight, Sunset, System): revealed only by js/modules/theme-toggle.js after its handlers are attached.
+           Without JavaScript the default appearance, Twilight, applies. -->
       <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
         <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
-        <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false">
+        <button class="theme-option" type="button" data-theme-option="twilight" aria-pressed="true">
           <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M17 3.5v3M15.5 5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
-          <span class="theme-option-text">Light</span>
+          <span class="theme-option-text">Twilight</span>
         </button>
-        <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false">
+        <button class="theme-option" type="button" data-theme-option="sunset" aria-pressed="false">
           <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M6.5 16a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M2.5 16h19M6 20h12M12 4.5v2.5M4.6 8.6l1.7 1.7M19.4 8.6l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <span class="theme-option-text">Dark</span>
+          <span class="theme-option-text">Sunset</span>
         </button>
-        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="true">
+        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="false">
           <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
             <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
             <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -65,65 +69,71 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container">
+    <section class="page-hero hero-lines" aria-labelledby="page-title">
+      <div class="container" data-reveal-group>
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol role="list">
             <li><a href="../">Home</a></li>
             <li><a href="./" aria-current="page">Experience</a></li>
           </ol>
         </nav>
-        <p class="eyebrow">Work history</p>
-        <h1 id="page-title" class="page-title">Experience</h1>
-        <p class="page-lead">Hands-on experience in cybersecurity operations, endpoint support and IT infrastructure.</p>
+        <p class="eyebrow" data-reveal>Work history</p>
+        <h1 id="page-title" class="page-title" data-reveal>Experience</h1>
+        <p class="page-lead" data-reveal>Hands-on experience in cybersecurity operations, endpoint support and IT infrastructure.</p>
       </div>
     </section>
 
     <section class="section-band section-band-tight" aria-label="Positions">
       <div class="container">
-        <ol class="experience-list experience-timeline" role="list">
-          <li class="card experience-item">
-            <p class="entry-type">Internship</p>
-            <h2 class="card-title">Cybersecurity Intern</h2>
-            <p class="entry-org">Crystal Window &amp; Door · New York City, NY</p>
-            <p class="entry-meta"><time datetime="2026-07">July 2026</time> – <time datetime="2026-08">August 2026</time></p>
-            <ul class="bullet-list">
-              <li>Used SentinelOne, Action1, Darktrace and ThreatLocker to monitor threats, review alerts, manage endpoint protection and support vulnerability remediation.</li>
-              <li>Configured firewall rules and security policies to control traffic and restrict unauthorized access.</li>
-              <li>Audited hosts and endpoints across multiple locations, identifying inactive or outdated systems for removal, decommissioning or patching.</li>
-              <li>Investigated security alerts, documented findings and escalated potential threats as appropriate.</li>
-              <li>Supported patch management by identifying missing updates, outdated software and misconfigurations.</li>
-              <li>Reviewed account permissions and MFA configurations to support secure access management.</li>
-            </ul>
-            <ul class="tag-list" role="list" aria-label="Technologies">
-              <li>SentinelOne</li>
-              <li>Action1</li>
-              <li>Darktrace</li>
-              <li>ThreatLocker</li>
-              <li>Windows</li>
-              <li>EDR</li>
-              <li>MFA</li>
-            </ul>
+        <ol class="experience-timeline" role="list" data-reveal-group>
+          <li class="timeline-item" data-reveal>
+            <span class="timeline-marker" aria-hidden="true"><span class="timeline-year">2026</span></span>
+            <div class="card experience-item">
+              <p class="entry-type">Internship</p>
+              <h2 class="card-title">Cybersecurity Intern</h2>
+              <p class="entry-org">Crystal Window &amp; Door · New York City, NY</p>
+              <p class="entry-meta entry-dates"><time datetime="2026-07">July 2026</time> – <time datetime="2026-08">August 2026</time></p>
+              <ul class="bullet-list">
+                <li>Used SentinelOne, Action1, Darktrace and ThreatLocker to monitor threats, review alerts, manage endpoint protection and support vulnerability remediation.</li>
+                <li>Configured firewall rules and security policies to control traffic and restrict unauthorized access.</li>
+                <li>Audited hosts and endpoints across multiple locations, identifying inactive or outdated systems for removal, decommissioning or patching.</li>
+                <li>Investigated security alerts, documented findings and escalated potential threats as appropriate.</li>
+                <li>Supported patch management by identifying missing updates, outdated software and misconfigurations.</li>
+                <li>Reviewed account permissions and MFA configurations to support secure access management.</li>
+              </ul>
+              <ul class="tag-list" role="list" aria-label="Technologies">
+                <li>SentinelOne</li>
+                <li>Action1</li>
+                <li>Darktrace</li>
+                <li>ThreatLocker</li>
+                <li>Windows</li>
+                <li>EDR</li>
+                <li>MFA</li>
+              </ul>
+            </div>
           </li>
-          <li class="card experience-item">
-            <p class="entry-type">Employment</p>
-            <h2 class="card-title">IT Assistant for Charlotte Imports</h2>
-            <p class="entry-org">ThorsmexUSA · Charlotte, NC</p>
-            <p class="entry-meta"><time datetime="2025-08">August 2025</time> – <time datetime="2026-06">June 2026</time></p>
-            <ul class="bullet-list">
-              <li>Provided PC and network support, diagnosed hardware and software issues, imaged and deployed computers, applied patches and troubleshot connectivity.</li>
-              <li>Assisted with security alert review, vulnerability remediation and secure endpoint and account configuration.</li>
-              <li>Supported account provisioning, password resets and MFA, and maintained security documentation and operational procedures.</li>
-              <li>Managed physical inventory, pre-orders and shipment preparation for manufacturing materials.</li>
-            </ul>
-            <ul class="tag-list" role="list" aria-label="Technologies">
-              <li>Windows</li>
-              <li>LAN/Wi-Fi</li>
-              <li>VPN</li>
-              <li>DNS</li>
-              <li>DHCP</li>
-              <li>MFA</li>
-            </ul>
+          <li class="timeline-item" data-reveal>
+            <span class="timeline-marker" aria-hidden="true"><span class="timeline-year">2025</span></span>
+            <div class="card experience-item">
+              <p class="entry-type">Employment</p>
+              <h2 class="card-title">IT Assistant for Charlotte Imports</h2>
+              <p class="entry-org">ThorsmexUSA · Charlotte, NC</p>
+              <p class="entry-meta entry-dates"><time datetime="2025-08">August 2025</time> – <time datetime="2026-06">June 2026</time></p>
+              <ul class="bullet-list">
+                <li>Provided PC and network support, diagnosed hardware and software issues, imaged and deployed computers, applied patches and troubleshot connectivity.</li>
+                <li>Assisted with security alert review, vulnerability remediation and secure endpoint and account configuration.</li>
+                <li>Supported account provisioning, password resets and MFA, and maintained security documentation and operational procedures.</li>
+                <li>Managed physical inventory, pre-orders and shipment preparation for manufacturing materials.</li>
+              </ul>
+              <ul class="tag-list" role="list" aria-label="Technologies">
+                <li>Windows</li>
+                <li>LAN/Wi-Fi</li>
+                <li>VPN</li>
+                <li>DNS</li>
+                <li>DHCP</li>
+                <li>MFA</li>
+              </ul>
+            </div>
           </li>
         </ol>
       </div>

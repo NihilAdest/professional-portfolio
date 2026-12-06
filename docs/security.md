@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Reviewed by the owner with ChatGPT (GPT-6.2); approved decisions and corrections applied (D-026). **Approved security specification** (owner merged PR #3 on 2026-12-06). Iteration 1 implemented SC-01 (meta CSP with Trusted Types) and SC-16 (local server); see `ai-interaction-log.md` AI-017 for the Chromium-only checks run so far. Iteration 2 implemented SC-02 and SC-05 in the theme and project-filter scripts and the search control of section 8.5 (AI-021); the CSP is unchanged. |
+| **Status** | Reviewed by the owner with ChatGPT (GPT-6.2); approved decisions and corrections applied (D-026). **Approved security specification** (owner merged PR #3 on 2026-12-06). **v0.3:** section 8.6 records how the visual and motion layer stays within the unchanged CSP, and the revised stored theme values (D-040). Iteration 1 implemented SC-01 (meta CSP with Trusted Types) and SC-16 (local server); see `ai-interaction-log.md` AI-017 for the Chromium-only checks run so far. Iteration 2 implemented SC-02 and SC-05 in the theme and project-filter scripts and the search control of section 8.5 (AI-021); the CSP is unchanged. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, `requirements.md`, `decisions.md`, and `CLAUDE.md` |
 | **Last updated** | 2026-12-06 |
@@ -204,8 +204,8 @@ Likelihood (L) and impact (I): High / Medium / Low, judged for this specific sta
 - **Origin fact:** every GitHub Pages project site of the account (`https://nihiladest.github.io/<repository>/`) shares one origin. They share `localStorage` and are all `'self'` for CSP. Any page the owner publishes in another repository could read or overwrite this site's storage key and would be allowed to serve scripts that this page's `script-src 'self'` accepts (only if this page referenced them, which it never does).
 - **Consequences for the design:**
   1. Store only the non-sensitive theme preference (FR-09.3, NFR-13). Never store personal data, tokens, or anything that matters if read or changed.
-  2. Use the namespaced key `professional-portfolio:theme` (Iteration 2: System mode is represented by removing the key, never by a third stored value, D-034) to avoid collisions with other sites on the origin and with future showcase apps (`professional-portfolio:showcase:<app>:…`).
-  3. Treat the stored value as untrusted input: accept only the exact strings `light` or `dark`; ignore everything else (SC-05).
+  2. Use the namespaced key `professional-portfolio:theme` (Iteration 2: System mode is represented by removing the key, never by a third stored value, D-034; *superseded in v0.3 by D-040: `system` is stored explicitly so it differs from "no preference"*) to avoid collisions with other sites on the origin and with future showcase apps (`professional-portfolio:showcase:<app>:…`).
+  3. Treat the stored value as untrusted input: accept only the exact strings `light` or `dark`; ignore everything else (SC-05). *v0.3 (D-040):* accepted values are `twilight`, `sunset`, and `system`, plus the legacy `dark` and `light`, which are migrated; see section 8.6.
   4. Wrap every storage call (`getItem`, `setItem`) in `try`/`catch`. Access to the `localStorage` property itself can throw when storage is disabled (for example, blocked site data), so the property access is inside the `try` too.
   5. No cookies, `sessionStorage`, IndexedDB, or cache storage are used.
 - **Namespacing is not isolation.** Prefixed keys and separate application documents (separate HTML pages, CSS, and JavaScript per app) prevent **accidental** collisions and keep code maintainable. They are **not** a security boundary: any script running on `https://nihiladest.github.io`, whether in this repository, a showcase subdirectory, or a different repository, can read, change, or delete every `localStorage` key on that origin, regardless of prefix. Moving an app to a separate repository under the same `github.io` hostname does **not** change this. Real isolation would need a different origin (for example, a different hostname such as a custom subdomain, or a different account's Pages site); that is out of scope for the MVP and not required while all same-origin code is written or reviewed by the owner.
@@ -328,6 +328,16 @@ The showcase (`architecture.md` section 18) adds code to the same origin. Securi
 - The query is not stored (`localStorage` still holds only the theme key, SC-05), not placed in the URL, and not sent anywhere (`connect-src 'none'`).
 - No `<form>` is used, consistent with `form-action 'none'` and FR-12.5.
 
+### 8.6 v0.3 visual and motion layer (D-040, D-041)
+
+**No change to the CSP** and no new exception. The owner required that the policy not be weakened for visual effects; every technique was chosen to fit it:
+
+- **Textures and artwork:** CSS gradients; original SVG files in `assets/decor/` loaded as CSS `mask-image` or `background-image` (same-origin images, `img-src 'self'`); an inline SVG composition in `index.html` that uses presentation attributes and classes only (no `style` attributes, no scripts, no external references; its blur filter and gradient are defined inside the same SVG). No `data:` URLs, no remote images, no web fonts.
+- **Script-driven styling:** `reveal.js` and `hero-parallax.js` (removed in the refinement, section 8.7) set only CSS custom properties (`--reveal-index`, `--hero-progress`) through `element.style.setProperty`, and toggle classes. The CSSOM is not restricted by `style-src` (section 4.1), and no `style` attribute string is ever written. The served HTML still contains no inline style, script, or handler (checked on every page).
+- **No new data:** the modules read layout positions and class names only, create no content, and use no HTML sinks, so Trusted Types is unaffected.
+- **Storage (SC-05 revised):** the theme key now holds `twilight`, `sunset`, or `system`; legacy `dark` and `light` are accepted and rewritten. Every other value, including prototype names such as `__proto__`, is ignored; values are compared against fixed lists, never used to build selectors, URLs, or markup.
+- **Assets are reviewed public content:** the SVG files are original, contain no metadata, text, identifiers, or links, and are listed in `image-guidelines.md`. Future photographs follow that document and SC-10 (metadata stripped, owner approval before commit).
+
 ---
 
 ## 9. Security controls and traceability
@@ -382,3 +392,12 @@ The showcase (`architecture.md` section 18) adds code to the same origin. Securi
 | RR-11 | Development supply chain | Playwright and transitive packages are third-party code | Lockfile, `npm ci`, single dependency; affects the developer machine, not visitors. |
 
 **What this design does not claim:** it does not claim the site is "secure" in an absolute sense, does not claim compliance with any standard, and does not claim that controls have been verified. Verification results will be recorded in `testing.md`.
+
+### 8.7 v0.3 refinements (D-042 to D-046)
+
+**No change to the CSP.** Scroll-driven animations and the View Transitions API are CSS and DOM features that need no policy change; the Web Animations API (`element.animate`) and CSSOM custom properties (`style.setProperty('--…')`) are not inline-style sources under `style-src 'self'`. Every runtime style the modules set is a custom property (checked). New content created at runtime (tag options, chips, indicator buttons, stars, leaves) uses `createElement`/`createElementNS`, attributes, and `textContent`; tag labels come from the static cards. Tree and star images are original same-origin SVG files with no scripts, links, or metadata. The public email address is published with the owner's explicit approval (D-044); it may attract spam (requirements issue I-09), which the owner accepted. No phone number, address, form, or third-party service. Storage is unchanged: only the theme key (the ambient pause is not stored).
+
+### 8.8 Iteration 3 final corrections (D-047 to D-052)
+
+**No change to the CSP or Trusted Types.** New runtime elements (stars, shooting stars, meteors, clouds, breeze lines, birds, leaves) are created with `createElement`/`createElementNS` and classes; their positions and timings are CSSOM custom properties (`style.setProperty('--…')`), and motion uses CSS animations or the Web Animations API, none of which is an inline style source under `style-src 'self'`. No HTML is inserted, nothing is read from page content, and no input reaches the new code. New images (tree, clouds, breeze, bird, heat line) are original same-origin SVG files with no scripts, links, external references, or metadata. The pause control was removed; storage is unchanged (only the theme key). No new dependency, third-party script, remote asset, or service.
+

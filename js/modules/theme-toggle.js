@@ -1,57 +1,61 @@
 /*
- * Appearance control: Light, Dark and System (architecture.md section 14, requirements.md FR-08, FR-09).
+ * Appearance control: Twilight, Sunset and System
+ * (architecture.md sections 14 and 23.2, requirements.md FR-08 and FR-09 as revised by RC-08, D-040).
  *
- * - Light or Dark: sets data-theme on <html> and stores the choice under one namespaced key.
- * - System: removes the attribute and the stored key, so the CSS follows the operating-system
- *   preference (prefers-color-scheme) and keeps following it when the system setting changes.
+ * - No stored preference: Twilight, the default for first-time visitors. <html> has no data-theme
+ *   attribute and the CSS default applies, exactly as it does without JavaScript.
+ * - Twilight or Sunset: sets data-theme on <html> and stores the choice under one namespaced key.
+ * - System: sets data-theme="system" and stores "system", so the CSS follows the operating-system
+ *   light or dark setting (Sunset for light, Twilight for dark) and keeps following it live.
+ *   Because "system" is stored, an explicit System choice is distinguishable from no choice.
+ * - Legacy v0.2 values are migrated once: "dark" becomes "twilight" and "light" becomes "sunset".
  * - Every storage access is wrapped in try/catch. If storage is blocked, the choice still applies
- *   to the current page view and nothing is reported as an error.
- * - Only the strings "light" and "dark" are ever stored or accepted (security.md SC-05).
- * - The control is revealed only after its handler is attached; without JavaScript it stays hidden
- *   and the CSS default (operating-system preference) applies.
+ *   to the current page view and nothing is reported as an error (FR-09.2).
+ * - Only the strings "twilight", "sunset" and "system" are ever stored; stored input is validated
+ *   against that list before use (security.md SC-05).
+ * - The control is revealed only after its handler is attached; without JavaScript it stays hidden.
  */
 
-const STORAGE_KEY = 'professional-portfolio:theme';
-const EXPLICIT_THEMES = new Set(['light', 'dark']);
-const MODES = new Set(['light', 'dark', 'system']);
+export const STORAGE_KEY = 'professional-portfolio:theme';
+const MODES = new Set(['twilight', 'sunset', 'system']);
+const LEGACY_MODES = new Map([
+  ['dark', 'twilight'],
+  ['light', 'sunset'],
+]);
+const DEFAULT_MODE = 'twilight';
 
-function readStoredTheme() {
+/** Returns { mode, raw }: mode is a valid mode or null when nothing usable is stored. */
+function readStored() {
   try {
-    const value = window.localStorage.getItem(STORAGE_KEY);
-    return EXPLICIT_THEMES.has(value) ? value : null;
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (MODES.has(raw)) {
+      return { mode: raw, raw };
+    }
+    if (LEGACY_MODES.has(raw)) {
+      return { mode: LEGACY_MODES.get(raw), raw };
+    }
+    return { mode: null, raw };
   } catch {
-    return null;
+    return { mode: null, raw: null };
   }
 }
 
-function writeStoredTheme(theme) {
+function writeStored(mode) {
   try {
-    if (theme === null) {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } else {
-      window.localStorage.setItem(STORAGE_KEY, theme);
-    }
+    window.localStorage.setItem(STORAGE_KEY, mode);
   } catch {
     // Storage unavailable: the choice applies to this page view only (FR-09.2).
   }
 }
 
-function applyTheme(theme) {
+/** mode null means "no explicit preference": the CSS default (Twilight) applies. */
+function applyMode(mode) {
   const root = document.documentElement;
-  if (theme === null) {
+  if (mode === null) {
     root.removeAttribute('data-theme');
   } else {
-    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-theme', mode);
   }
-}
-
-function currentMode() {
-  // theme-init.js has already applied a stored choice; fall back to storage if it did not run.
-  const attribute = document.documentElement.getAttribute('data-theme');
-  if (EXPLICIT_THEMES.has(attribute)) {
-    return attribute;
-  }
-  return readStoredTheme() ?? 'system';
 }
 
 export function initThemeSwitcher() {
@@ -63,20 +67,36 @@ export function initThemeSwitcher() {
   if (buttons.length === 0) {
     return;
   }
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function render(mode) {
+    const pressed = mode ?? DEFAULT_MODE;
     for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.themeOption === mode));
+      button.setAttribute('aria-pressed', String(button.dataset.themeOption === pressed));
     }
   }
 
-  function setMode(mode, { persist }) {
-    const theme = mode === 'system' ? null : mode;
-    applyTheme(theme);
-    if (persist) {
-      writeStoredTheme(theme);
+  function setMode(mode, { persist, animate }) {
+    if (persist && mode !== null) {
+      writeStored(mode);
     }
-    render(mode);
+    const update = () => {
+      applyMode(mode);
+      render(mode);
+    };
+    // A deliberate change crossfades through the View Transitions API (motion.css sets its timing):
+    // one snapshot, then a compositor crossfade. A new click during a crossfade simply finishes the
+    // previous one and starts again, so rapid switching is safe. Without support, under reduced
+    // motion, or on page load, the change is instant.
+    if (animate && !reducedMotion.matches && typeof document.startViewTransition === 'function') {
+      try {
+        document.startViewTransition(update);
+        return;
+      } catch {
+        // Fall through to an instant change.
+      }
+    }
+    update();
   }
 
   group.addEventListener('click', (event) => {
@@ -86,19 +106,22 @@ export function initThemeSwitcher() {
     }
     const mode = button.dataset.themeOption;
     if (MODES.has(mode)) {
-      setMode(mode, { persist: true });
+      setMode(mode, { persist: true, animate: true });
     }
   });
 
   // Keep other open tabs of the site in step when the choice changes in one of them.
   window.addEventListener('storage', (event) => {
     if (event.key === STORAGE_KEY || event.key === null) {
-      setMode(readStoredTheme() ?? 'system', { persist: false });
+      setMode(readStored().mode, { persist: false, animate: true });
     }
   });
 
-  const initial = currentMode();
-  applyTheme(initial === 'system' ? null : initial);
-  render(initial);
+  // theme-init.js has normally applied the stored mode already; read storage again in case it did not run.
+  const stored = readStored();
+  if (stored.mode !== null && stored.raw !== stored.mode) {
+    writeStored(stored.mode); // One-time migration of a legacy "dark" or "light" value.
+  }
+  setMode(stored.mode, { persist: false, animate: false });
   group.hidden = false;
 }
