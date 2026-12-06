@@ -103,12 +103,16 @@ Deferred items may be reconsidered only after the MVP is complete and only with 
 
 ### 5.3 Prioritized post-MVP extensions (owner direction, Phase 3)
 
-The owner asked that the architecture support more ambitious visual interactions and an interactive showcase of previously developed applications. These are **prioritized extensions, not MVP prerequisites**, and each needs explicit authorization after the core MVP is functional (D-012 still applies):
+The owner asked that the architecture support more ambitious visual interactions and an interactive showcase of previously developed applications. These are **prioritized extensions, not MVP prerequisites**, and each needs explicit authorization after the core MVP is complete and verified (D-012 still applies). Evaluation order set by the owner (D-026; details in `architecture.md` section 17.4):
 
-1. A signature visual enhancement (recommended in `architecture.md` section 17: an interactive skills-to-projects network), plus low-cost polish such as CSS-only section reveals and timeline styling.
-2. An interactive showcase of existing applications in isolated subdirectories, after their source code is inspected (`architecture.md` section 18).
+1. Scroll-triggered section reveals (reduced motion respected; content never depends on JavaScript).
+2. A static, network-inspired hero graphic.
+3. Integration of the existing flashcard and Pomodoro applications into the interactive showcase (`architecture.md` section 18), after source inspection.
+4. The interactive skills-to-projects network (potential signature enhancement).
+5. An enhanced professional experience timeline.
+6. More sophisticated scroll-driven storytelling.
 
-They are attempted only if time remains after the MVP is complete, tested, and deployed. They are the first items to drop under the scope-reduction order in section 8.2 and never displace academic requirements, testing, security, or accessibility.
+The order may change after the existing applications are inspected. These items are the first to drop under the scope-reduction order in section 8.2 and never displace academic requirements, testing, security, or accessibility.
 
 ### 5.4 Content dependency
 
@@ -166,7 +170,7 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 | 0 — Setup | Shared context, repository, tools, workflow | Project instructions; context files; repo connected; local tools verified | **Complete** (confirmed by the owner in the Phase 1 authorization) |
 | 1 — Planning | Purpose, scope, MVP, constraints, risks, milestones | `planning.md`, `decisions.md`, `CLAUDE.md`, `ai-interaction-log.md`, README skeleton, context files in `docs/` | **Complete** — owner reviewed and merged PR #1 (2026-12-06) |
 | 2 — Requirements | Functional and non-functional requirements, personas, user stories, acceptance criteria | `requirements.md` (all four in one file) | **Complete** — owner reviewed and merged PR #2 (2026-12-06) |
-| 3 — Design | System architecture, UI/UX design, security and privacy design | `architecture.md` (includes UI/UX design), `security.md` (security and privacy) | Owner approval — **in progress** (design PR open) |
+| 3 — Design | System architecture, UI/UX design, security and privacy design | `architecture.md` (includes UI/UX design), `security.md` (security and privacy) | Owner approval — **in progress** (PR #3 reviewed; design approved with refinements, effective on merge) |
 | 4 — Context and specification engineering | Refine agent instructions and AI workflow; write implementation specs | Refined `CLAUDE.md` (created in Phase 1 by design, D-015); iteration specifications | Owner approval |
 | 5 — Implementation | Build the MVP in three iterations | Source code via reviewed PRs | Each iteration's PR reviewed and merged by owner |
 | 6 — Testing | Execute test strategy; fix defects | `testing.md` (strategy and actual results), Playwright tests, manual accessibility results | Actual results recorded; MVP tests pass or failures documented |

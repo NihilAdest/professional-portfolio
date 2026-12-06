@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Proposed (Phase 3 — Security Design). Becomes the approved security specification when the owner merges the Phase 3 design pull request. |
+| **Status** | Reviewed by the owner with ChatGPT (GPT-6.2); approved decisions and corrections applied (D-026). Becomes the approved security specification when the owner merges PR #3. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, `requirements.md`, `decisions.md`, and `CLAUDE.md` |
 | **Last updated** | 2026-12-06 |
@@ -11,6 +11,17 @@
 This document is the practical threat model and security specification for the MVP and its planned extensions. It defines security controls (`SC-nn`), traces them to requirements, and states residual risks honestly.
 
 **Nothing here has been implemented or verified.** Controls describe intended design. Browser behavior statements are based on the relevant specifications and documentation at the time of writing and will be checked in Phase 6; results will be recorded in `testing.md` as they actually occur. No conformance or compliance is claimed.
+
+**How to read statements in this document:**
+
+| Kind of statement | Meaning | Example |
+| --- | --- | --- |
+| **Proposed control** | A design rule the implementation must follow. Approved when PR #3 is merged; not yet built. | "All storage access is wrapped in `try`/`catch`." |
+| **Expected browser behavior** | What specifications and browser documentation say should happen. Not observed in this project yet. | "`frame-ancestors` is ignored in a meta policy." |
+| **Calculated value** | Derived arithmetically from design values, not measured on a rendered page. | Contrast ratios in `architecture.md` section 9.2. |
+| **Verified result** | Observed by running a test or check. **There are none yet.** Each will be recorded in `testing.md` with the browser and version used. | — |
+
+Every control in section 9 has the status "Proposed; not verified" until `testing.md` records an actual result.
 
 ---
 
@@ -72,7 +83,7 @@ flowchart LR
 | --- | --- | --- |
 | TB-1 | Changes entering `main` | Unreviewed, malicious, or sensitive content reaching production (branch protection is deferred, D-019) |
 | TB-2 | Development dependency installation | Supply-chain compromise of the developer environment or test tooling |
-| TB-3 | Repository to GitHub Pages | Every committed file becomes publicly reachable (publication boundary) |
+| TB-3 | Repository to GitHub Pages | All committed content is public in the repository and may also be reachable on the site (publication boundary) |
 | TB-4 | Network delivery | Tampering or eavesdropping (mitigated by HTTPS) |
 | TB-5 | Page to browser storage | Storage is untrusted input; it is shared with every project site on the same origin |
 | TB-6 | Page to external sites | Reverse tabnabbing, phishing look-alike links, tracking via referrer |
@@ -85,14 +96,20 @@ flowchart LR
 
 ### 4.1 Evaluation of the proposed policy
 
-Proposed by the owner:
+Proposed by the owner (evaluated below):
 
 ```text
 default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self';
 connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';
 ```
 
-**Result: adopted unchanged for the MVP.** Every approved feature works within it, so no directive needs to be relaxed.
+**Result:** every approved feature works within the proposed policy, so no directive needed to be relaxed. The owner approved it and also approved adding two Trusted Types directives as defense in depth (section 4.3, D-026). **Approved policy for the core portfolio:**
+
+```text
+default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self';
+connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';
+require-trusted-types-for 'script'; trusted-types 'none';
+```
 
 | Directive | Needed by | Assessment |
 | --- | --- | --- |
@@ -120,21 +137,22 @@ Other directives considered and **not added**:
 ### 4.2 Placement and syntax rules
 
 - The policy is delivered with `<meta http-equiv="Content-Security-Policy" content="…">` as the **second** element in `<head>`, immediately after `<meta charset>`. A meta policy applies only to content that comes after it, so nothing that loads a resource may precede it.
-- Exactly one CSP meta element, in `index.html` only. (Each future showcase app page carries its own, section 8.)
+- Exactly one CSP meta element, in `index.html` only. (Each future showcase app page carries its own, section 8.4.)
 - No inline scripts, styles, or event handlers anywhere, including in SVG markup (`style` attributes inside inline SVG would be blocked; use presentation attributes such as `fill` or CSS classes).
 - Changing the policy is an architectural change that requires owner approval and an entry in `decisions.md`.
 
-### 4.3 Optional addition: Trusted Types (owner decision)
+### 4.3 Trusted Types (approved defense-in-depth control)
 
 ```text
 require-trusted-types-for 'script'; trusted-types 'none';
 ```
 
 - **Effect:** in supporting browsers, every DOM XSS "sink" that turns a string into HTML or script (`innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, string `setTimeout`, and similar) throws an error unless given a Trusted Type, and `trusted-types 'none'` allows no policies at all. This turns the "no `innerHTML`" coding rule (SC-02) into a browser-enforced rule.
-- **Support:** Trusted Types became Baseline newly available in February 2026 (Chrome and Edge 83, Safari 26, Firefox 148, per the web-features data at the time of writing). Older browsers ignore the directives; nothing breaks.
+- **Support (documentation, not tested):** the web-features data at the time of writing lists Trusted Types as Baseline newly available since February 2026 (Chrome and Edge 83, Safari 26, Firefox 148). Support is **not universal**: older browser versions ignore the directives, and enforcement in each engine has not been observed in this project. Where unsupported, nothing breaks, but nothing is enforced either.
 - **Compatibility with the design:** the MVP modules use only `textContent`, `classList`, `setAttribute`, `hidden`, and `createElement`/`createElementNS`, which are not Trusted Types sinks.
-- **Unverified:** delivery of these directives through a meta element is expected to work but must be confirmed in Phase 6 (for example, a Playwright test that `element.innerHTML = 'x'` throws in Chromium).
-- **Recommendation:** add it. It costs one line and demonstrates defense in depth on a security portfolio. Because it goes beyond the owner's proposed policy and is not required by approved functionality, it is **not** included in the adopted policy unless the owner approves it (decision 8 in `architecture.md` section 21.2).
+- **Unverified:** delivery of these directives through a meta element is expected to work but must be confirmed in Phase 6 in each engine the tests cover (for example, a Playwright test that assigning a string to `innerHTML` throws a `TypeError` and raises a `securitypolicyviolation` event). Results are recorded per browser, including any engine where it is not enforced. No claim of successful enforcement is made before that test runs.
+- **Not a substitute:** SC-02 (safe DOM APIs only) remains mandatory in all code, whether or not a browser enforces Trusted Types. Trusted Types is a second layer that catches mistakes; it is not the primary control.
+- **Decision:** approved by the owner in the Phase 3 review (D-026) and included in the policy in section 4.1. Future showcase apps adopt it unless an app's code requires a documented exception.
 
 ### 4.4 Meta-delivered CSP versus HTTP response headers
 
@@ -151,7 +169,7 @@ GitHub Pages does not allow custom response headers (D-010). A meta policy is th
 | `X-Frame-Options`, `Strict-Transport-Security`, `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options`, `Cross-Origin-Opener-Policy` | Settable | **Not settable** by the site |
 
 Partial substitutes available without headers:
-- **Referrer policy:** `<meta name="referrer" content="strict-origin-when-cross-origin">` is supported as a meta element. This is already the default in current browsers; adding it makes the intent explicit. Recommended (SC-07).
+- **Referrer policy:** `<meta name="referrer" content="strict-origin-when-cross-origin">` is supported as a meta element. It is already the default in current browsers; adding it makes the intent explicit (SC-07). What it does: **same-origin** requests send the full URL (path and query) as the referrer; **cross-origin** requests from HTTPS to HTTPS send only the origin (`https://nihiladest.github.io/`); requests from HTTPS to HTTP send no referrer. Because the site has no query strings or private paths, the full same-origin referrer reveals nothing sensitive.
 - **HSTS:** GitHub Pages' "Enforce HTTPS" redirects HTTP to HTTPS. Whether GitHub sends an HSTS header for `github.io` is controlled by GitHub, not the site; it will be observed and recorded in Phase 7, not assumed.
 - **Clickjacking:** no mitigation is available. The impact is low because the page has no state-changing actions; an attacker framing it could only show the portfolio inside their page (residual risk RR-2).
 
@@ -163,7 +181,7 @@ Likelihood (L) and impact (I): High / Medium / Low, judged for this specific sta
 
 | ID | Threat | Category | L | I | Controls | Residual |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | Cross-site scripting through unsafe DOM manipulation (for example, inserting text as HTML) | Tampering / XSS | L | H | SC-01 CSP without inline allowances; SC-02 safe DOM APIs only; no external data inputs; optional Trusted Types | Very low: there is no untrusted input source except `localStorage`, which is validated (SC-05) |
+| T-01 | Cross-site scripting through unsafe DOM manipulation (for example, inserting text as HTML) | Tampering / XSS | L | H | SC-01 CSP without inline allowances; SC-02 safe DOM APIs only; no external data inputs; SC-01a Trusted Types where the browser enforces it | Very low: there is no untrusted input source except `localStorage`, which is validated (SC-05) |
 | T-02 | Injection of a malicious third-party script or tracker (by a careless change or a "helpful" library) | Tampering / privacy | L | H | SC-01 (`'self'` only); SC-03 no third-party resources; owner review of every PR (SC-14); T-A-19 records every request | Low |
 | T-03 | Publishing sensitive personal information (phone, address, private email, résumé metadata) | Information disclosure | M | H | SC-09 content approval; SC-11 résumé review; FR-12.5; pre-release search (T-R-04) | Low to medium: depends on human review |
 | T-04 | Publishing confidential employer or academic information (internship details, internal tools, hostnames, client names, graded work) | Information disclosure | M | H | SC-12 confidentiality rules; SC-10 screenshot sanitization; owner review | Medium: judgment-dependent; the owner is the only person who knows what is confidential |
@@ -177,7 +195,7 @@ Likelihood (L) and impact (I): High / Medium / Low, judged for this specific sta
 | T-12 | Clickjacking (framing the site) | Spoofing | L | L | None available (no headers); no state-changing actions exist | Accepted (RR-2) |
 | T-13 | Email address harvesting and spam | Information disclosure | H | L | Owner chooses the address (I-09), for example a dedicated professional address | Accepted; obfuscation through JavaScript is not used because it breaks FR-14 and adds little |
 | T-14 | Visitor tracking or data collection | Privacy | L | M | SC-04: no analytics, cookies, pixels, or forms; no external requests on load | Very low. GitHub, as the host, receives standard request logs (IP address, user agent); this is outside the site's control |
-| T-15 | Search engines indexing documentation, tests, or screenshots on the live site | Information disclosure | M | L | SC-10 publication rule: everything committed is public by design | Accepted: these files are already public in the repository |
+| T-15 | Search engines indexing documentation, tests, or screenshots in the repository or on the live site | Information disclosure | M | L | SC-10 publication rule: all committed content is treated as public, whether or not it is published as a site resource | Accepted: these files are already public in the repository |
 
 ---
 
@@ -190,6 +208,7 @@ Likelihood (L) and impact (I): High / Medium / Low, judged for this specific sta
   3. Treat the stored value as untrusted input: accept only the exact strings `light` or `dark`; ignore everything else (SC-05).
   4. Wrap every storage call (`getItem`, `setItem`) in `try`/`catch`. Access to the `localStorage` property itself can throw when storage is disabled (for example, blocked site data), so the property access is inside the `try` too.
   5. No cookies, `sessionStorage`, IndexedDB, or cache storage are used.
+- **Namespacing is not isolation.** Prefixed keys and separate application documents (separate HTML pages, CSS, and JavaScript per app) prevent **accidental** collisions and keep code maintainable. They are **not** a security boundary: any script running on `https://nihiladest.github.io`, whether in this repository, a showcase subdirectory, or a different repository, can read, change, or delete every `localStorage` key on that origin, regardless of prefix. Moving an app to a separate repository under the same `github.io` hostname does **not** change this. Real isolation would need a different origin (for example, a different hostname such as a custom subdomain, or a different account's Pages site); that is out of scope for the MVP and not required while all same-origin code is written or reviewed by the owner.
 - **Residual:** the owner should not publish untrusted third-party code in any repository served from the same account's Pages origin (RR-4).
 
 ---
@@ -251,7 +270,7 @@ Rules: crop rather than blur where possible (blur can sometimes be reversed; sol
 - Only `https://` website links (FR-12.3) and one `mailto:` link (FR-12.4).
 - Destinations typed exactly and verified by visiting them at verification time (T-M-03), to avoid look-alike domains or typos that someone else could register.
 - Same-tab navigation by default; any `target="_blank"` link includes `rel="noopener noreferrer"` (FR-12.6) and announces that it opens a new tab.
-- `<meta name="referrer" content="strict-origin-when-cross-origin">`: destinations receive at most the origin, never the full URL.
+- `<meta name="referrer" content="strict-origin-when-cross-origin">`: cross-origin HTTPS destinations (GitHub, LinkedIn) receive only the origin; same-origin requests (the site's own files, a showcase app) receive the full URL; HTTP destinations receive nothing. See section 4.4.
 - No URL shorteners, no tracking parameters.
 
 ---
@@ -270,16 +289,28 @@ Rules: crop rather than blur where possible (blur can sometimes be reversed; sol
 - `package-lock.json` is committed; installs use `npm ci` (on Windows, `npm.cmd ci`, D-017) so the exact reviewed versions are installed.
 - Playwright downloads browser binaries from its own distribution servers during installation; this happens on the developer machine only.
 - `npm audit` may be run for information; findings in development-only packages are evaluated, not blindly "fixed" with `--force`.
-- Tests and tooling are never loaded by the page (NFR-09); they are publicly reachable as files but contain no secrets.
+- Tests and tooling are never loaded by the page (NFR-09); they are public in the repository (and may be reachable on the site) but contain no secrets.
 - No GitHub Actions workflows (CI deferred, D-012), so no workflow tokens or third-party actions are involved.
 
-### 8.3 Showcase applications (future)
+### 8.3 Local development and test server (SC-16)
+
+The approved test setup serves the site with a small server built on Node's `node:http` module (`tests/support/static-server.js`, `architecture.md` section 3.1). It is development-only, never deployed, and must not become a way to expose the developer's machine. Requirements:
+
+1. **Loopback only:** listen on `127.0.0.1` by default, never `0.0.0.0` or `::`. Another address only if the owner explicitly requires it for a documented reason.
+2. **Allow-list, not a whole-folder mount:** serve only the site's runtime paths: `index.html`, `css/`, `js/`, `assets/`, and, when authorized later, `showcase/`. Everything else returns 404: `.git/`, dotfiles such as `.env` and `.gitignore`, `node_modules/`, `tests/`, `docs/`, `screenshots/`, `package*.json`, `playwright.config.js`, and any path outside the repository.
+3. **Directory traversal prevention:** decode the URL path once (reject malformed encoding with 400), reject null bytes and backslashes, normalize with `path.posix.normalize`, resolve against the repository root with `path.resolve`, and serve only if the resolved path is inside the allowed directory (compare with the root plus a path separator). Resolve symbolic links with `fs.realpath` and apply the same check, so a link cannot point outside the root.
+4. **Subpath:** requests must begin with `/professional-portfolio/` (mirroring GitHub Pages); `/` redirects there; other prefixes return 404.
+5. **Minimal behavior:** `GET` and `HEAD` only (others 405); no directory listings (a directory maps only to its `index.html`); a fixed MIME-type map for the file types the site uses, with unknown types refused; no request bodies, uploads, or write operations; no logging of request headers.
+6. **No production drift:** the server does not add security headers that GitHub Pages cannot send (such as a header CSP), so tests see the same policy visitors get: the meta CSP. `X-Content-Type-Options: nosniff` may be sent for local safety; tests must not depend on it.
+7. **Lifecycle:** started and stopped by Playwright's `webServer` setting for test runs; a fixed default port that can be overridden by an environment variable.
+
+### 8.4 Showcase applications (future)
 
 The showcase (`architecture.md` section 18) adds code to the same origin. Security requirements to adopt when it is authorized:
 
 1. Each app page has its own meta CSP, at least as strict as the portfolio's; any exception (for example, inline scripts in an existing app) is refactored or explicitly approved and documented.
 2. No third-party runtime resources; vendored libraries need licenses and review.
-3. Storage keys namespaced `professional-portfolio:showcase:<app>:`; no sensitive data stored; defensive access.
+3. Storage keys namespaced `professional-portfolio:showcase:<app>:`; no sensitive data stored; defensive access. Namespacing avoids collisions only; it does not isolate apps from each other or from the portfolio (section 6).
 4. Apps are launched by navigation, not embedded in iframes, so the portfolio's `frame-src 'none'` stays.
 5. Source code is inspected before import for secrets, hard-coded endpoints, external API calls (would need `connect-src`), `eval`, and `innerHTML` with untrusted data.
 6. Ownership, licensing, and attribution are confirmed by the owner before publication.
@@ -290,8 +321,9 @@ The showcase (`architecture.md` section 18) adds code to the same origin. Securi
 
 | Control | Description | Requirements | Planned verification |
 | --- | --- | --- | --- |
-| **SC-01** Content Security Policy | Meta CSP from section 4.1, second element in `<head>`; no inline code anywhere; optional Trusted Types (4.3) | NFR-09, NFR-10 | T-R-05 (source review); T-A-20 (no inline code); Playwright check that no `securitypolicyviolation` event occurs during normal use; manual check that an injected inline script is blocked (Phase 6) |
-| **SC-02** Safe DOM APIs | JavaScript uses `textContent`, `classList`, `setAttribute`, `hidden`, `createElement`/`createElementNS`; never `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, or string timers | NFR-10, FR-14 | T-R-05 (search the source for these APIs); optional Trusted Types enforcement test |
+| **SC-01** Content Security Policy | Approved meta CSP from section 4.1, second element in `<head>`; no inline code anywhere | NFR-09, NFR-10 | T-R-05 (source review); T-A-20 (no inline code); Playwright check that no `securitypolicyviolation` event occurs during normal use; manual check that an injected inline script is blocked (Phase 6) |
+| **SC-01a** Trusted Types (defense in depth) | `require-trusted-types-for 'script'; trusted-types 'none'` (section 4.3); does not replace SC-02 | NFR-10 | Per-engine Playwright check that a string assignment to `innerHTML` is rejected; results recorded per browser, including engines where it is not enforced |
+| **SC-02** Safe DOM APIs | JavaScript uses `textContent`, `classList`, `setAttribute`, `hidden`, `createElement`/`createElementNS`; never `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, or string timers | NFR-10, FR-14 | T-R-05 (search the source for these APIs); SC-01a test |
 | **SC-03** No third-party resources | All resources same-origin and relative | NFR-09 | T-A-19 (record every request; all same-origin) |
 | **SC-04** No tracking or collection | No analytics, cookies, pixels, forms, or beacons | NFR-13, FR-12.5 | T-A-21 (no cookies; storage holds only the theme key); T-R-05 |
 | **SC-05** Defensive storage | Namespaced key; allow-list `light`/`dark`; all access in `try`/`catch`; theme preference only | FR-09.2, FR-09.3, NFR-11, NFR-13 | T-A-09, T-A-10 (storage blocked), T-A-21; test with an invalid stored value |
@@ -299,12 +331,15 @@ The showcase (`architecture.md` section 18) adds code to the same origin. Securi
 | **SC-07** External link safety | HTTPS destinations verified; same tab by default; `noopener noreferrer` with `_blank`; referrer meta | FR-12.2, FR-12.3, FR-12.6 | T-A-13, T-M-03 |
 | **SC-08** Secret management | No secrets needed; `.gitignore`; diff review; pre-release search | NFR-08 | Diff review per PR; T-R-04 |
 | **SC-09** Content approval | Only owner-approved personal content; placeholders marked and removed before release | NFR-08, CR-01 to CR-08 | T-R-01, T-R-03 |
-| **SC-10** Publication boundary and screenshot sanitization | Everything committed is public; screenshot checklist (7.3); owner review before commit | NFR-08, US-14.2 | T-R-04; owner confirmation recorded in the interaction log |
+| **SC-10** Publication boundary and screenshot sanitization | All committed content is treated as public (repository, history, and possibly the site); screenshot checklist (7.3); owner review before commit | NFR-08, US-14.2 | T-R-04; owner confirmation recorded in the interaction log |
 | **SC-11** Résumé review | Public-safe content; metadata review; fresh export | FR-13.2, NFR-08 | T-R-02 |
 | **SC-12** Confidentiality of employer and academic information | Rules in 7.5 | FR-02.3, NFR-08 | T-R-01 (owner content approval) |
 | **SC-13** Dependency hygiene | One dev dependency; lockfile; `npm ci`; nothing served from `node_modules` | NFR-09 | T-R-05 (dependency review) |
 | **SC-14** Human-controlled changes | Feature branches and PRs; owner reviews and merges; Claude never pushes to `main`, merges, force-pushes, or configures Pages (D-014, `CLAUDE.md` section 5) | Process (D-014) | PR history (public); interaction log |
 | **SC-15** History awareness | Review before commit; history rewrite only with owner authorization (section 10) | NFR-08 | T-R-04 includes history |
+| **SC-16** Local development server hardening | Requirements in section 8.3 | NFR-08, NFR-14 | T-R-05 (source review of `tests/support/static-server.js`); automated negative tests: traversal attempts (`../`, encoded `%2e%2e%2f`, backslashes), requests for `.git/`, `.env`, `node_modules/`, `tests/`, `docs/` return 403 or 404; server listens on `127.0.0.1` only |
+
+**Status of every control above: Proposed; not verified.** Results will be recorded in `testing.md`.
 
 ---
 

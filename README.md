@@ -28,11 +28,11 @@ See [`docs/planning.md`](docs/planning.md) for full scope, deferred features, an
 
 ## 2. Architecture Summary
 
-*Proposed design, pending owner approval; nothing is implemented yet.*
+*Design reviewed and approved by the owner with refinements, effective when PR #3 is merged (D-026). Nothing is implemented yet.*
 
 Approved direction: a static, client-side site built with HTML5, CSS3, and vanilla JavaScript, hosted on GitHub Pages, with no backend, database, or framework. Essential content is static HTML; JavaScript adds category filtering and theme switching as progressive enhancement. Playwright is planned for automated testing.
 
-Proposed in Phase 3 ([`docs/architecture.md`](docs/architecture.md), [`docs/security.md`](docs/security.md)): one `index.html`; one stylesheet organized with cascade layers and design tokens; a tiny `theme-init.js` that applies a saved theme before first paint; an ES module entry (`main.js`) that initializes independent theme and project-filter modules; a strict meta Content Security Policy with no inline code; GitHub Pages publishing from `main` root with `.nojekyll`. See [`docs/decisions.md`](docs/decisions.md) (D-025).
+Proposed in Phase 3 ([`docs/architecture.md`](docs/architecture.md), [`docs/security.md`](docs/security.md)): one `index.html`; one stylesheet organized with cascade layers and design tokens; a tiny `theme-init.js` that applies a saved theme before first paint; an ES module entry (`main.js`) that initializes independent theme and project-filter modules; a strict meta Content Security Policy with no inline code, plus Trusted Types as defense in depth (enforcement to be verified); GitHub Pages publishing from `main` root with `.nojekyll`. See [`docs/decisions.md`](docs/decisions.md) (D-025, D-026).
 
 ## 3. AI Models and Tools Used
 
@@ -67,8 +67,8 @@ Additional AI tools are optional and will be added only when justified.
 | [`docs/planning.md`](docs/planning.md) | Project plan and risk assessment | Approved (Phase 1) |
 | [`docs/decisions.md`](docs/decisions.md) | Engineering decision log | Living document |
 | [`docs/ai-interaction-log.md`](docs/ai-interaction-log.md) | AI interactions, orchestration, evaluations, corrections, evidence references | Living document |
-| [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Approved (PR #2 merged) |
-| [`docs/architecture.md`](docs/architecture.md) | System architecture, UI/UX design, wireframes, extensibility, showcase and deployment architecture | Proposed (Phase 3); approved on owner merge |
-| [`docs/security.md`](docs/security.md) | Threat model, Content Security Policy, security and privacy controls, residual risks | Proposed (Phase 3); approved on owner merge |
+| [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Approved (PR #2 merged); RC-01 and RC-02 applied in PR #3 |
+| [`docs/architecture.md`](docs/architecture.md) | System architecture, UI/UX design, wireframes, extensibility, showcase and deployment architecture | Approved with refinements; effective on merge of PR #3 |
+| [`docs/security.md`](docs/security.md) | Threat model, Content Security Policy, security and privacy controls, residual risks | Approved with refinements; effective on merge of PR #3 |
 | `docs/testing.md` | Testing strategy, actual results, production verification | Planned (Phase 6) |
 | `screenshots/` | Screenshots of all AI prompts and interactions and of the application, in phase folders `00-setup/` through `08-final-application/` | Planned; no screenshots committed yet |

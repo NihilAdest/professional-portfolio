@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved requirements baseline** (owner merged PR #2 on 2026-12-06). Proposed clarifications from Phase 3 (RC-01 to RC-03 in [`architecture.md`](architecture.md) section 21.1) are not applied and need owner approval. |
+| **Status** | **Approved requirements baseline** (owner merged PR #2 on 2026-12-06), with clarifications RC-01 and RC-02 approved by the owner in the Phase 3 design review (D-026) and applied here; they take effect when the owner merges PR #3. RC-03 is approved conditionally (section 3.1). |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 2 task specification and approved decisions |
-| **Last updated** | 2026-12-06 (status line only, Phase 3) |
+| **Last updated** | 2026-12-06 (Phase 3: RC-01, RC-02, conditional RC-03; see section 11) |
 | **Related** | [`architecture.md`](architecture.md) · [`security.md`](security.md) · [`planning.md`](planning.md) · [`decisions.md`](decisions.md) · [`assignment.md`](assignment.md) · [`ai-interaction-log.md`](ai-interaction-log.md) · [`../CLAUDE.md`](../CLAUDE.md) |
 
 This document is the single source for the MVP's functional and non-functional requirements, content requirements, user personas, user stories, acceptance criteria, and requirements traceability (D-013). It specifies **what** the site must do and how each requirement will be judged. It does **not** specify layout, visual design, file structure, or code; those belong to Phase 3 (`architecture.md`, `security.md`).
@@ -32,7 +32,7 @@ This document is the single source for the MVP's functional and non-functional r
 
 | Term | Meaning |
 | --- | --- |
-| Main sections | Introduction, Education and Experience, Skills, Projects, and Contact. Final section names are a Phase 3 decision. |
+| Main sections | Introduction, Education and Experience, Skills, Projects, and Contact. Final section names (Phase 3, `architecture.md` section 10.2): Introduction (`#intro`), About (with Education, `#about`), Experience (`#experience`), Skills (`#skills`), Projects (`#projects`), and Contact (`#contact`). |
 | Project card | One project entry in the Projects section, written as static HTML. |
 | JavaScript-dependent control | Any control that works only with JavaScript: the category filter, the theme toggle, and a mobile menu toggle if one is used. |
 | Approved content | Personal or professional content supplied or approved by the owner (section 4). |
@@ -181,13 +181,15 @@ All NFRs are **Mandatory engineering targets**. They are verified in Phases 6 an
 | NFR-09 | Third-party and development dependencies | (1) The page loads zero resources (scripts, stylesheets, fonts, images, frames) from origins other than its own; navigation to external links the visitor activates is not counted. (2) No runtime package dependency exists. (3) The application never requests or references development-only files (for example, Playwright tests and configuration, package manifests, `node_modules`). This requirement covers runtime loading only: files in the published source may still be publicly reachable by URL on GitHub Pages even if the page never loads them. Which files are published (the publication boundary) is decided in Phase 3 (OD-17). | A, R |
 | NFR-10 | Separation of concerns | Structure is in HTML files, presentation in CSS files, and behavior in JavaScript files. The HTML contains no `style` attributes, no `<style>` blocks, no inline `<script>` code, and no inline event-handler attributes (such as `onclick`). Any exception (for example, a pre-paint theme script, OD-08) requires owner approval in Phase 3. | R, A |
 | NFR-11 | Reliability without JavaScript or storage | With JavaScript disabled, and with the script request blocked (simulating a failed load), FR-14 passes. With storage blocked, FR-09.2 passes. During the automated test run, no uncaught JavaScript error is reported. | A |
-| NFR-12 | Navigation and typography | One navigation, in the same position, containing every main section; navigation labels match the section headings they point to; the heading structure has one `h1` and no skipped levels; body text is at least 16 CSS px; text can be zoomed to 200% with no loss of content or function (WCAG 1.4.4); WCAG 1.4.12 text-spacing overrides cause no loss of content; type sizes and spacing come from a single defined set (specified in Phase 3). | R, M, A (partial) |
+| NFR-12 | Navigation and typography | One navigation, in the same position, containing every main section; navigation labels match the section headings they point to; the heading structure has one `h1` and no skipped levels; paragraph and list text is at least 16 CSS px, and secondary labels (technology tags, eyebrow text, footer metadata) are at least 14 CSS px (RC-02); text can be zoomed to 200% with no loss of content or function (WCAG 1.4.4); WCAG 1.4.12 text-spacing overrides cause no loss of content; type sizes and spacing come from a single defined set (specified in Phase 3). | R, M, A (partial) |
 | NFR-13 | Privacy | No analytics, tracking scripts, tracking pixels, cookies, forms, or other collection of visitor information. The only data the site stores in the browser is the theme preference (FR-09.3). | A, R |
 | NFR-14 | Static hosting compatibility | Every served file is static; no server-side code, build step, or server configuration is required; every internal URL is relative (no root-relative `/` paths) so the site works from the `/professional-portfolio/` subpath; every file reference matches the file name's case exactly; the site works when served from a subpath by a local static server and from GitHub Pages. | A, R, M (after deployment) |
 
 ### 3.1 Applicable WCAG 2.2 success criteria (NFR-03)
 
 Applicable to this site (A and AA): 1.1.1 Non-text Content · 1.3.1 Info and Relationships · 1.3.2 Meaningful Sequence · 1.4.1 Use of Color · 1.4.3 Contrast (Minimum) · 1.4.4 Resize Text · 1.4.10 Reflow · 1.4.11 Non-text Contrast · 1.4.12 Text Spacing · 2.1.1 Keyboard · 2.1.2 No Keyboard Trap · 2.4.1 Bypass Blocks · 2.4.2 Page Titled · 2.4.3 Focus Order · 2.4.4 Link Purpose (In Context) · 2.4.6 Headings and Labels · 2.4.7 Focus Visible · 2.4.11 Focus Not Obscured (Minimum) · 2.5.8 Target Size (Minimum) · 3.1.1 Language of Page · 3.2.3 Consistent Navigation · 4.1.2 Name, Role, Value · 4.1.3 Status Messages.
+
+**Conditional (RC-03, approved conditionally, D-026):** if animated enhancements are later authorized, the motion-related criteria that the actual animations make applicable are added here and verified, at minimum evaluating 2.2.2 Pause, Stop, Hide (any automatic motion lasting more than five seconds alongside other content) and 2.3.1 Three Flashes or Below Threshold, plus `prefers-reduced-motion` behavior as a design target. They do not apply to the MVP, which has no automatic or looping animation.
 
 Expected not applicable to the MVP as scoped (no media, forms, time limits, or authentication): time-based media (1.2.x), input assistance (3.3.x, including 3.3.8 Accessible Authentication), timing (2.2.x), and pointer gestures (2.5.1). If Phase 3 adds content of these kinds, the matching criteria become applicable.
 
@@ -266,7 +268,7 @@ Format: *As a [user], I want [capability], so that [benefit].* Each story's acce
 | ID | Persona | Story | Acceptance criteria | Requirements |
 | --- | --- | --- | --- | --- |
 | US-01 | P1 | As a recruiter, I want to see who the candidate is and their professional focus as soon as the page opens, so that I can decide quickly whether to keep reading. | The introduction's heading and the start of its summary are visible without scrolling at 375 × 667 px and at 1280 × 800 px; FR-01.1–FR-01.3 pass. | FR-01 |
-| US-02 | P1 | As a recruiter, I want to read the candidate's education and experience in one place, so that I can check basic qualifications. | Education and experience are reachable by one navigation link; FR-02.1–FR-02.3 pass. | FR-02, FR-10 |
+| US-02 | P1 | As a recruiter, I want to find the candidate's education and experience quickly from the navigation, so that I can check basic qualifications. | Education and experience are each reachable by a single navigation link (one activation) (RC-01); FR-02.1–FR-02.3 pass. | FR-02, FR-10 |
 | US-03 | P1, P2 | As a hiring manager, I want skills grouped by area, so that I can quickly see coverage in security, networking, systems, cloud, and programming. | FR-03.1–FR-03.2 pass; each group has a heading readable by a screen reader. | FR-03 |
 | US-04 | P2 | As a hiring manager, I want to expand a project to read its details and technologies, so that I can judge practical ability without leaving the page. | FR-04.1 and FR-05.1–FR-05.4 pass; expanding a project does not navigate away from the page. | FR-04, FR-05 |
 | US-05 | P2 | As a hiring manager, I want to filter projects by category and return to all projects, so that I can focus on the areas relevant to my role. | FR-06.1–FR-06.5 and FR-07.1–FR-07.2 pass; each category shows only matching projects. | FR-06, FR-07 |
@@ -296,7 +298,7 @@ Planned test IDs are placeholders for Phase 6. **No test has been written or run
 | Requirement | User stories | Verification | Planned tests |
 | --- | --- | --- | --- |
 | FR-01 | US-01 | A, R | T-A-01 (introduction position, single `h1`, summary word count of at most 100), T-R-01 (content approval) |
-| FR-02 | US-02 | A, R | T-A-02 (sections present), T-R-01 |
+| FR-02 | US-02 | A, R | T-A-02 (sections present), T-A-11 (education and experience each one navigation activation away; RC-01), T-R-01 |
 | FR-03 | US-03 | A, R | T-A-02, T-R-01 |
 | FR-04 | US-04 | A, R | T-A-03 (card structure and categories), T-R-01 |
 | FR-05 | US-04, US-08 | A, M | T-A-04 (details toggle, keyboard), T-M-01 (keyboard pass) |
@@ -321,7 +323,7 @@ Planned test IDs are placeholders for Phase 6. **No test has been written or run
 | NFR-09 | US-14 | A, R | T-A-19 (all requests same-origin; no request for development-only files), T-R-05 (dependency review; no page reference to development files) |
 | NFR-10 | US-14 | R, A | T-R-05, T-A-20 (no inline styles, scripts, or handlers) |
 | NFR-11 | US-11 | A | T-A-10, T-A-15, console-error check in every automated test |
-| NFR-12 | US-02, US-13 | R, M, A | T-A-01, T-M-08 (zoom 200% and text spacing) |
+| NFR-12 | US-02, US-13 | R, M, A | T-A-01, T-A-23 (computed font sizes: paragraph and list text at least 16 px, secondary labels at least 14 px; RC-02), T-M-08 (zoom 200% and text spacing) |
 | NFR-13 | US-14 | A, R | T-A-21 (no cookies; storage holds only the theme key), T-R-05 |
 | NFR-14 | US-14 | A, R, M | T-A-22 (served from a subpath), T-M-07 (live site) |
 | CR-01–CR-08 | US-01–US-03, US-09, US-10 | R | T-R-01 (owner content approval), T-R-03 (no placeholders at release) |
@@ -360,4 +362,13 @@ These are issues found while turning the baseline into testable requirements. **
 
 ## 10. Approval
 
-This document becomes the approved requirements baseline when the owner merges PR #2, which introduces it. Changes after approval require owner approval and an entry in `decisions.md`.
+This document became the approved requirements baseline when the owner merged PR #2. Changes after approval require owner approval and an entry in `decisions.md`.
+
+## 11. Change history
+
+| Date | Change | Approval |
+| --- | --- | --- |
+| 2026-12-06 | **RC-01:** US-02 now reads "each reachable by a single navigation link (one activation)", matching the approved layout in which Education sits in About and Experience has its own section. Story wording adjusted from "in one place" to "quickly from the navigation". Traceability: FR-02 adds T-A-11. | Owner, Phase 3 design review (D-026); effective on merge of PR #3 |
+| 2026-12-06 | **RC-02:** NFR-12 minimum text size split into paragraph and list text (16 px) and secondary labels (14 px). Traceability: NFR-12 adds planned test T-A-23. | Owner, Phase 3 design review (D-026); effective on merge of PR #3 |
+| 2026-12-06 | **RC-03 (conditional):** motion accessibility criteria (section 3.1) apply only when animated enhancements are authorized, evaluated against the actual animations introduced. No change to the MVP criteria. | Owner, conditional approval (D-026) |
+| 2026-12-06 | Main-section names recorded in section 1.3 from the approved design. | Owner, Phase 3 design review (D-026) |

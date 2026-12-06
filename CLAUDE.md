@@ -50,7 +50,7 @@ Precedence: the owner's latest explicit instruction → approved decisions in `d
 - **Stack:** HTML5, CSS3, vanilla JavaScript. No front-end framework, build step, or CSS preprocessor. Playwright is a development-only test dependency, added only when authorized.
 - **Deferred (do not implement without explicit authorization):** JSON content management, project search, separate project pages, contact forms, backend services, databases, CI pipelines, axe-core, analytics, blogging, custom domains, and other nonessential enhancements.
 
-GitHub Pages considerations (detailed in `docs/architecture.md` section 19 and `docs/security.md`; binding once the Phase 3 design is merged): the site is served from a repository subpath, so relative URLs are needed; file names are case-sensitive; HTTP security headers cannot be set, so the CSP is a `<meta>` element; every file committed to `main` is publicly reachable on the site, linked or not; all `*.github.io` project sites of the account share one origin, so storage keys are namespaced (`professional-portfolio:`).
+GitHub Pages considerations (detailed in `docs/architecture.md` section 19 and `docs/security.md`; binding once the Phase 3 design is merged): the site is served from a repository subpath, so relative URLs are needed; file names are case-sensitive; HTTP security headers cannot be set, so the CSP is a `<meta>` element; all committed content is public through the repository and potentially through GitHub Pages, linked or not; all `*.github.io` project sites of the account share one origin, so storage keys are namespaced (`professional-portfolio:`), and namespacing prevents collisions but is not security isolation.
 
 ## 5. Development permissions
 
@@ -86,7 +86,7 @@ Claude must **not**:
 - Use safe DOM APIs (for example, `textContent`, `classList`, attributes). Do not insert data as HTML.
 - Do not add third-party scripts, trackers, or services without owner approval.
 - Review every diff for sensitive information before committing. Flag résumé metadata and screenshot contents for owner review.
-- Detailed security requirements will be defined in `docs/security.md` (Phase 3).
+- Detailed security controls are in `docs/security.md` (SC-01 to SC-16), including the meta CSP with Trusted Types and the local development server hardening rules. Trusted Types is defense in depth; safe DOM APIs remain mandatory regardless.
 
 ## 7. Accessibility expectations
 

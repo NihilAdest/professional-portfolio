@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Proposed (Phase 3 — System Architecture, UI/UX Design, and Security Design). Becomes the approved design when the owner merges the Phase 3 design pull request. Section 21 lists the choices most worth explicit review. The proposed requirement clarifications in section 21.1 are not applied to `requirements.md` by merging; they need the owner's explicit approval. |
+| **Status** | Reviewed by the owner with ChatGPT (GPT-6.2) on 2026-12-06; the design decisions in section 21.2 were approved and the review corrections applied (D-026). Becomes the approved design when the owner merges PR #3. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
 | **Last updated** | 2026-12-06 |
@@ -36,7 +36,7 @@ This document specifies **how** the MVP will be structured, presented, and deplo
 18. [Interactive application showcase (extension)](#18-interactive-application-showcase-extension)
 19. [Deployment architecture](#19-deployment-architecture)
 20. [Requirements traceability and verification](#20-requirements-traceability-and-verification)
-21. [Proposed requirement clarifications and decisions for the owner](#21-proposed-requirement-clarifications-and-decisions-for-the-owner)
+21. [Requirement clarifications and owner decisions](#21-requirement-clarifications-and-owner-decisions)
 
 ---
 
@@ -68,7 +68,7 @@ The references are treated as conceptual direction. The overall aesthetic is kep
 | V-5 | Image area at the top of each project card | No approved project images; images add weight (NFR-06) and screenshot review (NFR-08) | No image area by default. A project may show an owner-approved, public-safe image with alt text; otherwise the card uses a thin category-colored top border (section 13.1). |
 | V-6 | "Project details +" link-style text | FR-05: native `<details>` | Styled `<summary>`; the "+" becomes a CSS marker that rotates when open (no motion under reduced motion). |
 | V-7 | Architecture diagram with a JavaScript "Navigation — mobile controls" component | FR-11.3, FR-14: links must work without JavaScript | Recommended MVP navigation needs no JavaScript (section 12). The alternative with a JavaScript toggle is documented for the owner's choice. |
-| V-8 | The authorization mentions mobile and light-mode wireframes | Only the desktop dark-mode wireframe was among the attachments (one attachment is a note suggesting that missing wireframe screenshots be added) | Mobile and light-mode designs below were derived from the written specification and the desktop reference. The owner may compare them with ChatGPT's versions. |
+| V-8 | The authorization mentions mobile and light-mode wireframes | Only the desktop dark-mode wireframe was among the attachments (one attachment is a note suggesting that missing wireframe screenshots be added) | Mobile and light-mode designs below were derived from the written specification and the desktop reference. **Owner clarification (D-026):** this is acceptable; the written mobile and light-mode specifications are authoritative, and wireframes are conceptual, not pixel-perfect requirements. |
 | V-9 | Showcase "Launch application" links with an external-link icon | Opening new tabs needs `rel="noopener"` (FR-12.6) and warns users of context change | Showcase apps open in the same tab and each app links back (section 18). |
 
 ---
@@ -171,7 +171,7 @@ The proposed structure is sound and is adopted with four justified adjustments:
 | `assets/` | Correct. | **Adjustment 2:** use subfolders only when files exist: `assets/icons/` (SVG, favicon), `assets/images/` (approved images), `assets/documents/` (résumé PDF, FR-13). All file names lowercase with hyphens (NFR-14 case sensitivity). |
 | `tests/` | Correct. | Use `tests/e2e/` for Playwright specs and `tests/support/` for helpers. |
 | `package.json`, `package-lock.json` | Correct for a development-only dependency. | `"private": true`; `@playwright/test` as the only `devDependency`; no `dependencies` section (NFR-09). Added only when Phase 5/6 authorizes it. |
-| `playwright.config.js` | Required: it defines browsers (NFR-02), the base URL, and the web server for tests. | **Adjustment 3:** serve the site under the `/professional-portfolio/` subpath during tests (NFR-14, T-A-22) using a small static server written with Node's built-in `node:http` module in `tests/support/static-server.js`. This avoids adding a second package (for example `http-server`) and reproduces the GitHub Pages path structure. |
+| `playwright.config.js` | Required: it defines browsers (NFR-02), the base URL, and the web server for tests. | **Adjustment 3:** serve the site under the `/professional-portfolio/` subpath during tests (NFR-14, T-A-22) using a small static server written with Node's built-in `node:http` module in `tests/support/static-server.js`. This avoids adding a second package (for example `http-server`) and reproduces the GitHub Pages path structure. The server binds to `127.0.0.1`, serves only an allow-list of site paths, and rejects directory traversal; it never exposes `.git`, dotfiles, `node_modules`, tests, documentation, or anything outside the repository (`security.md` section 8.3, SC-16). |
 | `.nojekyll` | Correct (section 19). | None. |
 | (missing) | `node_modules/`, `test-results/`, and `playwright-report/` must never be committed (they would be published, section 19.3). | **Adjustment 4:** add a `.gitignore` with those entries when the test tooling is added. |
 
@@ -199,7 +199,7 @@ professional-portfolio/
 ├── tests/                      # Development only (never loaded by the page, NFR-09)
 │   ├── e2e/                    # Playwright specs, named by requirement area
 │   └── support/
-│       └── static-server.js    # node:http server mounting the repo at /professional-portfolio/
+│       └── static-server.js    # node:http, 127.0.0.1 only, allow-listed site paths at /professional-portfolio/
 ├── package.json                # † private; devDependencies: @playwright/test only
 ├── package-lock.json           # † committed for reproducible installs
 ├── playwright.config.js        # † browsers, base URL, webServer
@@ -253,7 +253,7 @@ flowchart TB
         l3["mailto: address"]
         l4["showcase/* apps (future extension)"]
     end
-    subgraph published["Publication boundary: everything committed to main is served by GitHub Pages"]
+    subgraph published["Publication boundary: committed content is public in the repository and may be reachable on GitHub Pages"]
         p1["docs/*.md, README.md, CLAUDE.md"]
         p2["tests/*, package.json, playwright.config.js"]
         p3["screenshots/*"]
@@ -269,7 +269,7 @@ flowchart TB
 | --- | --- | --- |
 | **Runtime** | Files the page requests during normal loading. All same-origin. | NFR-09 (zero third-party resources); CSP `default-src 'none'` with `'self'` allowances (`security.md`); T-A-19 records every request. |
 | **Linked** | Destinations fetched only after a visitor's action. | `https://` only (FR-12.3); new-tab links need `rel="noopener"` (FR-12.6); the design opens links in the same tab by default (section 15.5). |
-| **Publication** | Every file on the publishing branch and folder (`main`, root) is reachable by URL on the live site, linked or not. | Treated as public. All committed content must be approved for public disclosure. See section 19.3 and `security.md` SC-10 (resolves OD-17, pending owner approval). |
+| **Publication** | All committed content is public in the repository and its history, and files on the publishing branch and folder (`main`, root) may also be reachable by URL on the live site, linked or not. | Treated as public whether or not GitHub Pages actually serves a given file. All committed content must be approved for public disclosure. See section 19.3 and `security.md` SC-10 (OD-17). |
 | **Excluded** | Files that must never enter Git. | `.gitignore`; diff review (NFR-08); `security.md` SC-08. |
 
 ---
@@ -469,7 +469,7 @@ Contrast ratios are calculated with the WCAG 2.x relative-luminance formula. The
 
 | Token | Size | Use |
 | --- | --- | --- |
-| `--text-sm` | 0.875rem (14 px) | Tags, eyebrow, footer metadata (not paragraph text; see section 21.1, RC-02) |
+| `--text-sm` | 0.875rem (14 px) | Tags, eyebrow, footer metadata (secondary labels, not paragraph text; allowed by NFR-12 as clarified by RC-02) |
 | `--text-base` | 1rem (16 px) | Body text minimum (NFR-12) |
 | `--text-lg` | 1.25rem (20 px) | Hero subtitle, lead paragraphs |
 | `--text-xl` | 1.5rem (24 px) | `h3` (card titles) |
@@ -542,7 +542,7 @@ Each navigation label equals its target heading (NFR-12). Final names are propos
 | Projects | `projects` | Projects | Featured Projects |
 | Contact | `contact` | Contact | Let's Connect |
 
-The reference wireframe's longer phrases may be used as eyebrow text above a heading (for example "Featured work" above "Projects") without changing the heading. Splitting "Education and Experience" into About and Experience follows the owner's Phase 3 layout list; see RC-01 in section 21 for the related user-story wording.
+The reference wireframe's longer phrases may be used as eyebrow text above a heading (for example "Featured work" above "Projects") without changing the heading. Splitting "Education and Experience" into About and Experience follows the owner's Phase 3 layout list; the related user-story wording was clarified by RC-01 (approved and applied to `requirements.md`).
 
 ---
 
@@ -786,7 +786,7 @@ The filter group is written in static HTML with the `hidden` attribute, so butto
 
 ### 14.1 Behavior
 
-1. **Default:** follow the operating-system preference (`prefers-color-scheme`); light if the system has no preference. This works without JavaScript because it is pure CSS (resolves OD-08 part 1, pending approval; FR-08.4 still holds: one readable mode is shown).
+1. **Default:** follow the operating-system preference (`prefers-color-scheme`); light if the system has no preference. This works without JavaScript because it is pure CSS (resolves OD-08, D-026; FR-08.4 still holds: one readable mode is shown).
 2. **Explicit choice:** the theme button switches to the other theme and stores `light` or `dark` under `professional-portfolio:theme` (FR-09.3). The key is namespaced because every GitHub Pages project site of the account shares the origin `https://nihiladest.github.io` and therefore one `localStorage` (`security.md` section 6).
 3. **Following system changes:** while no explicit preference is stored, the CSS media query keeps the page in sync with system changes automatically; the module listens to `matchMedia('(prefers-color-scheme: dark)')` only to keep `aria-pressed` accurate.
 4. **Returning to the system default:** the MVP toggle is two-state; once a visitor chooses, the choice persists. A three-state control (Light, Dark, System) is a possible later refinement; not required by FR-08 or FR-09.
@@ -893,7 +893,7 @@ Mobile-first CSS with `min-width` media queries.
 4. **Hidden-until-revealed states are applied by the enhancement itself** (as with controls, section 8), never by default CSS, so content is never left invisible when a script fails.
 5. **Lazy loading of heavy enhancements.** `main.js` can load a future enhancement with dynamic `import()` after the core features initialize, and only when the browser supports what it needs. The core page weight is unchanged.
 6. **One file per enhancement, created only when built.** Expected names: `css/enhancements.css` (shared enhancement styles, joining a new `@layer enhancements`) and `js/modules/<feature>.js` (for example `reveal.js`, `skills-network.js`, `timeline.js`). No empty placeholder files.
-7. **Security and accessibility rules do not relax for enhancements:** same CSP, safe DOM APIs (`createElement`, `createElementNS` for SVG, `textContent`, `classList`, `setAttribute`), keyboard operability, focus visibility, contrast.
+7. **Security and accessibility rules do not relax for enhancements:** same CSP, safe DOM APIs (`createElement`, `createElementNS` for SVG, `textContent`, `classList`, `setAttribute`), keyboard operability, focus visibility, contrast. Because the CSP includes `trusted-types 'none'`, any enhancement or vendored library that assigns strings to HTML sinks (for example `innerHTML`) will fail in browsers that enforce Trusted Types; such code must be rewritten with safe DOM APIs, or a named Trusted Types policy must be proposed and approved as a CSP change.
 
 **Extension points already present in the MVP design** (no extra code): section `id`s and `aria-labelledby` (scroll storytelling anchors), `data-component` roots (module discovery), `data-category` and `data-skill-category` (data for visualizations), design tokens including motion tokens, and cascade layers.
 
@@ -921,6 +921,21 @@ Mobile-first CSS with `min-width` media queries.
 - **Not recommended before submission:** an animated canvas hero background (performance and WCAG 2.2.2 risk for limited information value). A static SVG network motif in the hero, which visually foreshadows the skills map, is a cheap alternative.
 - **Stretch goals for after submission:** sticky scroll storytelling for one flagship project; Apple-style pinned sections. These need careful focus and reduced-motion handling and are not near-term.
 
+### 17.4 Owner-approved enhancement priorities (D-026)
+
+After reviewing section 17.3, the owner set the order in which enhancements will be **evaluated** once the mandatory MVP is complete and verified. This is a priority order, not an authorization to implement, and it may change after the existing applications are inspected:
+
+| Order | Enhancement | Notes from this design |
+| --- | --- | --- |
+| 1 | Scroll-triggered section reveals | Must respect `prefers-reduced-motion` and must never make essential content depend on JavaScript: content starts visible, the hidden-until-revealed state is applied only by the enhancement (17.1, principle 4). CSS-only scroll-driven animations inside `@supports` are a candidate. |
+| 2 | Static, network-inspired hero graphic | Decorative SVG (`aria-hidden`), local file or inline SVG, no animation loop; foreshadows the skills network. |
+| 3 | Integration of the existing flashcard and Pomodoro applications into the interactive showcase | Per section 18, after source inspection. |
+| 4 | Interactive skills-to-projects network | The signature feature as scoped in 17.3 (approved as a potential signature enhancement). |
+| 5 | Enhanced professional experience timeline | Opportunity 4. |
+| 6 | More sophisticated scroll-driven storytelling | Stretch goal. |
+
+When any motion is introduced, the motion accessibility criteria are evaluated against the actual animations (RC-03, approved conditionally; `requirements.md` section 3.1).
+
 ---
 
 ## 18. Interactive application showcase (extension)
@@ -936,7 +951,7 @@ The showcase is a **high-priority post-MVP extension**, not part of the MVP. Not
 | Separate repository per app, linked | Separate files and deployment; **same origin** on github.io | Good | Viable for apps with their own build or history; no origin isolation gained. |
 | **Subdirectories in this repository, linked from a Showcase section (recommended)** | Separate files, CSS, JavaScript, and tests; **same origin** | Good | Recommended for small static apps: one deployment, relative links, independent code. |
 
-**Important origin fact:** all GitHub Pages project sites of the account are served from `https://nihiladest.github.io`, so apps in subdirectories **and** apps in other repositories share the same origin, `localStorage`, and CSP `'self'` scope with the portfolio. Isolation is therefore by convention (namespacing and separate files), not by browser security boundaries. Because the owner controls all of that code, this is acceptable; it is recorded in `security.md` section 6.
+**Important origin fact:** all GitHub Pages project sites of the account are served from `https://nihiladest.github.io`, so apps in subdirectories **and** apps in other repositories share the same origin, `localStorage`, and CSP `'self'` scope with the portfolio. Separate application documents and namespaced storage keys are **maintainability conventions that prevent accidental collisions; they are not security isolation.** Any script on the origin can read and change any storage key, and moving an app to a separate repository under the same `github.io` hostname does not change that. Real isolation would need a different origin (for example, a different hostname). Because the owner writes or reviews all code on the origin, this is acceptable for the planned apps; it is recorded in `security.md` section 6 and RR-4.
 
 ### 18.2 Recommended structure
 
@@ -988,7 +1003,7 @@ The core portfolio needs no structural changes: the Showcase section is one more
 | HTTPS | "Enforce HTTPS" enabled (NFR-07) |
 | URL | `https://nihiladest.github.io/professional-portfolio/` |
 | Custom domain | None (deferred, D-012) |
-| Pipeline | None: no GitHub Actions workflow (CI deferred, D-012; resolves OD-06 for the MVP, pending approval) |
+| Pipeline | None: no GitHub Actions workflow (CI deferred, D-012; resolves OD-06 for the MVP, D-026) |
 
 ```mermaid
 flowchart LR
@@ -1003,20 +1018,20 @@ flowchart LR
 
 Without it, GitHub Pages runs Jekyll, which ignores files and folders that begin with `_` or `.`, may process Markdown and front matter unexpectedly, and adds build time. With it, files are published exactly as committed, which matches the "no build step" decision (D-009) and keeps behavior identical between local testing and production.
 
-### 19.3 Publication boundary (resolves OD-17, pending approval)
+### 19.3 Publication boundary (OD-17, approved by the owner, D-026)
 
-With `main` and root as the source, **every committed file is reachable on the live site**, including `docs/*.md`, `README.md`, `CLAUDE.md`, `tests/`, `package.json`, `playwright.config.js`, and `screenshots/`, even though the page never links or loads them (NFR-09 is about runtime loading only).
+With `main` and root as the source, committed files such as `docs/*.md`, `README.md`, `CLAUDE.md`, `tests/`, `package.json`, `playwright.config.js`, and `screenshots/` **may be reachable on the live site** even though the page never links or loads them (NFR-09 is about runtime loading only). Whether GitHub Pages serves a particular file depends on its build behavior and is not guaranteed either way. The rule is therefore simple: **treat all committed content as public through the repository and potentially through GitHub Pages**, and never rely on a file being unpublished.
 
 | Option | Effect | Assessment |
 | --- | --- | --- |
-| **Publish `main` root and treat every committed file as public (recommended)** | Docs, tests, and screenshots are reachable at site URLs | Adds no new exposure: the repository is already public with full history. Simple; no pipeline. |
+| **Publish `main` root and treat all committed content as public (approved)** | Docs, tests, and screenshots may be reachable at site URLs | Adds no new exposure: the repository is already public with full history. Simple; no pipeline. |
 | Publish from `main` `/docs` folder | Only `docs/` is published | Would require moving the site into `docs/` and the documentation elsewhere; conflicts with the established structure. Rejected. |
 | GitHub Actions workflow deploying only site files | Clean boundary | Introduces CI, which is deferred (D-012). Possible post-MVP improvement. |
 
 Consequences the owner should know:
-- Unlinked does not mean private. A screenshot or document committed by mistake is public in the repository and on the site, and can be indexed by search engines.
+- Unlinked does not mean private. A screenshot or document committed by mistake is public in the repository and possibly on the site, and can be indexed by search engines.
 - `robots.txt` cannot be used to discourage indexing: crawlers read it only at the origin root (`nihiladest.github.io/robots.txt`), which belongs to a different repository. Exclusion from search is not a security control anyway.
-- `node_modules/`, `test-results/`, and `playwright-report/` must be ignored by Git (section 3.1); otherwise they would be published.
+- `node_modules/`, `test-results/`, and `playwright-report/` must be ignored by Git (section 3.1); otherwise they would become public.
 
 ### 19.4 Hosting characteristics that affect the design
 
@@ -1046,6 +1061,9 @@ Planned verification only. **No test has been written or run.** Test IDs refer t
 | Theme tokens and contrast (9.2) | FR-08.3, NFR-05, NFR-04.4 | T-T-02 (contrast checker, both themes, including focus ring) |
 | `theme-init.js` and theme toggle (14) | FR-08, FR-09 | T-A-08, T-A-09, T-A-10, T-A-21; manual flash check in three engines (Phase 6, recorded as observed) |
 | Responsive grid and overflow rules (16) | NFR-01, WCAG 1.4.4, 1.4.10, 1.4.12 | T-A-17 (seven widths), T-M-08 (200% zoom, text spacing) |
+| Type scale: paragraph and list text 16 px, secondary labels 14 px (9.3) | NFR-12 (as clarified by RC-02) | T-A-23 (computed font sizes) |
+| Meta CSP including Trusted Types (6.1; `security.md` 4) | NFR-09, NFR-10 | SC-01 and SC-01a checks in `security.md` section 9 (per-engine results; enforcement not claimed before testing) |
+| Hardened local test server (3.1; `security.md` 8.3) | NFR-14 | SC-16 negative tests (traversal, dotfiles, non-site paths, loopback binding) |
 | Reduced-motion handling (9.5) | NFR-03 (design target) | Manual check with the OS reduced-motion setting; Playwright `reducedMotion: 'reduce'` emulation |
 | Contact and résumé (15.4) | FR-12, FR-13 | T-A-13, T-M-03, T-A-14, T-R-02 |
 | Same-tab external links (15.5) | FR-12.6 | T-A-13 |
@@ -1058,32 +1076,33 @@ Security controls and their verification are traced in `security.md` section 9.
 
 ---
 
-## 21. Proposed requirement clarifications and decisions for the owner
+## 21. Requirement clarifications and owner decisions
 
-### 21.1 Proposed requirement clarifications (not applied to `requirements.md`)
+### 21.1 Requirement clarifications
 
-These would change approved requirement wording, so they are proposed separately and **have not been applied**.
+Proposed in the first version of this design; the owner's decisions from the Phase 3 review (D-026) are recorded here.
 
-| ID | Requirement | Issue | Proposed wording |
-| --- | --- | --- | --- |
-| RC-01 | US-02 acceptance criteria | "Education and experience are reachable by one navigation link" can be read as one link for both. The owner's Phase 3 layout places Education in About and Experience in its own section, so each has its own link. | "Education and experience are each reachable by a single navigation link (one activation)." |
-| RC-02 | NFR-12 "body text is at least 16 CSS px" | Tags, eyebrows, and footer metadata are designed at 14 px (0.875rem). These are not body text, but the requirement does not say so. | "Paragraph and list text is at least 16 CSS px; secondary labels (technology tags, eyebrow text, footer metadata) are at least 14 CSS px." Alternatively, keep everything at 16 px. |
-| RC-03 | NFR-03 section 3.1 (future) | Applies only if animated enhancements are authorized later. | Add WCAG 2.2.2 Pause, Stop, Hide and 2.3.1 Three Flashes to the applicable list when motion enhancements are authorized. No change for the MVP. |
+| ID | Requirement | Issue | Clarified wording | Owner decision |
+| --- | --- | --- | --- | --- |
+| RC-01 | US-02 acceptance criteria | "Education and experience are reachable by one navigation link" can be read as one link for both. The approved layout places Education in About and Experience in its own section, so each has its own link. | "Education and experience are each reachable by a single navigation link (one activation)." | **Approved and applied** to `requirements.md` (US-02, traceability for FR-02). |
+| RC-02 | NFR-12 "body text is at least 16 CSS px" | Tags, eyebrows, and footer metadata are designed at 14 px (0.875rem). | "Paragraph and list text is at least 16 CSS px; secondary labels (technology tags, eyebrow text, footer metadata) are at least 14 CSS px." | **Approved and applied** to `requirements.md` (NFR-12; new planned test T-A-23). |
+| RC-03 | NFR-03 section 3.1 (future) | Motion accessibility criteria only matter if animated enhancements are added. | Evaluate the motion criteria made applicable by the actual animations (at minimum 2.2.2 and 2.3.1) when they are authorized. | **Approved conditionally**; recorded in `requirements.md` section 3.1; no change to the MVP criteria. |
 
-### 21.2 Decisions requested from the owner
+### 21.2 Design decisions
 
-Merging the design PR approves the design as written (D-025). The items below are the choices most worth an explicit look; each lists Claude's recommendation.
-
-| # | Decision | Recommendation |
+| # | Decision | Outcome (owner, Phase 3 review, D-026) |
 | --- | --- | --- |
-| 1 | Palette and added border/hover tokens (OD-01) | Approve as in section 9.2 (no proposed color changed). |
-| 2 | Section names and navigation labels | Approve section 10.2 (`h2` = navigation label). |
-| 3 | Theme default and pre-paint mechanism (OD-08) | OS default via CSS; external `theme-init.js` before the stylesheet; no inline script or CSP exception. |
-| 4 | Module structure | `main.js` ES module entry plus `modules/theme-toggle.js` and `modules/project-filter.js`. |
-| 5 | Test server | `node:http` static server in `tests/support/`, no extra package. |
-| 6 | Mobile navigation | Option A (wrapping, no JavaScript). |
-| 7 | Publication boundary (OD-17) and Pages source (OD-06) | `main` root, everything committed is public; no Actions workflow for the MVP. |
-| 8 | CSP (OD-07) | Approve the proposed policy unchanged; optionally add Trusted Types (`security.md` section 4.3). |
-| 9 | Signature enhancement | Skills-to-projects network, after MVP deployment, with explicit authorization. |
-| 10 | Showcase approach | Showcase section plus app subdirectories, after app inspection and explicit authorization. |
-| 11 | RC-01 and RC-02 | Approve the clarified wording. |
+| 1 | Palette and added border/hover tokens (OD-01) | Approved |
+| 2 | Section names equal navigation labels | Approved |
+| 3 | Theme: OS default via CSS, defensive storage, external `theme-init.js` (OD-08) | Approved |
+| 4 | Native system fonts and reusable CSS design tokens | Approved |
+| 5 | Modular JavaScript: `main.js` entry plus theme and project-filter modules | Approved |
+| 6 | Dependency-free `node:http` server for local development and testing | Approved, with the hardening in `security.md` section 8.3 |
+| 7 | Mobile navigation: wrapping links, no JavaScript | Approved |
+| 8 | Static HTML project cards and progressive enhancement | Approved |
+| 9 | GitHub Pages from `main` root with `.nojekyll`; all committed content treated as public (OD-06, OD-17) | Approved |
+| 10 | Restrictive meta CSP (OD-07) | Approved, with Trusted Types directives added as defense in depth (OD-18) |
+| 11 | Interactive skills-to-projects network | Approved as a potential signature enhancement; priority 4 in section 17.4 |
+| 12 | Interactive showcase section with independently maintained app subdirectories | Approved as the extension approach; flashcard and Pomodoro integration is priority 3 |
+
+All outcomes take effect when the owner merges PR #3. None authorizes implementation.
