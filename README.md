@@ -65,7 +65,7 @@ Additional AI tools are optional and will be added only when justified.
 | [`docs/planning.md`](docs/planning.md) | Project plan and risk assessment | Approved (Phase 1) |
 | [`docs/decisions.md`](docs/decisions.md) | Engineering decision log | Living document |
 | [`docs/ai-interaction-log.md`](docs/ai-interaction-log.md) | AI interactions, orchestration, evaluations, corrections, evidence references | Living document |
-| [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Draft (Phase 2; pending owner approval) |
+| [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Reviewed; approved baseline upon owner merge of PR #2 |
 | `docs/architecture.md` | System architecture and UI/UX design | Planned (Phase 3) |
 | `docs/security.md` | Security and privacy requirements | Planned (Phase 3) |
 | `docs/testing.md` | Testing strategy, actual results, production verification | Planned (Phase 6) |

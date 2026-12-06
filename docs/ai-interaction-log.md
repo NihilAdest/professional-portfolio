@@ -38,6 +38,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-008 | 2026-12-06 02:42 | 1 | ChatGPT, Claude | Cross-model review of PR #1 and owner corrections | Corrections and new decisions applied to PR #1 | Unverified |
 | AI-009 | 2026-12-06 02:44–02:59 | 1 | Owner (with ChatGPT review earlier) | Phase 1 correction cycle closed: owner merge and local synchronization | PR #1 merged by the owner; Phase 1 complete | Unverified |
 | AI-010 | 2026-12-06 02:59 | 2 | Claude | Phase 2 requirements engineering | `requirements.md` drafted; issues raised; PR opened for owner review | Unverified |
+| AI-011 | 2026-12-06 03:13 | 2 | ChatGPT, Claude | Cross-model review of PR #2 and owner corrections | Eight proposals approved; corrections applied to PR #2 | Unverified |
 
 ---
 
@@ -199,6 +200,19 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 - **Practice demonstrated:** Specification engineering (testable acceptance criteria and traceability); critical evaluation (requirements that are hard to verify were flagged with alternatives rather than silently changed).
 - **Screenshots:** Unverified. Suggested captures: the Phase 2 authorization prompt, Claude's report, the pull request.
 
+## AI-011 — Cross-model review of PR #2 and owner corrections
+
+- **Date:** 2026-12-06 03:13 (owner prompt; the ChatGPT review happened shortly before, exact time not recorded)
+- **Phase:** 2
+- **Tools:** ChatGPT (GPT-6.2) for independent review; Claude (Opus 5.5) for corrections
+- **What happened:**
+  1. **ChatGPT review (as reported by the owner):** The owner reviewed PR #2 with ChatGPT, including the actual `requirements.md` file. ChatGPT reported broken Markdown table rows for NFR-04 and US-14; an approximate word limit in FR-01.2 ("about 100 words") that was not strictly measurable; FR-12.3 not distinguishing website links from `mailto:` links; NFR-09 not separating runtime loading from what GitHub Pages publishes; and the need for planned tests to follow the corrected criteria.
+  2. **Owner decisions:** approved all eight proposals from AI-010 (D-024); authorized the `CLAUDE.md` update in PR #2, preferring stable instructions over hardcoded phase information; asked for the decisions and this review to be recorded.
+  3. **Claude's corrections:** pushed to the existing PR #2. FR-01.2 is now "at most 100 words"; FR-12.3 covers website links and the new FR-12.4 checks the `mailto:` address and format only, without sending email or claiming delivery; NFR-09 covers runtime loading only, with the publication boundary recorded as OD-17 for Phase 3; the traceability matrix and planned tests were updated (T-A-01, T-A-13, T-M-03, T-A-18, T-T-02, T-A-19, T-R-05, new T-R-06). `CLAUDE.md` no longer states the current phase.
+- **Claude's evaluation of the table finding:** Claude could not reproduce a broken table: both rows had the correct number of columns and rendered as table rows in a GFM renderer (pandoc). Both rows were very long, which may have caused display problems in some viewers. Claude moved their criteria into numbered lists (NFR-04.1–NFR-04.6 in section 3.2, US-14.1–US-14.4 in section 6.1), which keeps the rows short and gives each criterion its own ID. Recorded as a reviewer finding that was addressed but not confirmed as a defect.
+- **Practice demonstrated:** Loop engineering (second review cycle); cross-model evaluation; Claude checked a reviewer finding against the evidence rather than accepting it unexamined.
+- **Screenshots:** Unverified. Suggested captures: ChatGPT's review of PR #2, the owner's correction prompt, Claude's report.
+
 ---
 
 ## Screenshot checklist (owner)
@@ -219,4 +233,5 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-008 | ChatGPT PR review; owner correction prompt; Claude's report | Unverified |
 | AI-009 | Merged PR #1; local VS Code synchronization | Unverified |
 | AI-010 | Phase 2 authorization prompt (and any ChatGPT preparation of it); Claude's report; pull request | Unverified |
+| AI-011 | ChatGPT review of PR #2; owner correction prompt; Claude's report | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |
