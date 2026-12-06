@@ -7,9 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Linux Firewall &amp; Port Forwarding | Case study | Gray Gonzalez</title>
   <meta name="description" content="Case study: Configured and verified a default-deny Linux firewall and selective port forwarding for a containerized web service running inside a virtual machine.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <script src="../../js/theme-init.js"></script>
   <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/visuals.css">
+  <link rel="stylesheet" href="../../css/motion.css">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <script type="module" src="../../js/main.js"></script>
 </head>
@@ -37,36 +39,46 @@
           <!-- Reserved: a Showcase link is added here only when the showcase exists (architecture.md section 22). -->
         </ul>
       </nav>
-      <!-- Appearance control: revealed only by js/modules/theme-toggle.js after its handlers are attached. -->
-      <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
-        <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
-        <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="theme-option-text">Light</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          </svg>
-          <span class="theme-option-text">Dark</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="true">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="theme-option-text">System</span>
+      <div class="header-controls">
+        <!-- Appearance control (Twilight, Sunset, System): revealed only by js/modules/theme-toggle.js after its handlers are attached.
+             Without JavaScript the default appearance, Twilight, applies. -->
+        <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
+          <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
+          <button class="theme-option" type="button" data-theme-option="twilight" aria-pressed="true">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M17 3.5v3M15.5 5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">Twilight</span>
+          </button>
+          <button class="theme-option" type="button" data-theme-option="sunset" aria-pressed="false">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M6.5 16a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M2.5 16h19M6 20h12M12 4.5v2.5M4.6 8.6l1.7 1.7M19.4 8.6l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">Sunset</span>
+          </button>
+          <button class="theme-option" type="button" data-theme-option="system" aria-pressed="false">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">System</span>
+          </button>
+        </div>
+        <!-- Pause control for continuous decorative motion (WCAG 2.2.2): revealed by js/modules/ambient.js. -->
+        <button class="ambient-toggle" type="button" data-component="ambient-toggle" aria-pressed="false" hidden>
+          <svg class="ambient-toggle-icon ambient-icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="ambient-toggle-icon ambient-icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8.5 6v12l9.5-6z" fill="currentColor"/></svg>
+          <span class="visually-hidden">Pause background animation</span>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container">
+    <section class="page-hero hero-blueprint" aria-labelledby="page-title">
+      <div class="container" data-reveal-group>
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol role="list">
             <li><a href="../../">Home</a></li>
@@ -74,15 +86,15 @@
             <li><a href="./" aria-current="page">Linux Firewall &amp; Port Forwarding</a></li>
           </ol>
         </nav>
-        <p class="eyebrow">Case study</p>
-        <h1 id="page-title" class="page-title">Linux Firewall &amp; Port Forwarding</h1>
-        <p class="page-lead">Configured and verified a default-deny Linux firewall and selective port forwarding for a containerized web service running inside a virtual machine.</p>
+        <p class="eyebrow" data-reveal>Case study</p>
+        <h1 id="page-title" class="page-title" data-reveal>Linux Firewall &amp; Port Forwarding</h1>
+        <p class="page-lead" data-reveal>Configured and verified a default-deny Linux firewall and selective port forwarding for a containerized web service running inside a virtual machine.</p>
       </div>
     </section>
 
     <div class="section-band section-band-tight">
       <div class="container case-layout">
-        <aside class="card case-meta" aria-labelledby="case-meta-title">
+        <aside class="card case-meta" aria-labelledby="case-meta-title" data-reveal="left">
           <h2 id="case-meta-title" class="case-meta-title">Project facts</h2>
           <dl class="profile-list">
             <div class="profile-row">
@@ -109,19 +121,22 @@
           </ul>
         </aside>
 
-        <div class="prose">
-          <section aria-labelledby="overview-title">
+        <div class="prose case-body">
+          <section class="case-section" aria-labelledby="overview-title" data-reveal>
+            <p class="case-index" aria-hidden="true">01</p>
             <h2 id="overview-title">Overview</h2>
             <p>This academic project focused on controlling network access while preserving the connectivity required by a containerized service. An Ubuntu virtual machine hosted an LXD container running Nginx and SSH, and a Windows host was used for testing.</p>
           </section>
-          <section aria-labelledby="problem-title">
+          <section class="case-section" aria-labelledby="problem-title" data-reveal>
+            <p class="case-index" aria-hidden="true">02</p>
             <h2 id="problem-title">Problem</h2>
             <p>Permit intended administrative and web traffic while blocking unnecessary inbound connections and retaining the DNS, DHCP and outbound connectivity that the container requires.</p>
           </section>
-          <section aria-labelledby="architecture-title">
+          <section class="case-section" aria-labelledby="architecture-title" data-reveal>
+            <p class="case-index" aria-hidden="true">03</p>
             <h2 id="architecture-title">Architecture</h2>
             <p>A Windows host reaches the Ubuntu virtual machine through VirtualBox NAT port forwarding. UFW filters traffic on the virtual machine, and an LXD bridge connects the container that runs Nginx and SSH.</p>
-            <figure class="diagram" aria-labelledby="firewall-diagram-caption">
+            <figure class="diagram diagram-feature" aria-labelledby="firewall-diagram-caption">
               <ol class="diagram-flow" role="list">
                 <li class="diagram-node">
                   <p class="diagram-label">Windows host</p>
@@ -146,16 +161,19 @@
               <figcaption id="firewall-diagram-caption">Conceptual diagram of the lab environment. Generic components only; no real addresses or identifiers.</figcaption>
             </figure>
           </section>
-          <section aria-labelledby="implementation-title">
+          <section class="case-section" aria-labelledby="implementation-title" data-reveal>
+            <p class="case-index" aria-hidden="true">04</p>
             <h2 id="implementation-title">Implementation</h2>
             <p>Established default-deny incoming and allow-outgoing firewall policies, then added narrowly scoped rules for the required services and the container network. Reused the existing web proxy devices, configured the SSH proxy, and used VirtualBox NAT port forwarding to test from the Windows host.</p>
             <p>The initial plan assumed an SSH server was already available on the virtual machine. That assumption proved incorrect, so the SSH server was installed before testing continued.</p>
           </section>
-          <section aria-labelledby="results-title">
+          <section class="case-section" aria-labelledby="results-title" data-reveal>
+            <p class="case-index" aria-hidden="true">05</p>
             <h2 id="results-title">Results</h2>
             <p>A test connection to a port that the rules did not allow succeeded before UFW was enabled and timed out afterward. DNS resolution and outbound internet access remained available from the container. The firewall configuration and the connectivity checks were documented.</p>
           </section>
-          <section aria-labelledby="lessons-title">
+          <section class="case-section" aria-labelledby="lessons-title" data-reveal>
+            <p class="case-index" aria-hidden="true">06</p>
             <h2 id="lessons-title">Lessons learned</h2>
             <ul class="bullet-list">
               <li>Inspect existing configurations before adding rules.</li>

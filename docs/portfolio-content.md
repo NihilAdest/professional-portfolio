@@ -10,7 +10,7 @@ This document supplies the proposed public-facing content for Gray Gonzalez's pr
 - Keep information consistent across the homepage, About & Contact page, metadata and other pages. Avoid duplicating the GPA or graduation details unnecessarily.
 - The most recent résumé supplies the employment history, responsibilities, coursework and skills below. Do not invent accomplishments, numerical results, credentials or levels of expertise.
 - Proposed first-person copy below may be refined for readability without changing factual meaning. Do not add unapproved personal details.
-- Do not publish the original résumé, phone number, home address, private email address, employer infrastructure details, or raw academic evidence. Use only the explicitly listed profile links. No résumé download or certification claims are authorized at this time.
+- Do not publish the original résumé, phone number, home address, any email address other than the approved public address below, employer infrastructure details, or raw academic evidence. Use only the explicitly listed profile links. No résumé download or certification claims are authorized at this time.
 - Keep original documents and assignment materials out of portfolio assets. Do not copy proprietary lab instructions or employer materials into the public site.
 
 ## 2. Identity and homepage
@@ -36,11 +36,11 @@ I am a Computer Science graduate from the University of North Carolina at Charlo
 
 **Skills highlight:** My technical background combines endpoint security, network configuration, Windows and Linux administration, cloud infrastructure, and programming and scripting.
 
-**Experience highlight:** Cybersecurity Intern, Crystal Window & Door, July–August 2026. Supported endpoint protection, security alert investigation, firewall configuration and vulnerability remediation in an enterprise environment.
+**Experience highlights (rotating, owner instruction 2026-12-06):** first Cybersecurity Intern, Crystal Window & Door, July–August 2026. Supported endpoint protection, security alert investigation, firewall configuration and vulnerability remediation in an enterprise environment. Then IT Assistant, ThorsmexUSA, August 2025 – June 2026: Provided PC and network support, assisted with security alert review and vulnerability remediation, and supported account provisioning, password resets and MFA (condensed by Claude from the approved Experience bullets below; owner to confirm).
 
 **About highlight:** I enjoy understanding how systems work, troubleshooting technical problems and making infrastructure more secure and dependable. Explore my background, technical interests and professional experience.
 
-**Calls to action:** View projects; Contact me; View all projects; View all skills; View full experience; More about me. Use working existing page destinations and the contact section anchor where appropriate.
+**Calls to action:** View projects; Contact me (hero); View all projects; View all skills; View full experience; About & Contact (one button in the Home About section, replacing "Contact me" and "More about me", owner instruction 2026-12-06). Use working existing page destinations and the contact section anchor where appropriate.
 
 ## 3. About & Contact
 
@@ -70,7 +70,7 @@ I am pursuing early-career opportunities in cybersecurity, security engineering,
 - LinkedIn: https://www.linkedin.com/in/gg24/
 - GitHub: https://github.com/NihilAdest
 
-Omit email, phone and résumé links until the owner explicitly approves a public email and a revised public-safe résumé. Do not create placeholder or disabled links. Do not add a contact form. No photograph is provided yet; do not use a stock portrait or generate one. The About page may later be expanded with owner-provided photography and animations.
+**Public email (approved by the owner on 2026-12-06, D-044):** graygonzalez.24@proton.me, published as a `mailto:` link on the About & Contact page alongside LinkedIn and GitHub. This supersedes the earlier instruction to omit email. *Previous wording (history):* "Omit email, phone and résumé links until the owner explicitly approves a public email and a revised public-safe résumé." Phone and résumé links remain omitted until approved. Do not create placeholder or disabled links. Do not add a contact form. No photograph is provided yet; do not use a stock portrait or generate one. The About page may later be expanded with owner-provided photography and animations.
 
 ## 4. Experience
 

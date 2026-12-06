@@ -1,0 +1,1088 @@
+/*
+ * Visual layer (v0.3, Twilight and Sunset redesign; architecture.md section 23).
+ *
+ * Joins the "decor" cascade layer declared in styles.css. Everything here is decorative or
+ * presentational: deleting this file leaves every page complete and usable with the base styles.
+ *
+ * Rules that keep this file inside the approved security policy (security.md section 4):
+ * - Textures are CSS gradients or local SVG files in assets/decor/ (img-src 'self'); no data: URLs,
+ *   no remote images, no inline style attributes.
+ * - SVG masks take their color from the theme tokens, so one asset serves both themes.
+ * - Theme-specific decoration is switched with tokens (--show-twilight, --show-sunset,
+ *   --grain-opacity ...) defined in the tokens layer, so no theme selector is repeated here.
+ *
+ * Contents: 1 page atmosphere and film grain · 2 home hero · 3 hero artwork · 4 section bands ·
+ * 5 inner-page heroes · 6 project cards · 7 skills · 8 experience timeline · 9 about (editorial)
+ * and photograph components · 10 case studies and diagrams · 11 header, footer details · 12 print.
+ */
+
+@layer decor {
+  /* ---------------------------------------------------------------- */
+  /* 1. Page atmosphere and film grain                                 */
+  /* ---------------------------------------------------------------- */
+
+  /* Film grain (Sunset): a fixed texture behind all content. Twilight sets --grain-opacity to 0.
+     It sits below sections and cards (z-index -1 in the root stacking context), so cards stay clean
+     "paper" surfaces and text is never drawn through the grain. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("../assets/decor/grain.svg");
+    background-size: 180px 180px;
+    opacity: var(--grain-opacity);
+    pointer-events: none;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 2. Home hero: layered cinematic backdrop                          */
+  /* ---------------------------------------------------------------- */
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: var(--space-8) var(--space-9);
+  }
+
+  /* Layer 1: fine particle field, densest on the right, fading toward the text. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    background-color: var(--color-decor-1);
+    -webkit-mask-image: url("../assets/decor/particles.svg"), radial-gradient(70% 80% at 78% 40%, #000 0%, transparent 72%);
+    mask-image: url("../assets/decor/particles.svg"), radial-gradient(70% 80% at 78% 40%, #000 0%, transparent 72%);
+    -webkit-mask-size: 320px 320px, 100% 100%;
+    mask-size: 320px 320px, 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    opacity: var(--particles-opacity);
+  }
+
+  /* Layer 4: stippled halftone transition from the hero into the next section. */
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 7rem;
+    z-index: -1;
+    background-image:
+      radial-gradient(circle, var(--color-decor-1) 0.9px, transparent 1.3px),
+      radial-gradient(circle, var(--color-decor-2) 1.3px, transparent 1.8px);
+    background-size: 7px 7px, 11px 11px;
+    background-position: 0 0, 3px 5px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 70%, transparent 100%);
+    opacity: 0.22;
+  }
+
+  .hero .intro-grid {
+    position: relative;
+  }
+
+  .hero .intro-panel {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    background-image: linear-gradient(160deg, color-mix(in srgb, var(--color-surface-raised) 70%, transparent), color-mix(in srgb, var(--color-surface) 88%, transparent));
+  }
+
+  /* Accent rule on the profile panel: restrained illumination on one edge only. */
+  .hero .intro-panel::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: var(--space-5);
+    block-size: 2px;
+    border-radius: 2px;
+    background-image: linear-gradient(90deg, transparent, var(--color-accent-fill), transparent);
+    opacity: 0.9;
+  }
+
+  .intro-title {
+    text-wrap: balance;
+  }
+
+  .intro-subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 48em) {
+    .hero {
+      padding-block: var(--space-9) var(--space-10);
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 3. Hero artwork (inline SVG, aria-hidden, three parallax layers)  */
+  /* ---------------------------------------------------------------- */
+
+  .hero-art {
+    position: absolute;
+    z-index: -2;
+    inset-block-start: 0;
+    inset-inline-end: -28%;
+    inline-size: 120%;
+    max-inline-size: 40rem;
+    aspect-ratio: 660 / 620;
+    opacity: 0.4;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+
+  @media (min-width: 48em) {
+    .hero-art {
+      inset-block-start: 50%;
+      inset-inline-end: -6%;
+      inline-size: 62%;
+      max-inline-size: 46rem;
+      opacity: 0.85;
+      translate: 0 -50%;
+      /* Fade the artwork toward the text column and the section edge, so it never has a hard edge. */
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, #000 70%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 30%), linear-gradient(180deg, #000 70%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .hero-art {
+      inset-inline-end: -4%;
+      inline-size: 54%;
+      opacity: 1;
+    }
+  }
+
+  .hero-layer {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  /* Each layer is its own compositor layer, so the scroll-linked drift in css/motion.css moves
+     already-rasterized pixels instead of repainting the artwork. */
+  .hero-layer {
+    will-change: transform;
+  }
+
+  .art-twilight {
+    display: var(--show-twilight);
+  }
+
+  .art-sunset {
+    display: var(--show-sunset);
+  }
+
+  /* Twilight: an abstract network on orbit lines. Restrained: thin strokes, three lit nodes. */
+  .art-orbit {
+    fill: none;
+    stroke: var(--color-decor-line);
+    stroke-width: 1;
+  }
+
+  .art-orbit-dashed {
+    stroke-dasharray: 2 7;
+  }
+
+  .art-sweep {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    stroke-linecap: round;
+    opacity: 0.35;
+  }
+
+  .art-edges {
+    fill: none;
+    stroke: rgb(57 197 181 / 0.32);
+    stroke-width: 1;
+  }
+
+  .art-node {
+    fill: #7F9AAE;
+  }
+
+  .art-node-key {
+    fill: var(--color-accent);
+  }
+
+  .art-halo {
+    fill: var(--color-accent);
+    opacity: 0.45;
+  }
+
+  /* Sunset: a low sun behind layered ridgelines and a halftone foreground; muted, not synthwave. */
+  .art-sun-stop-1 {
+    stop-color: #E3B79B;
+  }
+
+  .art-sun-stop-2 {
+    stop-color: #B47E76;
+  }
+
+  .art-sun {
+    opacity: 0.78;
+  }
+
+  .art-sun-ring {
+    fill: none;
+    stroke: rgb(153 86 61 / 0.35);
+    stroke-width: 1;
+  }
+
+  .art-ridge-far {
+    fill: rgb(180 126 118 / 0.42);
+  }
+
+  .art-ridge-mid {
+    fill: rgb(153 86 61 / 0.32);
+  }
+
+  .art-ridge-near {
+    fill: rgb(101 76 64 / 0.28);
+  }
+
+  .art-halftone {
+    fill: rgb(153 86 61 / 0.4);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 4. Section bands: each Home section has its own atmosphere        */
+  /* ---------------------------------------------------------------- */
+
+  .section-band {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .eyebrow-index {
+    display: inline-block;
+    margin-inline-end: var(--space-3);
+    padding-inline-end: var(--space-3);
+    border-inline-end: 1px solid var(--color-border-strong);
+    color: var(--color-text-muted);
+  }
+
+  /* Featured work: raised tint with a halftone edge at the top. */
+  .band-featured {
+    background-image: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--color-surface) 55%, transparent) 100%);
+    border-block-start-color: transparent;
+  }
+
+  /* Skills: topographic contour lines drifting in from the left. */
+  .band-contours::before,
+  .hero-contours::before,
+  .hero-blueprint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-decor-line);
+    -webkit-mask-image: url("../assets/decor/contours.svg");
+    mask-image: url("../assets/decor/contours.svg");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    opacity: var(--contour-opacity);
+  }
+
+  .band-contours::before {
+    background-color: var(--color-decor-2);
+    -webkit-mask-image: url("../assets/decor/contours.svg"), linear-gradient(90deg, transparent 25%, #000 75%);
+    mask-image: url("../assets/decor/contours.svg"), linear-gradient(90deg, transparent 25%, #000 75%);
+    -webkit-mask-size: cover, 100% 100%;
+    mask-size: cover, 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    opacity: var(--contour-opacity);
+  }
+
+  .band-featured .project-list {
+    align-items: stretch;
+  }
+
+  .band-featured .project-card > .project {
+    block-size: 100%;
+  }
+
+  /* Experience highlight: deeper surface band with a soft glow on one side. */
+  .band-raised {
+    background-image:
+      radial-gradient(60% 120% at 100% 50%, var(--color-glow-soft) 0%, transparent 70%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-bg-deep) 80%, transparent), color-mix(in srgb, var(--color-surface) 40%, transparent));
+  }
+
+  /* Closing band: particles and a horizon glow. */
+  .band-closing {
+    background-image: radial-gradient(80% 140% at 50% 120%, var(--color-glow-soft) 0%, transparent 70%);
+  }
+
+  .band-closing::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-decor-1);
+    -webkit-mask-image: url("../assets/decor/particles.svg"), linear-gradient(to top, #000, transparent 85%);
+    mask-image: url("../assets/decor/particles.svg"), linear-gradient(to top, #000, transparent 85%);
+    -webkit-mask-size: 320px 320px, 100% 100%;
+    mask-size: 320px 320px, 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    opacity: calc(var(--particles-opacity) * 0.8);
+  }
+
+  /* Home: skills highlight as icon tiles beside the copy. */
+  .split-feature {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .split-feature .section-lead {
+    margin-block-end: var(--space-4);
+  }
+
+  .skill-areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .skill-area {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: 4rem;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    background-image: var(--gradient-surface);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .skill-area-icon,
+  .skill-icon {
+    flex: none;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-raised);
+    color: var(--color-accent);
+    box-shadow: 0 0 18px -6px var(--color-glow);
+  }
+
+  @media (min-width: 64em) {
+    .split-feature {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .milestone-card {
+    position: relative;
+    max-inline-size: 48rem;
+    padding-inline-start: calc(var(--space-5) + 1.25rem);
+  }
+
+  .milestone-card::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--space-5);
+    inset-inline-start: var(--space-5);
+    inline-size: 2px;
+    border-radius: 2px;
+    background-image: linear-gradient(180deg, var(--color-accent-fill), transparent);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 5. Inner-page heroes: a different backdrop on each page           */
+  /* ---------------------------------------------------------------- */
+
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .page-hero::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 1px;
+    background-image: linear-gradient(90deg, transparent, var(--color-border-strong), transparent);
+    opacity: 0.6;
+  }
+
+  /* Projects: contour lines to the right. */
+  .hero-contours::before {
+    -webkit-mask-position: right 20%;
+    mask-position: right 20%;
+    -webkit-mask-size: 70rem auto;
+    mask-size: 70rem auto;
+  }
+
+  /* Skills: particle field with a glow. */
+  .hero-particles {
+    background-image: radial-gradient(60% 120% at 85% 0%, var(--color-glow-soft) 0%, transparent 70%);
+  }
+
+  .hero-particles::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-decor-1);
+    -webkit-mask-image: url("../assets/decor/particles.svg"), radial-gradient(60% 100% at 85% 30%, #000, transparent 75%);
+    mask-image: url("../assets/decor/particles.svg"), radial-gradient(60% 100% at 85% 30%, #000, transparent 75%);
+    -webkit-mask-size: 260px 260px, 100% 100%;
+    mask-size: 260px 260px, 100% 100%;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    opacity: var(--particles-opacity);
+  }
+
+  /* Experience: fine horizontal strata, like a measured timeline. */
+  .hero-lines::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: repeating-linear-gradient(180deg, var(--color-decor-line) 0 1px, transparent 1px 14px);
+    -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 75%);
+    mask-image: linear-gradient(100deg, transparent 35%, #000 75%);
+    opacity: 0.9;
+  }
+
+  /* About: soft editorial washes. */
+  .hero-editorial {
+    background-image:
+      radial-gradient(50% 120% at 95% 10%, var(--color-glow-soft) 0%, transparent 70%),
+      radial-gradient(40% 90% at 60% 120%, color-mix(in srgb, var(--color-decor-2) 35%, transparent) 0%, transparent 70%);
+  }
+
+  /* Case studies: the only place with a grid, a "blueprint" sheet with faint contours. */
+  .hero-blueprint::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(to right, var(--color-decor-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-decor-line) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+    -webkit-mask-image: radial-gradient(ellipse 60% 90% at 85% 20%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 90% at 85% 20%, #000 0%, transparent 75%);
+  }
+
+  .hero-blueprint::after {
+    inset-block-end: auto;
+    block-size: 100%;
+    background-image: none;
+    -webkit-mask-position: right top;
+    mask-position: right top;
+    opacity: calc(var(--contour-opacity) * 0.6);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 6. Project cards                                                  */
+  /* ---------------------------------------------------------------- */
+
+  .project {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  .project-visual {
+    position: relative;
+    block-size: 6.5rem;
+    margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-2);
+    border-block-end: 1px solid var(--color-border);
+    background-color: var(--color-surface-raised);
+    background-image:
+      radial-gradient(circle, var(--color-decor-line) 0.8px, transparent 1.2px),
+      linear-gradient(120deg, var(--color-surface-raised) 0%, var(--color-surface) 70%);
+    background-size: 8px 8px, 100% 100%;
+    overflow: hidden;
+  }
+
+  .project-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(45% 120% at 85% 50%, var(--color-glow-soft), transparent 75%);
+  }
+
+  .project-visual::after {
+    content: "";
+    position: absolute;
+    inset-block: 14%;
+    inset-inline-end: var(--space-5);
+    inline-size: 9rem;
+    background-image: linear-gradient(135deg, var(--color-accent), var(--color-decor-2));
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: right center;
+    mask-position: right center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    opacity: 0.85;
+  }
+
+  .project-visual[data-motif="firewall"]::after {
+    -webkit-mask-image: url("../assets/decor/motif-firewall.svg");
+    mask-image: url("../assets/decor/motif-firewall.svg");
+  }
+
+  .project-visual[data-motif="cloud"]::after {
+    -webkit-mask-image: url("../assets/decor/motif-cloud.svg");
+    mask-image: url("../assets/decor/motif-cloud.svg");
+  }
+
+  .project-visual[data-motif="portfolio"]::after {
+    -webkit-mask-image: url("../assets/decor/motif-portfolio.svg");
+    mask-image: url("../assets/decor/motif-portfolio.svg");
+  }
+
+  .project .card-title {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: -0.01em;
+  }
+
+  .project-filter {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: color-mix(in srgb, var(--color-surface) 75%, transparent);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 7. Skills                                                         */
+  /* ---------------------------------------------------------------- */
+
+  .skill-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+
+  /* A short accent line on the top edge of each card. */
+  .skill-card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--space-5);
+    inline-size: 3rem;
+    block-size: 2px;
+    background-color: var(--color-accent-fill);
+  }
+
+  .skill-card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-end: var(--space-4);
+    padding-block-end: var(--space-4);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .skill-card > .skill-card-head + * {
+    margin-block-start: 0;
+  }
+
+  .skill-card .card-title {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+  }
+
+  .skills-note {
+    padding-inline-start: var(--space-4);
+    border-inline-start: 2px solid var(--color-accent-fill);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 8. Experience timeline                                            */
+  /* ---------------------------------------------------------------- */
+
+  .experience-timeline {
+    position: relative;
+    gap: var(--space-7);
+    padding-inline-start: 2.75rem;
+  }
+
+  /* The rail: a fading accent line behind the milestone markers. */
+  .experience-timeline::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.5rem 0;
+    inset-inline-start: 0.875rem;
+    inline-size: 2px;
+    background-image: linear-gradient(180deg, var(--color-accent-fill) 0%, var(--color-border-strong) 60%, transparent 100%);
+  }
+
+  .timeline-item {
+    position: relative;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    inset-block-start: 1.5rem;
+    inset-inline-start: -2.75rem;
+    inline-size: 1.875rem;
+    block-size: 1.875rem;
+    border: 2px solid var(--color-accent-fill);
+    border-radius: 50%;
+    background-color: var(--color-bg);
+    box-shadow: 0 0 0 5px var(--color-bg), 0 0 22px -2px var(--color-glow);
+  }
+
+  .timeline-marker::after {
+    content: "";
+    position: absolute;
+    inset: 0.4rem;
+    border-radius: 50%;
+    background-color: var(--color-accent-fill);
+  }
+
+  /* The year beside each marker is decorative (aria-hidden); the full dates are in the card. */
+  .timeline-year {
+    display: none;
+  }
+
+  .experience-item {
+    border-radius: var(--radius-lg);
+  }
+
+  .entry-dates {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 64em) {
+    .experience-timeline {
+      padding-inline-start: 10rem;
+    }
+
+    .experience-timeline::before {
+      inset-inline-start: 7.25rem;
+    }
+
+    .timeline-marker {
+      inset-inline-start: -3.75rem;
+    }
+
+    .timeline-year {
+      display: block;
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: calc(100% + var(--space-5));
+      translate: 0 -50%;
+      color: var(--color-text-muted);
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: var(--display-weight);
+      letter-spacing: -0.01em;
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 9. About (editorial) and reusable photograph components           */
+  /* ---------------------------------------------------------------- */
+
+  .editorial-section {
+    position: relative;
+  }
+
+  .prose > .editorial-section + .editorial-section {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .editorial-index,
+  .case-index {
+    margin-block-end: var(--space-2);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.12em;
+  }
+
+  .editorial-section h2 {
+    font-size: var(--text-2xl);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+  }
+
+  .editorial-lead {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+
+  .editorial-quote {
+    padding: var(--space-4) var(--space-5);
+    border-inline-start: 3px solid var(--color-accent-fill);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    background-image: linear-gradient(90deg, var(--color-glow-soft), transparent);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: 1.55;
+  }
+
+  .contact-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    background-image:
+      radial-gradient(80% 60% at 100% 0%, var(--color-glow-soft), transparent 70%),
+      var(--gradient-surface);
+  }
+
+  .contact-card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: var(--space-5);
+    block-size: 2px;
+    background-image: linear-gradient(90deg, transparent, var(--color-accent-fill), transparent);
+  }
+
+  @media (min-width: 64em) {
+    .about-layout > .contact-card,
+    .case-layout > .case-meta {
+      position: sticky;
+      inset-block-start: calc(var(--header-offset) + var(--space-4));
+    }
+  }
+
+  /* Photograph components, ready for owner-supplied images (docs/image-guidelines.md). Nothing uses
+     them yet, so no empty frame is ever shown. */
+  .media-figure {
+    margin: 0;
+  }
+
+  .media-figure img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    filter: var(--photo-filter, none);
+  }
+
+  .media-figure figcaption {
+    margin-block-start: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .media-split {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  @media (min-width: 64em) {
+    .media-split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .media-split-reverse > :first-child {
+      order: 2;
+    }
+  }
+
+  /* Crossfade between two photographs: on hover or keyboard focus only, never on a timer. */
+  .media-crossfade {
+    display: grid;
+  }
+
+  .media-crossfade > * {
+    grid-area: 1 / 1;
+  }
+
+  .media-crossfade > :last-child {
+    opacity: 0;
+    transition: opacity 600ms var(--ease-standard);
+  }
+
+  .media-crossfade:is(:hover, :focus-within) > :last-child {
+    opacity: 1;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 10. Case studies and architecture diagrams                        */
+  /* ---------------------------------------------------------------- */
+
+  .case-body {
+    max-inline-size: 48rem;
+  }
+
+  .case-body > p,
+  .case-section > p,
+  .case-section > .bullet-list {
+    max-inline-size: var(--measure);
+  }
+
+  .prose > .case-section + .case-section {
+    margin-block-start: var(--space-7);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .case-section h2 {
+    font-size: var(--text-2xl);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+  }
+
+  .case-meta {
+    border-radius: var(--radius-lg);
+    background-image:
+      radial-gradient(90% 50% at 0% 0%, var(--color-glow-soft), transparent 70%),
+      var(--gradient-surface);
+  }
+
+  .case-meta .profile-row + .profile-row {
+    padding-block-start: var(--space-3);
+    border-block-start: 1px dashed var(--color-border);
+  }
+
+  /* A more prominent diagram: a dotted "blueprint" panel with lit node borders. */
+  .diagram-feature {
+    position: relative;
+    margin-block-start: var(--space-6);
+    padding: var(--space-6) var(--space-5) var(--space-5);
+    border-color: var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-bg-deep);
+    background-image:
+      radial-gradient(circle, var(--color-decor-line) 1px, transparent 1.4px),
+      radial-gradient(70% 60% at 100% 0%, var(--color-glow-soft), transparent 70%);
+    background-size: 16px 16px, 100% 100%;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Corner marks, like registration marks on a printed plan (decorative, no generated text). */
+  .diagram-feature::before {
+    content: "";
+    position: absolute;
+    inset: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-image:
+      linear-gradient(var(--color-accent-fill), var(--color-accent-fill)),
+      linear-gradient(var(--color-accent-fill), var(--color-accent-fill)),
+      linear-gradient(var(--color-accent-fill), var(--color-accent-fill)),
+      linear-gradient(var(--color-accent-fill), var(--color-accent-fill));
+    background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+    background-position: left top, left top, right bottom, right bottom;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .diagram-feature .diagram-node {
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    box-shadow: 0 0 0 1px transparent, 0 10px 24px -18px rgb(0 0 0 / 0.8);
+  }
+
+  .diagram-feature .diagram-node:not(.diagram-zone) {
+    border-color: var(--color-accent-fill);
+    box-shadow: 0 0 20px -10px var(--color-glow);
+  }
+
+  .diagram-feature .diagram-zone {
+    background-color: color-mix(in srgb, var(--color-surface-raised) 45%, transparent);
+  }
+
+  .diagram-feature .diagram-label {
+    font-size: var(--text-base);
+  }
+
+  @media (min-width: 64em) {
+    .diagram-feature {
+      padding: var(--space-7) var(--space-6) var(--space-6);
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 11. Header, footer and small details                              */
+  /* ---------------------------------------------------------------- */
+
+  .brand span:first-of-type {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: -0.01em;
+  }
+
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: 0;
+    block-size: 1px;
+    background-image: linear-gradient(90deg, transparent, var(--color-accent-fill), transparent);
+    opacity: 0.6;
+  }
+
+  .tag-list > li {
+    background-color: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 12. Print: no decoration, no fixed layers                         */
+  /* ---------------------------------------------------------------- */
+
+  /* ---------------------------------------------------------------- */
+  /* 13. Sunset tree silhouette (Home, Experience highlights band)      */
+  /* ---------------------------------------------------------------- */
+
+  /* Original artwork generated for this site (assets/decor/tree/): a trunk image (with a faint
+     ground shadow) and five crown images stacked in one box. Each crown is its own image so it can
+     sway on the compositor without repainting; the trunk never moves. It stands in the empty right
+     side of the Experience highlights band, under that band's warm glow, behind the content
+     (z-index -1 inside the band's isolated stacking context). Shown only in Sunset and only where
+     there is room beside the highlight card (75em and wider); display: none elsewhere, so nothing
+     runs and the lazy images are not downloaded. */
+  .sunset-tree {
+    display: none;
+  }
+
+  @media (min-width: 75em) {
+    .sunset-tree {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-end: max(var(--space-5), calc((100% - var(--container-max)) / 2 + var(--space-5)));
+      z-index: -1;
+      display: var(--show-sunset);
+      block-size: min(90%, 23rem);
+      aspect-ratio: 284 / 334;
+      opacity: 0.88;
+      pointer-events: none;
+    }
+  }
+
+  .tree-part {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+  }
+
+  .tree-crown-1 { transform-origin: 44.5% 64.2%; }
+  .tree-crown-2 { transform-origin: 47.5% 55.0%; }
+  .tree-crown-3 { transform-origin: 52.2% 49.6%; }
+  .tree-crown-4 { transform-origin: 58.5% 51.8%; }
+  .tree-crown-5 { transform-origin: 63.0% 62.4%; }
+
+  /* Drifting leaves (created by ambient.js): small umber leaf shapes, never more than one or two. */
+  .drifting-leaf {
+    position: absolute;
+    inset-block-start: var(--leaf-y, 30%);
+    inset-inline-start: var(--leaf-x, 50%);
+    inline-size: 0.6rem;
+    block-size: 0.6rem;
+    fill: #5A3D2F;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* 14. Shared ambient layer: Twilight night sky (v0.3 refinement)     */
+  /* ---------------------------------------------------------------- */
+
+  /* Created by js/modules/ambient.js as the first child of <body> on every page: fixed, behind all
+     content (z-index -1, like the grain), never receives pointer events and never affects layout.
+     A static field of faint stars (one image, rasterized once) plus a few twinkling stars and an
+     occasional shooting star. Twilight only: in Sunset the layer is display: none, so nothing in
+     it is painted or animated. The top band under the sticky header is left empty, so nothing
+     animates behind the header's backdrop blur. */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: var(--show-twilight);
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  .ambient-sky {
+    position: absolute;
+    inset: 5.5rem 0 0;
+    background-image: url("../assets/decor/stars.svg");
+    background-size: 1400px 900px;
+    opacity: 0.75;
+  }
+
+  .star {
+    position: absolute;
+    inset-block-start: calc(5.5rem + var(--star-y, 50%) * 0.94);
+    inset-inline-start: var(--star-x, 50%);
+    inline-size: var(--star-size, 2px);
+    block-size: var(--star-size, 2px);
+    border-radius: 50%;
+    background-color: var(--star-color, #E8F0FF);
+    box-shadow: 0 0 6px 1px var(--star-glow, rgb(191 217 230 / 0.35));
+    opacity: var(--star-low, 0.35);
+  }
+
+  /* Shooting star: a thin trail that brightens toward its head; moved and faded by ambient.js with
+     the Web Animations API (transform and opacity only), then removed. */
+  .shooting-star {
+    position: absolute;
+    inset-block-start: var(--streak-y, 20%);
+    inset-inline-start: var(--streak-x, 50%);
+    inline-size: 9rem;
+    block-size: 1px;
+    border-radius: 1px;
+    background-image: linear-gradient(90deg, rgb(191 217 230 / 0), rgb(207 224 245 / 0.35) 70%, rgb(240 246 255 / 0.95));
+    opacity: 0;
+    transform-origin: 100% 50%;
+  }
+
+  @media print {
+    body::before,
+    .hero::before,
+    .hero::after,
+    .hero-art,
+    .ambient,
+    .section-band::before,
+    .page-hero::before,
+    .page-hero::after,
+    .project-visual {
+      display: none !important;
+    }
+  }
+}

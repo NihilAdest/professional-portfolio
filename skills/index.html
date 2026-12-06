@@ -7,9 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skills | Gray Gonzalez</title>
   <meta name="description" content="Technical skills of Gray Gonzalez in cybersecurity, networking, systems administration, cloud computing, programming and scripting, and digital forensics.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <script src="../js/theme-init.js"></script>
   <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/visuals.css">
+  <link rel="stylesheet" href="../css/motion.css">
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
   <script type="module" src="../js/main.js"></script>
 </head>
@@ -37,54 +39,67 @@
           <!-- Reserved: a Showcase link is added here only when the showcase exists (architecture.md section 22). -->
         </ul>
       </nav>
-      <!-- Appearance control: revealed only by js/modules/theme-toggle.js after its handlers are attached. -->
-      <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
-        <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
-        <button class="theme-option" type="button" data-theme-option="light" aria-pressed="false">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="theme-option-text">Light</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-option="dark" aria-pressed="false">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          </svg>
-          <span class="theme-option-text">Dark</span>
-        </button>
-        <button class="theme-option" type="button" data-theme-option="system" aria-pressed="true">
-          <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="theme-option-text">System</span>
+      <div class="header-controls">
+        <!-- Appearance control (Twilight, Sunset, System): revealed only by js/modules/theme-toggle.js after its handlers are attached.
+             Without JavaScript the default appearance, Twilight, applies. -->
+        <div class="theme-switcher" role="group" aria-labelledby="theme-switcher-label" data-component="theme-switcher" hidden>
+          <span id="theme-switcher-label" class="visually-hidden">Appearance</span>
+          <button class="theme-option" type="button" data-theme-option="twilight" aria-pressed="true">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M17 3.5v3M15.5 5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">Twilight</span>
+          </button>
+          <button class="theme-option" type="button" data-theme-option="sunset" aria-pressed="false">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M6.5 16a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M2.5 16h19M6 20h12M12 4.5v2.5M4.6 8.6l1.7 1.7M19.4 8.6l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">Sunset</span>
+          </button>
+          <button class="theme-option" type="button" data-theme-option="system" aria-pressed="false">
+            <svg class="theme-option-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-option-text">System</span>
+          </button>
+        </div>
+        <!-- Pause control for continuous decorative motion (WCAG 2.2.2): revealed by js/modules/ambient.js. -->
+        <button class="ambient-toggle" type="button" data-component="ambient-toggle" aria-pressed="false" hidden>
+          <svg class="ambient-toggle-icon ambient-icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="ambient-toggle-icon ambient-icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8.5 6v12l9.5-6z" fill="currentColor"/></svg>
+          <span class="visually-hidden">Pause background animation</span>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container">
+    <section class="page-hero hero-particles" aria-labelledby="page-title">
+      <div class="container" data-reveal-group>
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol role="list">
             <li><a href="../">Home</a></li>
             <li><a href="./" aria-current="page">Skills</a></li>
           </ol>
         </nav>
-        <p class="eyebrow">Technical skills</p>
-        <h1 id="page-title" class="page-title">Skills</h1>
-        <p class="page-lead">Technical capabilities developed through academic labs, professional experience and personal software projects.</p>
+        <p class="eyebrow" data-reveal>Technical skills</p>
+        <h1 id="page-title" class="page-title" data-reveal>Skills</h1>
+        <p class="page-lead" data-reveal>Technical capabilities developed through academic labs, professional experience and personal software projects.</p>
       </div>
     </section>
 
     <section class="section-band section-band-tight" aria-label="Skill categories">
       <div class="container">
-        <p class="section-lead">Skills are listed as hands-on experience, working knowledge or fundamentals, not as ratings of expertise. Items marked “academic labs” or “concepts” come from coursework rather than professional work.</p>
-        <ul class="skills-grid" role="list">
-          <li class="card skill-card" data-skill-category="cybersecurity">
-            <h2 class="card-title">Cybersecurity</h2>
+        <p class="section-lead skills-note" data-reveal>Skills are listed as hands-on experience, working knowledge or fundamentals, not as ratings of expertise. Items marked “academic labs” or “concepts” come from coursework rather than professional work.</p>
+        <ul class="skills-grid" role="list" data-reveal-group>
+          <li class="card skill-card" data-skill-category="cybersecurity" data-reveal>
+            <div class="skill-card-head">
+              <svg class="icon skill-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></g></svg>
+              <h2 class="card-title">Cybersecurity</h2>
+            </div>
             <ul class="bullet-list">
               <li>Endpoint Detection and Response (EDR)</li>
               <li>Security alert monitoring and investigation</li>
@@ -103,8 +118,11 @@
               <li>Action1</li>
             </ul>
           </li>
-          <li class="card skill-card" data-skill-category="networking">
-            <h2 class="card-title">Networking</h2>
+          <li class="card skill-card" data-skill-category="networking" data-reveal>
+            <div class="skill-card-head">
+              <svg class="icon skill-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-5.6 5.6M12 12l5.6 5.6"/></g></svg>
+              <h2 class="card-title">Networking</h2>
+            </div>
             <ul class="bullet-list">
               <li>TCP/IP, DNS and DHCP</li>
               <li>NAT, VLANs, routing and switching fundamentals</li>
@@ -114,8 +132,11 @@
               <li>Wireshark packet analysis</li>
             </ul>
           </li>
-          <li class="card skill-card" data-skill-category="systems-administration">
-            <h2 class="card-title">Systems administration</h2>
+          <li class="card skill-card" data-skill-category="systems-administration" data-reveal>
+            <div class="skill-card-head">
+              <svg class="icon skill-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01M12 7.5h5M12 16.5h5"/></g></svg>
+              <h2 class="card-title">Systems administration</h2>
+            </div>
             <ul class="bullet-list">
               <li>Windows and Linux administration fundamentals</li>
               <li>Virtual machine environments and virtualization</li>
@@ -124,8 +145,11 @@
               <li>System troubleshooting and patch management</li>
             </ul>
           </li>
-          <li class="card skill-card" data-skill-category="cloud-computing">
-            <h2 class="card-title">Cloud computing</h2>
+          <li class="card skill-card" data-skill-category="cloud-computing" data-reveal>
+            <div class="skill-card-head">
+              <svg class="icon skill-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.5A4.5 4.5 0 0 1 17.5 18z"/><path d="M9.5 14h5"/></g></svg>
+              <h2 class="card-title">Cloud computing</h2>
+            </div>
             <ul class="bullet-list">
               <li>AWS infrastructure and networking (academic labs)</li>
               <li>Amazon VPC, public and private subnets, route tables</li>
@@ -133,8 +157,11 @@
               <li>AWS storage and database service fundamentals</li>
             </ul>
           </li>
-          <li class="card skill-card" data-skill-category="programming-scripting">
-            <h2 class="card-title">Programming and scripting</h2>
+          <li class="card skill-card" data-skill-category="programming-scripting" data-reveal>
+            <div class="skill-card-head">
+              <svg class="icon skill-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></g></svg>
+              <h2 class="card-title">Programming and scripting</h2>
+            </div>
             <ul class="bullet-list">
               <li>PowerShell, Bash, Python</li>
               <li>Java, C, C++</li>
@@ -143,8 +170,11 @@
               <li>AI-assisted software development</li>
             </ul>
           </li>
-          <li class="card skill-card" data-skill-category="digital-forensics">
-            <h2 class="card-title">Digital forensics</h2>
+          <li class="card skill-card" data-skill-category="digital-forensics" data-reveal>
+            <div class="skill-card-head">
+              <svg class="icon skill-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 9h5M8 12h3.5"/></g></svg>
+              <h2 class="card-title">Digital forensics</h2>
+            </div>
             <ul class="bullet-list">
               <li>FTK Imager and Autopsy</li>
               <li>Digital evidence examination fundamentals</li>

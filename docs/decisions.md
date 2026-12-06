@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Living document; updated in Phase 5, Iteration 2 (professional content and interactive functionality, v0.2) |
+| **Status** | Living document; updated in Phase 5, Iteration 3 (Twilight and Sunset visual redesign, v0.3) |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Maintained by** | Claude (implementation agent), updated with each authorized task |
 | **Last updated** | 2026-12-06 |
@@ -42,17 +42,20 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-025 | Phase 3 system architecture, UI/UX design, and security design | Approved by the owner with refinements (D-026); effective (PR #3 merged 2026-12-06 09:53) | 2026-12-06 |
 | D-026 | Phase 3 design review: approvals, requirement clarifications, Trusted Types, security corrections, enhancement priorities | Approved; effective (PR #3 merged 2026-12-06 09:53) | 2026-12-06 |
 | D-027 | Phase 4 implementation readiness and Iteration 1 scope | Approved | 2026-12-06 |
-| D-028 | Neutral card borders with restrained accent color | Approved; dark hover token accepted with the merge of PR #4 | 2026-12-06 |
+| D-028 | Neutral card borders with restrained accent color | Approved; dark hover token accepted with the merge of PR #4. Palette **superseded by D-040** (v0.3); the neutral-border principle is kept | 2026-12-06 |
 | D-029 | Iteration 1 implementation decisions | Accepted by the owner's merge of PR #4 (items 2, 4, 5 later changed by D-033 and D-034) | 2026-12-06 |
 | D-030 | Multi-page static site (supersedes D-003); separate project pages no longer deferred | Approved; navigation amended by D-031; **effective** (PR #4 merged) | 2026-12-06 |
 | D-031 | Navigation refinements: no Home link; breadcrumbs and back links on every non-home page | Approved; **effective** (PR #4 merged) | 2026-12-06 |
 | D-032 | Project keyword search promoted to Iteration 2 (amends D-012) | Approved; design accepted with PR #4; implemented in Iteration 2 (D-036) | 2026-12-06 |
 | D-033 | Owner-approved professional content and presentation (`portfolio-content.md`) | Approved | 2026-12-06 |
-| D-034 | Appearance modes: Light, Dark, and System (clarifies FR-08) | Approved (owner instruction); implementation pending PR review | 2026-12-06 |
+| D-034 | Appearance modes: Light, Dark, and System (clarifies FR-08) | Approved; effective with PR #5. **Superseded by D-040** (Twilight, Sunset, System; Twilight default) | 2026-12-06 |
 | D-035 | Revised implementation roadmap v0.1 to v1.0 | Approved | 2026-12-06 |
-| D-036 | Iteration 2 implementation decisions | Items 1 and 2 superseded by D-037; item 6 role wording replaced by the owner (D-037); others pending owner review of PR #5 | 2026-12-06 |
-| D-037 | Search refinement after owner acceptance testing: title-focused token search, Include tags, year filter; category buttons removed (supersedes the category-button UI of D-005/D-036 and FR-06/FR-07) | Approved (owner); implementation pending PR review | 2026-12-06 |
-| D-038 | v0.3 visual direction: Twilight and Sunset themes, reveals, photography | Approved as direction; not implemented; specifications to come | 2026-12-06 |
+| D-036 | Iteration 2 implementation decisions | Items 1 and 2 superseded by D-037; item 6 role wording replaced by the owner (D-037); others accepted with the merge of PR #5 (D-039). Item 4 labels changed by D-040 | 2026-12-06 |
+| D-037 | Search refinement after owner acceptance testing: title-focused token search, Include tags, year filter; category buttons removed (supersedes the category-button UI of D-005/D-036 and FR-06/FR-07) | Approved; **effective** (PR #5 merged) | 2026-12-06 |
+| D-038 | v0.3 visual direction: Twilight and Sunset themes, reveals, photography | Approved as direction; specified by the owner's v0.3 authorization (D-040); implemented in v0.3, pending PR review | 2026-12-06 |
+| D-039 | Iteration 2 closed: owner merge of PR #5; v0.3 authorized | Recorded (owner) | 2026-12-06 |
+| D-040 | v0.3 theme model and visual identity: Twilight (default) and Sunset, System as an explicit stored choice, legacy migration (supersedes D-034; resolves OD-24) | Approved (owner instruction); implementation pending PR review | 2026-12-06 |
+| D-041 | v0.3 implementation decisions: tokens, textures, hero artwork, motion architecture, page layouts, image guidelines | Proposed by Claude; pending owner review of the v0.3 PR | 2026-12-06 |
 
 ## 2. Decisions
 
@@ -417,6 +420,63 @@ Claude's implementation choices within the owner's requirements, pending the own
 - **Open questions recorded for v0.3:** OD-24 (how Twilight-by-default relates to System mode and stored preferences; contrast recalculation); RC-03 motion criteria and `prefers-reduced-motion` apply once animations are authorized; photographs need owner approval and metadata review before commit.
 - **Source:** Owner's acceptance review message, section 6.
 
+### D-039 — Iteration 2 closed; v0.3 authorized
+
+- **Recorded (owner, 2026-12-06 14:47 UTC, v0.3 authorization):** the owner reviewed the corrected v0.2 functionality, merged PR #5 (merge commit `1670549`), and synchronized the local repository. The multi-page architecture, professional content, title-focused project search, optional tag searching, year filtering, navigation, and theme persistence are approved as the functional foundation.
+- **Authorized:** Phase 5, Iteration 3 (v0.3), a visual and motion redesign on branch `feature/portfolio-visual-redesign`, with one pull request. Not authorized: the interactive application showcase, GitHub Pages configuration, release deployment, merging.
+- **Source:** Owner's "Phase 5 — Iteration 3: Twilight & Sunset Visual Redesign (v0.3)" message.
+
+### D-040 — v0.3 theme model and visual identity
+
+- **Decision (owner):** the dark theme is renamed **Twilight** and becomes the default appearance; the light theme is renamed **Sunset**. The appearance control offers Twilight, Sunset, and System. Twilight is the default for first-time visitors regardless of the operating-system setting, and also when JavaScript is disabled. System remains an explicit preference that follows the operating-system light or dark setting, and must be distinguishable from the absence of a stored preference. Saved v0.2 preferences stay compatible (safe migration of `light` and `dark`). Defensive storage handling and cross-tab synchronization are kept; the appearance is applied as early as possible.
+- **Owner's starting tokens:** Twilight `#080D16`, `#101C2C`, `#16313C`, accent `#39C5B5`, secondary text `#9EB4C5`, primary text `#DCE8ED`; Sunset `#E4D5C2`, `#D8B29D`, dusty rose `#B47E76`, terracotta `#99563D`, secondary text `#654C40`, primary text `#382820`. Individual tokens may be adjusted for contrast.
+- **Implementation (Claude, within the owner's rules):**
+  1. Stored values: `twilight`, `sunset`, `system` under the same key `professional-portfolio:theme`. No key means "no explicit preference" and shows Twilight. `system` is now stored (in v0.2, System was the absence of the key); this changes FR-09.3 (RC-08).
+  2. Migration: `dark` is read as `twilight` and `light` as `sunset` by `theme-init.js` before first paint; the appearance module then rewrites the stored value once to the new name.
+  3. CSS: Twilight tokens on `:root` (so no attribute, no JavaScript, and blocked storage all give Twilight); Sunset on `[data-theme="sunset"]` and on `[data-theme="system"]` inside `prefers-color-scheme: light`.
+  4. **Contrast adjustments** (calculated, `architecture.md` section 23.3): Twilight uses all six starting values unchanged. Sunset secondary text `#654C40` → `#5C4438` (so it also passes on the warm `#D8B29D` tone); terracotta `#99563D` stays as the button and selected-option fill (4.91:1 with `#F7EFE5` text), but accent **text** uses `#723A25`, because `#99563D` as text is 3.89:1 on the background. Dusty rose is decorative only.
+- **Effect:** supersedes D-034 (Light, Dark, System with System as default) and the v0.1 palette of D-025 item 3 and D-028 (kept as history). Resolves OD-24. Requirements RC-08; architecture section 23.2.
+- **Source:** Owner's v0.3 message, sections 3 to 5.
+
+### D-041 — v0.3 implementation decisions
+
+Claude's choices within the owner's v0.3 specification, pending the owner's review of the pull request:
+
+1. **Files.** Two new stylesheets join the existing cascade layers: `css/visuals.css` (layer `decor`: backgrounds, textures, hero artwork, page components) and `css/motion.css` (layer `motion`). Two new modules: `js/modules/reveal.js` (scroll reveals and staggers) and `js/modules/hero-parallax.js` (scroll-responsive hero). The search and theme modules were not given motion logic; `project-filter.js` is unchanged.
+2. **Textures without CSP changes.** Gradients, stipple, and halftone are CSS; contour lines, particles, film grain, and project motifs are original local SVG files in `assets/decor/`, used as CSS masks so one file serves both themes in token colors. No `data:` URLs, no remote images, no inline styles.
+3. **Theme-specific decoration through switch tokens** (`--show-twilight`, `--show-sunset`, `--grain-opacity` ...) set with each palette, so `visuals.css` never repeats the theme selectors.
+4. **Typography.** System fonts only (no downloaded fonts). Twilight headings use the sans stack; Sunset headings use a system serif stack (`Iowan Old Style`, `Palatino`, `Georgia` ...) for an editorial character. Rendering differs by operating system.
+5. **Hero artwork.** One inline SVG composition in three layers (orbit lines and contours; network edges; nodes and three lit nodes for Twilight; a low sun, ridgelines, and a halftone foreground for Sunset). A striped "retro sun" was considered and rejected as too close to synthwave. The layers drift apart on scroll (`--hero-progress`); the edge lines draw once on load. No continuous animation.
+6. **Reveal strategy.** Content is pre-hidden only by CSS under `(scripting: enabled)` and `prefers-reduced-motion: no-preference`, with a CSS failsafe that shows it after 1.5 s if the module never starts; the module then reveals each element once. A first version hid content only after the module ran, which would have shown content, hidden it, then animated it in (a visible flash on slow paints); it was replaced before commit.
+7. **Search results.** The first search or filter interaction marks every card revealed; cards shown again after filtering get a 320 ms entrance animation instead of the scroll reveal, so a filtered card can never stay invisible.
+8. **Skills.** One, two, then three columns; `align-items: start` so each card keeps its own height; document order kept (no masonry). Category icons are inline SVG (`aria-hidden`).
+9. **Experience.** A vertical timeline: rail, milestone markers, and a decorative year (`aria-hidden`); dates stay in each card after the role and organization, so reading order is unchanged. (Moving the dates before the heading was tried and reverted for that reason.)
+10. **About.** Numbered editorial sections, a larger lead paragraph, the career direction as a highlighted statement, and the contact card sticky on wide screens. Reusable photograph components (`media-figure`, `media-split`, `media-crossfade`, `data-reveal="photo"`) exist in CSS and as a commented template; nothing is rendered without an approved photograph.
+11. **Case studies.** Numbered sections with dividers, a sticky Project facts panel from 64em, and a larger "blueprint" diagram panel. Diagram content unchanged.
+12. **Image guidelines** in `docs/image-guidelines.md`, with a credits register listing only the original SVG assets. The `assets/images/` folders are documented, not created, because empty folders cannot be committed and placeholder files are avoided.
+
+### D-042 — v0.3 owner acceptance review: approvals, motion performance, theme crossfade, reversible reveals
+
+**Approved by the owner (2026-12-06, acceptance review of PR #6):** the current v0.3 visual design (palettes, typography, backgrounds, textures, decorative graphics, layouts, cards, hero, navigation, content, diagrams), the revised Sunset colors (#5C4438 muted text, #723A25 accent text), and the theme-specific heading typography (serif in Sunset). The owner reported that animations stuttered and asked for a performance investigation before further animation was added; reveals are now to be reversible (supersedes the "once, never re-hidden" rule of D-041 item 6 and FR-18.1 of RC-08).
+
+Claude's implementation, pending the owner's review: (1) profiled the branch before changing it (headless Chromium, software rendering; indicative only). The theme switch transitioned colors on many elements for 500 ms, so every frame repainted large areas (about 170 ms of style recalculation per switch); the hero parallax wrote a custom property on the hero each scroll frame, restyling all its descendants. (2) Scroll reveals moved to CSS scroll-driven animations (`animation-timeline: view()`) so the scroll position drives them with no script per frame; `reveal.js` is now only a fallback for browsers without that feature (reversible IntersectionObserver toggle); `hero-parallax.js` was removed and the hero drift uses a named view timeline. (3) The theme change uses the View Transitions API (one snapshot and a 420 ms compositor crossfade), instant under reduced motion or without support. (4) Hover shadow transitions removed (only transform and border color animate). Measured results are in PR #6 and `architecture.md` section 23.11; frame-interval figures from headless software rendering are not representative of real devices and the owner's own check on hardware is needed.
+
+### D-043 — Search refinement: prefix matching for every term, multi-select tag filter (supersedes D-037 matching rules)
+
+**Approved by the owner (2026-12-06):** every title search term matches word beginnings whatever its length (no whole-word rule for one- or two-character terms), titles only by default, AND between terms, no substring matching; a multi-select tag dropdown replaces the Include tags checkbox (tags from technologies and categories, sorted by project count then alphabetically with static order, counts, checkboxes, optional tag search, removable chips, Clear tags, OR between tags, AND between title, tags, and year). Claude's choices: a disclosure button and panel (not an ARIA combobox), generated from the static cards with safe DOM APIs; Escape, outside click, and focus leaving close the panel; Arrow keys move between options.
+
+### D-044 — Public email address approved (supersedes the email restriction of D-033)
+
+**Approved by the owner (2026-12-06):** "This email address is explicitly approved for public portfolio use and supersedes the earlier restriction against publishing an email address." The About & Contact page lists Email (`mailto:graygonzalez.24@proton.me`), LinkedIn, and GitHub with consistent styling. Icons are original generic line icons (envelope, briefcase card, branch); official LinkedIn and GitHub logos were not used because they are third-party artwork that has not been approved. No phone number, home address, contact form, backend, or third-party email service. The Home About section now has one "About & Contact" button (replacing "Contact me" and "More about me"); the hero "Contact me" button is kept.
+
+### D-045 — Rotating experience highlights on Home
+
+**Approved by the owner (2026-12-06)** as a requirement (FR-19). Claude's choices: both highlights are static HTML (visible without JavaScript); the module stacks them in one grid cell for a stable height; 6 s interval; inert inactive slide; `aria-live` off during automatic rotation and polite after manual changes (WAI-ARIA carousel pattern); a short forced style flush per change positions the incoming slide on its entry side. The ThorsmexUSA summary condenses the approved Experience page bullets; nothing is added.
+
+### D-046 — Ambient atmosphere: Twilight night sky, Sunset tree, pause control
+
+**Approved by the owner (2026-12-06)** as a requirement (FR-20), with the owner's explicit rejection of simplistic geometric trees (circles or ellipses as foliage, thick branches, icon or cartoon style). Claude's choices, pending review: (1) the night sky is one fixed layer created by `js/modules/ambient.js` on every page (static star image plus 18 twinkling stars and one shooting star at a time through the Web Animations API), shown only in Twilight; the top band under the sticky header is left empty so nothing animates behind its backdrop blur. (2) The tree is original procedurally generated SVG (`assets/decor/tree/`, a trunk image and five crown images, each crown its own composited image so swaying needs no repaint). **Placement differs from the brief's implied hero position:** in the Home hero the profile card covers the artwork at common desktop widths, so the tree stands in the empty right side of the Experience highlights band, under its warm glow, on screens 75em and wider; it is hidden (and not downloaded) on narrower screens. Owner to confirm. (3) Optional bird and drifting cloud layer not implemented (kept out to limit motion and cost). (4) A "Pause background animation" toggle in every header; the choice is **not stored**, because only the theme preference may be stored (NFR-13) — see OD-25.
+
 ## 3. Outstanding decisions
 
 None of the open items is approved. Each needs an owner decision at the indicated phase. Resolved items are kept for traceability.
@@ -444,6 +504,8 @@ None of the open items is approved. Each needs an owner decision at the indicate
 | OD-19 | ~~Requirement clarifications RC-01 and RC-02~~ — **Resolved:** approved and applied; RC-03 approved conditionally (D-026) | — |
 | OD-20 | Signature visual enhancement: skills-to-projects network approved as a *potential* signature enhancement; owner priority order recorded in D-026. Implementation needs a separate authorization after the MVP | After MVP |
 | OD-21 | Interactive showcase: approach approved (section plus app subdirectories, D-026). Still open: inspection of the flashcard and Pomodoro source, build-output policy, showcase requirements, and authorization to integrate | After MVP |
-| OD-22 | Project images: whether any owner-approved, public-safe project images are used (otherwise cards have no image area). v0.2 uses none; the case studies use HTML/CSS conceptual diagrams instead (D-036) | v0.3 |
-| OD-24 | v0.3 theme model: Twilight is to be the default for first-time visitors (D-038), while v0.2 makes System (the operating-system preference) the default (D-034). To decide with the v0.3 authorization: whether Twilight replaces Dark and Sunset replaces Light, what System means afterwards, and whether a first visit ignores the OS preference. Contrast (NFR-05) must be recalculated for both new palettes | v0.3 |
+| OD-22 | Project images: whether any owner-approved, public-safe project images are used. v0.3 uses original abstract SVG motifs on the cards and HTML/CSS diagrams in the case studies; photographs and screenshots follow `docs/image-guidelines.md` once supplied (D-041) | Later |
+| OD-25 | Whether the Pause background animation choice should persist across pages (it resets on each page view because only the theme preference may be stored, NFR-13). Persisting it would need an approved change to the storage rule | v0.3 review |
+| OD-26 | Sunset tree placement (Experience highlights band, wide screens only) and whether to add the optional distant bird or cloud layer | v0.3 review |
+| OD-24 | ~~v0.3 theme model~~ — **Resolved** (D-040): Twilight replaces Dark and is the default even with a light OS; Sunset replaces Light; System is an explicit stored choice. Original question: Twilight is to be the default for first-time visitors (D-038), while v0.2 makes System (the operating-system preference) the default (D-034). To decide with the v0.3 authorization: whether Twilight replaces Dark and Sunset replaces Light, what System means afterwards, and whether a first visit ignores the OS preference. Contrast (NFR-05) must be recalculated for both new palettes | v0.3 |
 | OD-23 | ~~Project 3 role wording~~ — **Resolved** (D-037): "Project Owner & Lead Developer". Original question: the content file proposes "Project owner and software engineering student (role during the academic project)"; the site uses "Project owner and lead engineer (university final project)" to respect the instruction not to describe the owner as a current student (D-036 item 6). Owner to confirm or replace | v0.2 review |

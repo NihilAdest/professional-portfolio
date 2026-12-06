@@ -426,6 +426,54 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 
 ---
 
+## AI-023 — Iteration 2 closed; Iteration 3: Twilight and Sunset visual redesign (v0.3)
+
+- **Date:** 2026-12-06 (authorization 14:47 UTC)
+- **Phase:** 5 — Implementation, Iteration 3
+- **Tools:** owner's v0.3 specification (prepared with ChatGPT, GPT-6.2, according to the owner's workflow); Claude (Opus 5.5) as implementation agent in a cloud work thread; Chromium through the pre-installed Playwright for development checks.
+- **Owner input:** PR #5 merged and synchronized (D-039). A detailed v0.3 brief: Twilight (default) and Sunset themes with starting color tokens, theme defaults and migration rules, motion design rules, page-by-page redesign goals, photography and licensing rules, security constraints, verification list, documentation list, and a priority order for the deadline.
+- **Claude's evaluation before implementing:** the brief conflicted with no approved constraint once the owner's own instruction (Twilight default) superseded D-034; three requirement changes were needed and recorded as RC-08 (FR-08.6, FR-09.3/FR-09.4, FR-18). One owner token pair failed contrast and was adjusted (Sunset accent text and muted text); the owner's terracotta was kept for fills. "Do not create `testing.md` outside an authorized task" was respected: results are recorded in `architecture.md` section 23.10 and the PR rather than in a new testing document.
+- **Result:** tokens and theme model (D-040); `css/visuals.css`, `css/motion.css`, `js/modules/reveal.js`, `js/modules/hero-parallax.js`; original SVG assets in `assets/decor/`; inline hero artwork; markup changes on all eight pages (appearance control, reveal attributes, project motifs, skill icons, timeline, editorial About, numbered case study sections); `docs/image-guidelines.md`; documentation updates. Implementation choices in D-041.
+- **AI mistakes and corrections during the iteration (found by Claude's own review and checks, before the pull request):**
+  1. *Reveal flash.* The first reveal design hid content only once the deferred module ran, which can paint content, hide it, and animate it back. Replaced by CSS pre-hiding gated by `(scripting: enabled)` and reduced-motion preference, with a CSS failsafe and a late-start guard.
+  2. *Line-drawing bug.* A fixed `stroke-dasharray` of 1600 would have left parts of the network path permanently undrawn because the path is longer; fixed with `pathLength="1"`.
+  3. *Horizontal overflow.* The checks found 8 px of horizontal scrolling at 320 and 375 px, caused by the horizontal entrance offsets of not-yet-revealed panels; fixed with `overflow-x: clip` on `main`, which keeps sticky panels working.
+  4. *Contrast.* The owner's terracotta `#99563D` as text is 3.89:1; a first replacement `#7F432D` passed on the plain background but not on the warm hero wash (3.93:1 on `#D8B29D`), so it was darkened again to `#723A25`.
+  5. *Visual defects seen in screenshots:* a hard vertical edge on the Sunset ridgelines and a visible seam where the page gradient ended at one viewport height; both fixed (masking and a single-wash gradient). Contour lines behind the skills copy were faded out on the text side.
+  6. *Reading order.* Moving experience dates in front of the role heading (for a left-hand date rail) changed the reading order for assistive technology; reverted, with a decorative `aria-hidden` year beside each marker instead.
+  7. *Generated text.* A CSS `content: "Architecture"` label on diagrams would have been read by some screen readers as duplicate text; replaced with decorative corner marks.
+  8. *Rejected design:* a horizontally striped "retro sun" was dropped before rendering as too close to synthwave imagery, which the owner excluded.
+  9. *Test-script errors (not product defects):* the inline-code check flagged custom properties that the modules set through the CSSOM (the check was split into "no inline code in the served source" and "runtime styles are only custom properties"); theme checks read the background color mid-crossfade (the check now waits); the contrast script misread `color(srgb …)` values from `color-mix()` and reported false failures until its parser was fixed.
+- **Verification actually performed (Chromium only, ad-hoc scripts outside the repository):** final run 364 checks, 364 passed, no console errors; rendered contrast of 554 text elements per theme with no element below its threshold (minimum 7.99:1 Twilight, 4.91:1 Sunset); previews at 320, 375, 1280, and 1920 px in both themes. Details in `architecture.md` section 23.10 and the PR.
+- **Not verified:** Firefox, WebKit, Safari, real phones, screen readers, zoom and text spacing, Lighthouse, motion comfort reviewed by a person, GitHub Pages. These remain Phase 6 and owner checks.
+- **Practice demonstrated:** specification engineering by the owner with a prioritized scope; Claude critically adjusting owner-supplied tokens for accessibility and recording why; self-review through screenshots and automated checks catching AI-introduced defects before review; documentation of superseded decisions without deleting history.
+- **Screenshots:** Unverified.
+
+---
+
+## AI-024 — Owner acceptance review of v0.3: motion performance and interactive refinements
+
+- **Date:** 2026-12-06 (request 15:41 UTC)
+- **Phase:** 5 — Implementation, Iteration 3 (refinement on the same PR #6)
+- **Tools:** owner's refinement brief (prepared with ChatGPT according to the owner's workflow); Claude (Opus 5.5) in the cloud work thread; Chromium through Playwright, Chrome DevTools Protocol metrics and tracing.
+- **Owner input:** approval of the v0.3 visual design, the revised Sunset colors, and Sunset serif headings; the owner identified **stuttering animations** and set priorities: performance first, then a smooth theme crossfade, reversible scroll animations, search prefix matching with a multi-select tag filter, an approved public email address and one About & Contact button, a rotating experience showcase, Twilight stars and shooting stars, a Sunset tree (explicitly rejecting simplistic geometric trees), and shared background integration with a pause control.
+- **Claude's evaluation before implementing:** profiled the branch first instead of adding motion (owner instruction). Root causes found: color transitions across the page during theme switches (about 170 ms style recalculation per switch and heavy repaint) and a per-frame custom property in the hero parallax (one style recalculation per scroll frame for all hero descendants). Flagged that persisting the pause choice conflicts with the storage rule (NFR-13), so it is not stored (OD-25); flagged that brand logos for LinkedIn and GitHub would be unapproved third-party artwork, so generic icons were used.
+- **Result:** D-042 to D-046, RC-09 (FR-17, FR-12.1, FR-18 revised; FR-19, FR-20 added). CSS scroll-driven reveals and hero drift, View Transitions crossfade, rewritten fallback `reveal.js`, removed `hero-parallax.js`, rewritten `project-filter.js`, new `experience-showcase.js` and `ambient.js`, original star and tree SVG assets, markup changes on all pages (header pause control) and on Home, Projects, and About.
+- **Measured performance (indicative, headless software rendering):** theme switch style recalculation 0.69–0.71 s → 0.10–0.11 s per four switches; raster per switch about 945–985 ms → 240–249 ms; Home scroll raster 357–385 ms → 46–48 ms. Frame intervals during the crossfade got longer in this software-rendered browser (frames over 20 ms 22–27 → 57–62), which is not representative of GPU hardware; reported as is, not hidden.
+- **AI mistakes and corrections during the work:**
+  1. *Tree placement.* The tree was first placed in the Home hero artwork; screenshots showed it hidden behind the profile card at 1280 px and drawn behind the text on mobile. Moved to the Experience highlights band on wide screens (owner to confirm, OD-26).
+  2. *Tree shape.* The first generated tree read as a flat-topped acacia rather than a deciduous tree; branch angles and foliage distribution were changed. The first image box also clipped the crown; the box was refitted to the measured geometry.
+  3. *Shooting-star direction.* The rotation for down-right streaks pointed the trail the wrong way; fixed before testing.
+  4. *Slide direction.* An `@starting-style` approach could not set the entry side of an already-rendered slide; replaced with a custom property set before activation.
+  5. *No-JavaScript regression.* Scroll-driven reveals are pure CSS, so they also hid below-fold content without JavaScript; the checks caught it and the reveals are now gated by `(scripting: enabled)`.
+  6. *Mobile tag panel* overflowed the 320 px viewport by 9 px; the control and panel now span the row on narrow screens.
+  7. *Test-script errors (not product defects):* selectors that matched page-header elements, smooth scrolling and transition timing read too early, and a leaf wait shorter than the spawn interval.
+- **Verification actually performed:** 491 checks, 491 passed, no console errors; rendered contrast minimum 7.99:1 (Twilight) and 4.91:1 (Sunset); compositor tracing; previews of both themes on desktop and mobile in the project files. **Not verified:** Firefox (fallback path only simulated in Chromium), WebKit, real devices and GPUs, screen readers, motion comfort reviewed by a person, GitHub Pages.
+- **Practice demonstrated:** loop engineering driven by the owner's acceptance review; measurement before optimization; critical evaluation of AI-generated artwork through screenshots; honest reporting of a worse metric.
+- **Screenshots:** Unverified.
+
+---
+
 ## Screenshot checklist (owner)
 
 Screenshots are stored in the approved phase folders (`screenshots/00-setup/` through `screenshots/08-final-application/`) with descriptive filenames containing the phase number, a sequential identifier, the AI tool or activity, and the subject (D-022). All AI prompts must be captured: ChatGPT prompts, Claude coordinator prompts, visible work-thread interactions, follow-up prompts, and corrective prompts.
@@ -456,4 +504,5 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-020 | Merged PR #4; local VS Code synchronization | Unverified |
 | AI-022 | Owner's local preview showing the "AI" search result; acceptance review prompt; Claude's report; updated PR #5; new Projects page preview | Unverified |
 | AI-021 | Preparation of `portfolio-content.md` (and any ChatGPT help with it); Iteration 2 authorization prompt; Claude's report; pull request; desktop and mobile previews | Unverified |
+| AI-023 | Owner's merge of PR #5; v0.3 authorization prompt (and any ChatGPT preparation of it); Claude's report; v0.3 pull request; desktop and mobile previews of both themes | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |
