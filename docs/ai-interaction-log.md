@@ -198,7 +198,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
   - Updated `decisions.md` (D-023, OD-04, OD-08, OD-15, OD-16), `planning.md` (Phase 1 complete, Phase 2 in progress), `README.md` (status and document table), and this log.
   - Branch: the cloud environment supplied its own default branch name; Claude used the owner-specified `docs/requirements`.
 - **Testing:** None. This task contains no application code.
-- **Owner evaluation:** Pending review of [pull request #3](https://github.com/NihilAdest/professional-portfolio/pull/3).
+- **Owner evaluation:** Reviewed with ChatGPT and corrected (AI-011); merged by the owner as [PR #2](https://github.com/NihilAdest/professional-portfolio/pull/2) (AI-012).
 - **Practice demonstrated:** Specification engineering (testable acceptance criteria and traceability); critical evaluation (requirements that are hard to verify were flagged with alternatives rather than silently changed).
 - **Screenshots:** Unverified. Suggested captures: the Phase 2 authorization prompt, Claude's report, the pull request.
 
