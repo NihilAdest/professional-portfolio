@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="A classic Snake arcade game with three difficulty modes and local high scores.">
   <title>Snake | Arcade</title>
   <link rel="stylesheet" href="style.css">
@@ -11,6 +12,10 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- Return to the portfolio (added for the portfolio integration; separate from the app's own navigation) -->
+  <nav class="portfolio-return" aria-label="Portfolio">
+    <a href="../../projects/snake/"><span aria-hidden="true">&larr;</span> Back to portfolio project</a>
+  </nav>
   <main class="shell">
     <header class="heading">
       <div><p class="eyebrow"><span class="dot"></span> ARCADE / 001</p><h1>Snake<span>.</span></h1><p class="subtitle">Eat. Grow. Don't hit the walls.</p></div>

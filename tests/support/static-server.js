@@ -11,10 +11,12 @@
  * - Listens on 127.0.0.1 only (loopback). The address is not configurable.
  * - Serves the site under /professional-portfolio/ to mirror GitHub Pages.
  * - Serves only an allow-list: the home page (index.html), the index.html of each page
- *   folder (projects/, skills/, experience/, about/, and their subfolders), and the
- *   asset folders css/, js/, assets/. Everything else (.git, dotfiles, docs, tests,
- *   node_modules, package files, screenshots, other files inside page folders, anything
- *   outside the repository) returns 404.
+ *   folder (projects/, skills/, experience/, about/, and their subfolders), the
+ *   asset folders css/, js/, assets/, and the runtime files of each standalone application
+ *   inside its own folder below apps/ (apps/<app>/..., v0.4A). Everything else (.git,
+ *   dotfiles, docs, tests, node_modules, package files, screenshots, other files inside page
+ *   folders, files directly in apps/, file types outside the MIME map such as .md and .cjs,
+ *   anything outside the repository) returns 404.
  * - A directory URL ending in "/" maps to its index.html; without the slash it redirects
  *   (301) to the slash form, as GitHub Pages does, so relative links resolve correctly.
  * - Rejects malformed encoding, null bytes, backslashes, and dot segments,
@@ -42,6 +44,10 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const ALLOWED_FILES = new Set(['index.html']);
 const ASSET_DIRS = new Set(['css', 'js', 'assets']);
 const PAGE_DIRS = new Set(['projects', 'skills', 'experience', 'about']);
+// APP_DIRS: standalone applications (architecture.md section 24). Any file with a known type inside
+// an application's own folder (apps/<app>/...), because an app may have several pages (Pomodoro has
+// index.html, archive.html and settings.html). Nothing directly inside apps/ is served.
+const APP_DIRS = new Set(['apps']);
 const PAGE_FILE = 'index.html';
 
 const MIME_TYPES = {
@@ -85,6 +91,9 @@ function isAllowedRelativePath(relative) {
   }
   if (ASSET_DIRS.has(segments[0])) {
     return true;
+  }
+  if (APP_DIRS.has(segments[0])) {
+    return segments.length >= 3;
   }
   return PAGE_DIRS.has(segments[0]) && segments[segments.length - 1] === PAGE_FILE;
 }

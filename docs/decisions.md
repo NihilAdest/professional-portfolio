@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Living document; updated in Phase 5, Iteration 3 (Twilight and Sunset visual redesign, v0.3) |
+| **Status** | Living document; updated in Phase 5, Iteration 4A (static application integration, v0.4A) |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Maintained by** | Claude (implementation agent), updated with each authorized task |
 | **Last updated** | 2026-12-06 |
@@ -534,6 +534,47 @@ Claude's implementation, pending the owner's review: (1) profiled the branch bef
 
 **Proposed by Claude, pending owner review.** The richer, deeper background lowered measured contrast for muted and accent text placed directly on it (a new viewport-by-viewport check found lead paragraphs, eyebrows, and back links falling from about 4.4–4.7:1 to 3.9–4.2:1). The background strengths were first reduced; the rest was recovered by deepening two Sunset tokens slightly: muted text `#5C4438` → `#503A2F` and accent text `#723A25` → `#66331F` (button fills unchanged). Typography, sizes, and layout are unchanged. Alternative for the owner: keep the earlier text colors and use a lighter background.
 
+### D-057 — Iteration 3 closed; Iteration 4A (static application integration, v0.4A) authorized
+
+**Approved by the owner (2026-12-06 20:48 UTC):** "Iteration 3 is complete. I approved the Twilight and Sunset visual designs and merged PR #6." The same message authorized Phase 5, Iteration 4A: integrate three standalone static applications (Pomodoro Timer, Task Tracker, Snake) into the Projects section on branch `feature/static-app-showcase`, with one pull request, without merging it and without configuring GitHub Pages. The approved portfolio design (palettes, atmosphere, motion, typography, navigation, Home layout, case studies, content, theme persistence, accessibility and security behavior) is to stay unchanged outside the Projects additions.
+
+### D-058 — Static applications separated from the AI-dependent Flashcard application
+
+**Approved by the owner (2026-12-06, Iteration 4A authorization).** Only the three static applications are integrated now. The AI Flashcard application is excluded from this iteration because it needs separate hosting and API-key security; it is planned for Iteration 4B. No AI API, backend, external hosting, or external request is introduced. This narrows OD-21.
+
+### D-059 — Independent application architecture (supersedes `architecture.md` section 18.2 and the storage prefix of 18.3)
+
+**Approved by the owner (2026-12-06, Iteration 4A authorization):** application runtime files under `apps/<app>/`, each independently reachable by its own URL, launched by ordinary relative links (no iframes), keeping its own visual identity and loading none of the portfolio's CSS or scripts; a small "Back to portfolio project" link in each app (on all three Pomodoro pages); no separate navigation tab, the apps belong to the Projects section; dedicated overview pages `projects/<app>/`. **Implementation choices (Claude, for owner review):**
+- Runtime only in `apps/<app>/`; original documentation in `docs/apps/<app>/` (Pomodoro and Snake READMEs; the Task Tracker `AGENTS.md` and `specs/`, kept unchanged as historical documentation, not instructions for this repository); tests in `tests/apps/<app>/` (only the Snake test file's import path changed).
+- The return link sits above each app in a `nav` labelled "Portfolio", styled in the app's own stylesheet, outside the app's own navigation.
+- The local development server serves any known file type inside an application's own folder (`apps/<app>/…`, needed for Pomodoro's three HTML pages) and nothing directly in `apps/`; `.md` and `.cjs` are outside the MIME map and refused.
+- **Superseded (history):** section 18.2 proposed a `showcase/` folder with a Showcase navigation link and a Home section, and section 18.3 and `security.md` 8.4 proposed keys prefixed `professional-portfolio:showcase:<app>:`. The owner's instruction (apps inside Projects; Task Tracker and Snake keep their existing `professional-portfolio:<app>:…` keys) takes precedence. Recorded here rather than resolved silently.
+
+### D-060 — Provenance of the three applications
+
+**Recorded from the owner's authorization and the source bundle (2026-12-06):**
+- **Pomodoro Timer:** an existing application developed during the owner's software engineering coursework, supplied from the owner's archive (local `.claude` settings excluded). Reused, not rewritten; changes are limited to D-062.
+- **Task Tracker:** the original implementation files were unavailable; the original requirements, design, and task specifications were recovered, and **ChatGPT reconstructed** the application from them. Not presented as the original implementation.
+- **Snake:** a **new** application created with ChatGPT (GPT-6.2, according to its README) during this portfolio project, with 10 Node.js game-logic tests that passed during source preparation. Not an earlier project.
+- **Claude's role:** inspected the bundle (all 22 files matched their SHA-256 values), integrated the applications, made the security and compatibility corrections of D-062, built the overview pages and Projects integration, extended the search, ran the verification, and updated the documentation.
+The cards and overview pages state each provenance; none describes all three as developed before this project.
+
+### D-061 — Task Tracker length limit: 100 characters
+
+**Approved by the owner (2026-12-06):** the recovered requirements (REQ-2: at most 100 characters) take precedence over the historical task list (Task 3: up to 200 characters), consistent with the authority order in the app's own `AGENTS.md`. The supplied implementation already enforces 100 (`maxlength="100"` and a script check, including validation of stored tasks); no code change was needed. Both specifications are kept unchanged as history.
+
+### D-062 — Security and compatibility corrections; per-application storage and CSP
+
+**Required by the owner (do not weaken the CSP or Trusted Types; namespace storage; safe migration); implementation by Claude, for owner review.**
+- **Pomodoro DOM sinks:** the four `innerHTML` assignments were replaced: three clearing assignments with `replaceChildren()`, and `"Working on: <strong></strong>"` with a created `<strong>` element filled by `textContent`. No other HTML sink exists in any of the three apps (checked by search: no `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, or string timers). Appearance and behavior unchanged.
+- **Pomodoro storage:** key `pomodoro-data` → `professional-portfolio:pomodoro:v1`. If the new key is absent, data under `pomodoro-data` is imported once (read only; the old key is left untouched, so nothing is deleted). Everything loaded is now validated with defaults for anything malformed: durations (whole minutes 1–120 and 1–60), theme (`light`/`dark`), tasks and archive entries (type checks), history (only `YYYY-MM-DD` keys with non-negative numbers, which also excludes keys such as `__proto__`), timer state (an end time at most one longest session ahead), and the selected task (must exist). Previously, an object with a non-array `tasks` value, for example, stopped the Timer page.
+- **Storage keys:** Pomodoro `professional-portfolio:pomodoro:v1`; Task Tracker `professional-portfolio:task-tracker:v1` (unchanged); Snake `professional-portfolio:snake:best:v1:<difficulty>` (unchanged). None reads or writes the portfolio theme key or another app's key (verified). Namespacing prevents accidental collisions only; it is not isolation between applications that share the `github.io` origin (`security.md` section 6).
+- **CSP per application** (meta element, second in `<head>`): each app keeps or receives a policy at least as strict as the portfolio's, with `require-trusted-types-for 'script'; trusted-types 'none'` added to all three and a `strict-origin-when-cross-origin` referrer policy. Pomodoro (which had none) and Task Tracker: `default-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'`; Snake keeps its supplied `img-src 'self'`. Differences from the portfolio: no `img-src` or `font-src` for Pomodoro and Task Tracker (they load no images or fonts), so those fall back to `'none'`. No exception was needed; Pomodoro's CSSOM writes to the progress ring's `strokeDasharray` and `strokeDashoffset` are not inline-style sources under `style-src 'self'`.
+
+### D-063 — Projects page: two collections, application cards, shared search
+
+**Required by the owner; layout choices by Claude, for owner review.** The Projects page has two titled groups, "Technical case studies" (the three existing case studies, unchanged except that card titles became `h3` and quick-details headings `h4` under the new group `h2`) and "Interactive applications" (Pomodoro Timer, Task Tracker, Snake). Application cards reuse the project card design with an original line-art motif (`motif-pomodoro.svg`, `motif-tasks.svg`, `motif-snake.svg`), technologies, categories, timeframe, quick details with provenance, a "Launch application" or "Play Snake" button, and a "Project overview" link. `project-filter.js` reads the cards of every `[data-project-list]` into one state, so tags are counted across all six projects and the search, tag, and year rules are unchanged; a group whose cards are all filtered out is hidden with its heading. A new card or group needs no script change. Home's featured projects are unchanged. **Screenshots:** four WebP screenshots captured by Claude from the running applications with sample tasks entered by the verification script (`assets/images/projects/`), shown without the photographic filter; they need the owner's approval under `image-guidelines.md` rule 1 (OD-22). **Timeframes:** Snake and the Task Tracker reconstruction are December 2026; Pomodoro is shown as 2026, inferred from dates in its source and README, **pending owner confirmation** (OD-27).
+
 ## 3. Outstanding decisions
 
 None of the open items is approved. Each needs an owner decision at the indicated phase. Resolved items are kept for traceability.
@@ -560,8 +601,9 @@ None of the open items is approved. Each needs an owner decision at the indicate
 | OD-18 | ~~Trusted Types directives in the CSP~~ — **Resolved:** approved as defense in depth; enforcement to be verified per browser (D-026) | — |
 | OD-19 | ~~Requirement clarifications RC-01 and RC-02~~ — **Resolved:** approved and applied; RC-03 approved conditionally (D-026) | — |
 | OD-20 | Signature visual enhancement: skills-to-projects network approved as a *potential* signature enhancement; owner priority order recorded in D-026. Implementation needs a separate authorization after the MVP | After MVP |
-| OD-21 | Interactive showcase: approach approved (section plus app subdirectories, D-026). Still open: inspection of the flashcard and Pomodoro source, build-output policy, showcase requirements, and authorization to integrate | After MVP |
-| OD-22 | Project images: whether any owner-approved, public-safe project images are used. v0.3 uses original abstract SVG motifs on the cards and HTML/CSS diagrams in the case studies; photographs and screenshots follow `docs/image-guidelines.md` once supplied (D-041) | Later |
+| OD-21 | Interactive showcase. **Partly resolved (D-058, D-059):** the three static applications are integrated under `apps/` inside the Projects section (v0.4A, pending review). Still open: the AI Flashcard application (hosting and API security), planned for Iteration 4B | 4B |
+| OD-22 | *v0.4A update:* four application screenshots captured from the running apps are proposed in `assets/images/projects/` and need owner approval (D-063). Project images: whether any owner-approved, public-safe project images are used. v0.3 uses original abstract SVG motifs on the cards and HTML/CSS diagrams in the case studies; photographs and screenshots follow `docs/image-guidelines.md` once supplied (D-041) | Later |
+| OD-27 | Pomodoro Timer year: shown as 2026, inferred from dates in its source; owner to confirm or correct (D-063). The Task Tracker card shows its December 2026 reconstruction because the original assignment date is not recorded | v0.4A review |
 | OD-25 | ~~Whether the Pause background animation choice should persist~~ — **Resolved** (D-050): the control is removed; nothing is stored | — |
 | OD-26 | ~~Sunset tree placement and optional birds or clouds~~ — **Resolved** (D-048, D-047): tree in the far-left hero; clouds, breeze, and birds added. Still for owner review: the 100em visibility threshold for the tree | v0.3 review |
 | OD-24 | ~~v0.3 theme model~~ — **Resolved** (D-040): Twilight replaces Dark and is the default even with a light OS; Sunset replaces Light; System is an explicit stored choice. Original question: Twilight is to be the default for first-time visitors (D-038), while v0.2 makes System (the operating-system preference) the default (D-034). To decide with the v0.3 authorization: whether Twilight replaces Dark and Sunset replaces Light, what System means afterwards, and whether a first visit ignores the OS preference. Contrast (NFR-05) must be recalculated for both new palettes | v0.3 |

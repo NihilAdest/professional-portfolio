@@ -220,7 +220,7 @@ function playChime() {
 // ---------- Tasks ----------
 
 function renderTasks() {
-  taskList.innerHTML = "";
+  taskList.replaceChildren(); // remove the old rows (no HTML parsing)
 
   data.tasks.forEach(function (task) {
     const isSelected = task.id === data.selectedTaskId;
@@ -289,8 +289,10 @@ function renderTasks() {
 function renderCurrentTask() {
   const task = data.tasks.find(function (t) { return t.id === data.selectedTaskId; });
   if (task) {
-    currentTaskEl.innerHTML = "Working on: <strong></strong>";
-    currentTaskEl.querySelector("strong").textContent = task.text;
+    // Built with elements and textContent, so task text is never parsed as HTML.
+    const name = document.createElement("strong");
+    name.textContent = task.text;
+    currentTaskEl.replaceChildren("Working on: ", name);
   } else {
     currentTaskEl.textContent = "No task selected";
   }

@@ -254,3 +254,32 @@ Do not copy the lab's text, official diagrams, account identifiers, credentials 
 - Use consistent terminology, capitalization and date formatting.
 - Do not add a future showcase tab or mock applications until real integrations are authorized.
 - Do not add a photograph, résumé, credentials, or unapproved contact information in this iteration.
+
+---
+
+## Interactive applications (v0.4A, added 2026-12-06)
+
+> **Added by Claude from the owner's Iteration 4A authorization (D-057 to D-063); not part of the original content file above.** Descriptions are written from the supplied source code, specifications, and the owner's stated provenance. Nothing personal is added. Pending owner review with the v0.4A pull request.
+
+Projects page structure: two collections, **Technical case studies** (projects 1 to 3 above, unchanged) and **Interactive applications** (below). Home's featured projects are unchanged.
+
+### Pomodoro Timer
+- **Summary:** A three-page focus timer with focus and break sessions, a task list, an archive of completed tasks and daily focus statistics.
+- **Provenance:** Existing application from the owner's software engineering coursework, developed before this portfolio; integrated with security and storage corrections only.
+- **Timeframe:** 2026 (inferred from dates in the source; **owner to confirm**, OD-27).
+- **Technologies:** HTML, CSS, JavaScript, localStorage, Web Audio API. **Categories:** Web Development, Productivity.
+- **Pages:** overview `projects/pomodoro/`; application `apps/pomodoro/`.
+
+### Task Tracker
+- **Summary:** A single-page task list with All, Active and Completed filters, an active task counter, input validation and browser storage.
+- **Provenance:** Original specifications recovered (implementation files unavailable); reconstructed by ChatGPT during this portfolio project. 100-character limit per the original requirements (D-061).
+- **Timeframe:** December 2026 (reconstruction; the original assignment date is not recorded).
+- **Technologies:** HTML, CSS, JavaScript, localStorage, ChatGPT. **Categories:** Software Engineering, Web Development, Productivity.
+- **Pages:** overview `projects/task-tracker/`; application `apps/task-tracker/`.
+
+### Snake
+- **Summary:** A classic Snake arcade game with three difficulty levels, high scores saved per difficulty, and keyboard, on-screen and swipe controls.
+- **Provenance:** New application created with ChatGPT during this portfolio project; not an earlier project. 10 automated game-logic tests.
+- **Timeframe:** December 2026.
+- **Technologies:** HTML, CSS, JavaScript, Canvas API, localStorage, Node.js, ChatGPT. **Categories:** Game Development, Web Development.
+- **Pages:** overview `projects/snake/`; application `apps/snake/`.

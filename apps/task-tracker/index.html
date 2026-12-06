@@ -2,13 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Task Tracker</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- Return to the portfolio (added for the portfolio integration; separate from the app's own navigation) -->
+  <nav class="portfolio-return" aria-label="Portfolio">
+    <a href="../../projects/task-tracker/"><span aria-hidden="true">&larr;</span> Back to portfolio project</a>
+  </nav>
   <main class="tracker">
     <header>
       <p class="eyebrow">PERSONAL PRODUCTIVITY</p>

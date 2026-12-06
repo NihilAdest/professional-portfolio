@@ -50,6 +50,11 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-020 | Before 2026-12-06 12:09 | 5 | Owner | Iteration 1 closed: owner merge of PR #4 and local synchronization | v0.1 merged (`7a5e2aa`); multi-page foundation approved | Unverified |
 | AI-021 | 2026-12-06 12:09 | 5 | ChatGPT (content preparation, as reported), Claude | Iteration 2: professional content and interactive functionality (v0.2) | Content populated, search, filter, and Light/Dark/System implemented and checked in Chromium; PR opened | Unverified |
 | AI-022 | 2026-12-06 14:27 | 5 | Owner (acceptance testing), Claude | Owner acceptance review of v0.2 and search refinement | Search defect found by the owner; title-focused token search, Include tags, year filter; category buttons removed; v0.3 direction recorded; PR #5 updated | Unverified |
+| AI-023 | 2026-12-06 | 5 | Owner, Claude | Iteration 2 closed; Iteration 3 Twilight and Sunset redesign (v0.3) | See entry AI-023 (summary row added in v0.4A) | Unverified |
+| AI-024 | 2026-12-06 | 5 | Owner, Claude | Owner acceptance review of v0.3 | See entry AI-024 (summary row added in v0.4A) | Unverified |
+| AI-025 | 2026-12-06 | 5 | Owner (with ChatGPT), Claude | Iteration 3 final targeted corrections | See entry AI-025 (summary row added in v0.4A) | Unverified |
+| AI-026 | 2026-12-06 18:09 | 5 | Owner (with ChatGPT), Claude | Iteration 3 final Sunset refinements | See entry AI-026 (summary row added in v0.4A) | Unverified |
+| AI-027 | 2026-12-06 20:48 | 5 | Owner (with ChatGPT preparing apps and the brief), Claude | PR #6 merged; Iteration 4A static application integration | Three apps integrated on `feature/static-app-showcase`; PR opened for owner review | Unverified |
 
 ---
 
@@ -512,6 +517,25 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 
 ---
 
+## AI-027 — Iteration 3 closed; Iteration 4A: static application integration (v0.4A)
+
+- **Date:** 2026-12-06 (authorization 20:48 UTC)
+- **Phase:** 5 — Implementation, Iteration 4A
+- **Tools:** owner's authorization brief (prepared with ChatGPT according to the owner's workflow) and a source bundle, `static-showcase-source.md`, assembled for this iteration; ChatGPT (GPT-6.2) had earlier reconstructed Task Tracker and created Snake with its tests; Claude (Opus 5.5) in the cloud work thread; Chromium through Playwright; Node.js 22 test runner; Pillow for WebP conversion.
+- **Owner actions recorded:** approved the Twilight and Sunset designs and merged PR #6 (Iteration 3 complete); authorized integrating three static applications and decided to keep the AI Flashcard application for Iteration 4B (D-057, D-058); resolved the Task Tracker 100- versus 200-character conflict in favor of the requirements (D-061).
+- **Provenance as recorded (D-060):** Pomodoro Timer existed before this project (coursework, from the owner's archive). Task Tracker's implementation was lost; its original specifications were recovered and ChatGPT reconstructed it. Snake was created new by ChatGPT during this project. Claude integrated all three.
+- **Claude's evaluation before implementing:** all 22 files matched the bundle's SHA-256 values; the 10 Snake tests passed on the unmodified bundle; the security review found the four Pomodoro `innerHTML` sinks noted in the bundle and no other sink, network call, secret, or inline code. Three conflicts with earlier specifications were reported rather than resolved silently: `architecture.md` 18.2 planned a `showcase/` folder and navigation link, 18.3 and `security.md` 8.4 planned a `professional-portfolio:showcase:<app>:` key prefix, and the dev server allow-list served only `index.html` in page folders. The owner's instruction was followed and the change recorded (D-059). Claude also found that Pomodoro's loader merged any stored value into its data without type checks, so a malformed object could stop the Timer page; validation was added (D-062).
+- **Result:** apps in `apps/`, original documentation in `docs/apps/`, Snake tests in `tests/apps/`; three overview pages; two collections on the Projects page sharing one search and filter; three original card motifs; four screenshots captured from the running apps (pending owner approval); per-app CSP with Trusted Types; namespaced, validated storage with a one-time Pomodoro import; dev server allow-list extended to application folders.
+- **AI mistakes and corrections during the work:**
+  1. *Script error in page generation:* the first edit of the Projects page cut the card list at an inner `</ul>` (the indentation search matched a nested technology list); an assertion caught it before anything was written, and the boundary was corrected.
+  2. *Test-script errors (not product defects):* the first app check clicked a launch button before the page's load reveal settled, so Playwright's click did not navigate (the same happens on the existing Home buttons; a click after the page settles works); timer checks assumed Focus mode after a session had switched the app to Break; a Playwright `uncheck` waited on an item the Completed filter had just hidden; synthetic pointer events with an invented pointer id raised a `setPointerCapture` error, so the swipe test was changed to real mouse-driven pointer events; a lazy-loaded screenshot was checked before it loaded. Each was corrected in the test, not in the product.
+  3. *Intermittent result:* one run failed the cross-page timer check under Playwright's fake clock; four later runs passed. Recorded as unexplained rather than resolved.
+- **Verification actually performed:** see `architecture.md` 24.4: Snake tests 10 of 10; portfolio regression 625 passed and 3 failed (the same 3 fail on `main`, stale checks from before the final Sunset refinement); 28 pixel comparisons of unchanged pages in both themes with 0 differing pixels; 257 application and integration checks passing in four consecutive runs. **Not verified:** Firefox, WebKit, real touch devices, screen readers, GitHub Pages.
+- **Practice demonstrated:** integrating code from three different provenances under one security model; preserving supplied source with a separate unchanged-import commit so the integration diff is reviewable; reporting specification conflicts instead of silently resolving them.
+- **Screenshots:** Unverified.
+
+---
+
 ## Screenshot checklist (owner)
 
 Screenshots are stored in the approved phase folders (`screenshots/00-setup/` through `screenshots/08-final-application/`) with descriptive filenames containing the phase number, a sequential identifier, the AI tool or activity, and the subject (D-022). All AI prompts must be captured: ChatGPT prompts, Claude coordinator prompts, visible work-thread interactions, follow-up prompts, and corrective prompts.
@@ -546,4 +570,5 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-024 | Owner acceptance review prompt for v0.3; Claude's report; updated PR #6; refinement previews | Unverified |
 | AI-025 | Final targeted corrections prompt with the Final Design Addendum and reference images; Claude's report; updated PR #6; final previews | Unverified |
 | AI-026 | Final Sunset refinement prompt with its attached images; Claude's report; updated PR #6; Sunset refinement previews | Unverified |
+| AI-027 | Owner's merge of PR #6; Iteration 4A authorization prompt and source bundle (and ChatGPT's preparation of them, including the Task Tracker reconstruction and Snake creation); Claude's report; v0.4A pull request; application and Projects previews | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Owner acceptance review of v0.2 (D-037):** the category buttons and broad substring search were replaced by title-focused token search, an Include tags option, and a year filter (section 22.11). **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). **v0.3 (D-040, D-041):** Twilight and Sunset themes, Twilight as the default, motion, and page-specific visual design are described in section 23, which supersedes sections 9.1, 9.2, 9.5, 14.1, and the theme part of 22.10 once the v0.3 pull request is merged. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
+| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Owner acceptance review of v0.2 (D-037):** the category buttons and broad substring search were replaced by title-focused token search, an Include tags option, and a year filter (section 22.11). **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). **v0.3 (D-040, D-041):** Twilight and Sunset themes, Twilight as the default, motion, and page-specific visual design are described in section 23, which supersedes sections 9.1, 9.2, 9.5, 14.1, and the theme part of 22.10 once the v0.3 pull request is merged. **v0.4A (D-057 to D-063):** three standalone static applications integrated under `apps/` with overview pages in `projects/`, section 24, which supersedes section 18.2 and the storage prefix in 18.3. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
 | **Last updated** | 2026-12-06 |
@@ -1485,3 +1485,49 @@ Interpretation: at 1280 px the new atmosphere costs almost nothing measurable in
 **Contrast (D-056).** A viewport-by-viewport check (each page scrolled in 60 % steps at 390, 768, 1440, and 2400 px; text made transparent; 10th-percentile contrast of each text box) replaced the full-page method for this change, because full-page screenshots stretch fixed layers and `100vh` gradients. After tuning: 1,474 Sunset text boxes, none below threshold that was not also below it before (17 flagged items remain, versus 38 in the previous version; they are measurement artifacts such as chip borders, cards captured mid-reveal, and figure overlays).
 
 **Performance (headless Chromium, software rendering, DPR 1; before = 968913b).** At 1280 × 800 (tree hidden) the Sunset and Twilight scenarios are unchanged within noise (Sunset idle with the hero in view: 1 → 0 frames over 20 ms of about 180). At 2400 × 1300 with the hero in view, Sunset idle produced about 8 % fewer frames (172 → 158 frames in 5 s, mean of three runs each); single runs vary by about ±15 % (Twilight, with identical code, measured 115 and 107 frames in two runs). Isolation tests attribute most of the Sunset difference to the tree layers. No GPU-composited browser was measured, so no frame rate is claimed.
+
+## 24. Static application integration (v0.4A, D-057 to D-063)
+
+*Authorized by the owner on 2026-12-06 (D-057). Supersedes section 18.2 (a `showcase/` folder with its own navigation link and Home section) and the storage prefix in section 18.3 (D-059); the rest of section 18.3 (relative paths, self-contained code, own CSP, no third-party resources, provenance) is applied as written.*
+
+### 24.1 Structure
+
+```text
+apps/
+├── pomodoro/       index.html (Timer), archive.html, settings.html, app.js, archive.js, settings.js, storage.js, styles.css
+├── task-tracker/   index.html, script.js, style.css
+└── snake/          index.html, engine.js, script.js, style.css
+projects/
+├── pomodoro/index.html       # overview pages in the portfolio template (Twilight and Sunset)
+├── task-tracker/index.html
+└── snake/index.html
+docs/apps/<app>/              # original READMEs; Task Tracker AGENTS.md and specs/ (historical)
+tests/apps/snake/engine.test.cjs
+assets/decor/motif-{pomodoro,tasks,snake}.svg
+assets/images/projects/*.webp # screenshots captured from the running apps (pending owner approval)
+```
+
+- **Independence:** each app is its own set of documents with its own stylesheet, scripts, storage key, and meta CSP. No app loads `css/styles.css`, `visuals.css`, `motion.css`, `theme-init.js`, or `main.js`, and the portfolio loads nothing from `apps/`. An app can be developed, replaced, or removed by changing its folder, its overview page, and its card. Future apps may use other technologies or aesthetics under the same contract (a build output would still need owner approval, section 18.3).
+- **Navigation:** Projects card → overview page (`projects/<app>/`, breadcrumb Home / Projects / App, Back to projects) → "Launch application" or "Play Snake" (same tab, `../../apps/<app>/`) → the app's "Back to portfolio project" link (`../../projects/<app>/`). Pomodoro's link is on its Timer, Archive, and Settings pages, above and outside its own navigation. No iframe, so `frame-src 'none'` stays. All links are relative, so they work under `/professional-portfolio/` and on direct entry or refresh of any nested page.
+- **Projects page:** two `section.project-group` elements ("Technical case studies", "Interactive applications"), each with an `h2` and its own `ul[data-project-list]`; card titles are `h3`. One filter state covers both lists (section 24.2).
+
+### 24.2 Search and filtering across groups
+
+`project-filter.js` collects the cards of every `[data-project-list]` in document order, derives title tokens, tags, and years exactly as before (section 23.12), and applies one `applyFilters()`. After the cards' `hidden` states change, each `[data-project-group]` with no visible card is hidden as well, heading included; the no-results message covers the page. Tags are counted over all six projects (HTML, CSS, JavaScript, and Web Development now lead with four each). Matching is unchanged: word-beginning prefixes, every term must match, case-insensitive, no substring matching. Result motion (`results-motion.js`) receives all cards; its stagger cap (four steps) now applies to six cards. Adding a card or a group needs only markup.
+
+### 24.3 Security and storage
+
+Per-application CSPs, the Pomodoro DOM-sink corrections, storage keys, the one-time import from `pomodoro-data`, and validation of stored data are recorded in D-062 and `security.md` section 8.9.
+
+### 24.4 Verification performed (development checks, not formal Phase 6 testing)
+
+Chromium through Playwright against the local server (`tests/support/static-server.js`), 2026-12-06. Scripts are kept outside the repository, as in earlier iterations.
+
+| Check | Result |
+| --- | --- |
+| Snake game-logic tests, `node --test tests/apps/snake/engine.test.cjs` (Node 22) | 10 of 10 passed (also 10 of 10 on the unmodified bundle before integration) |
+| Portfolio regression (the v0.3 check script, updated for six projects, two groups, and three new pages) | 625 passed, 3 failed. The same 3 checks fail on unmodified `main` (506 passed, 3 failed): they predate the final Sunset refinement (heat lines removed, tree regenerated) and test features that no longer exist in that form. No new failure |
+| Unchanged pages: Home, three case studies, Skills, Experience, About at 1280 and 390 px, Twilight and Sunset, reduced motion, compared pixel by pixel with `main` | 28 cases, 0 differing pixels (the comparison detects the changed Projects page) |
+| Applications and integration (257 checks): cards, groups, links, overview pages, search and tags across groups; Pomodoro timer, modes, durations, shortcuts, tasks, archive, restore, statistics, cross-page and refresh persistence, appearance independence, legacy import, corrupted and blocked storage, safe task text; Task Tracker add, Enter, empty and whitespace rejection, 100-character limit, complete, restore, delete, filters, counter, persistence, stored-data validation, blocked storage, safe text; Snake speed per difficulty, arrow, WASD, button and swipe input, reversal prevention, pause, Space, auto-pause on hidden tab, wall collision, reset, food and scoring, high score per difficulty and after reload; Trusted Types enforcement in each app; no horizontal overflow, CSP violations, console errors, failed or external requests at 1280, 375, and 320 px; server allow-list | 257 of 257 passed in four consecutive runs. One earlier run failed one check (the cross-page timer reading under Playwright's fake clock); it did not recur and was not diagnosed further |
+
+**Not verified:** Firefox, WebKit, real touch devices (swipes were tested with mouse-driven pointer events), screen readers, GitHub Pages. The apps' own accessibility was not reviewed beyond the checks above, and no conformance is claimed.

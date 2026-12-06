@@ -3,11 +3,101 @@
 // Loads and saves the app's data in localStorage, and applies the color theme.
 // It is loaded in the <head> so the theme is set before the page is drawn
 // (this avoids a flash of the wrong colors).
+//
+// Portfolio integration (v0.4A, decisions.md D-059):
+// - The data lives under the namespaced key below instead of "pomodoro-data", so it cannot
+//   collide with the portfolio's theme key or another app on the same origin. Namespacing
+//   prevents accidental collisions only; it is not a security boundary.
+// - Saved data from the original "pomodoro-data" key is imported once (read only; the old key
+//   is left untouched).
+// - Everything read from storage is validated and anything malformed falls back to a default,
+//   so corrupted or edited data cannot break the pages.
 // =====================================================
 
-const STORAGE_KEY = "pomodoro-data";
+const STORAGE_KEY = "professional-portfolio:pomodoro:v1";
+const LEGACY_STORAGE_KEY = "pomodoro-data";
 
-// Read saved data. Anything missing gets a default value.
+const MAX_FOCUS_MINUTES = 120;
+const MAX_BREAK_MINUTES = 60;
+const DAY_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/; // fixed pattern, applied only to stored day keys
+
+// Read the raw saved object (new key first, then the original key once). Never throws.
+function readSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw !== null) return JSON.parse(raw);
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    return legacy === null ? null : JSON.parse(legacy);
+  } catch (error) {
+    return null; // storage blocked or broken data: start fresh
+  }
+}
+
+function isPlainObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isTimestamp(value) {
+  return typeof value === "number" && Number.isFinite(value) && value > 0;
+}
+
+function wholeMinutes(value, max, fallback) {
+  return Number.isInteger(value) && value >= 1 && value <= max ? value : fallback;
+}
+
+function cleanTasks(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter(function (task) {
+    return isPlainObject(task) && Number.isFinite(task.id) &&
+      typeof task.text === "string" && task.text.trim() !== "";
+  }).map(function (task) {
+    const done = task.done === true;
+    return {
+      id: task.id,
+      text: task.text,
+      done: done,
+      completedAt: done && isTimestamp(task.completedAt) ? task.completedAt : null,
+    };
+  });
+}
+
+function cleanArchive(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter(function (task) {
+    return isPlainObject(task) && Number.isFinite(task.id) &&
+      typeof task.text === "string" && task.text.trim() !== "" && isTimestamp(task.completedAt);
+  }).map(function (task) {
+    return { id: task.id, text: task.text, completedAt: task.completedAt };
+  });
+}
+
+function cleanHistory(history) {
+  const clean = {};
+  if (!isPlainObject(history)) return clean;
+  Object.keys(history).forEach(function (key) {
+    const day = history[key];
+    if (!DAY_KEY_PATTERN.test(key) || !isPlainObject(day)) return;
+    if (!Number.isInteger(day.sessions) || day.sessions < 0) return;
+    if (!Number.isFinite(day.minutes) || day.minutes < 0) return;
+    clean[key] = { sessions: day.sessions, minutes: day.minutes };
+  });
+  return clean;
+}
+
+function cleanTimer(timer) {
+  const clean = { mode: "focus", remainingMs: null, endTime: null };
+  if (!isPlainObject(timer)) return clean;
+  clean.mode = timer.mode === "break" ? "break" : "focus";
+  const longest = MAX_FOCUS_MINUTES * 60 * 1000;
+  // An end time can only lie at most one full session ahead; anything later is not trusted.
+  if (isTimestamp(timer.endTime) && timer.endTime <= Date.now() + longest) clean.endTime = timer.endTime;
+  if (Number.isFinite(timer.remainingMs) && timer.remainingMs > 0 && timer.remainingMs <= longest) {
+    clean.remainingMs = timer.remainingMs;
+  }
+  return clean;
+}
+
+// Read saved data. Anything missing or malformed gets a default value.
 function loadData() {
   const defaults = {
     focusMinutes: 25,
@@ -20,23 +110,29 @@ function loadData() {
     timer: { mode: "focus", remainingMs: null, endTime: null }, // so the timer survives page changes
   };
 
-  let saved = null;
-  try {
-    saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  } catch (error) {
-    saved = null; // broken data: start fresh
+  const saved = readSaved();
+  if (!isPlainObject(saved)) return defaults;
+
+  const data = {
+    focusMinutes: wholeMinutes(saved.focusMinutes, MAX_FOCUS_MINUTES, defaults.focusMinutes),
+    breakMinutes: wholeMinutes(saved.breakMinutes, MAX_BREAK_MINUTES, defaults.breakMinutes),
+    theme: saved.theme === "dark" ? "dark" : "light",
+    tasks: cleanTasks(saved.tasks),
+    selectedTaskId: null,
+    archive: cleanArchive(saved.archive),
+    history: cleanHistory(saved.history),
+    timer: cleanTimer(saved.timer),
+  };
+  if (data.tasks.some(function (task) { return task.id === saved.selectedTaskId; })) {
+    data.selectedTaskId = saved.selectedTaskId;
   }
-  const data = { ...defaults, ...saved };
 
   // The first version stored one total "sessions" number. Move it into today's history once.
-  if (typeof data.sessions === "number") {
-    if (data.sessions > 0 && Object.keys(data.history).length === 0) {
-      data.history[dateKey(new Date())] = {
-        sessions: data.sessions,
-        minutes: data.sessions * data.focusMinutes,
-      };
-    }
-    delete data.sessions;
+  if (Number.isInteger(saved.sessions) && saved.sessions > 0 && Object.keys(data.history).length === 0) {
+    data.history[dateKey(new Date())] = {
+      sessions: saved.sessions,
+      minutes: saved.sessions * data.focusMinutes,
+    };
   }
 
   return data;

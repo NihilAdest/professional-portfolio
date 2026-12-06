@@ -769,6 +769,22 @@
     mask-image: url("../assets/decor/motif-portfolio.svg");
   }
 
+  /* Interactive applications (v0.4A): abstract line-art motifs, not screenshots. */
+  .project-visual[data-motif="pomodoro"]::after {
+    -webkit-mask-image: url("../assets/decor/motif-pomodoro.svg");
+    mask-image: url("../assets/decor/motif-pomodoro.svg");
+  }
+
+  .project-visual[data-motif="tasks"]::after {
+    -webkit-mask-image: url("../assets/decor/motif-tasks.svg");
+    mask-image: url("../assets/decor/motif-tasks.svg");
+  }
+
+  .project-visual[data-motif="snake"]::after {
+    -webkit-mask-image: url("../assets/decor/motif-snake.svg");
+    mask-image: url("../assets/decor/motif-snake.svg");
+  }
+
   .project .card-title {
     font-family: var(--font-display);
     font-weight: var(--display-weight);
@@ -1003,6 +1019,25 @@
     background-color: var(--color-surface);
     box-shadow: var(--shadow-card);
     filter: var(--photo-filter, none);
+  }
+
+  /* Application screenshots (v0.4A): shown exactly as captured, without the photographic
+     treatment, so the applications' own colors are not misrepresented. */
+  .media-figure-screenshot img {
+    filter: none;
+  }
+
+  .screenshot-grid {
+    display: grid;
+    gap: var(--space-5);
+    margin-block-start: var(--space-4);
+  }
+
+  @media (min-width: 48em) {
+    .screenshot-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
   }
 
   .media-figure figcaption {

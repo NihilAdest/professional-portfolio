@@ -598,3 +598,26 @@ input[type="number"] {
 @media (prefers-reduced-motion: reduce) {
   .ring-progress { transition: none; }
 }
+
+/* ---------- Portfolio return link ----------
+   Added for the portfolio integration (v0.4A). It sits above the app and is separate from the
+   Timer / Archive / Settings navigation. */
+.portfolio-return {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 16px 0;
+}
+
+.portfolio-return-single { max-width: 760px; }
+
+.portfolio-return a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-underline-offset: 3px;
+}
+
+.portfolio-return a:hover { color: var(--accent); }

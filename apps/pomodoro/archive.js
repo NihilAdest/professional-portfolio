@@ -86,7 +86,7 @@ function calculateStats(data) {
 }
 
 function renderStats(data) {
-  statsEl.innerHTML = "";
+  statsEl.replaceChildren(); // remove the old statistics (no HTML parsing)
   calculateStats(data).forEach(function (stat) {
     const item = document.createElement("div");
     item.className = "stat";
@@ -111,7 +111,7 @@ function renderStats(data) {
 // ---------- Days ----------
 
 function renderDays(data) {
-  daysEl.innerHTML = "";
+  daysEl.replaceChildren(); // remove the old day blocks (no HTML parsing)
 
   // Group archived tasks by the day they were finished
   const tasksByDay = {};

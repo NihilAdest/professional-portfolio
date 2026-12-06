@@ -1102,6 +1102,39 @@
     margin-block-start: auto;
   }
 
+  /* Project collections on the Projects page (v0.4A, architecture.md section 24): technical case
+     studies and interactive applications, each a titled group that shares the one search and
+     filter. A group whose cards are all filtered out is hidden by project-filter.js. */
+  .project-group:not([hidden]) ~ .project-group:not([hidden]) {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-7);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .project-group-header {
+    margin-block-end: var(--space-5);
+  }
+
+  .project-group-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+  }
+
+  .project-group-lead {
+    max-inline-size: var(--measure);
+    margin-block-start: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  /* Application cards: a launch button beside the link to the project overview page. */
+  .card-action-app {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+
   .highlight-card > .tag-list {
     margin-block-start: var(--space-4);
   }

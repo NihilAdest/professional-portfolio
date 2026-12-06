@@ -3,7 +3,9 @@
  * (requirements.md FR-17 as revised by RC-09; architecture.md sections 22.11 and 23.12;
  * security.md section 8.5).
  *
- * The static project cards are the only data source. On start the module reads each card once:
+ * The static project cards are the only data source. On start the module reads each card once,
+ * from every project list on the page ([data-project-list]; v0.4A has two, technical case studies
+ * and interactive applications, each inside a [data-project-group]):
  * its title tokens, its tags (technology list items and category labels) and the year from its
  * timeframe <time datetime>. One state { query, tags, year } drives one applyFilters(), which
  * every control calls.
@@ -24,6 +26,11 @@
  * textContent. Tag labels come from the static cards and are written with textContent. The only
  * regular expressions are fixed literals; none is built from input. Nothing is stored, placed in
  * the URL or sent anywhere.
+ *
+ * Groups (v0.4A, architecture.md section 24): all lists share this one state, tag order and year
+ * list, so tag counts cover every project. After each change a group whose cards are all hidden is
+ * hidden too (heading included); the no-results message covers the whole page. Adding a card, or a
+ * group with its own list, needs no change here.
  *
  * Result motion (RC-10): results still change at once; js/modules/results-motion.js only adds
  * short fade-ins and glides around each change, and does nothing under reduced motion.
@@ -69,7 +76,9 @@ export function initProjectFilter() {
     return; // Only the Projects page has the search.
   }
 
-  const list = required(document.querySelector('[data-project-list]'), 'project list');
+  const lists = Array.from(document.querySelectorAll('[data-project-list]'));
+  required(lists[0], 'project list');
+  const groups = Array.from(document.querySelectorAll('[data-project-group]'));
   const input = required(root.querySelector('#project-search'), 'search field');
   const yearSelect = required(root.querySelector('[data-option="year"]'), 'year filter');
   const clearButton = required(root.querySelector('[data-action="clear-search"]'), 'clear-search button');
@@ -88,7 +97,8 @@ export function initProjectFilter() {
 
   // Read every card once.
   const tagInfo = new Map(); // key -> { label, count }
-  const entries = Array.from(list.querySelectorAll(':scope > .project-card')).map((card) => {
+  const cards = lists.flatMap((list) => Array.from(list.querySelectorAll(':scope > .project-card')));
+  const entries = cards.map((card) => {
     const title = card.querySelector('.card-title');
     const labels = [
       ...Array.from(card.querySelectorAll('.tag-list > li'), (item) => normalizeLabel(item.textContent)),
@@ -252,6 +262,9 @@ export function initProjectFilter() {
       if (show) {
         visible += 1;
       }
+    }
+    for (const group of groups) {
+      group.hidden = !group.querySelector('.project-card:not([hidden])');
     }
     emptyMessage.hidden = visible !== 0;
     motion.play(before);

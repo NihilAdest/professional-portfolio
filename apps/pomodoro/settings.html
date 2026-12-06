@@ -2,12 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Settings · Pomodoro</title>
   <link rel="stylesheet" href="styles.css">
   <script src="storage.js"></script>
 </head>
 <body>
+  <!-- Return to the portfolio (added for the portfolio integration; separate from the app's own navigation) -->
+  <nav class="portfolio-return portfolio-return-single" aria-label="Portfolio">
+    <a href="../../projects/pomodoro/"><span aria-hidden="true">&larr;</span> Back to portfolio project</a>
+  </nav>
   <main class="layout layout-single">
     <header class="app-header">
       <div class="brand">

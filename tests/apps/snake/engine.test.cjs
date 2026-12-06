@@ -1,4 +1,4 @@
-const test=require('node:test');const assert=require('node:assert/strict');const E=require('../engine.js');
+const test=require('node:test');const assert=require('node:assert/strict');const E=require('../../../apps/snake/engine.js');
 const setup=(overrides={})=>({...E.create(()=>0),...overrides});
 test('initial snake and safe food',()=>{const s=E.create(()=>0);assert.equal(s.snake.length,3);assert.equal(s.score,0);assert.ok(!s.snake.some(p=>p.x===s.food.x&&p.y===s.food.y));});
 test('moves one cell without growing',()=>{const s=E.step(setup());assert.deepEqual(s.snake[0],{x:11,y:10});assert.equal(s.snake.length,3);});
