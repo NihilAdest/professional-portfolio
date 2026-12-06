@@ -198,7 +198,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
   - Updated `decisions.md` (D-023, OD-04, OD-08, OD-15, OD-16), `planning.md` (Phase 1 complete, Phase 2 in progress), `README.md` (status and document table), and this log.
   - Branch: the cloud environment supplied its own default branch name; Claude used the owner-specified `docs/requirements`.
 - **Testing:** None. This task contains no application code.
-- **Owner evaluation:** Pending review of the pull request.
+- **Owner evaluation:** Pending review of [pull request #3](https://github.com/NihilAdest/professional-portfolio/pull/3).
 - **Practice demonstrated:** Specification engineering (testable acceptance criteria and traceability); critical evaluation (requirements that are hard to verify were flagged with alternatives rather than silently changed).
 - **Screenshots:** Unverified. Suggested captures: the Phase 2 authorization prompt, Claude's report, the pull request.
 
@@ -247,7 +247,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
   - Browser support facts for scroll-driven animations and Trusted Types were checked against the web-features data at the time of writing.
   - Branch: the cloud environment supplied its own default branch name; Claude used the owner-specified `docs/system-design`.
 - **Testing:** None. This task contains no application code. No contrast measurement of a rendered page was performed.
-- **Owner evaluation:** Pending review of the pull request.
+- **Owner evaluation:** Pending review of [pull request #3](https://github.com/NihilAdest/professional-portfolio/pull/3).
 - **Practice demonstrated:** Specification engineering (component contracts, behavior tables, traceability); critical evaluation of AI-generated design references (discrepancies identified against written requirements rather than copied); AI orchestration (ChatGPT design discussion feeding Claude's design work).
 - **Screenshots:** Unverified. Suggested captures: the owner's ChatGPT design discussion and the seven references, the Phase 3 authorization prompt, Claude's report, the pull request.
 
