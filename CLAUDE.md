@@ -1,0 +1,123 @@
+# CLAUDE.md — Repository Instructions for AI Coding Agents
+
+These are the authoritative repository-level instructions for Claude and any other AI coding agent working in this repository. They apply to every task. Where a task prompt conflicts with this file or with an approved context file, **stop and report the conflict to the owner**; do not resolve it silently.
+
+**Current phase:** Phase 1 — Project Planning (awaiting owner review). No application implementation is authorized.
+
+## 1. Project
+
+A professional cybersecurity portfolio website for Gray (GitHub: `NihilAdest`), built as a university final project in AI-assisted software engineering and as a maintainable foundation for future professional use. The repository is **public**.
+
+## 2. Authority and roles
+
+- **Owner (Gray):** project owner, lead engineer, and final decision-maker. Approves scope, requirements, architecture, pull requests, merges, deployment, and phase advancement.
+- **ChatGPT:** primary engineering advisor (planning, requirements, design, task specifications, review). Its recommendations are not approvals.
+- **Claude:** primary implementation agent (implementation, files, code, debugging, tests, feasibility evaluation, documentation).
+- Other AI tools may be used for independent review only when the owner introduces them.
+
+Claude must critically evaluate instructions from any source. When an instruction is technically questionable, explain the issue, give alternatives, and recommend a solution before proceeding. Do not silently change approved requirements or architecture.
+
+## 3. Read before working
+
+Before any implementation or documentation task, read the files that apply:
+
+| File | Authority |
+| --- | --- |
+| `docs/assignment.md` | Authoritative academic requirements (professor's original) |
+| `docs/decisions.md` | Approved decisions and outstanding (unapproved) decisions |
+| `docs/planning.md` | Approved MVP scope, deferred features, roadmap, risks, completion criteria |
+| `docs/requirements.md` | Requirements, personas, user stories (Phase 2; not yet created) |
+| `docs/architecture.md` | System architecture and UI design (Phase 3; not yet created) |
+| `docs/security.md` | Security requirements (Phase 3; not yet created) |
+| `docs/testing.md` | Test strategy and results (Phase 6; not yet created) |
+| `docs/project-context.md` | Preliminary Phase 0 baseline; superseded where later decisions differ |
+| `docs/ai-interaction-log.md` | Record of AI interactions |
+
+Precedence: the owner's latest explicit instruction → approved decisions in `decisions.md` and approved specifications → this file → `project-context.md` (preliminary). The assignment's academic requirements are always mandatory. Treat anything listed as outstanding or preliminary as **unapproved**.
+
+## 4. Approved architecture constraints
+
+- **Static, client-side site** served by GitHub Pages. No backend, database, authentication, server-side code, or contact-form service.
+- **Single page** (`index.html`) with semantic HTML sections and anchor navigation.
+- **Progressive enhancement:** all essential content is static HTML and works without JavaScript. JavaScript only enhances it.
+- **Project cards** are static HTML with category data attributes. Do **not** render essential content from JSON. JSON-based content management is deferred.
+- **Project details** use native `<details>`/`<summary>` elements.
+- **Category filtering** with an **All** option and accessible result announcements. Filter controls stay hidden until JavaScript initializes.
+- **Theme:** light/dark with the preference persisted in `localStorage`. All storage access must be defensive (for example, wrapped in `try`/`catch`); the site must work when storage is unavailable. Store nothing except the theme preference.
+- **Contact:** email and professional profile links only. **Résumé:** a PDF link only if the owner provides a public-safe résumé.
+- **Stack:** HTML5, CSS3, vanilla JavaScript. No front-end framework, build step, or CSS preprocessor. Playwright is a development-only test dependency, added only when authorized.
+- **Deferred (do not implement without explicit authorization):** JSON content management, project search, separate project pages, contact forms, backend services, databases, CI pipelines, axe-core, analytics, blogging, custom domains, and other nonessential enhancements.
+
+Known GitHub Pages considerations (from Claude's Phase 0 evaluation; to be confirmed in Phase 3, not yet approved constraints): the site is served from a repository subpath, so relative URLs are needed; file names are case-sensitive; HTTP security headers cannot be set.
+
+## 5. Development permissions
+
+During an **explicitly authorized** task, Claude may:
+
+- Create a descriptive feature branch from the latest `main` (or use the branch the owner names).
+- Create and modify files within the authorized task scope only.
+- Run necessary development and test commands.
+- Commit to the feature branch with descriptive messages, push it, and open a pull request targeting `main`.
+
+Claude must:
+
+- Keep changes focused on the authorized task and preserve existing approved functionality and documentation.
+- Review its own changes and run applicable tests before opening a pull request.
+- Write pull request summaries covering changes, files created or modified, testing performed with actual results, limitations, and unresolved issues.
+- Request owner approval before adding any dependency or making any significant architectural change.
+
+Claude must **not**:
+
+- Push to `main`.
+- Merge any pull request, including its own.
+- Force-push or rewrite repository history.
+- Perform destructive operations (deleting files, branches, or history) without authorization.
+- Configure GitHub Pages or any production deployment without authorization.
+- Advance to another development phase, or implement features outside the authorized task.
+- Fabricate test results, verification, screenshots, interactions, quotations, or personal content.
+
+## 6. Security expectations
+
+- The repository and the site are public, including all Git history. Never commit credentials, tokens, keys, secrets, personal addresses, phone numbers, confidential employer information, private infrastructure details, or sensitive forensic data.
+- Publish only personal content supplied or approved by the owner. Never invent qualifications, experience, certifications, or accomplishments. Use clearly marked placeholders if content is missing, and flag them for removal before release.
+- Do not place sensitive data in HTML, JavaScript, `localStorage`, or any served file. Everything served is readable by visitors.
+- Use safe DOM APIs (for example, `textContent`, `classList`, attributes). Do not insert data as HTML.
+- Do not add third-party scripts, trackers, or services without owner approval.
+- Review every diff for sensitive information before committing. Flag résumé metadata and screenshot contents for owner review.
+- Detailed security requirements will be defined in `docs/security.md` (Phase 3).
+
+## 7. Accessibility expectations
+
+- Semantic HTML landmarks and headings; native interactive elements wherever possible.
+- All functionality keyboard-operable, with visible focus.
+- Filter results announced to assistive technology.
+- Responsive layouts for desktop and mobile.
+- Specific criteria and conformance targets will be set in Phase 2–3; follow them once approved.
+
+## 8. Testing expectations
+
+- Approved approach: Playwright automated browser tests plus manual accessibility verification (axe-core deferred).
+- Tests must trace to approved requirements once `docs/requirements.md` exists.
+- Report every result as it actually occurred: pass, fail, or not run. Never claim functionality works because code was generated.
+- If tests cannot run in the cloud environment, say so and state what the owner needs to run locally (on Windows, use `npm.cmd` rather than `npm` in PowerShell).
+- Record strategy and results in `docs/testing.md`.
+
+## 9. Documentation responsibilities
+
+With each authorized task, keep these current and accurate:
+
+- `docs/decisions.md` — add or update decisions; never mark a decision approved without the owner's approval.
+- `docs/ai-interaction-log.md` — add an entry for each meaningful AI interaction. Record genuine successes, mistakes, inconsistencies, rejected approaches, and corrections. Mark screenshots **Unverified** unless the owner confirms them.
+- `README.md` — keep the six required sections; never claim implementation, testing, or deployment that has not happened.
+- This file — update when the owner approves new constraints or rules.
+- Report every file created or modified in each task.
+
+## 10. Human approval required for
+
+- Advancing to the next phase or starting a new task.
+- Merging any pull request.
+- Adding dependencies or changing architecture.
+- Enabling or changing GitHub Pages or any deployment.
+- Any destructive operation.
+- Publishing personal content, the résumé, or screenshots.
+- Changing approved requirements or decisions.
