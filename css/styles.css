@@ -1068,8 +1068,10 @@
     margin-block-start: var(--space-5);
   }
 
-  .case-back {
-    margin-block-start: var(--space-7);
+  /* Explicit parent-page link at the end of every non-home page (ordinary link, not browser history). */
+  .page-back {
+    padding-block: var(--space-5);
+    border-block-start: 1px solid var(--color-border);
   }
 
   /* Contact card on the About & Contact page */

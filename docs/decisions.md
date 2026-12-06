@@ -44,7 +44,9 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-027 | Phase 4 implementation readiness and Iteration 1 scope | Approved | 2026-12-06 |
 | D-028 | Neutral card borders with restrained accent color | Approved (card rule); dark hover token pending PR review | 2026-12-06 |
 | D-029 | Iteration 1 implementation decisions | Proposed; pending owner review of the Iteration 1 PR | 2026-12-06 |
-| D-030 | Multi-page static site (supersedes D-003); separate project pages no longer deferred | Approved; effective when PR #4 is merged | 2026-12-06 |
+| D-030 | Multi-page static site (supersedes D-003); separate project pages no longer deferred | Approved; navigation amended by D-031; effective when PR #4 is merged | 2026-12-06 |
+| D-031 | Navigation refinements: no Home link; breadcrumbs and back links on every non-home page | Approved; effective when PR #4 is merged | 2026-12-06 |
+| D-032 | Project keyword search promoted to Iteration 2 (amends D-012) | Approved (feature); design pending PR review | 2026-12-06 |
 
 ## 2. Decisions
 
@@ -137,6 +139,7 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 
 - **Decision:** Deferred until the MVP is complete and explicitly authorized: JSON-based content management, project search, separate project pages, contact forms, backend services, databases, CI pipelines, axe-core integration, analytics, blogging, custom domains, and other nonessential enhancements.
 - **Rejected or deferred AI recommendations:** Claude's initial evaluation listed axe-core checks, GitHub Actions CI, a custom domain, and static project detail pages as optional improvements. The owner deferred all four.
+- **Update (D-032, 2026-12-06):** "project search" was removed from this list; project keyword search is an approved Iteration 2 feature. Global site search, autocomplete, and fuzzy search remain deferred.
 - **Update (D-030, 2026-12-06):** "separate project pages" was removed from this list when the owner authorized project case study pages as part of the multi-page site. The other deferred items are unchanged.
 - **Source:** Owner's "Revised Scope and Technical Direction" message and Phase 1 authorization.
 
@@ -333,8 +336,28 @@ Claude's implementation choices within the approved design, pending the owner's 
 - **Effect on earlier decisions:** **D-003 is superseded** (kept below as history). D-012: "separate project pages" is no longer deferred; the owner authorized project case study pages. D-029 items about the single page (2: hidden controls; 3: hero; 5: placeholders) still apply per page.
 - **Documents updated:** `requirements.md` (RC-04: FR-01, FR-10, FR-14, NFR-12, NFR-14, US-13 revised; FR-16 added; planned tests T-A-24 to T-A-26), `architecture.md` (new section 22; superseded notes on sections 2.3, 3.2, 10, 11, 12, 15.4), `security.md` (CSP on every page; server allow-list; "published versus executed" correction), `planning.md`, `CLAUDE.md` section 4, `README.md`.
 - **Significance:** an example of stakeholder feedback from a working increment leading to requirements evolution and architectural refinement under human control.
-- **Status:** Approved by the owner; effective when PR #4 is merged.
+- **Status:** Approved by the owner; effective when PR #4 is merged. The Home navigation link and case-study-only breadcrumbs were later amended by D-031.
 - **Source:** Owner's "Phase 5 — Iteration 1: Owner Visual Review and Navigation Redesign" message.
+
+### D-031 — Navigation refinements: no Home link, breadcrumbs and back links on every non-home page (amends D-030)
+
+- **Decision (owner, 2026-12-06 11:37 UTC, after independently previewing the multi-page site):** the owner approved the visual identity, palette, Home organization, dedicated pages, case study layout, and information architecture, and made three navigation refinements:
+  1. **Remove the Home link** from the primary navigation as redundant. The name and logo in the upper-left corner remain the primary link to Home. Navigation: Projects, Skills, Experience, About & Contact, keeping the active-page styling and `aria-current`, with room for a future Showcase link and the theme control.
+  2. **Breadcrumbs on every non-home page** (previously only on case studies): Home / Projects; Home / Projects / project; Home / Skills; Home / Experience; Home / About & Contact. Semantic `nav` with an accessible label, current-page semantics, clickable ancestors, extensible to deeper pages and showcase apps.
+  3. **An explicit back link on every non-home page**: "Back to home", or "Back to projects" on case studies. Ordinary links to the parent page, not browser history, so they work without JavaScript and after arriving from another website.
+- **Implementation choices (Claude):** on Home, the brand link carries `aria-current="page"` because no navigation link is current there. The breadcrumb stays at the top of the page header; the back link sits in a thin band at the end of the page, above the footer, so the two are not adjacent. The case study "All projects" link was replaced by the same "Back to projects" component for consistency. No new colors or tokens.
+- **Superseded:** the Home navigation item and the case-study-only breadcrumb of D-030 (D-030 otherwise stands). `requirements.md` RC-05 revises FR-10.1, FR-10.3, FR-10.4 and adds FR-10.8 and FR-10.9; `architecture.md` sections 22.4 and 22.8 document the distinction between breadcrumbs, parent links, and browser history.
+- **Status:** Approved by the owner; effective when PR #4 is merged.
+- **Source:** Owner's "Phase 5 — Iteration 1: Final Owner Navigation Refinements" message.
+
+### D-032 — Project keyword search promoted to Iteration 2 (amends D-012)
+
+- **Decision (owner, same message):** project keyword search moves from the deferred list to an approved Iteration 2 feature. Not implemented in Iteration 1.
+- **Requirements:** search titles, summaries, technologies, and categories; case-insensitive keyword matching; works together with category filtering; a clear-search control; displays and announces the number of matches; a meaningful no-results message; keyboard interaction and accessible labeling; hidden until its JavaScript is ready; all project content preserved without JavaScript. Implemented by extending the planned `project-filter.js` module, with the static cards as the only data source; no database, external search API, JSON duplication, or dependency.
+- **Still deferred:** global website search, autocomplete, fuzzy search.
+- **Specification (Claude, for review in PR #4):** `requirements.md` FR-17 (FR-17.1 to FR-17.10), US-15, planned tests T-A-27 to T-A-29; `architecture.md` section 22.9 (markup inside the existing hidden filter group, `role="search"`, no `<form>`, all-keywords AND matching with plain substring checks, one shared `applyFilters()`, debounced announcements); `security.md` section 8.5 (query handled only as text, no `RegExp` from input, nothing stored or sent). The choice of AND matching for several keywords and the debounce are Claude's proposals within the owner's requirements.
+- **Status:** Approved by the owner (feature and requirements); detailed design pending review in PR #4.
+- **Source:** Owner's "Phase 5 — Iteration 1: Final Owner Navigation Refinements" message.
 
 ## 3. Outstanding decisions
 

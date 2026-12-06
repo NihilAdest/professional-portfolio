@@ -85,6 +85,7 @@ The plan distinguishes what the **assignment requires** from what **we chose** t
 - Static HTML project cards with category data attributes.
 - Native expandable project details using `<details>` elements.
 - JavaScript category filtering with an **All** option and accessible result announcements.
+- Project keyword search on the Projects page, combined with category filtering, with a clear control, result counts, and a no-results message (D-032; `requirements.md` FR-17).
 - Filter controls hidden until JavaScript initializes.
 - Persistent light/dark theme preferences with defensive `localStorage` handling.
 - Responsive desktop and mobile layouts.
@@ -97,7 +98,7 @@ How each item is specified, laid out, and verified is defined in Phase 2 (`requi
 
 ### 5.2 Deferred (out of MVP scope)
 
-JSON-based content management · project search · contact forms · backend services · databases · CI pipelines · axe-core integration · analytics · blogging · custom domains · other nonessential enhancements.
+JSON-based content management · global site search, search autocomplete, and fuzzy search (project keyword search was promoted to the MVP, D-032) · contact forms · backend services · databases · CI pipelines · axe-core integration · analytics · blogging · custom domains · other nonessential enhancements.
 
 Deferred items may be reconsidered only after the MVP is complete and only with explicit owner authorization (D-012).
 
@@ -181,8 +182,8 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 
 | Iteration | Focus | Indicative content |
 | --- | --- | --- |
-| 1 — Foundation (v0.1) | Visual and structural foundation | Multi-page structure after the owner's v0.1 review (D-030): Home, Projects, three case study pages, Skills, Experience, About & Contact; skip link, header and wrapping navigation with a current-page indicator, all content with marked placeholders, static project cards **with native `<details>` project details** (moved from Iteration 2, D-027), design tokens, responsive layouts, light and dark styling following the OS preference, meta CSP and referrer policy, local favicon, relative paths, `.nojekyll`, hardened local development server. Theme and filter controls are in the markup but stay `hidden` |
-| 2 — Functionality | Interactive features and real content | Category filtering (All option, announcements, controls hidden until JS runs), theme toggle with persistence and early theme initialization, owner-supplied content, contact and profile links, conditional résumé link |
+| 1 — Foundation (v0.1) | Visual and structural foundation | Multi-page structure after the owner's v0.1 review (D-030): Home, Projects, three case study pages, Skills, Experience, About & Contact; skip link, header and wrapping navigation with a current-page indicator (Home reached through the name and logo; breadcrumbs and back links on every non-home page, D-031), all content with marked placeholders, static project cards **with native `<details>` project details** (moved from Iteration 2, D-027), design tokens, responsive layouts, light and dark styling following the OS preference, meta CSP and referrer policy, local favicon, relative paths, `.nojekyll`, hardened local development server. Theme and filter controls are in the markup but stay `hidden` |
+| 2 — Functionality | Interactive features and real content | Category filtering (All option, announcements, controls hidden until JS runs), project keyword search combined with the filter (D-032), theme toggle with persistence and early theme initialization, owner-supplied content, contact and profile links, conditional résumé link |
 | 3 — Release | Verification and publication readiness | Playwright tests, manual accessibility pass, security review, deployment preparation, README completion |
 
 Exact task breakdown and acceptance criteria are set in Phases 2–4. The Iteration 1 scope above is the one the owner authorized on 2026-12-06 (D-027); the Phase 4 readiness assessment found that native `<details>` belonged with the static cards in Iteration 1, and the owner's authorization confirmed it.

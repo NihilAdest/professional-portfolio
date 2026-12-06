@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved requirements baseline** (owner merged PR #2 on 2026-12-06), with clarifications RC-01 and RC-02 approved by the owner in the Phase 3 design review (D-026) and applied here (PR #3 merged). RC-03 is approved conditionally (section 3.1). **RC-04 (2026-12-06, D-030):** the owner replaced the single-page architecture with a multi-page static site after reviewing the v0.1 implementation; the terms, FR-01, FR-10, FR-14, NFR-12, NFR-14, and US-13 were revised and FR-16 added (section 11). These revisions take effect when the owner merges the Iteration 1 pull request (PR #4). |
+| **Status** | **Approved requirements baseline** (owner merged PR #2 on 2026-12-06), with clarifications RC-01 and RC-02 approved by the owner in the Phase 3 design review (D-026) and applied here (PR #3 merged). RC-03 is approved conditionally (section 3.1). **RC-05 (2026-12-06, D-031, D-032):** Home link removed from the navigation; breadcrumbs and back links on every non-home page; project keyword search added as FR-17 for Iteration 2. **RC-04 (2026-12-06, D-030):** the owner replaced the single-page architecture with a multi-page static site after reviewing the v0.1 implementation; the terms, FR-01, FR-10, FR-14, NFR-12, NFR-14, and US-13 were revised and FR-16 added (section 11). These revisions take effect when the owner merges the Iteration 1 pull request (PR #4). |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 2 task specification and approved decisions |
 | **Last updated** | 2026-12-06 (Phase 5, Iteration 1: RC-04 multi-page revision; earlier RC-01 to RC-03; see section 11) |
@@ -76,6 +76,7 @@ Planned test identifiers use the forms `T-A-nn` (automated), `T-M-nn` (manual), 
 | FR-14 | Preserve essential content when JavaScript is unavailable. | Mandatory |
 | FR-15 | Announce updated project filtering results to assistive technologies. | Mandatory (enhancement) |
 | FR-16 | Provide a case study page for each project (added by RC-04). | Mandatory |
+| FR-17 | Support keyword search of projects on the Projects page, combined with category filtering (added by RC-05; Iteration 2). | Mandatory (enhancement) |
 
 ### 2.2 Acceptance criteria
 
@@ -130,13 +131,16 @@ Each criterion is written to be checked as pass or fail. Originally "the page" m
 - FR-09.3 The site stores only the theme preference, under a single key, with a value of either light or dark. Any other stored value is ignored and the default applies.
 
 **FR-10 — Site navigation between pages** (Mandatory; revised by RC-04, originally "anchor-based navigation between website sections")
-- FR-10.1 Every page has the same global navigation, in the same position, with one link to each main page in this order: Home, Projects, Skills, Experience, About & Contact. A future Showcase link is added only when the showcase exists.
+- FR-10.1 Every page has the same global navigation, in the same position, with one link to each main page in this order: Projects, Skills, Experience, About & Contact (RC-05: the separate Home link was removed; the owner's name and logo are the link to Home, FR-10.4). A future Showcase link is added only when the showcase exists.
 - FR-10.2 Each navigation link loads its page (an ordinary link to the page's folder, relative URL); no link depends on client-side routing.
-- FR-10.3 The link to the current page carries `aria-current="page"` and is visibly marked by more than color alone. On a case study page, Projects is marked.
-- FR-10.4 The owner's name or logo in the header links to Home.
+- FR-10.3 The navigation link to the current page carries `aria-current="page"` and is visibly marked by more than color alone. On a case study page, Projects is marked. On Home, no navigation link is marked; the brand link carries `aria-current="page"` instead (RC-05).
+- FR-10.4 The owner's name and logo in the header form one link to Home on every page and are the primary way back to Home; its accessible name identifies Home (for example "Gray Gonzalez, home").
 - FR-10.5 Navigation works with JavaScript disabled.
 - FR-10.6 Every page loads correctly when opened directly by its URL (not only through navigation), including nested pages, and all of its stylesheets, icons, and links resolve.
 - FR-10.7 In-page targets that remain (for example `about/#contact`) are not hidden behind a fixed or sticky header (WCAG 2.4.11).
+- FR-10.8 Every page except Home has breadcrumb navigation (RC-05): a `nav` element with the accessible name "Breadcrumb" containing an ordered list from Home to the current page (Projects: Home / Projects; case study: Home / Projects / project title; Skills: Home / Skills; Experience: Home / Experience; About & Contact: Home / About & Contact). Ancestors are links to their pages; the last item identifies the current page with `aria-current="page"`. Home has no breadcrumb.
+- FR-10.9 Every page except Home has a visible back link to its parent page (RC-05): "Back to home" on Projects, Skills, Experience, and About & Contact; "Back to projects" on case study pages. It is an ordinary link with a fixed relative destination, not browser history, so it works without JavaScript and when the page was opened directly from another website. It has the same placement and style on every page, is keyboard operable, and shows the standard focus indicator.
+- *Superseded RC-04 wording (FR-10.1, FR-10.3):* the navigation began with a Home link, and on Home that link carried `aria-current="page"`.
 - *Superseded original (single page):* FR-10.1 link to each main section; FR-10.2 fragment links matching one element; FR-10.3 heading not hidden after scrolling; FR-10.4 works without JavaScript.
 
 **FR-11 — Responsive mobile navigation** (Mandatory)
@@ -174,6 +178,19 @@ Each criterion is written to be checked as pass or fail. Originally "the page" m
 - FR-16.2 A case study page shows the project title, summary, role, timeframe, categories, technologies, and sections for overview, problem, architecture, implementation, results, and lessons learned, from approved content; sections without approved content are removed before release.
 - FR-16.3 A case study page offers a way back to the Projects page (breadcrumb and a back link).
 - FR-16.4 Project cards keep a short summary and native `<details>` (FR-04, FR-05); the extended description lives on the case study page.
+
+**FR-17 — Project keyword search** (Mandatory, enhancement; added by RC-05, implemented in Iteration 2)
+- FR-17.1 The Projects page has a search field with a visible label (native `<input type="search">` and `<label>`), operable with the keyboard.
+- FR-17.2 The search matches each project's title, summary, technologies, and categories, as written in the static project cards. The cards are the only data source: no JSON copy, database, external search service, or dependency.
+- FR-17.3 Matching is case-insensitive. A card matches when it contains every whitespace-separated keyword of the query (keyword order does not matter). Leading and trailing spaces are ignored; an empty query matches every card.
+- FR-17.4 Search combines with category filtering: a card is shown only if it matches the selected category (All matches every category) **and** the query. Changing either one keeps the other.
+- FR-17.5 A clear-search control (a native `<button>` with an accessible name) empties the query, shows the cards that match the current category again, and returns focus to the search field. Clearing does not change the selected category.
+- FR-17.6 After each change of query or category, the status region of FR-15 states the number of matching projects (for example "Showing 2 of 6 projects matching “firewall” in Networking"). Announcements while typing are debounced so a screen reader is not interrupted on every keystroke.
+- FR-17.7 When nothing matches, a visible message says so and suggests clearing the search or choosing All; the message is also announced.
+- FR-17.8 The search control, like the filter, is hidden until its script has initialized (FR-06.6). Without JavaScript, no search control is shown and every project is visible (FR-14).
+- FR-17.9 The query is treated as plain text: it is never inserted into the page as HTML and never used to build a regular expression (`security.md` section 8.5); it is not stored or sent anywhere.
+- FR-17.10 Hidden cards follow FR-06.3 (not visible, not focusable, not exposed to assistive technology); focus stays in the search field while typing.
+- *Not included (remain deferred):* global site search, autocomplete or suggestions, fuzzy or typo-tolerant matching, searching case study page text.
 
 ---
 
@@ -294,6 +311,7 @@ Format: *As a [user], I want [capability], so that [benefit].* Each story's acce
 | US-12 | P2 | As a screen-reader user, I want to hear how many projects are shown after I filter, so that I know the filter worked without searching the page. | FR-15.1–FR-15.4 pass. | FR-15, FR-06 |
 | US-13 | P2 | As a hiring manager, I want to move between pages from the navigation, so that I can go straight to what I need. | FR-10.1–FR-10.7 pass; every main page is one activation away from the navigation on every page (RC-04; originally "between sections"). | FR-10 |
 | US-14 | P3 | As an academic evaluator, I want to review the repository, documentation, and AI evidence alongside the live site, so that I can assess the application and the AI-assisted engineering process. | US-14.1 to US-14.4 in section 6.1. | NFR-07, NFR-14, all (traceability) |
+| US-15 | P2 | As a hiring manager, I want to search projects by keyword, so that I can find work that uses a specific technology or topic. | FR-17.1–FR-17.10 pass; search and category filter work together; clearing the search restores the category's projects. | FR-17, FR-06, FR-15 |
 
 ### 6.1 Acceptance criteria for US-14
 
@@ -319,8 +337,9 @@ Planned test IDs are placeholders for Phase 6. **No test has been written or run
 | FR-07 | US-05 | A | T-A-07 (All restores every project) |
 | FR-08 | US-06, US-08 | A, T | T-A-08 (toggle), T-T-02 (contrast in both modes) |
 | FR-09 | US-06 | A | T-A-09 (persistence across reload), T-A-10 (storage blocked), T-A-26 (Iteration 2: a theme chosen on one page applies on every other page, including nested pages; RC-04) |
-| FR-10 | US-02, US-09, US-13 | A, M | T-A-11 (revised by RC-04: each navigation link loads the right page from every page, brand returns Home, exactly one `aria-current="page"`), T-A-24 (every page and case study loads directly by URL, including nested pages, with stylesheet and favicon), T-A-25 (header, navigation, footer, CSP, and stylesheet identical across pages), T-M-01 |
+| FR-10 | US-02, US-09, US-13 | A, M | T-A-30 (RC-05: no Home navigation link; brand returns Home from every page; breadcrumbs on every non-home page with correct links and `aria-current`; back link destinations, with and without JavaScript and after direct entry), T-A-11 (revised by RC-04: each navigation link loads the right page from every page, brand returns Home, exactly one `aria-current="page"`), T-A-24 (every page and case study loads directly by URL, including nested pages, with stylesheet and favicon), T-A-25 (header, navigation, footer, CSP, and stylesheet identical across pages), T-M-01 |
 | FR-16 | US-04, US-13 | A, R | T-A-03 (card links to its case study), T-A-24, T-R-01 |
+| FR-17 | US-15, US-12 | A, M | T-A-27 (keyword matching: each field, case-insensitive, several keywords, empty query), T-A-28 (search combined with category, clear button keeps category and returns focus, no-results message), T-A-29 (search control hidden without JavaScript and when the script fails; all projects visible), T-A-16 (status text includes search), T-M-04 (screen reader announcement after typing pauses), T-R-05 (no `innerHTML`, no regex built from the query) |
 | FR-11 | US-07 | A, M | T-A-12 (mobile navigation at 320 and 375 px), T-M-02 (touch on phone viewport) |
 | FR-12 | US-09 | A, M, R | T-A-13 (link presence, accessible names, `https://` and `mailto:` format, approved address; FR-12.1, .2, .4–.6), T-M-03 (website links load the intended page; no email sent; FR-12.3), T-R-01 |
 | FR-13 | US-10 | A, R | T-A-14 (résumé link present and file exists, or absent), T-R-02 (PDF metadata review) |
@@ -349,7 +368,7 @@ Coverage check: every FR and NFR above has at least one user story and at least 
 
 ## 8. Out of scope
 
-Not required for the MVP and not to be implemented without explicit owner authorization (D-012): JSON-based content management, project search, contact forms, backend services, databases, CI pipelines, axe-core, analytics, blogging, and custom domains.
+Not required for the MVP and not to be implemented without explicit owner authorization (D-012): JSON-based content management, global site search, search autocomplete, fuzzy search (project keyword search was promoted to FR-17 by RC-05), contact forms, backend services, databases, CI pipelines, axe-core, analytics, blogging, and custom domains.
 
 ---
 
@@ -387,3 +406,5 @@ This document became the approved requirements baseline when the owner merged PR
 | 2026-12-06 | **RC-03 (conditional):** motion accessibility criteria (section 3.1) apply only when animated enhancements are authorized, evaluated against the actual animations introduced. No change to the MVP criteria. | Owner, conditional approval (D-026) |
 | 2026-12-06 | Main-section names recorded in section 1.3 from the approved design. | Owner, Phase 3 design review (D-026) |
 | 2026-12-06 | **RC-04 (multi-page architecture):** after reviewing the implemented v0.1 site, the owner replaced the single-page information architecture with a multi-page static site (Home, Projects with case study pages, Skills, Experience, About & Contact). Revised: terms (section 1.3), FR-01.1, FR-01.3, FR-10 (anchor navigation → navigation between pages, current-page indicator, direct page access), FR-14.1, NFR-12, NFR-14, traceability. Added FR-16 (case study pages) and planned tests T-A-24 (direct access and nested paths), T-A-25 (cross-page consistency), T-A-26 (cross-page theme persistence, Iteration 2). "Separate project pages" removed from the out-of-scope list. Superseded wording is kept beside the revised criteria. | Owner, Iteration 1 visual review (D-030); effective when PR #4 is merged |
+| 2026-12-06 | **RC-05 (navigation refinements and project search):** after independently previewing the multi-page site, the owner removed the Home link from the global navigation (the name and logo are the Home link), required breadcrumbs and an explicit back link to the parent page on every non-home page, and promoted project keyword search from deferred to an Iteration 2 requirement. Revised: FR-10.1, FR-10.3, FR-10.4; added FR-10.8, FR-10.9, FR-17, US-15, planned tests T-A-27 to T-A-30; out-of-scope list now defers only global search, autocomplete, and fuzzy search. | Owner, final Iteration 1 navigation review (D-031, D-032); effective when PR #4 is merged |
+

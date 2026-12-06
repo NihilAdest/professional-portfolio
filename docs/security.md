@@ -319,6 +319,15 @@ The showcase (`architecture.md` section 18) adds code to the same origin. Securi
 5. Source code is inspected before import for secrets, hard-coded endpoints, external API calls (would need `connect-src`), `eval`, and `innerHTML` with untrusted data.
 6. Ownership, licensing, and attribution are confirmed by the owner before publication.
 
+### 8.5 Project keyword search (Iteration 2, D-032)
+
+Planned control for FR-17 (`architecture.md` section 22.9). The search query is untrusted visitor input that stays in the visitor's own browser, so the risks are DOM injection and pathological matching, not data exposure:
+
+- The query is read with `input.value` and is only ever written back to the page with `textContent` (status and no-results text), never as HTML (SC-02; Trusted Types would also block HTML sinks, SC-01a).
+- Matching uses plain `String.prototype.includes` on lower-cased text. No `RegExp` is constructed from the query, which avoids both regular-expression injection and catastrophic backtracking (ReDoS).
+- The query is not stored (`localStorage` still holds only the theme key, SC-05), not placed in the URL, and not sent anywhere (`connect-src 'none'`).
+- No `<form>` is used, consistent with `form-action 'none'` and FR-12.5.
+
 ---
 
 ## 9. Security controls and traceability

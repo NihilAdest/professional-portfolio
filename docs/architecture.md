@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
+| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
 | **Last updated** | 2026-12-06 |
@@ -1169,12 +1169,12 @@ Every page has the same document head and shell:
 
 ### 22.4 Navigation
 
-- Global navigation, identical on every page: **Home, Projects, Skills, Experience, About & Contact** (`requirements.md` FR-10). Each label equals the `h1` of the page it loads (NFR-12), except Home, whose `h1` is the owner's name.
-- **Current page:** `aria-current="page"` on the matching link (Projects on case study pages), shown with a heavier weight and a 3 px accent bar under the link, so it is not indicated by color alone.
-- **Brand:** the owner's name and mark link to Home; its accessible name ends with ", home".
+- Global navigation, identical on every page: **Projects, Skills, Experience, About & Contact** (`requirements.md` FR-10, revised by RC-05). Each label equals the `h1` of the page it loads (NFR-12). *Superseded (D-030 as first implemented): the list began with a Home link; the owner removed it as redundant with the brand link (D-031).*
+- **Current page:** `aria-current="page"` on the matching link (Projects on case study pages), shown with a heavier weight and a 3 px accent bar under the link, so it is not indicated by color alone. On Home no navigation link is current; the brand link carries `aria-current="page"` (no visual change).
+- **Brand:** the owner's name and mark are one link to Home on every page and the primary way back to Home; its accessible name ends with ", home".
 - **Responsive behavior** unchanged from section 12 option A: wrapping links, no JavaScript, 44 × 44 px targets, header sticky from 48em.
-- **Breadcrumb** on case study pages (`nav aria-label="Breadcrumb"`: Home › Projects › project), with the separator drawn in CSS so nothing extra is announced, plus an "All projects" back link.
-- **Showcase:** no link until the showcase exists; a comment reserves its position after About & Contact.
+- **Breadcrumb and back link** on every non-home page; see section 22.8 (originally only on case study pages, with an "All projects" link, D-030).
+- **Showcase and theme control:** no Showcase link until the showcase exists; a comment reserves its position after About & Contact. The hidden theme button keeps its place at the end of the header. With four links instead of five, the desktop header has room for both.
 
 ### 22.5 Pages
 
@@ -1194,4 +1194,32 @@ The theme preference is stored under one origin-wide key (`professional-portfoli
 ### 22.7 Local server
 
 The development server's allow-list (`security.md` section 8.3) now names the page folders explicitly: it serves `index.html` at the root, only files named `index.html` inside `projects/`, `skills/`, `experience/`, and `about/` (and their subfolders), and any known file type inside `css/`, `js/`, and `assets/`. A folder URL with a trailing slash maps to its `index.html`; without it, the server redirects (301) to the slash form, as GitHub Pages does, so relative links resolve the same way locally and in production. A new page folder must be added to the allow-list deliberately.
+
+### 22.8 Breadcrumbs, parent links, and browser history (D-031)
+
+Three different mechanisms answer three different questions; the site uses the first two and deliberately not the third.
+
+| Mechanism | Question it answers | Implementation | Works without JavaScript and on direct entry |
+| --- | --- | --- | --- |
+| **Breadcrumb** | Where am I in the site's hierarchy, and how do I jump to any ancestor? | At the top of every non-home page, inside the page header: `<nav aria-label="Breadcrumb"><ol>` from Home to the current page. Ancestors are links; the last item is a link to the current page with `aria-current="page"` (the common accessible pattern). Separators are drawn in CSS, so nothing extra is announced. | Yes: fixed relative links |
+| **Parent (back) link** | What is the one obvious "go up" action from here? | At the end of every non-home page, in a `.page-back` band above the footer: "Back to home" (Projects, Skills, Experience, About & Contact) or "Back to projects" (case studies), with a drawn back arrow. An ordinary link to the parent page's folder. | Yes: fixed relative link |
+| **Browser history** (`history.back()`) | Where was I before this page? | **Not used.** The visitor's Back button already provides it. A scripted "back" would fail without JavaScript, would leave the site if the visitor arrived from a search engine or another website, and would do nothing on a first page view. | No |
+
+**Placement rationale:** the breadcrumb sits at the top for orientation; the parent link sits at the end, where a visitor who finished reading needs a next step, so the two do not compete visually. Both use existing styles (breadcrumb text size, the `.text-link` component), so no new colors or tokens were added.
+
+**Extensibility:** the breadcrumb is a plain ordered list whose length is the page depth, so deeper pages (for example a future `showcase/flashcards/` page: Home / Showcase / Flashcards) add one item and one `../` per level. The parent link always points one level up.
+
+### 22.9 Project keyword search (Iteration 2, D-032)
+
+Planned design only; **not implemented in Iteration 1.** Requirement FR-17.
+
+- **Placement and markup:** inside the existing hidden `[data-component="project-filter"]` group on the Projects page, above the category chips, so one `hidden` attribute still hides every enhancement control until the module is ready. A `role="search"` wrapper holds a `<label for="project-search">Search projects</label>`, an `<input type="search" id="project-search" autocomplete="off" spellcheck="false">`, and a `<button type="button">Clear search</button>`. No `<form>` element (nothing is submitted; the CSP also sets `form-action 'none'`), so Enter never reloads the page. A `<p>` for the no-results message, `hidden` by default, follows the project list. The existing `role="status"` element announces counts for both search and category.
+- **Module:** search extends `js/modules/project-filter.js` (no new module or dependency). On init it reads each card once and builds an in-memory list of `{ card, text }`, where `text` is the lower-cased `textContent` of the card's title, summary, technology list, and categories line, joined by spaces. The static cards remain the only source of content (D-004).
+- **Matching:** `query.trim().toLocaleLowerCase()` split on whitespace into keywords; a card matches if `text.includes(keyword)` for every keyword (AND). Plain substring checks only: no regular expression is built from visitor input, which also avoids regular-expression denial of service. Fuzzy matching and autocomplete are deferred.
+- **Combination with categories:** one `applyFilters()` function computes visibility as *category matches* AND *query matches* and sets the `hidden` attribute on each card; the chip handler and the `input` handler both call it, so neither undoes the other.
+- **Status and announcements:** the visible count updates immediately; the text written to the status region is debounced (about 500 ms after typing stops) so screen readers are not flooded. Message forms: `Showing N of T projects` with `matching "<query>"` and/or `in <Category>` appended as applicable. The query is inserted only with `textContent`.
+- **No results:** the no-results paragraph is shown ("No projects match your search. Clear the search or choose All.") and the status announces zero matches. Focus stays in the search field.
+- **Clear:** the Clear button empties the field, re-applies the category, hides the no-results message, announces the new count, and moves focus back to the field. The native search-field clear (Escape) is handled through the same `input` event.
+- **Progressive enhancement:** without JavaScript, or if the module fails, the group stays hidden and every card is visible (FR-14, FR-17.8). The query is not stored, not added to the URL, and never sent anywhere (NFR-13).
+- **Tests (planned):** T-A-27 to T-A-29 and updated T-A-16, T-M-04 (`requirements.md` section 7).
 

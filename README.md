@@ -15,9 +15,9 @@ An AI-assisted professional cybersecurity portfolio website developed through a 
 
 **Planned MVP features** (approved scope, not yet implemented):
 
-- Multi-page static site (Home, Projects with case study pages, Skills, Experience, About & Contact) with consistent navigation (D-030; originally a single page)
+- Multi-page static site (Home, Projects with case study pages, Skills, Experience, About & Contact) with consistent navigation, breadcrumbs, and back links (D-030, D-031; originally a single page)
 - Introduction, education, experience, technical skills, projects, and contact sections
-- Project cards with expandable details and category filtering
+- Project cards with expandable details, category filtering, and keyword search (search added by D-032)
 - Persistent light/dark theme
 - Responsive and accessible desktop and mobile layouts
 - Professional contact and profile links; résumé PDF link if a public-safe résumé is available

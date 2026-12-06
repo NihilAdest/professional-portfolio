@@ -46,6 +46,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-016 | 2026-12-06 10:02 | 4 | Claude (owner review with ChatGPT afterwards) | Phase 4 implementation readiness assessment | Specs sufficient, no blockers; gaps and content needs reported | Unverified |
 | AI-017 | 2026-12-06 10:32 | 5 | Claude | Iteration 1: visual and structural foundation (v0.1) | Static page, styles, favicon, local server built and checked in Chromium; PR opened | Unverified |
 | AI-018 | 2026-12-06 11:05 | 5 | Owner, Claude | Owner visual review of v0.1 and multi-page redesign | Single page replaced by a multi-page site; requirements and architecture revised; PR #4 updated | Unverified |
+| AI-019 | 2026-12-06 11:37 | 5 | Owner, Claude | Final navigation refinements and project search requirement | Home link removed; breadcrumbs and back links on every non-home page; FR-17 search specified for Iteration 2; PR #4 updated | Unverified |
 
 ---
 
@@ -335,9 +336,31 @@ This log records genuine AI interactions, their results, the owner's evaluation,
   - Server: all pages and assets 200; `.git`, dotfiles, `README.md`, `CLAUDE.md`, `docs/`, `tests/`, `package.json`, a non-`index.html` file inside a page folder, and `.env` inside a page folder 404; traversal variants from inside page folders 400; symbolic links placed inside page folders pointing to `CLAUDE.md` and `docs/` refused; loopback only.
 - **Mistake and correction:** the first screenshot of a case study showed a large gap below the page header; the "tight" section padding was overridden by the desktop media query that comes later in the stylesheet. Fixed by raising the selector's specificity.
 - **Not verified:** the same list as AI-017 (other browsers, zoom, screen readers, contrast checker, Lighthouse, favicon display, GitHub Pages), plus GitHub Pages' trailing-slash redirect, which is documented behavior but not yet observed for this site.
-- **Owner evaluation:** pending review of the updated PR #4.
+- **Owner evaluation:** the owner previewed the multi-page site locally (11:37 UTC), approved the visual identity, Home organization, pages, case study layout, and information architecture, and requested navigation refinements plus project search (AI-019).
 - **Practice demonstrated:** stakeholder feedback from a working increment; requirements evolution recorded with superseded history; human oversight of an architectural change; critical evaluation (costs of the change made explicit).
 - **Screenshots:** Unverified. Suggested captures: the owner's local preview of v0.1, the redesign prompt, Claude's report, the updated PR, the new page previews.
+
+## AI-019 — Final navigation refinements and project search requirement
+
+- **Date:** 2026-12-06 11:37 (owner prompt); work began immediately.
+- **Phase:** 5 — Implementation, Iteration 1
+- **Tools:** Claude (Opus 5.5), same cloud work thread; Chromium for one-off checks.
+- **Owner feedback (after independently previewing the multi-page site locally):** approved the visual identity, palette, Home organization, dedicated pages, case study layout, and information architecture. Requested: (1) remove the redundant Home navigation link, keeping the name and logo as the Home link; (2) breadcrumbs on every non-home page with a specified hierarchy; (3) an explicit back link to the parent page on every non-home page, as an ordinary link rather than browser history; (4) promote project keyword search from deferred to an approved Iteration 2 feature, documented now and not implemented; (5) documentation of the feedback, the requirement changes, and the distinction between breadcrumbs, parent links, and browser history.
+- **Result (Claude):**
+  - All 8 pages regenerated from the same shell (the throwaway authoring script from AI-018): navigation is Projects, Skills, Experience, About & Contact; on Home the brand link carries `aria-current="page"`; a breadcrumb in the page header of every non-home page; a "Back to home" or "Back to projects" link in a band at the end of every non-home page. The case study "All projects" link was replaced by the shared back-link component. CSS: one new `.page-back` rule, one removed (`.case-back`); no new colors.
+  - Documents: `requirements.md` RC-05 (FR-10.1, FR-10.3, FR-10.4 revised; FR-10.8, FR-10.9, FR-17, US-15, T-A-27 to T-A-30 added; out-of-scope list updated), `architecture.md` sections 22.4, 22.8 (breadcrumb vs parent link vs history), 22.9 (search design), `security.md` section 8.5, `planning.md`, `decisions.md` (D-031, D-032; D-012 and D-030 notes), `CLAUDE.md` section 4, `README.md`, this log.
+  - Design proposals within the owner's requirements, for review: several keywords are combined with AND; the status announcement is debounced while typing; search lives inside the existing hidden filter group with `role="search"` and no `<form>`; matching uses substring checks, never a regular expression built from the query.
+- **Verification actually performed (Chromium only, cloud environment), with JavaScript enabled and disabled:**
+  - Every page: navigation is exactly Projects, Skills, Experience, About & Contact; exactly one correct `aria-current` link (none on Home, where the brand is current); the brand links to Home and clicking it from a case study returns Home.
+  - Breadcrumbs on all 7 non-home pages with the expected labels; the Home crumb points to the site root, the Projects crumb on case studies points to `projects/`, the last crumb is the current page with `aria-current="page"`; clicking each ancestor loads the right page. Home has no breadcrumb or back link.
+  - Back links: "Back to home" on Projects, Skills, Experience, About & Contact and "Back to projects" on the three case studies; clicking each, and activating one with the keyboard, loads the parent page.
+  - Keyboard order on Skills: skip link, brand, four navigation links, breadcrumb links, then page content, ending at the back link; each showed the solid focus outline.
+  - Unchanged checks still pass: one `h1` and no skipped levels per page, CSP second in `<head>`, no inline code, stylesheet loads on nested pages, no hidden controls visible, only same-origin requests, no HTTP errors, `<details>` keyboard toggle, Trusted Types blocks an `innerHTML` string (the only console error, deliberate). No horizontal overflow on any page at 320, 375, 768, 1024, 1280, and 1920 px in both themes; navigation and back links at least 44 px, breadcrumb links at least 24 px tall. Server still refuses `.git`, `CLAUDE.md`, `docs/`, `tests/`, traversal, and other files in page folders.
+- **Mistake and correction:** Claude's verification script raced a page navigation (it started a new page load while the keyboard-activated back link was still navigating); the script was fixed to wait for the navigation. This was a test-script error, not a site defect.
+- **Not verified:** as in AI-017 and AI-018 (other browsers, zoom, screen readers, contrast checker, Lighthouse, GitHub Pages). Search is specified only; nothing about it is implemented or tested.
+- **Owner evaluation:** pending final review of PR #4.
+- **Practice demonstrated:** iterative refinement from owner evaluation of a working increment; requirements evolution (a deferred feature promoted with explicit acceptance criteria); preserving superseded decisions.
+- **Screenshots:** Unverified. Suggested captures: the owner's preview of the multi-page site, the refinement prompt, Claude's report, the updated PR, the breadcrumb and back-link previews.
 
 ---
 
@@ -367,4 +390,5 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-016 | Phase 4 prompt; Claude's readiness assessment; ChatGPT review of it | Unverified |
 | AI-017 | Iteration 1 authorization; Claude's report; pull request; desktop and mobile previews | Unverified |
 | AI-018 | Owner's local preview of v0.1; redesign prompt; Claude's report; updated PR #4; new page previews | Unverified |
+| AI-019 | Owner's preview of the multi-page site; refinement prompt; Claude's report; updated PR #4; breadcrumb and back-link previews | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |
