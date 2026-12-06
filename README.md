@@ -1,6 +1,6 @@
 # Professional Cybersecurity Portfolio
 
-> **Status: In development — Phase 1 (Project Planning).**
+> **Status: In development — Phase 2 (Requirements Engineering).**
 > The application has **not** been implemented, tested, or deployed yet. This README is a preliminary skeleton containing the six sections required by the assignment. Sections marked *To be completed* will be filled in as the project progresses, based only on actual project events.
 
 An AI-assisted professional cybersecurity portfolio website developed through a structured software development life cycle (SDLC), as a university final project in AI-assisted software engineering.
@@ -39,7 +39,7 @@ Approved direction so far: a static, client-side site built with HTML5, CSS3, an
 | Tool | Role so far |
 | --- | --- |
 | ChatGPT (GPT-6.2) | Primary engineering advisor: initial project planning and roadmap; drafting the persistent Claude project instructions, `assignment.md`, `project-context.md`, the starter prompt, and task specifications; cross-model evaluation (including review of PR #1); diagnosing the local PowerShell npm issue |
-| Claude (Opus 5.5) | Primary implementation agent: technical evaluation, planning documentation, agent instructions; later implementation and testing |
+| Claude (Opus 5.5) | Primary implementation agent: technical evaluation, planning and requirements documentation, agent instructions; later implementation and testing |
 
 Additional AI tools are optional and will be added only when justified.
 
@@ -62,10 +62,10 @@ Additional AI tools are optional and will be added only when justified.
 | [`CLAUDE.md`](CLAUDE.md) | Authoritative agent instructions and AI development workflow | Draft (Phase 1; refined in Phase 4) |
 | [`docs/assignment.md`](docs/assignment.md) | Original assignment instructions (authoritative academic requirements) | Original |
 | [`docs/project-context.md`](docs/project-context.md) | Original Phase 0 project context (historical preliminary baseline) | Original, with status note |
-| [`docs/planning.md`](docs/planning.md) | Project plan and risk assessment | Draft (Phase 1) |
+| [`docs/planning.md`](docs/planning.md) | Project plan and risk assessment | Approved (Phase 1) |
 | [`docs/decisions.md`](docs/decisions.md) | Engineering decision log | Living document |
 | [`docs/ai-interaction-log.md`](docs/ai-interaction-log.md) | AI interactions, orchestration, evaluations, corrections, evidence references | Living document |
-| `docs/requirements.md` | Functional and non-functional requirements, personas, user stories, acceptance criteria | Planned (Phase 2) |
+| [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Draft (Phase 2; pending owner approval) |
 | `docs/architecture.md` | System architecture and UI/UX design | Planned (Phase 3) |
 | `docs/security.md` | Security and privacy requirements | Planned (Phase 3) |
 | `docs/testing.md` | Testing strategy, actual results, production verification | Planned (Phase 6) |
