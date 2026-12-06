@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Living document; draft for owner review (Phase 1) |
+| **Status** | Living document; updated in Phase 2 (Requirements Engineering) |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Maintained by** | Claude (implementation agent), updated with each authorized task |
 | **Last updated** | 2026-12-06 |
@@ -37,6 +37,8 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-020 | No repository license at this time | Approved | 2026-12-06 |
 | D-021 | Additional AI tools optional, introduced only when justified | Approved | 2026-12-06 |
 | D-022 | Screenshot organization and naming | Approved | 2026-12-06 |
+| D-023 | Phase 2 functional requirement baseline and non-functional requirement areas | Approved | 2026-12-06 |
+| D-024 | Phase 2 requirements proposals, review corrections, and stable `CLAUDE.md` phase wording | Approved (proposals); `requirements.md` baseline effective on merge of PR #2 | 2026-12-06 |
 
 ## 2. Decisions
 
@@ -223,6 +225,28 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 - **Status rule:** Screenshot status stays **Unverified** until the owner explicitly confirms the evidence was captured.
 - **Source:** Owner's PR #1 review corrections. Resolves OD-09.
 
+### D-023 — Phase 2 functional requirement baseline and non-functional requirement areas
+
+- **Decision (approved):** The owner supplied FR-01 to FR-15 as the approved functional requirement baseline, and the non-functional requirement areas (responsive layout from 320 to 1920 px, browser compatibility, WCAG 2.2 AA as a design target, keyboard and focus, contrast, Lighthouse mobile performance of at least 90, HTTPS, sensitive-information protection, minimal third-party runtime dependencies, separation of concerns, reliability without JavaScript or storage, consistent navigation and typography, no tracking, static GitHub Pages compatibility). The owner also required that JavaScript-dependent controls not appear as working controls without JavaScript, that mandatory and conditional requirements be distinguished, and that engineering targets not be presented as verified compliance.
+- **Detailed criteria:** Claude drafted the acceptance criteria, thresholds, personas, user stories, and traceability. The owner's review and approval of them is recorded in D-024.
+- **Source:** Owner's Phase 2 authorization (2026-12-06 02:59).
+
+### D-024 — Phase 2 requirements proposals, review corrections, and stable `CLAUDE.md` wording
+
+- **Decision (approved by the owner, 2026-12-06 03:13):** All eight proposals from Claude's Phase 2 report are approved:
+  1. Lighthouse mobile performance is measured as the median of three runs against the deployed site (`requirements.md` NFR-06, I-01).
+  2. Playwright WebKit is used for compatibility testing; actual Safari is recorded as unverified unless directly tested (NFR-02, I-02).
+  3. Mobile navigation links remain available without JavaScript (FR-11.3, I-04).
+  4. Applicable WCAG 2.2 AA criteria are design targets, not a verified conformance claim (NFR-03, section 3.1, I-05).
+  5. Projects may belong to multiple categories; only categories that contain projects are offered (FR-04.2, FR-06.2, I-06).
+  6. Project titles, summaries, and technologies stay visible; extended details are collapsed by default (FR-04.1, FR-05.2, I-07).
+  7. Inline scripts, inline styles, and inline event handlers are prohibited; pre-paint theme initialization is resolved in Phase 3 (NFR-10, I-08).
+  8. `CLAUDE.md` is updated to remove stale phase information (I-12).
+- **Review corrections (identified by ChatGPT, GPT-6.2, in the owner's independent review):** repair the NFR-04 and US-14 table rows; make FR-01.2 a strict maximum of 100 words; separate verification of website links from `mailto:` links without sending email (FR-12.3, FR-12.4); limit NFR-09 to runtime loading and separate it from what GitHub Pages publishes (OD-17); align planned tests with the corrected criteria.
+- **Context management:** `CLAUDE.md` no longer hardcodes the current phase. It refers to the owner's latest explicit authorization and to `planning.md` for phase status, so it does not go stale after each merge. Approved Phase 2 rules (no inline code, navigation without JavaScript, accessibility criteria, test traceability) are referenced from `CLAUDE.md`.
+- **Effective:** `requirements.md` becomes the approved requirements baseline when the owner merges PR #2.
+- **Source:** Owner's "Phase 2 — Requirements Review and Approval" message. Resolves OD-04, OD-15, OD-16.
+
 ## 3. Outstanding decisions
 
 None of the open items is approved. Each needs an owner decision at the indicated phase. Resolved items are kept for traceability.
@@ -232,14 +256,17 @@ None of the open items is approved. Each needs an owner decision at the indicate
 | OD-01 | Site name, visual identity, and aesthetic | 3 |
 | OD-02 | Authentic content: introduction, education, experience, skills, projects, project categories, contact and profile links | 2 / 5 |
 | OD-03 | Whether a public-safe résumé PDF is available (controls the résumé link) | 5 |
-| OD-04 | Target browsers and devices; accessibility conformance target and acceptance thresholds | 2 |
+| OD-04 | ~~Target browsers and devices; accessibility target and thresholds~~ — **Resolved** (D-024; `requirements.md` NFR-02, NFR-03) | — |
 | OD-05 | ~~Whether to enable branch protection on `main`~~ — **Resolved:** deferred until after MVP (D-019) | — |
 | OD-06 | GitHub Pages publishing source (branch or GitHub Actions) and live-site testing procedure; note that an Actions workflow may overlap with the deferred CI item | 7 |
 | OD-07 | Security measures given GitHub Pages header limits (for example, a `<meta>` content security policy, no third-party scripts, safe DOM APIs). Recommended by Claude in Phase 0; not yet approved | 3 |
-| OD-08 | Theme defaults: follow the operating-system preference; apply the theme before first paint | 3 |
+| OD-08 | Theme defaults: follow the operating-system preference; apply the theme before first paint. Interacts with the no-inline-code rule (`requirements.md` NFR-10, I-08) | 3 |
 | OD-09 | ~~Screenshot folder structure and naming~~ — **Resolved** (D-022) | — |
 | OD-10 | ~~Where deployment and AI-workflow documentation lives~~ — **Resolved:** deployment instructions in `README.md`, AI workflow in `CLAUDE.md` (D-013) | — |
 | OD-11 | ~~Whether Gemini or another AI tool will be used~~ — **Resolved:** optional, only when justified (D-021) | — |
 | OD-12 | Whether the project instructions should become a short pointer to `CLAUDE.md` (Claude's Phase 0 recommendation) | 1 |
 | OD-13 | ~~Repository license~~ — **Resolved:** none at this time (D-020) | — |
 | OD-14 | ~~Whether commits and PRs keep Claude's attribution lines~~ — **Resolved:** kept (D-018) | — |
+| OD-15 | ~~Approval of the Phase 2 draft criteria in `requirements.md`, including the recommended alternatives I-01 to I-11 (Lighthouse measurement method, Safari verification, mobile navigation without JavaScript, WCAG target wording, project category model, card presentation, inline-script rule, email exposure)~~ — **Resolved** (D-024) | — |
+| OD-16 | ~~Update `CLAUDE.md` for Phase 2~~ — **Resolved:** authorized and updated in PR #2 (D-024) | — |
+| OD-17 | Publication boundary: which repository files GitHub Pages publishes (for example, whether tests, package files, and documentation are reachable on the live site), given that NFR-09 governs runtime loading only | 3 |

@@ -1,0 +1,363 @@
+# Requirements Specification — Professional Cybersecurity Portfolio (MVP)
+
+| | |
+| --- | --- |
+| **Status** | Reviewed by the owner with corrections applied (Phase 2 — Requirements Engineering). Becomes the approved requirements baseline when the owner merges PR #2. |
+| **Owner** | Gray (`NihilAdest`) — sole approval authority |
+| **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 2 task specification and approved decisions |
+| **Last updated** | 2026-12-06 |
+| **Related** | [`planning.md`](planning.md) · [`decisions.md`](decisions.md) · [`assignment.md`](assignment.md) · [`ai-interaction-log.md`](ai-interaction-log.md) · [`../CLAUDE.md`](../CLAUDE.md) |
+
+This document is the single source for the MVP's functional and non-functional requirements, content requirements, user personas, user stories, acceptance criteria, and requirements traceability (D-013). It specifies **what** the site must do and how each requirement will be judged. It does **not** specify layout, visual design, file structure, or code; those belong to Phase 3 (`architecture.md`, `security.md`).
+
+---
+
+## 1. Conventions
+
+### 1.1 Status of this document
+
+- The functional requirement baseline **FR-01 to FR-15** and the list of non-functional requirement areas were supplied by the owner as the approved baseline (D-023).
+- The acceptance criteria, measurable thresholds, personas, user stories, and traceability below were drafted by Claude, reviewed by the owner with ChatGPT (GPT-6.2), and corrected. The owner approved the eight proposals in section 9 (D-024). This document becomes the **approved requirements baseline when the owner merges PR #2**; until then it is not approved.
+- Nothing in this document claims that any requirement has been implemented, tested, or verified. No application code exists yet. Browser compatibility, accessibility, security, and performance are **engineering targets**, not verified compliance. Verification results will be recorded only in `testing.md` (Phase 6) as they actually occur.
+
+### 1.2 Requirement classification
+
+| Class | Meaning |
+| --- | --- |
+| **Mandatory** | Must be met for the MVP to be complete. |
+| **Mandatory (enhancement)** | Must be met when JavaScript runs. Depends on JavaScript, so it must degrade as FR-14 and NFR-11 require. |
+| **Conditional** | Applies only if a stated condition holds. If the condition does not hold, the stated alternative behavior is required instead. |
+
+### 1.3 Terms
+
+| Term | Meaning |
+| --- | --- |
+| Main sections | Introduction, Education and Experience, Skills, Projects, and Contact. Final section names are a Phase 3 decision. |
+| Project card | One project entry in the Projects section, written as static HTML. |
+| JavaScript-dependent control | Any control that works only with JavaScript: the category filter, the theme toggle, and a mobile menu toggle if one is used. |
+| Approved content | Personal or professional content supplied or approved by the owner (section 4). |
+| Viewport width | Width of the browser viewport in CSS pixels. |
+| Release | The state of `main` deployed to GitHub Pages for submission. |
+
+### 1.4 Verification methods
+
+| Code | Method | Description |
+| --- | --- | --- |
+| **A** | Automated | Playwright browser test (planned; development-only dependency, added only when authorized). |
+| **M** | Manual | Hands-on check by the owner or Claude in a real browser, including keyboard-only and screen-reader checks. |
+| **T** | Tool-assisted | Measurement with a browser-built tool that adds no project dependency: Chrome DevTools Lighthouse, DevTools device mode, a contrast checker. |
+| **R** | Review | Inspection of source, content, repository, or diff. |
+
+Planned test identifiers use the forms `T-A-nn` (automated), `T-M-nn` (manual), `T-T-nn` (tool-assisted), and `T-R-nn` (review). They are reserved for Phase 6 and may be renamed there. **No test exists yet.**
+
+---
+
+## 2. Functional requirements
+
+### 2.1 Summary
+
+| ID | Requirement | Class |
+| --- | --- | --- |
+| FR-01 | Display a professional introduction. | Mandatory |
+| FR-02 | Display educational background and professional experience. | Mandatory |
+| FR-03 | Display categorized technical skills. | Mandatory |
+| FR-04 | Display technical projects, descriptions, and technologies. | Mandatory |
+| FR-05 | Support native expandable and collapsible project details. | Mandatory |
+| FR-06 | Support JavaScript project category filtering. | Mandatory (enhancement) |
+| FR-07 | Provide an All filter that restores every project. | Mandatory (enhancement) |
+| FR-08 | Support light and dark appearance modes. | Mandatory (enhancement) |
+| FR-09 | Persist theme preferences across visits when browser storage is available. | Conditional (storage available) |
+| FR-10 | Provide anchor-based navigation between website sections. | Mandatory |
+| FR-11 | Provide responsive mobile navigation. | Mandatory |
+| FR-12 | Provide approved professional contact and profile links. | Mandatory |
+| FR-13 | Provide a résumé PDF link if a public-safe résumé is available. | Conditional (owner provides a public-safe résumé) |
+| FR-14 | Preserve essential content when JavaScript is unavailable. | Mandatory |
+| FR-15 | Announce updated project filtering results to assistive technologies. | Mandatory (enhancement) |
+
+### 2.2 Acceptance criteria
+
+Each criterion is written to be checked as pass or fail. "The page" means the single page, `index.html`.
+
+**FR-01 — Professional introduction** (Mandatory)
+- FR-01.1 The introduction is the first main section after the site header and navigation.
+- FR-01.2 It contains the owner's approved name, a professional focus or title, and a summary of at most 100 words, all from approved content.
+- FR-01.3 The page has exactly one `h1`, and it is in the site header or the introduction.
+
+**FR-02 — Education and experience** (Mandatory)
+- FR-02.1 Education entries show, from approved content: degree, institution, concentration, and dates or expected graduation.
+- FR-02.2 Experience entries show, from approved content: role, organization (or an owner-approved generic description), dates, and responsibilities.
+- FR-02.3 No entry contains confidential employer information or details the owner has not approved (NFR-08).
+
+**FR-03 — Categorized skills** (Mandatory)
+- FR-03.1 Skills are grouped under at least two category headings, from approved content (for example: security, networking, systems administration, cloud, programming).
+- FR-03.2 Every skill is shown as text. Skills are not represented only by images, icons, or graphical ratings such as progress bars.
+
+**FR-04 — Projects** (Mandatory)
+- FR-04.1 Each project card shows, without expanding: a title, a summary of one or two sentences, and a list of technologies used.
+- FR-04.2 Each project card has at least one category, written in the HTML as a data attribute. A card may have more than one category.
+- FR-04.3 All project content is written in the HTML. No project content is loaded from JSON or generated by JavaScript (D-004).
+
+**FR-05 — Expandable project details** (Mandatory)
+- FR-05.1 Each project's extended details are inside a native `<details>` element whose `<summary>` identifies the project.
+- FR-05.2 Details are collapsed when the page loads.
+- FR-05.3 Each `<details>` element opens and closes with a mouse click, a tap, and the Enter or Space key, with and without JavaScript.
+- FR-05.4 Opening one project's details does not open, close, or hide any other project's details.
+
+**FR-06 — Category filtering** (Mandatory, enhancement)
+- FR-06.1 Filter controls are native `<button>` elements, one for each category plus All (FR-07).
+- FR-06.2 Only categories assigned to at least one project are offered, so no category returns zero projects.
+- FR-06.3 Selecting a category shows every card that has that category and hides every card that does not. Hidden cards are not visible, not focusable, and not exposed to assistive technology.
+- FR-06.4 The selected control is indicated programmatically (for example, `aria-pressed="true"`) and visually by a means other than color alone.
+- FR-06.5 Filtering happens without reloading the page and without moving keyboard focus away from the control that was activated.
+- FR-06.6 Filter controls are not present or not visible until the filtering script has initialized. If JavaScript is disabled or the script fails to load, no filter control is shown and all projects are visible (FR-14).
+
+**FR-07 — All filter** (Mandatory, enhancement)
+- FR-07.1 An All control is selected when the page loads, and every project is visible.
+- FR-07.2 After any category is selected, selecting All shows every project card. The number of visible cards equals the total number of cards.
+
+**FR-08 — Light and dark modes** (Mandatory, enhancement)
+- FR-08.1 A native `<button>` switches between light and dark modes. Its accessible name or state identifies the current or target mode.
+- FR-08.2 Switching changes the page's colors without a reload and without moving focus.
+- FR-08.3 Both modes meet the contrast requirements in NFR-05.
+- FR-08.4 Without JavaScript, the page displays in one readable default mode and the theme toggle is not shown. (Whether the default follows the operating-system preference is open decision OD-08.)
+
+**FR-09 — Theme persistence** (Conditional: browser storage available)
+- FR-09.1 When storage is available: after the visitor selects a mode, reloading the page or opening it again in the same browser profile shows the selected mode.
+- FR-09.2 When storage is unavailable or throws an error: the toggle still switches modes for the current page view, no uncaught error is reported in the console, and all content remains available.
+- FR-09.3 The site stores only the theme preference, under a single key, with a value of either light or dark. Any other stored value is ignored and the default applies.
+
+**FR-10 — Anchor navigation** (Mandatory)
+- FR-10.1 The site navigation contains a link to each main section.
+- FR-10.2 Each navigation link points to a fragment (`#id`) that matches exactly one element on the page.
+- FR-10.3 Activating a link scrolls the target section into view, and the section heading is not hidden behind any fixed or sticky header (WCAG 2.4.11).
+- FR-10.4 Navigation works with JavaScript disabled.
+
+**FR-11 — Responsive mobile navigation** (Mandatory)
+- FR-11.1 At every viewport width from 320 to 767 px, every navigation link is reachable and operable by touch and by keyboard, without causing horizontal page overflow (NFR-01).
+- FR-11.2 Each navigation link's target area is at least 24 × 24 CSS px, or meets the spacing exception of WCAG 2.5.8.
+- FR-11.3 If a collapsible menu is used, its toggle is a native `<button>` that exposes its state (`aria-expanded`), opens and closes with the keyboard, and is not shown without JavaScript. Without JavaScript, all navigation links are visible.
+- FR-11.4 The 768 px threshold is a planning value; Phase 3 may set a different breakpoint, and the criteria then apply below that breakpoint.
+
+**FR-12 — Contact and profile links** (Mandatory)
+- FR-12.1 The Contact section contains an email link (`mailto:`) and the profile links the owner approves (for example, GitHub and LinkedIn).
+- FR-12.2 Each link has descriptive text or an accessible name that identifies the destination (not "click here", not an icon alone).
+- FR-12.3 Every website link (for example, a profile URL) uses `https://` and, when opened at verification time, loads the intended, owner-approved page.
+- FR-12.4 The email link's `href` is `mailto:` followed by exactly the owner-approved address, with no other parameters unless approved, and the visible or accessible text identifies it as email. Verification inspects the address and link format only: no email is sent, and email delivery is not tested or claimed.
+- FR-12.5 The site contains no phone number, physical address, or contact form.
+- FR-12.6 Any link that opens a new tab or window includes `rel="noopener"`.
+
+**FR-13 — Résumé link** (Conditional: the owner provides and approves a public-safe résumé PDF)
+- FR-13.1 If the condition holds: the page contains a link to the PDF using a relative URL; the file exists in the repository at that path with matching case; and the link text identifies the file as a PDF.
+- FR-13.2 Before the PDF is committed, the owner reviews its visible content and document metadata (for example, author, title, and authoring software) and confirms they are public-safe.
+- FR-13.3 If the condition does not hold at release: the page contains no résumé link, no placeholder, and no broken link.
+
+**FR-14 — Content without JavaScript** (Mandatory)
+- FR-14.1 With JavaScript disabled, every main section, every project card with its summary, technologies, and `<details>` content, and every contact link is present and readable.
+- FR-14.2 With JavaScript disabled, no JavaScript-dependent control is shown (filter controls, theme toggle, menu toggle).
+- FR-14.3 With JavaScript disabled, no loading indicator or "requires JavaScript" message replaces content.
+
+**FR-15 — Filter result announcements** (Mandatory, enhancement)
+- FR-15.1 A status region (`role="status"` or `aria-live="polite"`) exists in the page when filtering initializes, before any selection.
+- FR-15.2 After each filter selection, including All, the region's text states the number of projects shown and the selected category (for example, "Showing 3 of 8 projects: Networking").
+- FR-15.3 The announcement does not move focus.
+- FR-15.4 With a screen reader (NVDA or Windows Narrator on the owner's Windows machine), the announcement is spoken after a selection.
+
+---
+
+## 3. Non-functional requirements
+
+All NFRs are **Mandatory engineering targets**. They are verified in Phases 6 and 7; none is verified now.
+
+| ID | Area | Measurable requirement | Verification |
+| --- | --- | --- | --- |
+| NFR-01 | Responsive layout | At each viewport width of 320, 375, 768, 1024, 1280, 1440, and 1920 px: the page's scroll width does not exceed the viewport width (no horizontal page scrolling); no text or control is clipped or overlapping; all content is reachable. Intentional horizontal scrolling inside a single component (for example, a code sample) is allowed only if approved in Phase 3. | A, M |
+| NFR-02 | Browser compatibility | All FRs pass and no uncaught console error occurs in the latest stable desktop Chrome, Edge, and Firefox at verification time, and in Playwright's Chromium, Firefox, and WebKit engines, including mobile viewport emulation (one phone-sized and one tablet-sized profile). Desktop Safari: see issue I-02. | A, M |
+| NFR-03 | Accessibility target | The page is designed to meet the applicable WCAG 2.2 Level A and AA success criteria listed in section 3.1. This is a design target; the project does not claim conformance. Each listed criterion is checked manually and recorded as pass, fail, or not verified. | M, T, A (partial) |
+| NFR-04 | Keyboard and focus | Keyboard operation, focus order, and visible focus; criteria NFR-04.1 to NFR-04.6 in section 3.2. | M, A (partial) |
+| NFR-05 | Contrast | In both light and dark modes: normal text at least 4.5:1; large text (at least 24 px, or 18.66 px bold) at least 3:1; meaningful non-text graphics and the visual boundaries and states of controls at least 3:1. | T |
+| NFR-06 | Performance | Lighthouse mobile Performance score of at least 90, measured as the median of three runs in Chrome DevTools Lighthouse (mobile mode, default throttling) against the deployed GitHub Pages URL. Accessibility, Best Practices, and SEO scores are recorded for information only. A pre-deployment measurement against a local static server may be used as an early indicator, not as verification. | T |
+| NFR-07 | HTTPS | The deployed site loads over `https://`; a request over `http://` redirects to HTTPS (GitHub Pages "Enforce HTTPS", enabled by the owner); every resource the page loads uses HTTPS or a relative URL, so there is no mixed content. | M, A (after deployment) |
+| NFR-08 | Sensitive information | The repository (including history) and every served file contain no credentials, tokens, keys, phone numbers, physical addresses, confidential employer information, private infrastructure details, sensitive forensic data, or personal content the owner has not approved. Every diff is reviewed before commit; the résumé PDF and screenshots are reviewed by the owner before commit; the repository is searched for these patterns before release. | R |
+| NFR-09 | Third-party and development dependencies | (1) The page loads zero resources (scripts, stylesheets, fonts, images, frames) from origins other than its own; navigation to external links the visitor activates is not counted. (2) No runtime package dependency exists. (3) The application never requests or references development-only files (for example, Playwright tests and configuration, package manifests, `node_modules`). This requirement covers runtime loading only: files in the published source may still be publicly reachable by URL on GitHub Pages even if the page never loads them. Which files are published (the publication boundary) is decided in Phase 3 (OD-17). | A, R |
+| NFR-10 | Separation of concerns | Structure is in HTML files, presentation in CSS files, and behavior in JavaScript files. The HTML contains no `style` attributes, no `<style>` blocks, no inline `<script>` code, and no inline event-handler attributes (such as `onclick`). Any exception (for example, a pre-paint theme script, OD-08) requires owner approval in Phase 3. | R, A |
+| NFR-11 | Reliability without JavaScript or storage | With JavaScript disabled, and with the script request blocked (simulating a failed load), FR-14 passes. With storage blocked, FR-09.2 passes. During the automated test run, no uncaught JavaScript error is reported. | A |
+| NFR-12 | Navigation and typography | One navigation, in the same position, containing every main section; navigation labels match the section headings they point to; the heading structure has one `h1` and no skipped levels; body text is at least 16 CSS px; text can be zoomed to 200% with no loss of content or function (WCAG 1.4.4); WCAG 1.4.12 text-spacing overrides cause no loss of content; type sizes and spacing come from a single defined set (specified in Phase 3). | R, M, A (partial) |
+| NFR-13 | Privacy | No analytics, tracking scripts, tracking pixels, cookies, forms, or other collection of visitor information. The only data the site stores in the browser is the theme preference (FR-09.3). | A, R |
+| NFR-14 | Static hosting compatibility | Every served file is static; no server-side code, build step, or server configuration is required; every internal URL is relative (no root-relative `/` paths) so the site works from the `/professional-portfolio/` subpath; every file reference matches the file name's case exactly; the site works when served from a subpath by a local static server and from GitHub Pages. | A, R, M (after deployment) |
+
+### 3.1 Applicable WCAG 2.2 success criteria (NFR-03)
+
+Applicable to this site (A and AA): 1.1.1 Non-text Content · 1.3.1 Info and Relationships · 1.3.2 Meaningful Sequence · 1.4.1 Use of Color · 1.4.3 Contrast (Minimum) · 1.4.4 Resize Text · 1.4.10 Reflow · 1.4.11 Non-text Contrast · 1.4.12 Text Spacing · 2.1.1 Keyboard · 2.1.2 No Keyboard Trap · 2.4.1 Bypass Blocks · 2.4.2 Page Titled · 2.4.3 Focus Order · 2.4.4 Link Purpose (In Context) · 2.4.6 Headings and Labels · 2.4.7 Focus Visible · 2.4.11 Focus Not Obscured (Minimum) · 2.5.8 Target Size (Minimum) · 3.1.1 Language of Page · 3.2.3 Consistent Navigation · 4.1.2 Name, Role, Value · 4.1.3 Status Messages.
+
+Expected not applicable to the MVP as scoped (no media, forms, time limits, or authentication): time-based media (1.2.x), input assistance (3.3.x, including 3.3.8 Accessible Authentication), timing (2.2.x), and pointer gestures (2.5.1). If Phase 3 adds content of these kinds, the matching criteria become applicable.
+
+Because axe-core is deferred (D-012), verification is manual, supported by Lighthouse's accessibility audit for information. Lighthouse and manual checks can show failures; they cannot prove conformance.
+
+### 3.2 Keyboard and focus criteria (NFR-04)
+
+- NFR-04.1 Every interactive element is reachable and operable with the keyboard alone, using Tab, Shift+Tab, Enter, and Space. If a menu is used, Escape closes it.
+- NFR-04.2 Focus order follows the visual reading order.
+- NFR-04.3 There is no keyboard trap.
+- NFR-04.4 Every focused element has a visible focus indicator in both modes, with at least 3:1 contrast against adjacent colors.
+- NFR-04.5 A focused element is not entirely hidden by fixed or sticky content (WCAG 2.4.11).
+- NFR-04.6 A skip link or equivalent lets keyboard users bypass the navigation.
+
+---
+
+## 4. Content requirements
+
+All personal and professional content is **pending owner approval** (OD-02). AI tools must not invent it. During development, missing content may be represented only by clearly marked placeholders (for example, text beginning `[PLACEHOLDER:`), and every placeholder must be removed or replaced before release.
+
+| ID | Content | Used by | Status |
+| --- | --- | --- | --- |
+| CR-01 | Professional introduction: name, focus, summary | FR-01 | Pending owner content |
+| CR-02 | Education: Computer Science with a Cybersecurity concentration, institution, dates | FR-02 | Pending owner approval of exact wording and dates |
+| CR-03 | Experience: Security Operations experience; role, organization or generic description, dates, responsibilities | FR-02 | Pending owner content; confidential details excluded |
+| CR-04 | Skills in security, networking, systems administration, cloud, and programming; final categories and items | FR-03 | Pending owner content |
+| CR-05 | Academic and technical projects: titles, summaries, technologies, categories, extended details; public-safe only | FR-04–FR-07 | Pending owner content; project categories define the filter |
+| CR-06 | Contact email and profile links | FR-12 | Pending owner choice of public email address and profiles |
+| CR-07 | Public-safe résumé PDF | FR-13 | Pending; OD-03 |
+| CR-08 | No placeholder text remains at release | All | Verified at release (T-R-03) |
+
+Acceptance for content: the owner confirms in writing (PR approval or project message) that each item is approved for publication, and no published claim exceeds what the owner supplied.
+
+---
+
+## 5. User personas
+
+The three personas below are **hypothetical**. They were written from the project's intended audience in `planning.md` section 3. They are not based on user research, interviews, or real participants.
+
+### P1 — Recruiter conducting initial candidate screening
+
+| | |
+| --- | --- |
+| **Goals** | Decide within a few minutes whether the candidate fits an open role; find education, experience, and key skills; get a résumé or contact route. |
+| **Needs** | A clear introduction at the top; skimmable sections; recognizable skill terms; visible contact links; a résumé if one exists. |
+| **Typical usage context** | Follows a link from a résumé, application, or profile; often on a phone between other tasks; may use either light or dark mode; little time per candidate. |
+| **Frustrations or barriers** | Slow pages on mobile data; text that requires zooming or sideways scrolling; contact details buried at the bottom; jargon with no summary; broken links. |
+| **Relevant requirements** | FR-01, FR-02, FR-03, FR-10, FR-11, FR-12, FR-13; NFR-01, NFR-02, NFR-06, NFR-12 |
+
+### P2 — Technical hiring manager evaluating practical cybersecurity capabilities
+
+| | |
+| --- | --- |
+| **Goals** | Judge practical ability in security, networking, systems administration, and cloud; see what the candidate actually built and with which tools; judge engineering care. |
+| **Needs** | Project details with technologies and the candidate's role; projects grouped by area; a link to the public repository and source; evidence of security awareness in the site itself. |
+| **Typical usage context** | Desktop browser, often after a recruiter referral; reads project details closely; may navigate with the keyboard; may inspect source, network requests, and the repository. |
+| **Frustrations or barriers** | Vague or inflated claims; projects without technical detail; unnecessary third-party scripts or trackers on a security portfolio; inaccessible or broken interactive controls. |
+| **Relevant requirements** | FR-03, FR-04, FR-05, FR-06, FR-07, FR-12, FR-15; NFR-04, NFR-08, NFR-09, NFR-10, NFR-13 |
+
+### P3 — Academic evaluator reviewing the application and AI-assisted engineering process
+
+| | |
+| --- | --- |
+| **Goals** | Confirm the application is complete and functional; confirm every assignment requirement is met; judge prompt quality, engineering rigor, AI orchestration, system completeness, and critical reflection. |
+| **Needs** | A working deployed site; a README with the six required sections; requirements, design, testing, decisions, and AI interaction documentation; screenshots of all prompts; traceability from requirements to tests. |
+| **Typical usage context** | Desktop browser; reads the GitHub repository and documents alongside the live site; may check behavior with JavaScript disabled or at small widths; evaluates many submissions. |
+| **Frustrations or barriers** | Missing or disorganized evidence; documentation that claims more than was done; requirements that cannot be traced to tests; a site that does not load or is not public. |
+| **Relevant requirements** | All FRs (functional completeness); NFR-02, NFR-03, NFR-07, NFR-10, NFR-14; academic documentation in `assignment.md` (US-14) |
+
+---
+
+## 6. User stories
+
+Format: *As a [user], I want [capability], so that [benefit].* Each story's acceptance criteria are measurable; where a criterion repeats a requirement's criterion, the requirement is referenced instead of restated.
+
+| ID | Persona | Story | Acceptance criteria | Requirements |
+| --- | --- | --- | --- | --- |
+| US-01 | P1 | As a recruiter, I want to see who the candidate is and their professional focus as soon as the page opens, so that I can decide quickly whether to keep reading. | The introduction's heading and the start of its summary are visible without scrolling at 375 × 667 px and at 1280 × 800 px; FR-01.1–FR-01.3 pass. | FR-01 |
+| US-02 | P1 | As a recruiter, I want to read the candidate's education and experience in one place, so that I can check basic qualifications. | Education and experience are reachable by one navigation link; FR-02.1–FR-02.3 pass. | FR-02, FR-10 |
+| US-03 | P1, P2 | As a hiring manager, I want skills grouped by area, so that I can quickly see coverage in security, networking, systems, cloud, and programming. | FR-03.1–FR-03.2 pass; each group has a heading readable by a screen reader. | FR-03 |
+| US-04 | P2 | As a hiring manager, I want to expand a project to read its details and technologies, so that I can judge practical ability without leaving the page. | FR-04.1 and FR-05.1–FR-05.4 pass; expanding a project does not navigate away from the page. | FR-04, FR-05 |
+| US-05 | P2 | As a hiring manager, I want to filter projects by category and return to all projects, so that I can focus on the areas relevant to my role. | FR-06.1–FR-06.5 and FR-07.1–FR-07.2 pass; each category shows only matching projects. | FR-06, FR-07 |
+| US-06 | P1, P2 | As a visitor, I want to choose light or dark mode and have it remembered, so that the site is comfortable to read each time I return. | FR-08.1–FR-08.3 pass; FR-09.1 passes when storage is available and FR-09.2 when it is not. | FR-08, FR-09 |
+| US-07 | P1 | As a recruiter on a phone, I want navigation that fits my screen, so that I can jump to any section without zooming or sideways scrolling. | FR-11.1–FR-11.3 pass at 320 and 375 px; NFR-01 passes at 320 and 375 px. | FR-10, FR-11 |
+| US-08 | P2 | As a keyboard user, I want to reach and operate every link and control with the keyboard and see where focus is, so that I can use the whole site without a mouse. | NFR-04.1–NFR-04.6 pass in both modes; the skip link moves focus past the navigation. | NFR-04, FR-05, FR-06, FR-08, FR-10 |
+| US-09 | P1, P2 | As a recruiter or hiring manager, I want clear email and profile links, so that I can contact the candidate or review their public work. | FR-12.1–FR-12.6 pass; the Contact section is reachable by one navigation link. | FR-12, FR-10 |
+| US-10 | P1 | As a recruiter, I want to open the candidate's résumé as a PDF when one is offered, so that I can save it or share it with my team. | If a public-safe résumé is approved: FR-13.1–FR-13.2 pass and the PDF opens in the browser. If not: FR-13.3 passes. | FR-13 |
+| US-11 | P2, P3 | As a visitor whose browser has JavaScript disabled or failing, I want all content still to be readable, so that I do not miss information. | FR-14.1–FR-14.3 pass with JavaScript disabled and with the script request blocked. | FR-14, NFR-11 |
+| US-12 | P2 | As a screen-reader user, I want to hear how many projects are shown after I filter, so that I know the filter worked without searching the page. | FR-15.1–FR-15.4 pass. | FR-15, FR-06 |
+| US-13 | P2 | As a hiring manager, I want to move between sections from the navigation, so that I can go straight to what I need. | FR-10.1–FR-10.4 pass; every main section is one activation away from the navigation. | FR-10 |
+| US-14 | P3 | As an academic evaluator, I want to review the repository, documentation, and AI evidence alongside the live site, so that I can assess the application and the AI-assisted engineering process. | US-14.1 to US-14.4 in section 6.1. | NFR-07, NFR-14, all (traceability) |
+
+### 6.1 Acceptance criteria for US-14
+
+- US-14.1 The public repository contains `README.md` with the six sections required by the assignment, and `requirements.md`, `architecture.md`, `security.md`, `testing.md`, `decisions.md`, `ai-interaction-log.md`, and `CLAUDE.md`.
+- US-14.2 The repository contains the `/screenshots` phase folders (D-022), with each screenshot's status recorded as the owner actually confirmed it.
+- US-14.3 Every FR and NFR appears in the traceability matrix with a verification method, and `testing.md` records an actual result (pass, fail, or not run) for each planned test.
+- US-14.4 The README links to the live site over HTTPS.
+
+---
+
+## 7. Requirements traceability matrix
+
+Planned test IDs are placeholders for Phase 6. **No test has been written or run.** The "Result" column of the final matrix will live in `testing.md`.
+
+| Requirement | User stories | Verification | Planned tests |
+| --- | --- | --- | --- |
+| FR-01 | US-01 | A, R | T-A-01 (introduction position, single `h1`, summary word count of at most 100), T-R-01 (content approval) |
+| FR-02 | US-02 | A, R | T-A-02 (sections present), T-R-01 |
+| FR-03 | US-03 | A, R | T-A-02, T-R-01 |
+| FR-04 | US-04 | A, R | T-A-03 (card structure and categories), T-R-01 |
+| FR-05 | US-04, US-08 | A, M | T-A-04 (details toggle, keyboard), T-M-01 (keyboard pass) |
+| FR-06 | US-05, US-12 | A, M | T-A-05 (filter by category), T-A-06 (controls hidden without JS) |
+| FR-07 | US-05 | A | T-A-07 (All restores every project) |
+| FR-08 | US-06, US-08 | A, T | T-A-08 (toggle), T-T-02 (contrast in both modes) |
+| FR-09 | US-06 | A | T-A-09 (persistence across reload), T-A-10 (storage blocked) |
+| FR-10 | US-02, US-09, US-13 | A, M | T-A-11 (anchor targets), T-M-01 |
+| FR-11 | US-07 | A, M | T-A-12 (mobile navigation at 320 and 375 px), T-M-02 (touch on phone viewport) |
+| FR-12 | US-09 | A, M, R | T-A-13 (link presence, accessible names, `https://` and `mailto:` format, approved address; FR-12.1, .2, .4–.6), T-M-03 (website links load the intended page; no email sent; FR-12.3), T-R-01 |
+| FR-13 | US-10 | A, R | T-A-14 (résumé link present and file exists, or absent), T-R-02 (PDF metadata review) |
+| FR-14 | US-11 | A | T-A-06, T-A-15 (content with JS disabled and script blocked) |
+| FR-15 | US-12 | A, M | T-A-16 (status region text), T-M-04 (screen reader announcement) |
+| NFR-01 | US-07 | A, M | T-A-17 (no horizontal overflow at seven widths) |
+| NFR-02 | All | A, M | Automated suite on Chromium, Firefox, WebKit; T-M-05 (desktop Chrome, Edge, Firefox) |
+| NFR-03 | US-08, US-12 | M, T | T-M-06 (WCAG 2.2 checklist, section 3.1), T-T-01 (Lighthouse accessibility, information only) |
+| NFR-04 | US-08 | M, A, T | T-M-01 (keyboard-only pass; NFR-04.1–.5), T-A-18 (focus order and skip link; NFR-04.2, .6), T-T-02 (focus indicator contrast; NFR-04.4) |
+| NFR-05 | US-06 | T | T-T-02 |
+| NFR-06 | US-01, US-07 | T | T-T-03 (Lighthouse mobile, median of three, deployed URL) |
+| NFR-07 | US-14 | M, A | T-M-07 (HTTPS and redirect on live site), T-A-19 (no insecure requests) |
+| NFR-08 | US-14 | R | T-R-04 (repository and history search), T-R-02, diff review per PR |
+| NFR-09 | US-14 | A, R | T-A-19 (all requests same-origin; no request for development-only files), T-R-05 (dependency review; no page reference to development files) |
+| NFR-10 | US-14 | R, A | T-R-05, T-A-20 (no inline styles, scripts, or handlers) |
+| NFR-11 | US-11 | A | T-A-10, T-A-15, console-error check in every automated test |
+| NFR-12 | US-02, US-13 | R, M, A | T-A-01, T-M-08 (zoom 200% and text spacing) |
+| NFR-13 | US-14 | A, R | T-A-21 (no cookies; storage holds only the theme key), T-R-05 |
+| NFR-14 | US-14 | A, R, M | T-A-22 (served from a subpath), T-M-07 (live site) |
+| CR-01–CR-08 | US-01–US-03, US-09, US-10 | R | T-R-01 (owner content approval), T-R-03 (no placeholders at release) |
+| US-14 (academic evidence) | US-14 | R | T-R-06 (repository, documentation, screenshot status, and traceability completeness; US-14.1–US-14.4) |
+
+Coverage check: every FR and NFR above has at least one user story and at least one verification method. FR-01 to FR-15 are each covered by at least one user story's acceptance criteria.
+
+---
+
+## 8. Out of scope
+
+Not required for the MVP and not to be implemented without explicit owner authorization (D-012): JSON-based content management, project search, separate project pages, contact forms, backend services, databases, CI pipelines, axe-core, analytics, blogging, and custom domains.
+
+---
+
+## 9. Issues identified and recommended alternatives
+
+These are issues found while turning the baseline into testable requirements. **Owner decision (2026-12-06, D-024):** the recommendations below were approved as presented (the eight proposals in the Phase 2 report), and the `CLAUDE.md` update (I-12) was authorized and made in PR #2.
+
+| ID | Issue | Recommendation (reflected in the draft unless the owner decides otherwise) |
+| --- | --- | --- |
+| I-01 | **Lighthouse scores vary between runs** and between local and deployed environments, so a single "≥ 90" is not reproducible as stated. | Measure the median of three mobile runs in Chrome DevTools Lighthouse, default throttling, against the deployed URL (NFR-06). Local runs are indicators only. |
+| I-02 | **Desktop Safari cannot be tested on Windows.** The owner works on Windows; Safari runs only on Apple devices. Playwright's WebKit engine is related to Safari but is not Safari. | Verify with Playwright WebKit (desktop and mobile emulation). If the owner has access to an Apple device, add a manual Safari check; otherwise record desktop Safari as **not verified** in `testing.md` rather than claiming compatibility. |
+| I-03 | **"Current" browser versions** change over time. | Define as the latest stable version at verification time, and record the exact versions tested in `testing.md`. |
+| I-04 | **Mobile navigation vs. no-JavaScript requirement.** A typical collapsible ("hamburger") menu needs JavaScript; if its links were hidden until JavaScript runs, FR-14 would fail, and if the toggle were shown without JavaScript, it would be a non-working control. | Without JavaScript, all navigation links must be visible; any menu toggle is hidden until initialized (FR-11.3). Phase 3 chooses between a CSS-only wrapping navigation (no toggle) and a JavaScript-enhanced toggle. |
+| I-05 | **WCAG 2.2 AA cannot be fully verified** with the approved tooling (axe-core deferred; manual checks; no expert audit). | Treat as a design target with a listed set of applicable criteria (section 3.1), checked manually and reported per criterion. Make no conformance claim. |
+| I-06 | **Project category model is undefined.** Whether a project can belong to several categories affects filtering behavior and tests. Categories depend on owner content (OD-02). | Allow one or more categories per project (FR-04.2); offer only categories that have at least one project (FR-06.2), so an empty result is impossible. |
+| I-07 | **Project card presentation.** "Display descriptions" and "expandable details" overlap. | Title, short summary, and technologies are always visible; extended details sit in a `<details>` element collapsed by default (FR-04.1, FR-05.2). Keeps cards skimmable for P1 and detailed for P2. |
+| I-08 | **Separation of concerns vs. pre-paint theme.** Applying the saved theme before first paint (OD-08) is usually done with a small inline script, which NFR-10 forbids and a future content security policy (OD-07) would need to allow. | Keep the no-inline rule; decide in Phase 3 whether to accept a brief flash of the default theme, use an external blocking script in `<head>`, or approve a documented exception. |
+| I-09 | **Publishing an email address** exposes it to scraping and spam. | Owner chooses which address to publish (a dedicated professional address is an option). No phone number or physical address (FR-12.5). |
+| I-10 | **HTTPS and live-site checks depend on deployment** (Phase 7), which only the owner can enable. | NFR-06, NFR-07, and the live part of NFR-14 are verified only after the owner enables GitHub Pages; until then they are recorded as not run. |
+| I-11 | **Playwright execution environment** is still unconfirmed in the cloud (A4, R11). | No change to requirements. If it cannot run in the cloud, the owner runs the suite locally (`npm.cmd` on Windows, D-017) and actual results are recorded. |
+| I-12 | **`CLAUDE.md` is now stale** (it says "Current phase: Phase 1" and that `requirements.md` is "not yet created"). It is outside this task's authorized files. | **Resolved:** authorized and updated in PR #2. `CLAUDE.md` no longer hardcodes the current phase; it points to the owner's latest authorization and `planning.md`. |
+
+---
+
+## 10. Approval
+
+This document becomes the approved requirements baseline when the owner merges PR #2, which introduces it. Changes after approval require owner approval and an entry in `decisions.md`.

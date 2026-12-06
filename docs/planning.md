@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | Draft for owner review (Phase 1 — Project Planning) |
+| **Status** | Approved by the owner (PR #1 merged 2026-12-06); maintained as phases progress. Current phase: 2 — Requirements Engineering |
 | **Owner** | Gray (GitHub: `NihilAdest`) — project owner, lead engineer, final decision-maker |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from owner-approved decisions |
 | **Last updated** | 2026-12-06 |
@@ -42,7 +42,7 @@ The product has two jobs, and both must succeed:
 | Potential employers and professional connections | Professional presentation and reliable contact information. |
 | Course instructor (academic evaluator) | Complete SDLC evidence, AI orchestration, critical reflection, and a working application. |
 
-Formal user personas and user stories are Phase 2 deliverables (`requirements.md`).
+Formal user personas and user stories are defined in [`requirements.md`](requirements.md) (Phase 2; draft pending owner approval).
 
 ## 4. Academic requirements vs. chosen engineering approach
 
@@ -128,7 +128,7 @@ These are working assumptions, not verified facts. Each should be confirmed or c
 - A3. The owner will capture screenshots of AI prompts and interactions continuously; AI tools cannot capture the owner's screen.
 - A4. Playwright can run either in the Claude cloud environment or locally in VS Code (Node.js v24.21.0 and npm 11.19.0 verified locally). Cloud execution is not yet confirmed.
 - A5. GitHub Pages is available for this public repository; the owner will enable it during Phase 7.
-- A6. Modern evergreen desktop and mobile browsers are the target. Exact browsers and devices are a Phase 2 decision.
+- A6. Modern evergreen desktop and mobile browsers are the target. Exact browsers and devices are proposed in `requirements.md` (NFR-02), pending owner approval.
 
 ## 7. Technology selection and rationale
 
@@ -155,8 +155,8 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 | Phase | Objective | Deliverables | Exit criteria |
 | --- | --- | --- | --- |
 | 0 — Setup | Shared context, repository, tools, workflow | Project instructions; context files; repo connected; local tools verified | **Complete** (confirmed by the owner in the Phase 1 authorization) |
-| 1 — Planning | Purpose, scope, MVP, constraints, risks, milestones | `planning.md`, `decisions.md`, `CLAUDE.md`, `ai-interaction-log.md`, README skeleton, context files in `docs/` | Owner reviews and merges the planning PR |
-| 2 — Requirements | Functional and non-functional requirements, personas, user stories, acceptance criteria | `requirements.md` (all four in one file) | Owner approval |
+| 1 — Planning | Purpose, scope, MVP, constraints, risks, milestones | `planning.md`, `decisions.md`, `CLAUDE.md`, `ai-interaction-log.md`, README skeleton, context files in `docs/` | **Complete** — owner reviewed and merged PR #1 (2026-12-06) |
+| 2 — Requirements | Functional and non-functional requirements, personas, user stories, acceptance criteria | `requirements.md` (all four in one file) | Owner approval — **in progress** (draft PR open) |
 | 3 — Design | System architecture, UI/UX design, security and privacy design | `architecture.md` (includes UI/UX design), `security.md` (security and privacy) | Owner approval |
 | 4 — Context and specification engineering | Refine agent instructions and AI workflow; write implementation specs | Refined `CLAUDE.md` (created in Phase 1 by design, D-015); iteration specifications | Owner approval |
 | 5 — Implementation | Build the MVP in three iterations | Source code via reviewed PRs | Each iteration's PR reviewed and merged by owner |

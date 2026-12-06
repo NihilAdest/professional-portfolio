@@ -36,6 +36,9 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-006 | Reported 2026-12-06 02:26 | 0 | ChatGPT | Local environment verification; PowerShell npm issue | ChatGPT diagnosed; `npm.cmd` workaround verified by owner | Unverified |
 | AI-007 | 2026-12-06 02:27 | 1 | Claude | Phase 1 planning and documentation initialization | Branch, docs, and pull request created | Unverified |
 | AI-008 | 2026-12-06 02:42 | 1 | ChatGPT, Claude | Cross-model review of PR #1 and owner corrections | Corrections and new decisions applied to PR #1 | Unverified |
+| AI-009 | 2026-12-06 02:44–02:59 | 1 | Owner (with ChatGPT review earlier) | Phase 1 correction cycle closed: owner merge and local synchronization | PR #1 merged by the owner; Phase 1 complete | Unverified |
+| AI-010 | 2026-12-06 02:59 | 2 | Claude | Phase 2 requirements engineering | `requirements.md` drafted; issues raised; PR opened for owner review | Unverified |
+| AI-011 | 2026-12-06 03:13 | 2 | ChatGPT, Claude | Cross-model review of PR #2 and owner corrections | Eight proposals approved; corrections applied to PR #2 | Unverified |
 
 ---
 
@@ -167,6 +170,49 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 - **Practice demonstrated:** Loop engineering; AI orchestration; critical evaluation of AI-generated documentation; human approval before merge.
 - **Screenshots:** Unverified. Suggested captures: ChatGPT's PR review, the owner's correction prompt, Claude's report.
 
+## AI-009 — Phase 1 correction cycle closed: owner review, merge, and local synchronization
+
+- **Date:** Corrections pushed 2026-12-06 02:44 (commit `5558096`); PR #1 merged 2026-12-06 02:49 (merge commit `b9178ec`, per the GitHub API); owner reported completion at 02:59 in the Phase 2 authorization.
+- **Phase:** 1 — Project Planning
+- **Participants:** Owner; Claude (corrections, AI-008); ChatGPT (GPT-6.2) review earlier in the cycle (AI-008).
+- **What happened:**
+  1. Claude pushed the corrections requested in AI-008 to the existing PR #1 rather than opening a new pull request.
+  2. **Human merge approval:** the owner reviewed the corrected pull request and merged [PR #1](https://github.com/NihilAdest/professional-portfolio/pull/1) into `main` personally. Claude did not merge it.
+  3. **Local synchronization (as reported by the owner):** the owner synchronized the local VS Code repository with the updated `main`.
+  4. The owner declared Phase 1 complete and authorized Phase 2 in a new message.
+- **Significance:** Completes the first full review loop (Claude draft → ChatGPT cross-model review → owner corrective prompt → Claude corrections → owner merge), with the human approval gate exercised as defined in D-014.
+- **Practice demonstrated:** Loop engineering; human oversight of merges and phase advancement.
+- **Screenshots:** Unverified. Suggested captures: the merged PR #1 page, the local VS Code synchronization, the Phase 2 authorization prompt.
+
+## AI-010 — Phase 2: requirements engineering
+
+- **Date:** 2026-12-06 02:59 (owner authorization); work began immediately.
+- **Phase:** 2 — Requirements Engineering
+- **Tool:** Claude (Opus 5.5), one cloud work thread started from the project chat.
+- **Prompt (owner):** A structured task specification: create branch `docs/requirements` from the latest `main`; read `CLAUDE.md` and the applicable documentation; write `docs/requirements.md` using FR-01 to FR-15 as the approved baseline with measurable acceptance criteria, mandatory versus conditional classification, measurable non-functional requirements in fourteen named areas, three hypothetical personas, user stories in standard format, a traceability matrix with planned test identifiers, and content requirements pending owner approval. Restrictions: documentation only; no source code, design, dependencies, deployment, deferred features, push to `main`, or merge. Asked Claude to identify impractical, ambiguous, or contradictory requirements and recommend measurable alternatives rather than silently changing them.
+- **Result (Claude):**
+  - Created `docs/requirements.md`: 15 functional requirements (9 mandatory, 4 mandatory enhancements that depend on JavaScript, 2 conditional), 14 non-functional requirements, 8 content requirements, 3 personas, 14 user stories, and a traceability matrix. No test results are claimed; planned test IDs are reserved for Phase 6.
+  - Raised twelve issues with recommended alternatives (`requirements.md` section 9), including: Lighthouse score variability (median of three runs on the deployed site); desktop Safari cannot be tested on the owner's Windows machine (Playwright WebKit is not Safari, so Safari is recorded as not verified unless an Apple device is available); a JavaScript mobile menu toggle would conflict with the no-JavaScript requirement; WCAG 2.2 AA cannot be fully verified with the approved tooling, so it is stated as a design target with a listed set of criteria; and `CLAUDE.md` is now stale but was outside the authorized files.
+  - Updated `decisions.md` (D-023, OD-04, OD-08, OD-15, OD-16), `planning.md` (Phase 1 complete, Phase 2 in progress), `README.md` (status and document table), and this log.
+  - Branch: the cloud environment supplied its own default branch name; Claude used the owner-specified `docs/requirements`.
+- **Testing:** None. This task contains no application code.
+- **Owner evaluation:** Pending review of the pull request.
+- **Practice demonstrated:** Specification engineering (testable acceptance criteria and traceability); critical evaluation (requirements that are hard to verify were flagged with alternatives rather than silently changed).
+- **Screenshots:** Unverified. Suggested captures: the Phase 2 authorization prompt, Claude's report, the pull request.
+
+## AI-011 — Cross-model review of PR #2 and owner corrections
+
+- **Date:** 2026-12-06 03:13 (owner prompt; the ChatGPT review happened shortly before, exact time not recorded)
+- **Phase:** 2
+- **Tools:** ChatGPT (GPT-6.2) for independent review; Claude (Opus 5.5) for corrections
+- **What happened:**
+  1. **ChatGPT review (as reported by the owner):** The owner reviewed PR #2 with ChatGPT, including the actual `requirements.md` file. ChatGPT reported broken Markdown table rows for NFR-04 and US-14; an approximate word limit in FR-01.2 ("about 100 words") that was not strictly measurable; FR-12.3 not distinguishing website links from `mailto:` links; NFR-09 not separating runtime loading from what GitHub Pages publishes; and the need for planned tests to follow the corrected criteria.
+  2. **Owner decisions:** approved all eight proposals from AI-010 (D-024); authorized the `CLAUDE.md` update in PR #2, preferring stable instructions over hardcoded phase information; asked for the decisions and this review to be recorded.
+  3. **Claude's corrections:** pushed to the existing PR #2. FR-01.2 is now "at most 100 words"; FR-12.3 covers website links and the new FR-12.4 checks the `mailto:` address and format only, without sending email or claiming delivery; NFR-09 covers runtime loading only, with the publication boundary recorded as OD-17 for Phase 3; the traceability matrix and planned tests were updated (T-A-01, T-A-13, T-M-03, T-A-18, T-T-02, T-A-19, T-R-05, new T-R-06). `CLAUDE.md` no longer states the current phase.
+- **Claude's evaluation of the table finding:** Claude could not reproduce a broken table: both rows had the correct number of columns and rendered as table rows in a GFM renderer (pandoc). Both rows were very long, which may have caused display problems in some viewers. Claude moved their criteria into numbered lists (NFR-04.1–NFR-04.6 in section 3.2, US-14.1–US-14.4 in section 6.1), which keeps the rows short and gives each criterion its own ID. Recorded as a reviewer finding that was addressed but not confirmed as a defect.
+- **Practice demonstrated:** Loop engineering (second review cycle); cross-model evaluation; Claude checked a reviewer finding against the evidence rather than accepting it unexamined.
+- **Screenshots:** Unverified. Suggested captures: ChatGPT's review of PR #2, the owner's correction prompt, Claude's report.
+
 ---
 
 ## Screenshot checklist (owner)
@@ -185,4 +231,7 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-006 | ChatGPT npm diagnosis; `npm.cmd` verification output | Unverified |
 | AI-007 | Phase 1 authorization prompt; Claude's report; pull request | Unverified |
 | AI-008 | ChatGPT PR review; owner correction prompt; Claude's report | Unverified |
+| AI-009 | Merged PR #1; local VS Code synchronization | Unverified |
+| AI-010 | Phase 2 authorization prompt (and any ChatGPT preparation of it); Claude's report; pull request | Unverified |
+| AI-011 | ChatGPT review of PR #2; owner correction prompt; Claude's report | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |

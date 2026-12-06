@@ -2,7 +2,7 @@
 
 These are the authoritative repository-level instructions for Claude and any other AI coding agent working in this repository. They apply to every task. Where a task prompt conflicts with this file or with an approved context file, **stop and report the conflict to the owner**; do not resolve it silently.
 
-**Current phase:** Phase 1 — Project Planning (awaiting owner review). No application implementation is authorized.
+**Current phase and task:** Deliberately not recorded here, so this file does not go stale after each merge. The current authorized task is defined only by the owner's latest explicit authorization; phase status is tracked in `docs/planning.md` section 8. Without an explicit authorization, do no implementation work.
 
 ## 1. Project
 
@@ -26,14 +26,14 @@ Before any implementation or documentation task, read the files that apply:
 | `docs/assignment.md` | Authoritative academic requirements (professor's original) |
 | `docs/decisions.md` | Approved decisions and outstanding (unapproved) decisions |
 | `docs/planning.md` | Approved MVP scope, deferred features, roadmap, risks, completion criteria |
-| `docs/requirements.md` | Requirements, personas, user stories, acceptance criteria (Phase 2; not yet created) |
-| `docs/architecture.md` | System architecture and UI/UX design (Phase 3; not yet created) |
-| `docs/security.md` | Security and privacy requirements (Phase 3; not yet created) |
-| `docs/testing.md` | Test strategy, actual results, production verification (Phase 6; not yet created) |
+| `docs/requirements.md` | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability (Phase 2) |
+| `docs/architecture.md` | System architecture and UI/UX design (Phase 3) |
+| `docs/security.md` | Security and privacy requirements (Phase 3) |
+| `docs/testing.md` | Test strategy, actual results, production verification (Phase 6) |
 | `docs/project-context.md` | Preliminary Phase 0 baseline; superseded where later decisions differ |
 | `docs/ai-interaction-log.md` | Record of AI interactions |
 
-Precedence: the owner's latest explicit instruction → approved decisions in `decisions.md` and approved specifications → this file → `project-context.md` (preliminary). The assignment's academic requirements are always mandatory. Treat anything listed as outstanding or preliminary as **unapproved**.
+Precedence: the owner's latest explicit instruction → approved decisions in `decisions.md` and approved specifications → this file → `project-context.md` (preliminary). The assignment's academic requirements are always mandatory. Treat anything listed as outstanding or preliminary as **unapproved**. A specification is approved only when its Status line says so and the owner has merged it to `main`; a file that does not exist yet has not been produced and must not be created outside an authorized task.
 
 ## 4. Approved architecture constraints
 
@@ -44,6 +44,8 @@ Precedence: the owner's latest explicit instruction → approved decisions in `d
 - **Project details** use native `<details>`/`<summary>` elements.
 - **Category filtering** with an **All** option and accessible result announcements. Filter controls stay hidden until JavaScript initializes.
 - **Theme:** light/dark with the preference persisted in `localStorage`. All storage access must be defensive (for example, wrapped in `try`/`catch`); the site must work when storage is unavailable. Store nothing except the theme preference.
+- **Separation of concerns:** structure in HTML, presentation in CSS files, behavior in JavaScript files. No inline scripts, inline styles, or inline event handlers (`requirements.md` NFR-10). How to apply the saved theme before first paint is a Phase 3 decision.
+- **Navigation without JavaScript:** all navigation links, including on mobile, stay available without JavaScript; any menu toggle is hidden until JavaScript initializes (`requirements.md` FR-11.3).
 - **Contact:** email and professional profile links only. **Résumé:** a PDF link only if the owner provides a public-safe résumé.
 - **Stack:** HTML5, CSS3, vanilla JavaScript. No front-end framework, build step, or CSS preprocessor. Playwright is a development-only test dependency, added only when authorized.
 - **Deferred (do not implement without explicit authorization):** JSON content management, project search, separate project pages, contact forms, backend services, databases, CI pipelines, axe-core, analytics, blogging, custom domains, and other nonessential enhancements.
@@ -92,12 +94,12 @@ Claude must **not**:
 - All functionality keyboard-operable, with visible focus.
 - Filter results announced to assistive technology.
 - Responsive layouts for desktop and mobile.
-- Specific criteria and conformance targets will be set in Phase 2–3; follow them once approved.
+- Follow the approved accessibility requirements in `docs/requirements.md` (NFR-03, NFR-04, NFR-05, section 3.1). WCAG 2.2 AA is a design target; never claim conformance.
 
 ## 8. Testing expectations
 
 - Approved approach: Playwright automated browser tests plus manual accessibility verification (axe-core deferred).
-- Tests must trace to approved requirements once `docs/requirements.md` exists.
+- Tests must trace to the requirement IDs and planned test IDs in `docs/requirements.md`.
 - Report every result as it actually occurred: pass, fail, or not run. Never claim functionality works because code was generated.
 - If tests cannot run in the cloud environment, say so and state what the owner needs to run locally (on Windows, use `npm.cmd` rather than `npm` in PowerShell).
 - Record strategy and results in `docs/testing.md`.
