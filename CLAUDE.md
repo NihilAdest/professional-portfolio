@@ -26,10 +26,10 @@ Before any implementation or documentation task, read the files that apply:
 | `docs/assignment.md` | Authoritative academic requirements (professor's original) |
 | `docs/decisions.md` | Approved decisions and outstanding (unapproved) decisions |
 | `docs/planning.md` | Approved MVP scope, deferred features, roadmap, risks, completion criteria |
-| `docs/requirements.md` | Requirements, personas, user stories (Phase 2; not yet created) |
-| `docs/architecture.md` | System architecture and UI design (Phase 3; not yet created) |
-| `docs/security.md` | Security requirements (Phase 3; not yet created) |
-| `docs/testing.md` | Test strategy and results (Phase 6; not yet created) |
+| `docs/requirements.md` | Requirements, personas, user stories, acceptance criteria (Phase 2; not yet created) |
+| `docs/architecture.md` | System architecture and UI/UX design (Phase 3; not yet created) |
+| `docs/security.md` | Security and privacy requirements (Phase 3; not yet created) |
+| `docs/testing.md` | Test strategy, actual results, production verification (Phase 6; not yet created) |
 | `docs/project-context.md` | Preliminary Phase 0 baseline; superseded where later decisions differ |
 | `docs/ai-interaction-log.md` | Record of AI interactions |
 
@@ -112,7 +112,24 @@ With each authorized task, keep these current and accurate:
 - This file — update when the owner approves new constraints or rules.
 - Report every file created or modified in each task.
 
-## 10. Human approval required for
+## 10. AI development workflow
+
+Roles follow section 2. Each authorized task runs this loop:
+
+1. The owner, with ChatGPT's help, defines the task: objective, scope, constraints, acceptance criteria.
+2. Claude reads this file and the applicable context files, then evaluates the task and raises concerns or conflicts before starting.
+3. Claude implements only the authorized scope on a feature branch.
+4. Claude reviews its changes, runs applicable tests, and opens (or updates) a pull request reporting files changed, decisions, actual test results, limitations, and unresolved issues.
+5. The owner reviews the pull request, optionally with ChatGPT or another model for cross-model evaluation.
+6. Review findings become targeted corrective prompts; Claude pushes corrections to the same pull request.
+7. The owner merges and authorizes the next task or phase.
+8. Claude records the interaction, decisions, and any AI mistakes or corrections in `docs/ai-interaction-log.md` and `docs/decisions.md`.
+
+Evidence: the owner captures screenshots of all AI prompts (ChatGPT prompts, Claude coordinator prompts, visible work-thread interactions, follow-up and corrective prompts) into `screenshots/00-setup/` through `screenshots/08-final-application/`. Claude never marks a screenshot as captured unless the owner confirms it.
+
+Attribution: commits keep the Claude co-author line and pull requests keep the attribution line (D-018).
+
+## 11. Human approval required for
 
 - Advancing to the next phase or starting a new task.
 - Merging any pull request.

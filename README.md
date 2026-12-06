@@ -38,8 +38,10 @@ Approved direction so far: a static, client-side site built with HTML5, CSS3, an
 
 | Tool | Role so far |
 | --- | --- |
-| ChatGPT (model to be recorded) | Primary engineering advisor: planning, requirements, design, preparing prompts, reviewing results |
-| Claude (Opus 5.5) | Primary implementation agent: technical evaluation, documentation, implementation, testing |
+| ChatGPT (GPT-6.2) | Primary engineering advisor: initial project planning and roadmap; drafting the persistent Claude project instructions, `assignment.md`, `project-context.md`, the starter prompt, and task specifications; cross-model evaluation (including review of PR #1); diagnosing the local PowerShell npm issue |
+| Claude (Opus 5.5) | Primary implementation agent: technical evaluation, planning documentation, agent instructions; later implementation and testing |
+
+Additional AI tools are optional and will be added only when justified.
 
 ## 4. AI Engineering Analysis
 
@@ -49,18 +51,22 @@ Approved direction so far: a static, client-side site built with HTML5, CSS3, an
 
 *To be completed by the owner at the end of the project.*
 
+## Deployment
+
+*To be completed in Phase 7.* Deployment instructions for GitHub Pages will be documented here once deployment has been performed and verified.
+
 ## 6. Supporting Documentation and Context Files
 
 | File | Purpose | Status |
 | --- | --- | --- |
-| [`CLAUDE.md`](CLAUDE.md) | Repository-level instructions for AI coding agents | Draft (Phase 1) |
+| [`CLAUDE.md`](CLAUDE.md) | Authoritative agent instructions and AI development workflow | Draft (Phase 1; refined in Phase 4) |
 | [`docs/assignment.md`](docs/assignment.md) | Original assignment instructions (authoritative academic requirements) | Original |
-| [`docs/project-context.md`](docs/project-context.md) | Original Phase 0 project context (preliminary baseline) | Original, with status note |
+| [`docs/project-context.md`](docs/project-context.md) | Original Phase 0 project context (historical preliminary baseline) | Original, with status note |
 | [`docs/planning.md`](docs/planning.md) | Project plan and risk assessment | Draft (Phase 1) |
 | [`docs/decisions.md`](docs/decisions.md) | Engineering decision log | Living document |
-| [`docs/ai-interaction-log.md`](docs/ai-interaction-log.md) | AI interaction log | Living document |
-| `docs/requirements.md` | Requirements, personas, and user stories | Planned (Phase 2) |
-| `docs/architecture.md` | System architecture and UI design | Planned (Phase 3) |
-| `docs/security.md` | Security considerations and requirements | Planned (Phase 3) |
-| `docs/testing.md` | Testing strategy and results | Planned (Phase 6) |
-| `screenshots/` | Screenshots of AI prompts and interactions, and of the application | Planned |
+| [`docs/ai-interaction-log.md`](docs/ai-interaction-log.md) | AI interactions, orchestration, evaluations, corrections, evidence references | Living document |
+| `docs/requirements.md` | Functional and non-functional requirements, personas, user stories, acceptance criteria | Planned (Phase 2) |
+| `docs/architecture.md` | System architecture and UI/UX design | Planned (Phase 3) |
+| `docs/security.md` | Security and privacy requirements | Planned (Phase 3) |
+| `docs/testing.md` | Testing strategy, actual results, production verification | Planned (Phase 6) |
+| `screenshots/` | Screenshots of all AI prompts and interactions and of the application, in phase folders `00-setup/` through `08-final-application/` | Planned; no screenshots committed yet |

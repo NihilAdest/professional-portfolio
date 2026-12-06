@@ -14,9 +14,10 @@
 > - A submission deadline is now set (target December 6, 2026; contingency through December 8), and an MVP-first strategy with three implementation iterations was adopted (D-002).
 > - Project content is **static HTML project cards** enhanced by JavaScript filtering. **JSON-based rendering of project data is deferred** (D-004).
 > - Project search, separate project pages, CI, axe-core, custom domains, analytics, and blogging are **deferred** (D-005, D-012).
-> - Documentation is consolidated: `user-stories.md` is merged into `requirements.md`, and `ui-design.md` is merged into `architecture.md` (D-013).
+> - Documentation is consolidated (D-013): `user-stories.md` is merged into `requirements.md`, `ui-design.md` into `architecture.md`, the AI workflow into `CLAUDE.md`, and deployment instructions into `README.md`. Separate `user-stories.md`, `ui-design.md`, `ai-workflow.md`, and `deployment.md` files will not be created. This file is kept as a historical preliminary baseline.
 > - The owner authorized Claude to commit to feature branches, push them, and open pull requests; the owner retains approval and merge authority (D-014). This replaces the "owner controls commits, pushes" step in section 7 below.
-> - `CLAUDE.md` was created in Phase 1 at the owner's direction rather than in Phase 4 as originally proposed (D-015).
+> - `CLAUDE.md` was intentionally created in Phase 1 rather than Phase 4 as originally proposed, and will be refined in Phase 4 (D-015).
+> - Screenshot folders and naming are approved in D-022.
 
 ---
 

@@ -156,12 +156,12 @@ Phases follow the approved sequence. Phases 1–4 are time-boxed to one draft-an
 | --- | --- | --- | --- |
 | 0 — Setup | Shared context, repository, tools, workflow | Project instructions; context files; repo connected; local tools verified | **Complete** (confirmed by the owner in the Phase 1 authorization) |
 | 1 — Planning | Purpose, scope, MVP, constraints, risks, milestones | `planning.md`, `decisions.md`, `CLAUDE.md`, `ai-interaction-log.md`, README skeleton, context files in `docs/` | Owner reviews and merges the planning PR |
-| 2 — Requirements | Functional and non-functional requirements, personas, user stories, acceptance criteria | `requirements.md` | Owner approval |
-| 3 — Design | System architecture, UI/UX design, security design | `architecture.md` (includes UI design), `security.md` | Owner approval |
-| 4 — Context and specification engineering | Update agent instructions and write implementation specs | Updated `CLAUDE.md`; iteration specifications | Owner approval |
+| 2 — Requirements | Functional and non-functional requirements, personas, user stories, acceptance criteria | `requirements.md` (all four in one file) | Owner approval |
+| 3 — Design | System architecture, UI/UX design, security and privacy design | `architecture.md` (includes UI/UX design), `security.md` (security and privacy) | Owner approval |
+| 4 — Context and specification engineering | Refine agent instructions and AI workflow; write implementation specs | Refined `CLAUDE.md` (created in Phase 1 by design, D-015); iteration specifications | Owner approval |
 | 5 — Implementation | Build the MVP in three iterations | Source code via reviewed PRs | Each iteration's PR reviewed and merged by owner |
-| 6 — Testing | Execute test strategy; fix defects | `testing.md`, Playwright tests, manual accessibility results | Actual results recorded; MVP tests pass or failures documented |
-| 7 — Deployment | Publish and verify the live site | GitHub Pages site; live-site checks | Owner enables Pages; live checks recorded |
+| 6 — Testing | Execute test strategy; fix defects | `testing.md` (strategy and actual results), Playwright tests, manual accessibility results | Actual results recorded; MVP tests pass or failures documented |
+| 7 — Deployment | Publish and verify the live site | GitHub Pages site; deployment instructions in `README.md`; production verification recorded in `testing.md` | Owner enables Pages; live checks recorded |
 | 8 — Final documentation and submission | README, screenshots, reflection, rubric check | Complete public repository | Owner submits |
 
 ### 8.1 Implementation iterations (Phase 5)
@@ -189,7 +189,7 @@ Planning started the evening before the target date, so the schedule is compress
 
 **Scope-reduction order if time runs short** (cut later items first, never academic requirements, security, or accessibility): visual polish → résumé link (if no public-safe résumé is ready) → breadth of project content → additional test cases beyond core MVP behavior.
 
-Continuous activities in every phase: updating `ai-interaction-log.md` and `decisions.md`, capturing screenshots, and checking for sensitive information.
+Continuous activities in every phase: updating `ai-interaction-log.md` and `decisions.md`, capturing screenshots of all AI prompts into the approved phase folders (D-022), and checking for sensitive information.
 
 ## 9. Risk assessment and mitigation
 
@@ -209,17 +209,17 @@ Likelihood (L) and impact (I): High / Medium / Low.
 | R10 | GitHub Pages cannot set HTTP security headers | H | L | Accepted limitation for MVP; mitigations decided in Phase 3 (`security.md`); custom domain deferred. |
 | R11 | Playwright cannot run in the cloud environment | M | M | Run tests locally in VS Code and record actual results; report failures accurately. |
 | R12 | AI usage limits or long-session summarization interrupt work | M | M | Small, focused tasks; repository files as the source of truth rather than chat history. |
-| R13 | Direct pushes to `main` (rule is instruction-enforced, not technically enforced) | L | M | `CLAUDE.md` prohibition; optional branch protection on `main` (owner decision, see `decisions.md`). |
+| R13 | Direct pushes to `main` (rule is procedural, not technically enforced) | L | M | `CLAUDE.md` prohibition and owner review of every PR. Branch protection is deferred until after MVP completion (D-019); accepted risk. |
 
 ## 10. Definition of project completion
 
 The project is complete when **all** of the following are true and verified by the owner:
 
 1. Every MVP item in section 5.1 is implemented and merged to `main` through reviewed pull requests, or any omission (for example, the résumé link) is explicitly approved and documented.
-2. The site is deployed on GitHub Pages, and live-site checks have been performed and recorded.
+2. The site is deployed on GitHub Pages, live-site checks have been performed and recorded in `testing.md`, and deployment instructions are in `README.md`.
 3. The Playwright tests and manual accessibility checks in `testing.md` have been run, with actual results recorded. Any failures are fixed or documented as known limitations.
 4. No placeholder content, credentials, secrets, or sensitive personal information remain in the repository or the deployed site.
 5. All six SDLC areas are documented: `planning.md`, `requirements.md`, `architecture.md`, `security.md`, `testing.md`, `decisions.md`, `ai-interaction-log.md`, `CLAUDE.md`.
 6. `README.md` contains the six required sections, with analysis and reflection grounded in actual project events and approved by the owner.
-7. `/screenshots` contains organized, clearly named screenshots of all AI prompts and interactions and of the completed application.
+7. `/screenshots` contains screenshots of all AI prompts and interactions and of the completed application, organized in the approved phase folders and named per D-022, each confirmed by the owner.
 8. The repository is public and the owner has submitted the project.

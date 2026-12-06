@@ -27,11 +27,16 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-010 | GitHub Pages hosting | Approved | 2026-12-05 |
 | D-011 | Playwright testing plus manual accessibility verification | Approved | 2026-12-05 |
 | D-012 | Deferred features | Approved | 2026-12-05 / 2026-12-06 |
-| D-013 | Documentation consolidation | Approved | 2026-12-05 |
+| D-013 | Documentation consolidation | Approved | 2026-12-05 / 2026-12-06 |
 | D-014 | Version control workflow | Approved | 2026-12-05 |
 | D-015 | Context management strategy | Approved | 2026-12-05 / 2026-12-06 |
 | D-016 | Accessibility approach | Approved | 2026-12-05 / 2026-12-06 |
 | D-017 | Windows npm execution-policy workaround (local environment) | Recorded | 2026-12-06 |
+| D-018 | Keep Claude's commit and pull request attribution | Approved | 2026-12-06 |
+| D-019 | Defer GitHub branch protection until after MVP completion | Approved | 2026-12-06 |
+| D-020 | No repository license at this time | Approved | 2026-12-06 |
+| D-021 | Additional AI tools optional, introduced only when justified | Approved | 2026-12-06 |
+| D-022 | Screenshot organization and naming | Approved | 2026-12-06 |
 
 ## 2. Decisions
 
@@ -126,12 +131,21 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 
 ### D-013 — Documentation consolidation
 
-- **Decision:**
-  - `planning.md` — project plan and risk assessment
-  - `requirements.md` — requirements, personas, and user stories
-  - `architecture.md` — system architecture and UI design
-  - Separate files: `security.md`, `CLAUDE.md`, `testing.md`, `decisions.md`, `ai-interaction-log.md`
-- **Supersedes:** The separate `user-stories.md` and `ui-design.md` proposed in `project-context.md`.
+- **Decision (approved document set, confirmed 2026-12-06):**
+
+  | File | Contents |
+  | --- | --- |
+  | `docs/planning.md` | Project planning, scope, constraints, milestones, risk assessment |
+  | `docs/requirements.md` | Functional and non-functional requirements, personas, user stories, acceptance criteria |
+  | `docs/architecture.md` | System architecture and UI/UX design |
+  | `docs/security.md` | Security and privacy requirements |
+  | `CLAUDE.md` | Authoritative agent instructions and AI development workflow |
+  | `docs/decisions.md` | Engineering decisions and rationale |
+  | `docs/ai-interaction-log.md` | AI interactions, orchestration, evaluations, corrections, evidence references |
+  | `docs/testing.md` | Testing strategy, actual results, production verification |
+  | `README.md` | Required academic sections, application documentation, deployment instructions, links to supporting documents |
+
+- **Supersedes:** The separate `user-stories.md`, `ui-design.md`, `ai-workflow.md`, and `deployment.md` proposed in `project-context.md`. The owner confirmed these are not necessary. `project-context.md` is preserved as a historical preliminary baseline; later approved decisions supersede its conflicting proposals.
 - **Rationale:** Fewer files to keep consistent under the deadline while still covering every SDLC area. The assignment names `architecture.md`, `security.md`, and `CLAUDE.md` explicitly, so those remain.
 - **Source:** Claude's proposal; approved by the owner.
 
@@ -141,7 +155,7 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 - **Prohibited for Claude:** Pushing implementation changes directly to `main`; merging its own pull requests; force-pushing or rewriting history; destructive operations without authorization; exposing sensitive information; configuring production deployment without authorization; advancing phases independently.
 - **Owner retains:** Pull request approval, merging, architectural decisions, and production deployment.
 - **Alternative considered:** The owner approves every individual commit (the `project-context.md` workflow, and an option Claude presented in Phase 0). Claude recommended the branch-and-PR model for a cleaner audit trail; the owner chose it.
-- **Notes:** Commits carry a Claude co-author line and PR descriptions an attribution line (disclosed by Claude in Phase 0). The "no direct push to `main`" rule is enforced only by instructions; see outstanding decision OD-05.
+- **Notes:** Commits carry a Claude co-author line and PR descriptions an attribution line (kept, D-018). The "no direct push to `main`" rule is procedural, not technically enforced (branch protection deferred, D-019).
 - **Source:** Owner's "Repository Configuration and Version Control Workflow" message.
 
 ### D-015 — Context management strategy
@@ -152,7 +166,7 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
   - Approved decisions are recorded in `decisions.md`; repository-level agent rules live in `CLAUDE.md`. Agents must read the applicable context files before implementation.
   - Conflicts between context files or task instructions are reported to the owner, not silently resolved.
 - **Rationale:** Claude project memory is off, and each cloud work thread starts from the repository and its prompt. Decisions not written into the repository would be lost.
-- **Timing change:** `project-context.md` planned `CLAUDE.md` for Phase 4. The owner directed it to be created in Phase 1, and Phase 4 will update it with implementation specifications.
+- **Timing change:** `project-context.md` planned `CLAUDE.md` for Phase 4. The owner confirmed that creating it in Phase 1 is intentional; it will be refined in Phase 4 when implementation specifications are finalized.
 - **Source:** Owner's project instructions and Phase 1 authorization; Claude's Phase 0 notes on memory and committing context files to `docs/`.
 
 ### D-016 — Accessibility approach
@@ -171,11 +185,47 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 - **Context:** On the owner's Windows machine, PowerShell blocks `npm.ps1` under its current execution policy.
 - **Decision:** Run `npm.cmd` instead. The system's execution policy is not changed.
 - **Rationale:** Resolves the issue without weakening a local security setting.
+- **Diagnosis:** ChatGPT (GPT-6.2) diagnosed the issue and recommended `npm.cmd` (see `ai-interaction-log.md`, AI-006).
+- **Verification:** The owner confirmed `npm.cmd` returned version 11.19.0.
 - **Status:** Recorded as reported by the owner; affects local commands only, not the application.
+
+### D-018 — Keep Claude's commit and pull request attribution
+
+- **Decision:** Commits keep the Claude co-author line and pull requests keep the attribution line.
+- **Rationale:** Provides an auditable record of AI involvement for the academic submission.
+- **Source:** Owner's PR #1 review corrections (2026-12-06). Resolves OD-14.
+
+### D-019 — Defer GitHub branch protection until after MVP completion
+
+- **Decision:** Do not enable branch protection on `main` before the MVP is complete. The workflow restrictions (no direct pushes to `main`, no self-merges) remain procedural, enforced through `CLAUDE.md` and owner review rather than technically.
+- **Alternative considered:** Enable branch protection now (Claude's optional Phase 0 suggestion).
+- **Accepted risk:** Planning risk R13.
+- **Source:** Owner's PR #1 review corrections. Resolves OD-05 for the MVP period.
+
+### D-020 — No repository license at this time
+
+- **Decision:** Do not add a license file now.
+- **Note:** Without a license, the public repository is viewable but default copyright applies. This can be revisited later.
+- **Source:** Owner's PR #1 review corrections. Resolves OD-13.
+
+### D-021 — Additional AI tools optional
+
+- **Decision:** ChatGPT and Claude are the current tools. Gemini or other tools remain optional and will be introduced only when there is a justified engineering benefit.
+- **Note:** The assignment's "more than one AI model and tool" requirement is already met by ChatGPT (GPT-6.2) and Claude (Opus 5.5).
+- **Source:** Owner's PR #1 review corrections. Resolves OD-11.
+
+### D-022 — Screenshot organization and naming
+
+- **Decision:** Screenshots go in these folders:
+  `screenshots/00-setup/`, `01-planning/`, `02-requirements/`, `03-design/`, `04-context-engineering/`, `05-implementation/`, `06-testing/`, `07-deployment/`, `08-final-application/`.
+- **Naming:** Descriptive filenames containing the phase number, a sequential identifier, the AI tool or activity, and the subject (for example, the pattern `<phase>-<sequence>-<tool>-<topic>.png` from `project-context.md`).
+- **Coverage:** All AI prompts must be captured, including ChatGPT prompts, Claude coordinator prompts, work-thread interactions where visible, follow-up prompts, and corrective prompts.
+- **Status rule:** Screenshot status stays **Unverified** until the owner explicitly confirms the evidence was captured.
+- **Source:** Owner's PR #1 review corrections. Resolves OD-09.
 
 ## 3. Outstanding decisions
 
-None of the following is approved. Each needs an owner decision at the indicated phase.
+None of the open items is approved. Each needs an owner decision at the indicated phase. Resolved items are kept for traceability.
 
 | ID | Decision needed | Phase |
 | --- | --- | --- |
@@ -183,13 +233,13 @@ None of the following is approved. Each needs an owner decision at the indicated
 | OD-02 | Authentic content: introduction, education, experience, skills, projects, project categories, contact and profile links | 2 / 5 |
 | OD-03 | Whether a public-safe résumé PDF is available (controls the résumé link) | 5 |
 | OD-04 | Target browsers and devices; accessibility conformance target and acceptance thresholds | 2 |
-| OD-05 | Whether to enable branch protection on `main` (Claude suggested it as optional in Phase 0) | Any |
+| OD-05 | ~~Whether to enable branch protection on `main`~~ — **Resolved:** deferred until after MVP (D-019) | — |
 | OD-06 | GitHub Pages publishing source (branch or GitHub Actions) and live-site testing procedure; note that an Actions workflow may overlap with the deferred CI item | 7 |
 | OD-07 | Security measures given GitHub Pages header limits (for example, a `<meta>` content security policy, no third-party scripts, safe DOM APIs). Recommended by Claude in Phase 0; not yet approved | 3 |
 | OD-08 | Theme defaults: follow the operating-system preference; apply the theme before first paint | 3 |
-| OD-09 | Screenshot folder structure and naming convention (proposed in `project-context.md`, not yet confirmed) | 1 / ongoing |
-| OD-10 | Where deployment and AI-workflow documentation lives: `project-context.md` proposed separate `deployment.md` and `ai-workflow.md`, which are not in the approved documentation set | 3 / 7 |
-| OD-11 | Whether Gemini or another AI tool will be used for independent review | Any |
+| OD-09 | ~~Screenshot folder structure and naming~~ — **Resolved** (D-022) | — |
+| OD-10 | ~~Where deployment and AI-workflow documentation lives~~ — **Resolved:** deployment instructions in `README.md`, AI workflow in `CLAUDE.md` (D-013) | — |
+| OD-11 | ~~Whether Gemini or another AI tool will be used~~ — **Resolved:** optional, only when justified (D-021) | — |
 | OD-12 | Whether the project instructions should become a short pointer to `CLAUDE.md` (Claude's Phase 0 recommendation) | 1 |
-| OD-13 | Repository license (none selected; the repository is public) | 8 |
-| OD-14 | Whether commits and PRs keep Claude's attribution lines (Claude offered to drop them; no owner preference recorded) | Any |
+| OD-13 | ~~Repository license~~ — **Resolved:** none at this time (D-020) | — |
+| OD-14 | ~~Whether commits and PRs keep Claude's attribution lines~~ — **Resolved:** kept (D-018) | — |
