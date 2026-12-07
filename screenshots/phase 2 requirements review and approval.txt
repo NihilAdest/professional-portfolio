@@ -1,0 +1,48 @@
+# Phase 2 — Requirements Review and Approval
+
+I reviewed PR #2 with ChatGPT, including the actual requirements.md file. The requirements specification is acceptable subject to the following minor corrections.
+
+## Approved Proposals
+
+I approve all eight proposals presented in your Phase 2 response:
+
+1. Measure Lighthouse mobile performance using the median of three runs against the deployed website.
+2. Use Playwright WebKit for compatibility testing, while recording actual Safari as unverified unless directly tested.
+3. Keep mobile navigation links available without JavaScript.
+4. Treat applicable WCAG 2.2 AA criteria as design targets, not a verified conformance claim.
+5. Allow projects to belong to multiple categories and offer only categories containing projects.
+6. Keep project titles, summaries, and technologies visible, with extended details collapsed by default.
+7. Prohibit inline scripts, inline styles, and inline event handlers. Resolve pre-paint theme initialization during Phase 3.
+8. Update CLAUDE.md to eliminate stale phase information.
+
+## Review Corrections
+
+ChatGPT identified the following issues during its independent review:
+
+- Repair the broken Markdown table rows for NFR-04 and US-14.
+- Make FR-01.2 measurable by replacing the approximate 100-word introduction threshold with a maximum of 100 words.
+- Refine FR-12.3 to distinguish verification of ordinary website links from mailto links. Verify the email address and link formatting without sending an email or claiming that email delivery was tested.
+- Clarify NFR-09 so that development-only dependencies are not loaded by the portfolio application. Distinguish runtime resource loading from whether repository files are publicly accessible through GitHub Pages. Address publication boundaries during Phase 3.
+- Ensure planned test coverage reflects the corrected acceptance criteria.
+
+## Context Management
+
+I authorize updating CLAUDE.md in this pull request.
+
+Prefer stable agent instructions that reference authoritative project documentation and the current authorized task, rather than hardcoding phase information that becomes outdated after every merge.
+
+Record the approved requirements decisions in decisions.md and this cross-model review in ai-interaction-log.md.
+
+Update the requirements document to indicate that it becomes the approved baseline upon my merge of PR #2.
+
+Record actual screenshot status accurately. Do not fabricate evidence or test results.
+
+## Authorization
+
+Apply these corrections to the existing docs/requirements branch and update PR #2.
+
+Do not create another pull request, introduce application code, install dependencies, configure deployment, or begin Phase 3.
+
+Report the corrections made and any remaining blockers.
+
+Do not merge the pull request. I retain final merge authority.

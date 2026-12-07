@@ -1,0 +1,79 @@
+# Phase 1 — Pull Request Review and Documentation Corrections
+
+I reviewed PR #1 with ChatGPT. The overall documentation structure and project plan are acceptable, subject to the following corrections and clarifications.
+
+## AI Model and Contribution Verification
+
+- ChatGPT model: GPT-6.2.
+- Claude model: Opus 5.5.
+- ChatGPT assisted with the initial project planning, roadmap, persistent Claude project instructions, assignment.md, project-context.md, comprehensive starter prompt, subsequent task specifications, and cross-model evaluations.
+- ChatGPT diagnosed the PowerShell npm execution-policy issue and recommended using npm.cmd instead of modifying the execution policy.
+- I verified that the workaround succeeded, returning npm version 11.19.0.
+- I successfully cloned and verified the repository locally in VS Code. The main branch was synchronized with origin/main, and the working tree was clean.
+
+Update the README and AI interaction log accordingly.
+
+## Resolve Documentation Conflicts
+
+I approve the following consolidated documentation structure:
+
+- planning.md: project planning, scope, constraints, milestones, and risk assessment.
+- requirements.md: functional and non-functional requirements, personas, user stories, and acceptance criteria.
+- architecture.md: system architecture and UI/UX design.
+- security.md: security and privacy requirements.
+- CLAUDE.md: authoritative agent instructions and AI development workflow.
+- decisions.md: engineering decisions and rationale.
+- ai-interaction-log.md: AI interactions, orchestration, evaluations, corrections, and evidence references.
+- testing.md: testing strategy, actual results, and production verification.
+- README.md: required academic sections, application documentation, deployment instructions, and links to supporting documents.
+
+Separate user-stories.md, ui-design.md, ai-workflow.md, and deployment.md files are not necessary.
+
+Preserve the original project-context.md as a historical preliminary baseline. Later approved decisions supersede its conflicting proposals.
+
+Creating CLAUDE.md during Phase 1 is intentional. It will be refined during Phase 4 when implementation specifications are finalized.
+
+## Additional Decisions
+
+- Keep Claude's commit and pull request attribution.
+- Defer GitHub branch protection until after MVP completion. The existing restrictions remain procedural rather than technically enforced.
+- Do not add a repository license at this time.
+- Additional AI tools remain optional and will be introduced only when justified.
+
+## Screenshot Organization
+
+Use the following approved folder structure:
+
+- screenshots/00-setup/
+- screenshots/01-planning/
+- screenshots/02-requirements/
+- screenshots/03-design/
+- screenshots/04-context-engineering/
+- screenshots/05-implementation/
+- screenshots/06-testing/
+- screenshots/07-deployment/
+- screenshots/08-final-application/
+
+Use descriptive filenames containing the phase number, sequential identifier, AI tool or activity, and subject.
+
+All AI prompts must be captured, including ChatGPT prompts, Claude coordinator prompts, work thread interactions where visible, follow-up prompts, and corrective prompts.
+
+Keep screenshot status unverified until I explicitly confirm that the associated evidence has been captured.
+
+## Accuracy Corrections
+
+Update the interaction log to distinguish the rubric's emphasis on engineering process from an actual numerical grading distribution. The professor did not provide numerical grading weights.
+
+Record this cross-model pull request review as a genuine AI interaction. ChatGPT inspected the public pull request and reviewed the planning, decision, interaction log, README, and agent instruction documents. Several minor documentation issues and unresolved decisions were identified before merging.
+
+Do not invent screenshot confirmations, test results, or additional interactions.
+
+## Authorization
+
+Update the documentation on the existing docs/project-planning branch and push the corrections to PR #1.
+
+Do not create another pull request, modify application source code, install dependencies, merge the pull request, or advance to Phase 2.
+
+Report the changes made and any remaining unresolved issues.
+
+Wait for my review and merge authorization.

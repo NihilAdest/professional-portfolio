@@ -1,0 +1,320 @@
+# Phase 5 — Iteration 2: Professional Content and Interactive Functionality (v0.2)
+
+Iteration 1 is complete. I merged PR #4 and successfully synchronized my local VS Code repository.
+
+The latest merged foundation commit is 7a5e2aa. My local main branch is synchronized with origin/main, the working tree is clean, and the homepage and Projects page files exist.
+
+I approve the current multi-page architecture, visual identity, navigation, breadcrumbs and parent-page back links as the foundation for further development.
+
+## 1. Authorization
+
+Repository: NihilAdest/professional-portfolio
+
+Create a feature branch named `feature/portfolio-functionality` from the latest main branch.
+
+You are authorized to initiate one implementation work thread, modify application and documentation files, execute relevant verification commands, commit changes, push the branch and create a pull request.
+
+Do not push directly to main or merge your own pull request.
+
+## 2. Authoritative Context
+
+Read:
+
+- CLAUDE.md
+- docs/requirements.md
+- docs/architecture.md
+- docs/security.md
+- docs/planning.md
+- docs/decisions.md
+- The newly supplied portfolio-content.md context file.
+
+Later approved decisions supersede conflicting historical specifications.
+
+The portfolio-content.md file supplies the authorized professional content for this iteration. Follow its content and presentation instructions.
+
+Ensure the implementation work thread receives the content file even if project-level uploaded context is not automatically available within that thread.
+
+## 3. Professional Content
+
+Replace all public-facing development placeholders using portfolio-content.md.
+
+Populate:
+
+- Homepage introduction and profile.
+- Featured project previews.
+- Professional skills highlights.
+- Experience highlights.
+- About and Contact page.
+- Professional biography.
+- Education and coursework.
+- Employment history.
+- Detailed technical skills.
+- Projects page.
+- Individual project case studies.
+- Professional contact and profile links.
+
+Present me as a Computer Science graduate pursuing professional opportunities.
+
+Use the following education information consistently:
+
+- Name: Gray Gonzalez.
+- University: University of North Carolina at Charlotte.
+- Degree: Bachelor's degree in Computer Science.
+- Concentration: Cybersecurity.
+- Graduation: December 2026.
+- GPA: 3.45/4.00.
+
+The website is intended to serve as my professional portfolio after graduation, not as a student portfolio.
+
+Do not describe me as a current student, an undergraduate seeking internships, or someone expecting to graduate.
+
+Do not add qualifiers, disclaimers, annotations, or alternative versions of the supplied education information.
+
+Use graduate-oriented professional language throughout the website, including page content, profile cards, education sections and metadata.
+
+My career interests include cybersecurity, security engineering, network security, systems administration and IT infrastructure.
+
+Do not invent additional certifications, employment details, achievements, project outcomes or professional qualifications.
+
+Use the provided LinkedIn and GitHub profile URLs.
+
+Do not publish a phone number, private email address, home address or original résumé.
+
+Omit unavailable contact methods, photographs and résumé links rather than displaying nonfunctional placeholders.
+
+## 4. Project Case Studies
+
+Populate the three initial projects specified in portfolio-content.md:
+
+1. Linux Firewall & Port Forwarding.
+2. AWS VPC & Secure Cloud Networking.
+3. AI-Assisted Professional Portfolio.
+
+Replace generic project folder names with meaningful slugs.
+
+Update every affected navigation link, breadcrumb, homepage link, asset reference, local server allowlist entry and planned test.
+
+Maintain the approved static HTML project cards, native expandable quick details and dedicated case study pages.
+
+Preserve the distinction between academic coursework, verified implementation results and professional experience.
+
+Do not include unsupported performance metrics, grades, security claims or deployment results.
+
+Use simple conceptual architecture diagrams where technically useful and supported by the supplied descriptions.
+
+Any diagrams must be locally stored or implemented without violating the existing CSP.
+
+Do not include private infrastructure identifiers, credentials or proprietary course materials.
+
+## 5. Project Category Filtering and Search
+
+Implement the approved category filtering requirements and FR-17 project keyword search.
+
+Use static project cards as the source of searchable information.
+
+Do not dynamically generate essential project content from JSON or introduce a database or external search API.
+
+Filtering must:
+
+- Include an All category option.
+- Derive available categories from existing projects.
+- Support multiple categories per project.
+- Display matching project cards.
+- Clearly indicate the selected category.
+
+Search must:
+
+- Match project titles, summaries, technologies and categories.
+- Support case-insensitive keyword matching.
+- Ignore unnecessary leading and trailing whitespace.
+- Update results as the user enters text.
+- Include a clear-search mechanism.
+- Work in combination with category filtering.
+
+Both features must:
+
+- Share a consistent filtering state and update mechanism.
+- Display the current matching project count.
+- Announce result changes through an accessible live region.
+- Display a meaningful no-results message.
+- Provide an option to reset all search and filter state.
+- Remain keyboard accessible.
+- Preserve the existing visual design.
+- Keep controls hidden until their handlers are ready.
+- Preserve every project when JavaScript is unavailable.
+
+Avoid separate, conflicting filtering implementations.
+
+## 6. Theme Switching and Persistence
+
+Implement shared appearance controls across every portfolio page.
+
+Support:
+
+- Light mode.
+- Dark mode.
+- System preference mode.
+
+Use the operating system preference when no explicit preference exists.
+
+Store explicit theme preferences using the approved namespaced LocalStorage key.
+
+Returning to System mode should clear the explicit override or represent automatic mode consistently.
+
+Handle blocked or unavailable LocalStorage gracefully.
+
+Apply saved preferences early using the approved external theme initialization script to minimize appearance flashes.
+
+Use the existing CSS design tokens and theme styling.
+
+Ensure appearance remains consistent when navigating between the homepage, specialized pages and nested project pages.
+
+Theme controls must be keyboard accessible, clearly labeled and usable on mobile devices.
+
+Preserve the CSS-based default appearance when JavaScript is unavailable.
+
+Do not introduce inline scripts, inline styles, inline event handlers or CSP exceptions.
+
+Document System mode as a clarification of the previous appearance requirements.
+
+## 7. Visual Design
+
+Preserve the existing approved palette, typography, hero background, responsive navigation, card styling and multi-page layouts.
+
+Make minor layout adjustments where necessary to accommodate real content, including:
+
+- Longer project titles and descriptions.
+- More extensive skill lists.
+- Detailed employment responsibilities.
+- Project case study content.
+- Search and filtering controls.
+- Appearance controls.
+
+Avoid unnecessary visual clutter or substantial aesthetic redesign.
+
+The website should now resemble a populated professional portfolio rather than a development template.
+
+Do not implement advanced animations, photograph transitions, interactive skills visualizations or showcase applications during this iteration.
+
+Maintain compatibility with these upcoming enhancements.
+
+## 8. Security and Accessibility
+
+Continue following docs/security.md.
+
+Preserve:
+
+- Approved CSP and Trusted Types directives.
+- Safe DOM manipulation.
+- No unnecessary runtime dependencies.
+- No third-party scripts or tracking.
+- Accessible semantic HTML.
+- Visible focus indicators.
+- Responsive layouts.
+- Progressive enhancement.
+- Appropriate external link handling.
+- Restrictive local development server behavior.
+
+Search input must be treated as text, never executable markup.
+
+Use safe DOM APIs for result counts, category controls and state updates.
+
+Do not weaken the security policy to implement additional features.
+
+Review all proposed public content for unapproved sensitive information.
+
+## 9. Verification
+
+Run all applicable verification using available Chromium browser capabilities and local development tools.
+
+Verify:
+
+- Every portfolio page contains appropriate professional content.
+- No visible development placeholders remain.
+- Professional and educational information is consistent across pages.
+- Every internal page link and project link works.
+- Renamed project pages load directly.
+- Nested CSS, JavaScript and asset paths resolve correctly.
+- Breadcrumbs and parent-page navigation still work.
+- LinkedIn and GitHub links have the intended destinations.
+- Light, Dark and System appearance options work.
+- Explicit theme choices persist across refreshes and page navigation.
+- Theme behavior remains usable when LocalStorage is unavailable.
+- Category filtering works.
+- Search works independently and in combination with category filtering.
+- Case-insensitive search behaves correctly.
+- No-results and reset behavior work.
+- Result announcements update correctly.
+- Essential content remains available without JavaScript.
+- Responsive layouts remain usable from 320px to 1920px.
+- No unexpected browser console errors occur.
+- CSP and applicable Trusted Types controls remain effective.
+- The local server rejects unauthorized file requests.
+
+Report actual results and distinguish unverified tests.
+
+Do not install the formal Playwright test infrastructure yet unless separately authorized.
+
+## 10. Documentation
+
+Update the relevant engineering documents, including requirements.md, architecture.md, planning.md, decisions.md, ai-interaction-log.md and README.md.
+
+Correct stale documentation suggesting application code does not exist.
+
+Record:
+
+- Successful human-controlled merge of PR #4 and local synchronization.
+- Portfolio content context engineering.
+- Owner-approved professional content and presentation decisions.
+- Project content provenance and limitations.
+- Actual implementation decisions.
+- Theme mode clarification.
+- Search and filtering implementation.
+- Bugs, failed approaches, corrections and verification results.
+
+Save the public-safe portfolio-content.md as an appropriate supporting context file in the repository.
+
+Do not commit the original résumé or private source materials.
+
+Update the implementation roadmap to reflect the owner's revised priorities:
+
+- v0.1: Completed visual and structural foundation.
+- v0.2: Current professional content and interactive functionality.
+- v0.3: Planned visual enhancement iteration, including scroll-triggered reveals, staggered skill cards, restrained slide-in effects, enhanced visual presentation and optional owner-provided photography.
+- v0.4: Interactive showcase integration, subject to source review and available time.
+- v1.0: Formal testing, security verification, deployment and final documentation.
+
+The optional enhancements must not prevent completion of the mandatory application and academic deliverables.
+
+## 11. Restrictions
+
+Do not:
+
+- Introduce a frontend framework, backend or database.
+- Implement the interactive showcase.
+- Import existing applications.
+- Introduce advanced visual effects prematurely.
+- Configure GitHub Pages.
+- Publish unapproved personal information.
+- Fabricate test results or accomplishments.
+- Push directly to main.
+- Merge your own pull request.
+
+## 12. Completion Criteria
+
+Submit a pull request for the completed v0.2 implementation.
+
+Report:
+
+1. Pull request URL and branch.
+2. Files created and modified.
+3. Content and case studies implemented.
+4. Requirements satisfied.
+5. Search and filtering behavior.
+6. Appearance and persistence behavior.
+7. Actual verification commands and results.
+8. Bugs, corrections and unresolved limitations.
+9. Desktop and mobile preview results.
+10. Any remaining owner decisions.
+
+Wait for my review before merging or proceeding to visual enhancements.

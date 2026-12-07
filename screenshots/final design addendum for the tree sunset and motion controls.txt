@@ -1,0 +1,106 @@
+## Final Design Addendum — Sunset Refinements and Motion Controls
+
+The following instructions supersede any conflicting requirements in the preceding prompt. All other requirements remain in effect.
+
+### 1. Revised Tree Silhouette
+
+Replace the existing tree illustration with a more minimalist, windswept silhouette inspired by the attached references.
+
+The desired tree should have:
+
+- A naturally curved, slender trunk.
+- Asymmetrical branches extending predominantly toward the right.
+- Organic, irregular foliage clusters.
+- Open spaces between branches.
+- A recognizable silhouette without excessive detail.
+- Dark brown or muted umber coloring.
+
+Use the attached minimalist tree illustration as the primary shape reference.
+
+Recreate it as a lightweight, locally hosted SVG with independently animatable foliage and branch groups. Do not simply embed the reference image as a static rectangular image.
+
+The tree must remain on the far-left side of the Sunset homepage hero, opposite the existing sun.
+
+Its foliage should gently sway in the wind, with occasional individual leaves detaching and drifting across the entire hero from left to right, behind the content, across the sun, and eventually off-screen.
+
+Do not relocate the tree to another section.
+
+### 2. Richer Sunset Color Direction
+
+I approve the current Sunset design, but it relies too heavily on light tan and beige. I want the environment to feel more distinctly like a sunset.
+
+Introduce richer atmospheric colors into the shared background and existing decorative artwork.
+
+Use a tasteful combination of:
+
+- Muted amber.
+- Warm golden orange.
+- Terracotta.
+- Dusty rose.
+- Muted coral.
+- Warm peach.
+- Deep reddish brown.
+- Soft cream and tan.
+
+Tan should remain part of the palette, but it should no longer dominate the entire background.
+
+Use warmer gradients and atmospheric color variation throughout the continuous homepage background. The existing sun should have a more noticeable warm orange and dusty pink glow.
+
+The attached sunset photograph is a reference for the warmth, depth and atmosphere I want. Do not directly reproduce the photograph or replace the website with a photographic background.
+
+Preserve the current typography, card layouts, navigation, content organization, grain textures and overall editorial design.
+
+Maintain sufficient contrast and readability. The result should remain professional, warm and nostalgic rather than excessively bright, saturated or cartoonish.
+
+These color adjustments apply only to Sunset. Do not change the Twilight palette.
+
+### 3. Remove the Global Animation Pause Button
+
+Remove the circular pause button currently located to the right of the Twilight, Sunset and System theme selector.
+
+I do not want a dedicated background-animation control in the navigation bar or anywhere else on the website.
+
+The theme selector should contain exactly:
+
+- Twilight
+- Sunset
+- System
+
+Do not replace the removed button with another icon, menu, toggle or visible animation setting.
+
+Atmospheric animations should run automatically under normal browsing conditions.
+
+Retain automatic support for the operating system's prefers-reduced-motion preference, hidden-tab animation suspension and inactive-theme suspension.
+
+For the automatically rotating experience preview, pause rotation during hover and keyboard focus. Preserve a static experience preview when reduced motion is requested.
+
+Document any accessibility implications of removing manual motion controls. Do not claim full WCAG compliance if the continuous animations no longer satisfy the applicable criteria.
+
+Remove obsolete motion-preference storage, unused controls, associated event handlers and outdated tests or documentation where applicable.
+
+### 4. Strict Scope Preservation
+
+All previously requested atmospheric animations remain required, including:
+
+- Continuous shared homepage backgrounds.
+- Twilight stars and shooting stars throughout the page.
+- Approximately one or two shooting stars visible at most times.
+- Longer shooting-star trajectories.
+- Animated hero constellation.
+- Occasional left-side meteor showers.
+- Sunset clouds, breeze and distant birds.
+- Subtle atmospheric movement around the sun.
+- Animated tree foliage and full-width drifting leaves.
+- Smooth, reversible scroll animations.
+- Automatic experience highlights without visible carousel controls.
+- Responsive search-result animations.
+
+Do not simplify or omit these requirements merely because this addendum introduces additional visual refinements.
+
+Animation performance remains the highest technical priority.
+
+The existing website is the approved foundation. Preserve everything that is not explicitly authorized to change.
+
+Update PR #6, execute the relevant regression and performance checks, and document the changes.
+
+Do not merge, deploy or advance to another iteration.

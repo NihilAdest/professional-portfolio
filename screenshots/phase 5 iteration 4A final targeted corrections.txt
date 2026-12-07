@@ -1,0 +1,135 @@
+# Phase 5 — Iteration 4A: Final Targeted Corrections
+
+I independently reviewed the latest implementation and am satisfied with everything except the following branding and skill-card refinements.
+
+Continue on the existing `feature/static-app-showcase` branch and PR #7.
+
+## 1. GG24 Checkerboard Branding
+
+Replace the current GG24 Grid color treatment with a two-color checkerboard design.
+
+Preserve the existing bold professional lettering, four equally sized quadrants, rounded corners, consistent geometry and compact proportions.
+
+The upper-left and lower-right quadrants should use the lighter color as their background, with darker lettering.
+
+The upper-right and lower-left quadrants should use the darker color as their background, with lighter lettering.
+
+Use the following exact colors:
+
+### Twilight
+
+- Cyan: #49C8BD
+- Dark navy: #10212D
+
+### Sunset
+
+- Peach: #F1BA91
+- Terracotta: #974E34
+
+Do not use white lettering in either checkerboard design.
+
+Both designs must have a thin, continuous, darker outer border:
+
+- Twilight: dark navy.
+- Sunset: terracotta.
+
+Use approximately 3 units of border thickness relative to a 120-by-120 SVG coordinate system.
+
+The outer border should visibly unify the four quadrants into one framed emblem. Twilight must have the same framed appearance as Sunset.
+
+Preserve clear character separation and small-size readability.
+
+## 2. Consistent Navigation Branding
+
+Use the GG24 Checkerboard logo next to my name in the main navigation header on EVERY portfolio page, not just the homepage.
+
+This includes:
+
+- Home.
+- Projects.
+- All project overview and case study pages.
+- Skills.
+- Experience.
+- About & Contact.
+
+The main portfolio navigation should have consistent branding across all pages.
+
+Continue using the GG24 Checkerboard as the browser favicon across all portfolio pages.
+
+Preserve the existing dynamic theme-specific favicon switching.
+
+Use the Split G24 logo in the footer and other existing secondary branding locations, excluding the main navigation header.
+
+Do not change the independent branding of the standalone applications.
+
+## 3. Match Sunset Split G24 Colors
+
+Update the Sunset version of the secondary Split G24 logo to use the same peach and terracotta palette as the new GG24 Checkerboard.
+
+Use:
+
+- Left section: terracotta background with peach G lettering.
+- Right section: peach background with terracotta 24 lettering.
+- Outer frame: terracotta.
+
+Preserve the existing rounded rectangular shape, heavy typography, balanced proportions and centered lettering.
+
+Do not unnecessarily change the approved Twilight Split G24 logo.
+
+These colors apply to the branding assets only. Do not change the overall website theme palette.
+
+## 4. More Pronounced Skill Card Hover
+
+The current 1.06-scale hover animation is too subtle.
+
+Increase the hover enlargement to approximately 1.25 times the card's original size.
+
+I want the hovered card to noticeably pop outward and partially cover neighboring cards.
+
+Requirements:
+
+- Use transform-based scaling rather than changing the card's layout dimensions.
+- Raise the hovered card above neighboring cards using appropriate stacking behavior.
+- Allow intentional overlap with adjacent cards.
+- Do not push neighboring cards out of position.
+- Prevent ancestor containers from clipping the enlarged card.
+- Keep the card's contents fully legible.
+- Preserve approximately 440 ms smooth eased transitions.
+- Smoothly shrink back to the original size when the pointer leaves.
+- Ensure the enlarged card remains above its neighbors during the return animation.
+- Avoid hover flickering when entering or leaving the enlarged card.
+- Prevent horizontal page overflow at viewport boundaries.
+- Apply the effect in both Twilight and Sunset.
+- Preserve reduced-motion accessibility.
+- Restrict hover enlargement to devices that support precise pointer hover.
+
+Use approximately 1.25 scale as the target. Minor adjustments are acceptable if needed to achieve the intended overlap without clipping or usability issues.
+
+## 5. Preservation and Verification
+
+Everything else is approved visually.
+
+Do not change:
+
+- Search animations or unified search results.
+- Sunset tree, foliage, grass or bush.
+- Atmospheric backgrounds and animations.
+- Portfolio layouts and professional content.
+- Existing project functionality.
+- Pomodoro Timer, Task Tracker or Snake.
+- Security policies.
+- The approved six-project release scope.
+
+The AI Flashcard application remains deferred.
+
+Verify the updated logos, consistent navigation branding, favicon switching and skill-card overlap in both themes.
+
+Run relevant regression checks and report actual results. Preserve documentation of previously identified test failures and limitations.
+
+Record these owner decisions in the relevant documentation and AI interaction log.
+
+Push the corrections to the existing branch and update PR #7. Provide the latest commit hash and preview screenshots.
+
+Do not merge the pull request or introduce any additional features.
+
+Wait for my final acceptance before proceeding to Phase 6.

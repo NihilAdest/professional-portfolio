@@ -1,84 +1,200 @@
 # Professional Cybersecurity Portfolio
 
-> **Status: In development — Phase 5, v0.4A (static application integration) in review.**
-> v0.1 (multi-page structure and styling), v0.2 (content, project search, appearance modes), and v0.3 (Twilight and Sunset redesign) were merged by the owner. v0.4A adds three standalone browser applications (Pomodoro Timer, Task Tracker, Snake) to the Projects section; after the owner's acceptance review it also adds a unified search results grid, slower result motion, skill card hover, a fuller Sunset tree, and the GG24 Checkerboard (every page header) and Split G24 (footer) logos with a theme-aware favicon. These were checked in Chromium during development only. The release scope is six projects (three case studies, three static applications) on a fully static site; the AI Flashcard application is deferred until after the academic submission (D-070). Formal automated tests, cross-browser and screen-reader verification, and deployment have **not** been done yet. The MVP is not complete. This README is a preliminary skeleton containing the six sections required by the assignment. Sections marked *To be completed* will be filled in as the project progresses, based only on actual project events.
+**Author and project owner:** Gray Gonzalez  
+**Project:** AI-Assisted Software Engineering — University Final Project  
+**Release status:** Published, December 2026
 
-An AI-assisted professional cybersecurity portfolio website developed through a structured software development life cycle (SDLC), as a university final project in AI-assisted software engineering.
-
----
+[Live portfolio](https://nihiladest.github.io/professional-portfolio/) · [Source repository](https://github.com/NihilAdest/professional-portfolio) · [Testing report](docs/testing.md) · [Development evidence](screenshots/)
 
 ## 1. Project Overview
 
-**Project name:** Professional Cybersecurity Portfolio (working title; final name to be decided)
+The Professional Cybersecurity Portfolio is a multipage web application that presents my technical background, education, professional experience and projects to employers, recruiters, technical hiring managers and academic evaluators. It also serves as a practical demonstration of AI-assisted software engineering: the application was planned, specified, implemented, reviewed, tested and deployed through a structured development process in which I retained responsibility for engineering decisions.
 
-**Purpose:** A professional portfolio website presenting the owner's education, technical skills, experience, projects, and contact information to recruiters, technical hiring managers, employers, and academic evaluators. The project also demonstrates disciplined, AI-assisted engineering across all six SDLC areas.
+The site provides:
 
-**MVP features** (approved scope; implementation status in brackets):
+- Home, Projects, Skills, Experience, and About & Contact pages, with dedicated project overview pages and consistent navigation.
+- A featured-project carousel that automatically advances one project at a time, includes manual navigation, and mixes technical case studies with interactive applications.
+- Project discovery through title-prefix search, multiple tag filters, year filtering and a unified results grid when filtering is active.
+- Two independently designed appearance modes: Twilight, with a dark blue and cyan celestial atmosphere, and Sunset, with a warm landscape, animated vegetation and atmospheric effects. A System setting follows the visitor's appearance preference; explicit choices persist locally.
+- Animated skill cards, scroll-linked transitions, rotating experience highlights, custom GG24 branding and a theme-aware favicon.
+- Standalone browser applications that can be launched directly from the portfolio, each retaining its own interface and functionality.
+- Professional contact links to email, GitHub and LinkedIn.
 
-- Multi-page static site (Home, Projects with three case study pages, Skills, Experience, About & Contact) with consistent navigation, breadcrumbs, and back links (D-030, D-031) [implemented, v0.1]
-- Introduction, education, experience, technical skills, projects, and contact content from the owner's `docs/portfolio-content.md` [implemented, v0.2]
-- Project cards with expandable details; project title search (word-beginning matching), a multi-select tag filter with counts and removable chips, and a year filter (D-032, D-037, revised by D-043) [implemented, v0.3 refinement]
-- Interactive applications in the Projects section, each with an overview page and its own standalone page under `apps/`: Pomodoro Timer (existing coursework application), Task Tracker (reconstructed by ChatGPT from its recovered specifications), and Snake (new, created with ChatGPT); per-application CSP with Trusted Types and namespaced storage (D-057 to D-063) [implemented, v0.4A; pending owner review]
-- Owner acceptance refinements: one unified results grid whenever a search or filter is active, slower and smoother result motion, skill cards that enlarge on hover, a fuller Sunset tree, and the owner-selected GG24 Checkerboard (every page header, favicon) and Split G24 (footer) logos, with skill cards enlarging to about 1.25 (D-064 to D-071) [implemented, v0.4A; approved by the owner]
-- Home Featured projects carousel: all six projects, three at a time on desktop, advancing one card every 5.5 s with Previous and Next buttons, touch swipes, pauses on hover, focus and hidden tabs, and a static grid without JavaScript (D-072, the final authorized feature) [implemented, v0.4A; pending owner review]
-- Twilight (default), Sunset, and System appearance modes with a persisted explicit choice (D-040; Light/Dark/System in v0.2, D-034) [implemented, v0.3]
-- Progressively enhanced motion: reversible scroll-linked reveals, scroll-linked hero, theme crossfade, rotating experience highlights that link to the Experience page, a continuous atmospheric background (Twilight stars, shooting stars, meteor showers, animated constellation; Sunset warm palette, clouds, breeze, birds, sun shimmer, windswept tree with drifting leaves), search result animation; no pause control at the owner's direction (WCAG 2.2.2 likely not met, no conformance claimed); everything visible without JavaScript and static with reduced motion (D-041, D-042, D-045 to D-052) [implemented, v0.3; pending owner review]
-- Responsive and accessible desktop and mobile layouts [implemented; formal verification pending]
-- Email (owner-approved public address, D-044), LinkedIn, and GitHub links [implemented]; résumé link only when the owner approves one [not shown]
+### Project collection
 
-See [`docs/planning.md`](docs/planning.md) for full scope, deferred features, and milestones.
+| Project | Purpose | Type |
+| --- | --- | --- |
+| [Linux Firewall & Port Forwarding](https://nihiladest.github.io/professional-portfolio/projects/linux-firewall/) | Demonstrate default-deny firewall configuration and controlled service access in a virtualized Linux environment. | Technical case study |
+| [AWS VPC & Secure Cloud Networking](https://nihiladest.github.io/professional-portfolio/projects/aws-cloud-networking/) | Explain cloud network segmentation, routing and controlled administrative access. | Technical case study |
+| [AI-Assisted Professional Portfolio](https://nihiladest.github.io/professional-portfolio/projects/ai-assisted-portfolio/) | Explain the development of this website and its engineering workflow. | Technical case study |
+| [Pomodoro Timer](https://nihiladest.github.io/professional-portfolio/apps/pomodoro/) | Support focus and break sessions, task management, archiving and productivity tracking. | Existing coursework application, integrated and hardened |
+| [Task Tracker](https://nihiladest.github.io/professional-portfolio/apps/task-tracker/) | Create, complete, restore, filter and delete locally persisted tasks. | Coursework application reconstructed from recovered specifications |
+| [Snake](https://nihiladest.github.io/professional-portfolio/apps/snake/) | Provide a playable browser game with selectable difficulty, scoring, saved high scores and keyboard or touch controls. | New application developed during this project |
 
-**Live site:** Not yet deployed.
+The final release contains these six projects. An AI-powered flashcard application was considered but deferred because its backend, credential management, hosting and abuse-prevention requirements would increase release risk under the academic deadline. It is a future enhancement rather than an unfinished requirement of this release.
 
 ## 2. Architecture Summary
 
-*Design approved by the owner (PR #3 merged, D-026). v0.1 implemented the static multi-page structure, styles, CSP, and local development server (D-027 to D-031; PR #4 merged). v0.2 adds the JavaScript enhancements and real content (D-033 to D-036).*
+The application uses a static, client-side architecture. HTML provides the document structure and essential content, CSS controls presentation and responsive layouts, and modular vanilla JavaScript provides interactive behavior. There is no application backend, database, framework, build pipeline dependency or external AI API required at runtime. GitHub Pages hosts the application over HTTPS.
 
-Approved direction: a static, client-side site built with HTML5, CSS3, and vanilla JavaScript, hosted on GitHub Pages, with no backend, database, or framework. Essential content is static HTML; JavaScript adds project search, theme switching, and (from v0.3) motion as progressive enhancement. Playwright is planned for automated testing.
+```mermaid
+flowchart TD
+    O[Project owner] --> R[Human-reviewed pull requests]
+    A[AI implementation and review] --> R
+    R --> M[main branch]
+    M --> G[GitHub Pages]
+    G --> B[Visitor browser]
+    B --> P[Portfolio pages]
+    B --> S[Standalone applications]
+    P --> L[Browser localStorage]
+    S --> L
+```
 
-As built: ordinary HTML pages in folders (`projects/<slug>/`, `skills/`, `experience/`, `about/`); a shared stylesheet plus `css/visuals.css` (backgrounds, textures, artwork) and `css/motion.css` (v0.3); `js/theme-init.js` applies a saved appearance before first paint (Twilight by default); `js/main.js` (ES module) starts `js/modules/theme-toggle.js` (Twilight/Sunset/System), `js/modules/project-filter.js` (title search, tag filter, and year filter over the static cards), `js/modules/reveal.js` (fallback for scroll reveals), and `js/modules/experience-showcase.js`, `js/modules/ambient.js` independently; original decorative SVGs in `assets/decor/`; the same strict meta CSP with Trusted Types on every page; no inline code. Without JavaScript every page shows all content and no controls. Standalone applications live in `apps/<app>/` with their own HTML, CSS, JavaScript, storage key, and CSP, and are reached by ordinary links from overview pages in `projects/<app>/` (v0.4A). See [`docs/architecture.md`](docs/architecture.md) sections 22.10, 23, and 24.
+### Repository structure
 
-Originally proposed in Phase 3 ([`docs/architecture.md`](docs/architecture.md), [`docs/security.md`](docs/security.md)): one `index.html`; one stylesheet organized with cascade layers and design tokens; a tiny `theme-init.js` that applies a saved theme before first paint; an ES module entry (`main.js`) that initializes independent theme and project-filter modules; a strict meta Content Security Policy with no inline code, plus Trusted Types as defense in depth (enforcement to be verified); GitHub Pages publishing from `main` root with `.nojekyll`. See [`docs/decisions.md`](docs/decisions.md) (D-025, D-026).
+```text
+professional-portfolio/
+├── index.html
+├── about/                 About and contact page
+├── experience/            Professional experience page
+├── skills/                Technical skills page
+├── projects/              Project listing and individual overviews
+├── apps/                  Pomodoro, Task Tracker and Snake
+├── assets/                Illustrations, icons and project images
+├── css/                   Shared styling, visuals and motion
+├── js/                    Theme initialization and interaction modules
+├── tests/                 Snake unit tests and local preview server
+├── docs/                  Requirements, design, security and evidence records
+├── screenshots/           AI interaction and application evidence
+├── CLAUDE.md               Coding-agent instructions
+└── README.md               Project overview and engineering analysis
+```
 
-**Local preview (development only):** with Node.js installed, run `node tests/support/static-server.js` from the repository root and open `http://127.0.0.1:8000/professional-portfolio/`. The server needs no packages, listens on the loopback address only, and serves only the site files (the pages' `index.html` files, `css/`, `js/`, `assets/`).
+### Technical decisions
+
+| Decision | Rationale |
+| --- | --- |
+| Static multipage architecture | Provides direct links to projects, simple deployment and a small runtime attack surface. |
+| HTML, CSS and vanilla JavaScript | Keeps the site lightweight and avoids unnecessary runtime dependencies. |
+| Progressive enhancement | Essential portfolio content remains available without JavaScript; richer interactions enhance the experience when supported. |
+| Modular interactions | Separates theme management, filtering, motion, experience highlights and the project carousel so they can be maintained independently. |
+| Independent application directories | Allows future projects to retain different designs or technologies without rebuilding the portfolio. |
+| Browser localStorage | Provides client-side persistence without accounts or a database. Application-specific key namespaces prevent accidental collisions, not security isolation. |
+| Responsive design tokens | Adjusts content width, type, spacing and artwork placement for different CSS viewport widths without manipulating browser zoom. |
+| Security by design | Uses local resources, restrictive per-page meta Content Security Policies, safe text-rendering APIs and Trusted Types where supported. |
+| Human-controlled Git workflow | AI changes are isolated in branches and reviewed by the owner before merging. |
+
+The architecture evolved beyond the initial single-page proposal. The final responsive changes in [PR #9](https://github.com/NihilAdest/professional-portfolio/pull/9) address standard laptop layouts by narrowing the content area, adjusting typography and revealing the Sunset tree at smaller desktop widths. The standalone applications remain separate from the portfolio's visual system.
+
+### Run locally
+
+Prerequisites: Git and Node.js. No npm installation is required for the website or its included unit tests.
+
+```bash
+git clone https://github.com/NihilAdest/professional-portfolio.git
+cd professional-portfolio
+node tests/support/static-server.js
+```
+
+Open <http://127.0.0.1:8000/professional-portfolio/> in a browser. Stop the preview server with `Ctrl+C`. The server is intended for local development and listens on the loopback interface; production hosting does not execute this Node.js server.
+
+Run the included Snake logic tests from the repository root:
+
+```bash
+node --test tests/apps/snake/engine.test.cjs
+```
+
+### Deployment and verification
+
+The public release is hosted through GitHub Pages from the `main` branch and repository root, using `.nojekyll` for static publishing. The final responsive implementation was merged in PR #9 (`65de05e`), and the owner subsequently observed the corrected public homepage in both appearance modes. The release was confirmed visually on December 6, 2026, Eastern time.
+
+The independent Snake unit-test run passed all 10 tests before the responsive-only changes. The most recent Claude-reported browser test suite for PR #9 recorded 621 passing regression checks and three outstanding Sunset animation failures, along with passing targeted layout, carousel, application and hover checks. These are not independent reruns of the cloud test suites. See [testing documentation](docs/testing.md) for test scope, observed results, reproducibility limits and unresolved issues.
 
 ## 3. AI Models and Tools Used
 
-*To be completed as the project progresses. Only tools actually used will be listed.*
-
-| Tool | Role so far |
+| AI model or tool | Role in the project |
 | --- | --- |
-| ChatGPT (GPT-6.2) | Primary engineering advisor: initial project planning and roadmap; drafting the persistent Claude project instructions, `assignment.md`, `project-context.md`, the starter prompt, and task specifications; cross-model evaluation (including review of PR #1); diagnosing the local PowerShell npm issue |
-| Claude (Opus 5.5) | Primary implementation agent: technical evaluation, planning and requirements documentation, agent instructions; later implementation and testing |
+| ChatGPT (GPT-6.2) | Engineering advisor, project planning, requirement clarification, prompt and context preparation, cross-model review, design alternatives, security and testing guidance, reconstruction of Task Tracker, creation of Snake, and final documentation assistance. |
+| Claude (Opus 5.5), through Claude Code cloud work threads | Primary implementation agent: repository changes, architecture and specification files, CSS and JavaScript implementation, application integration, automated browser checks, pull requests and iterative corrections. |
 
-Additional AI tools are optional and will be added only when justified.
+Non-AI supporting tools included Git and GitHub for version control, Visual Studio Code for local review, Node.js for the development server and unit tests, Playwright/Chromium in Claude's verification environment, Firefox-based local browser review, and GitHub Pages for publication.
+
+I acted as project owner and decision-maker. The two AI systems had complementary responsibilities rather than both independently changing the same code. ChatGPT helped translate my requests into scoped implementation tasks and evaluate outcomes; Claude performed repository implementation and returned results for my review. I retained control over the scope, visual choices, final acceptance and merges.
 
 ## 4. AI Engineering Analysis
 
-*To be completed. This section will be grounded in the entries recorded in [`docs/ai-interaction-log.md`](docs/ai-interaction-log.md), including AI successes, mistakes, corrections, tradeoffs, and prompting strategies.*
+### Prompt engineering
+
+The most useful prompts included a clear goal, the repository and branch, existing constraints, requested changes, prohibited changes, test expectations and completion criteria. For example, the static application integration prompt separated the existing portfolio from the three application runtimes and required Claude to preserve each application's functionality and appearance. It also required review of unsafe DOM operations, storage namespaces and relative paths.
+
+Vague aesthetic descriptions were less effective when they did not establish measurable acceptance criteria. During production testing, the first responsive correction moved the profile card and reduced the heading but did not achieve the overall proportions I wanted. The second prompt used actual reference screenshots, specified viewport dimensions, clarified that the whole portfolio scale needed adjustment, and prohibited forced browser zoom. This made the goal more concrete and reduced ambiguity.
+
+### Context engineering
+
+Persistent project instructions and shared context files helped maintain continuity across multiple implementation threads. The project maintained a planning document, requirements, architecture, security specification, decision log and AI interaction history. These files gave Claude the project's constraints and reduced reliance on conversational memory alone.
+
+Context still required maintenance. The original single-page design became a multipage portfolio, the appearance modes evolved, and the release scope changed. Later owner decisions had to take precedence over earlier assumptions. Keeping historical records rather than silently replacing them made it possible to explain why the design changed.
+
+### Specification engineering
+
+Functional and non-functional requirements, personas, user stories and acceptance criteria were established before implementation. One concrete example occurred when the original Task Tracker code could not be located. The recovered requirements specified a 100-character task limit, while a later task document specified 200. The recovered agent instructions established the precedence of requirements, so the reconstructed application used 100 characters. This prevented an implementation detail from overriding the intended specification.
+
+The same approach was used to define the search matching rules, application boundaries, theme persistence, responsive behavior, security restrictions and feature acceptance criteria.
+
+### Loop engineering and human review
+
+The implementation workflow consisted of specification, AI implementation, test reporting, independent review, feedback, correction and owner-controlled merge. The portfolio progressed through a structural foundation, professional content and search, visual redesign, static application integration, branding and carousel refinements, and production responsive corrections. Nine numbered pull requests were merged during the project before final documentation.
+
+The responsive issue illustrates why passing automated checks is not sufficient by itself. PR #8 satisfied Claude's chosen measurements but did not satisfy my actual visual goal on my laptop. I rejected the result in practice even though the first patch had already been merged, clarified the requirement and authorized PR #9. After the second patch, the local and deployed layouts were compared. The public site initially appeared to show the previous composition, but later displayed the corrected layout. This reinforced the distinction between code correctness, owner acceptance and deployment verification.
+
+### Model selection and orchestration
+
+Using separate AI roles made it possible to combine planning and critical review with repository-oriented implementation. ChatGPT prepared the reconstructed Task Tracker and new Snake source and helped specify the integration; Claude integrated those applications alongside the existing Pomodoro application. This division reduced redundant implementation work and gave me a second perspective when assessing AI proposals.
+
+Model outputs were not treated as authoritative merely because two systems agreed. I inspected the application myself, controlled the Git merges, and used observed failures to request corrections.
+
+### Strengths, failures and tradeoffs
+
+AI was particularly effective at turning structured requirements into working code, preparing repetitive documentation, producing alternative UI concepts, integrating application source files and creating automated checks. These capabilities allowed the project to expand beyond a basic portfolio into a more substantial interactive website.
+
+The main difficulties were inconsistent interpretations of visual requirements, outdated or intermittent tests, the need to verify AI-generated claims, and time and usage constraints. An earlier search implementation needed refinement to match the intended title-based behavior. The responsive correction required two passes, and some Sunset animation expectations remained out of date. A Pomodoro timer check and an Experience keyboard check also showed intermittent behavior during development. The final testing report preserves these limitations instead of presenting a misleading all-pass result.
+
+Security decisions involved tradeoffs as well. Reviewing the existing Pomodoro code led to replacing unsafe HTML-writing operations, while the flashcard application introduced credential and hosting concerns. Deferring that application allowed the final website to remain entirely static and removed an unnecessary API exposure from the release. GitHub Pages simplifies hosting but limits control over response headers; browser storage namespaces avoid accidental collisions but are not security boundaries.
+
+The project intentionally prioritized a functional, reviewable release and complete academic evidence over perfect visual polish or unlimited feature expansion.
 
 ## 5. Engineering Reflection
 
-*To be completed by the owner at the end of the project.*
+Without AI, I would have started with a smaller static portfolio, written the HTML and CSS manually, and gradually added individual JavaScript features. I would still have needed to define the requirements, choose a project structure, review security implications, test the interface and deploy it. The difference would have been the amount of time available for advanced animations, multiple themes, independent applications and supporting documentation. I likely would have limited the initial release to the core pages and a smaller project showcase.
 
-## Deployment
+AI helped me turn broad ideas into more specific engineering tasks and iterate through implementation faster. Rather than spending the entire project writing every line of code myself, I could focus on what the application should accomplish, how its architecture should support future projects, which security constraints mattered and whether the finished behavior matched my expectations. The collaboration also made it easier to explore design alternatives before deciding on the final appearance.
 
-*To be completed in Phase 7.* Deployment instructions for GitHub Pages will be documented here once deployment has been performed and verified.
+At the same time, AI introduced work that I would not have encountered in exactly the same way during manual development. Generated changes needed review, vague requests could lead to the wrong implementation, and large amounts of generated documentation and code increased the amount of material to inspect. Automated results sometimes gave confidence in the wrong acceptance criteria. The first responsive correction demonstrated this clearly: a technically measurable improvement was not the same as solving the experience I was describing.
+
+I learned that effective AI-assisted engineering is not simply asking a model to create a finished application. It requires specifying the problem, maintaining context, establishing boundaries, making deliberate tradeoffs and verifying the result. The AI can accelerate implementation, but the responsibility for deciding whether a requirement has actually been satisfied remains with the engineer. Version control and independent review were especially valuable because they made changes traceable and prevented the implementation agent from having final authority over the release.
+
+The experience also changed how I think about scope management. An additional AI-enabled application sounded attractive, but adding a backend and managing API credentials would have introduced risks disproportionate to the time available. Deferring that feature was an engineering decision, not simply a reduction in ambition. A smaller reliable release was more appropriate than a larger incomplete one.
+
+In future projects, I would establish representative browser and device acceptance tests earlier, preserve reproducible automated test scripts in the repository, and define visual acceptance using reference screenshots and actual viewport measurements before implementation. I would also allocate more time for security verification, accessibility testing and documentation review. AI will remain a useful engineering collaborator, but I would continue to treat its implementation and test reports as evidence to evaluate rather than conclusions to accept without verification.
 
 ## 6. Supporting Documentation and Context Files
 
-| File | Purpose | Status |
-| --- | --- | --- |
-| [`CLAUDE.md`](CLAUDE.md) | Authoritative agent instructions and AI development workflow | Draft (Phase 1; refined in Phase 4) |
-| [`docs/assignment.md`](docs/assignment.md) | Original assignment instructions (authoritative academic requirements) | Original |
-| [`docs/project-context.md`](docs/project-context.md) | Original Phase 0 project context (historical preliminary baseline) | Original, with status note |
-| [`docs/planning.md`](docs/planning.md) | Project plan and risk assessment | Approved (Phase 1) |
-| [`docs/decisions.md`](docs/decisions.md) | Engineering decision log | Living document |
-| [`docs/portfolio-content.md`](docs/portfolio-content.md) | Owner-supplied public-facing content and content rules for v0.2 (context file) | Supplied by the owner (D-033) |
-| [`docs/image-guidelines.md`](docs/image-guidelines.md) | Image organization, licensing, credits register, alternative text | Created in v0.3 |
-| [`docs/ai-interaction-log.md`](docs/ai-interaction-log.md) | AI interactions, orchestration, evaluations, corrections, evidence references | Living document |
-| [`docs/requirements.md`](docs/requirements.md) | Functional, non-functional, and content requirements; personas; user stories; acceptance criteria; traceability | Approved (PR #2 merged); RC-01 and RC-02 applied (PR #3 merged) |
-| [`docs/architecture.md`](docs/architecture.md) | System architecture, UI/UX design, wireframes, extensibility, showcase and deployment architecture | Approved (PR #3 merged) |
-| [`docs/security.md`](docs/security.md) | Threat model, Content Security Policy, security and privacy controls, residual risks | Approved (PR #3 merged) |
-| `docs/testing.md` | Testing strategy, actual results, production verification | Planned (Phase 6) |
-| `screenshots/` | Screenshots of all AI prompts and interactions and of the application, in phase folders `00-setup/` through `08-final-application/` | Planned; no screenshots committed yet |
+| File | Purpose |
+| --- | --- |
+| [CLAUDE.md](CLAUDE.md) | Persistent implementation-agent instructions, constraints and Git workflow. |
+| [Assignment](docs/assignment.md) | Original academic project requirements. |
+| [Project context](docs/project-context.md) | Historical context supplied to the implementation agent. |
+| [Planning](docs/planning.md) | Scope, constraints, risks and development roadmap. |
+| [Requirements](docs/requirements.md) | Functional and non-functional requirements, personas, stories and acceptance criteria. |
+| [Architecture](docs/architecture.md) | System structure, UI/UX design and technical decisions. |
+| [Security](docs/security.md) | Threat model, security specification, privacy and residual risks. |
+| [Decision log](docs/decisions.md) | Owner decisions and requirement evolution. |
+| [Portfolio content](docs/portfolio-content.md) | Public content supplied to the implementation agent. |
+| [Image guidelines](docs/image-guidelines.md) | Image usage, organization, licensing and accessibility guidance. |
+| [Application documentation](docs/apps/README.md) | Application provenance and individual documentation. |
+| [AI interaction log](docs/ai-interaction-log.md) | Historical AI work, iterations, mistakes and owner feedback. |
+| [Final release and interaction addendum](docs/release-log.md) | Final independent checks, deployment, acceptance and documentation activity. |
+| [Testing report](docs/testing.md) | Test strategy, actual reported and independently observed results, limitations and reproduction instructions. |
+| [Screenshots](screenshots/) | AI prompts, development interactions, corrections, testing and completed application evidence; individual capture completeness must be confirmed by the owner. |
+
+The supporting documents retain earlier design decisions and historical status statements. This README, the testing report, the release addendum and the latest approved decisions describe the final release. Screenshot coverage and final evidence upload are subject to the owner's review; the existence of a log entry alone does not prove a screenshot was captured.

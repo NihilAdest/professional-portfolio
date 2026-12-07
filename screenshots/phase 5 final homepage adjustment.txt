@@ -1,0 +1,56 @@
+# Phase 5 — Final Homepage Project Carousel
+
+I approve the latest branding and skill-card refinements.
+
+I am requesting one final feature adjustment before concluding implementation. Continue on the existing `feature/static-app-showcase` branch and PR #7.
+
+## Homepage Featured Projects Carousel
+
+Replace the current static Featured Projects grid on the homepage with an automatically advancing horizontal carousel.
+
+Include all six existing projects:
+
+1. Linux Firewall & Port Forwarding.
+2. AWS VPC & Secure Cloud Networking.
+3. AI-Assisted Professional Portfolio.
+4. Pomodoro Timer.
+5. Task Tracker.
+6. Snake.
+
+Reuse the existing project card designs, content, links and visual styling.
+
+### Carousel behavior
+
+- Display three project cards simultaneously at normal desktop widths.
+- Automatically advance exactly one card at a time, not an entire group of three.
+- Follow the existing Experience carousel's automatic advancement timing, smooth animation behavior and interaction lifecycle wherever applicable.
+- Use a continuous horizontal sliding animation rather than abruptly replacing cards.
+- Loop seamlessly through all six projects.
+- Allow technical case studies and interactive applications to appear alongside one another.
+- Add small previous and next chevron buttons at the far left and right of the carousel.
+- Each button must advance or reverse exactly one card.
+- Position the controls outside the cards without obscuring card content.
+- Resume automatic advancement after manual interaction using the existing carousel's timing conventions.
+- Pause automatic advancement while the carousel is hovered, contains keyboard focus or the browser tab is inactive.
+- Preserve reduced-motion support.
+- Provide accessible button labels and appropriate keyboard interaction.
+- Support responsive layouts and touch navigation.
+- Prevent clipping, unintended horizontal page overflow, duplicate focusable elements and layout shifts.
+
+Preserve the existing Featured Projects heading and View All Projects link.
+
+Do not modify the dedicated Projects page, its search functionality or the existing Experience carousel.
+
+Do not modify the approved branding, atmospheric animations, skill-card hover effect, standalone applications or other website sections.
+
+The AI Flashcard application remains deferred.
+
+Run relevant carousel, navigation, application and regression checks. Document actual results and any remaining limitations.
+
+Update the decision log and AI interaction documentation to reflect this final owner-requested adjustment.
+
+Push the changes to PR #7, provide the latest commit hash and concise verification results.
+
+Do not merge PR #7.
+
+This is the final authorized feature implementation. After my acceptance, development will be frozen and we will proceed to testing, public deployment and final academic documentation.

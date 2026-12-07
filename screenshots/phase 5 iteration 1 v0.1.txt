@@ -1,0 +1,232 @@
+# Phase 5 — Iteration 1: Visual and Structural Foundation (v0.1)
+
+I have reviewed your implementation readiness assessment with ChatGPT. Phase 4 is complete, and I am now authorizing application development.
+
+## 1. Authorization and Repository Workflow
+
+Repository: NihilAdest/professional-portfolio
+
+Create a feature branch named `feature/portfolio-foundation` from the latest approved main branch.
+
+You are authorized to initiate one cloud work thread for this implementation iteration, create and modify the necessary application files, execute relevant development and verification commands, commit changes, push the branch, and create a pull request.
+
+Do not push directly to main or merge your own pull request.
+
+## 2. Authoritative Context
+
+Before implementation, consult:
+
+- CLAUDE.md
+- docs/requirements.md
+- docs/architecture.md
+- docs/security.md
+- docs/planning.md
+- docs/decisions.md
+
+Follow the approved specifications rather than relying exclusively on conversation history.
+
+The implementation readiness assessment and this authorization establish the current iteration scope.
+
+## 3. Implementation Scope
+
+Build the visual and structural foundation of the professional portfolio website.
+
+Implement:
+
+- Semantic HTML5 document structure.
+- Header and responsive anchor-based navigation.
+- Accessible skip navigation link.
+- Professional hero and introduction section.
+- About Me and biography section.
+- Education section.
+- Professional experience section.
+- Categorized technical skills section.
+- Technical project cards.
+- Native expandable project details.
+- Contact section.
+- Conditional placement for a future résumé link.
+- Footer.
+- Responsive CSS layouts.
+- Approved light and dark theme styling.
+- Reusable design tokens and component styles.
+- Approved Content Security Policy and referrer policy.
+- Local favicon.
+- GitHub Pages-compatible relative asset paths.
+- Hardened local HTTP development server.
+
+Keep all essential content accessible without JavaScript.
+
+Theme and filtering controls must remain hidden until their functionality is implemented in Iteration 2. Do not display nonfunctional controls.
+
+## 4. Visual Design Expectations
+
+Follow the approved color palette, wireframes, architecture documentation, typography, and responsive design specifications.
+
+The website should look like a polished professional technology portfolio rather than a generic résumé template.
+
+Prioritize:
+
+- Strong visual hierarchy.
+- Generous and consistent spacing.
+- A distinctive professional hero section.
+- Readable typography.
+- Clear separation between sections.
+- Thoughtful project and experience card layouts.
+- Restrained use of teal accents.
+- Consistent light and dark appearance.
+- Professional presentation on both desktop and mobile devices.
+
+Use subtle neutral borders for ordinary cards rather than accent-colored borders on every card.
+
+Reserve accent colors for selected states, calls to action, interactive elements, and important visual emphasis. Validate newly introduced color combinations against the approved contrast requirements.
+
+Do not introduce continuously animated backgrounds or advanced scroll effects in this iteration.
+
+Maintain a design that can accommodate these enhancements later without substantial restructuring.
+
+## 5. Personal Content
+
+The portfolio owner's name is Gray Gonzalez.
+
+The professional focus is cybersecurity, network security, systems administration, and IT infrastructure.
+
+The owner is completing a Computer Science degree with a concentration in Cybersecurity at the University of North Carolina at Charlotte, with expected completion in December 2026.
+
+Use clearly marked development placeholders for other personal content that has not yet been supplied or approved.
+
+Do not invent:
+
+- Employment history.
+- Professional accomplishments.
+- Certifications.
+- Academic achievements.
+- Project outcomes.
+- Contact information.
+- Proficiency ratings.
+- Testimonials.
+
+Do not claim that the degree has already been awarded.
+
+The owner intends to provide consolidated portfolio content during Iteration 2.
+
+Do not create dead contact links, fake résumé downloads, or misleading project links. Omit unavailable links until their destinations are approved.
+
+## 6. Application Structure
+
+Follow the approved architecture and implementation readiness assessment.
+
+Expected files include:
+
+- index.html
+- css/styles.css
+- tests/support/static-server.js
+- assets/ containing the local favicon and any necessary approved assets
+- .nojekyll
+- .gitignore
+
+Additional files may be introduced only when necessary to satisfy the authorized scope and approved architecture.
+
+Do not create unnecessary empty modules, speculative infrastructure, or unused dependencies.
+
+Preserve clear component boundaries so that additional theme, filtering, animation, visualization, and showcase modules can be introduced later.
+
+## 7. Security and Accessibility
+
+Follow docs/security.md and the approved requirements.
+
+In particular:
+
+- Implement the approved meta-based CSP, including the Trusted Types directives.
+- Do not use inline scripts, inline styles, or inline event handlers.
+- Do not introduce external scripts, fonts, analytics, or third-party services.
+- Avoid unsafe DOM manipulation.
+- Maintain keyboard accessibility and visible focus indicators.
+- Use semantic landmarks and a logical heading hierarchy.
+- Respect applicable color contrast and responsive layout requirements.
+- Preserve content accessibility without JavaScript.
+- Do not expose credentials or unapproved personal information.
+
+The local HTTP server must bind to loopback by default, prevent directory traversal, and restrict served files to intended public application resources.
+
+Use an explicit resource allowlist or similarly restrictive approach rather than exposing the entire repository unnecessarily.
+
+Do not serve .git, documentation, credentials, test files, development dependencies, or unrelated local files.
+
+## 8. Verification
+
+Before submitting the pull request:
+
+- Start the local development server.
+- Verify that the main page and its required assets load.
+- Inspect desktop and mobile layouts using available browser tools.
+- Check for unintended horizontal overflow.
+- Verify navigation links and native expandable project details.
+- Verify that essential content remains accessible without JavaScript.
+- Inspect both light and dark appearance modes.
+- Check the browser console for unexpected errors.
+- Verify relevant local server security behavior.
+- Review the implementation against applicable requirement IDs.
+
+Use available Chromium browser verification capabilities.
+
+Do not install Playwright or its browser dependencies during this iteration. Formal automated test infrastructure will be authorized during the release iteration.
+
+If an intended verification cannot be performed, report it as unverified rather than claiming success.
+
+Provide desktop and mobile preview screenshots if your environment supports capturing them.
+
+## 9. Documentation
+
+Update relevant documentation to reflect actual implementation progress.
+
+Record:
+
+- The Phase 4 implementation readiness assessment.
+- The finalized implementation iteration scope.
+- The decision to use neutral card borders with restrained accent colors.
+- The Phase 3 human-controlled merge and successful local synchronization.
+- Significant implementation decisions.
+- Any genuine implementation errors, failed approaches, corrections, or limitations.
+- Actual verification results.
+
+Update planning.md to reflect native expandable project cards being implemented in Iteration 1.
+
+Maintain the interaction log and decision log.
+
+Keep screenshot capture and repository inclusion unverified unless I explicitly confirm them.
+
+Do not present the complete MVP as finished.
+
+## 10. Restrictions
+
+Do not:
+
+- Implement project filtering or theme persistence prematurely.
+- Import my existing flashcard or Pomodoro applications.
+- Implement the interactive showcase.
+- Introduce advanced animations or visualizations.
+- Install unnecessary dependencies.
+- Configure GitHub Pages.
+- Publish unapproved personal information.
+- Introduce a backend, database, framework, or external API.
+- Merge your own pull request.
+- Advance to Iteration 2 without authorization.
+
+## 11. Completion Criteria
+
+Submit a pull request containing the completed v0.1 visual and structural foundation.
+
+Report:
+
+1. Pull request URL and branch name.
+2. Files created and modified.
+3. Implemented components and relevant requirement IDs.
+4. Actual verification commands and results.
+5. Desktop and mobile preview results.
+6. Security and accessibility observations.
+7. Bugs encountered and corrections made.
+8. Known limitations and incomplete requirements.
+9. Exact local preview instructions for my Windows VS Code environment.
+10. Information required before Iteration 2.
+
+Wait for my review and approval before proceeding.

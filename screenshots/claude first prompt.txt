@@ -1,0 +1,181 @@
+Project Initialization — AI-Assisted Professional Portfolio
+1. Project Background
+I am completing a university final project for a course on AI-assisted software engineering. The assignment requires me to develop a complete, functional software application while demonstrating effective engineering practices and purposeful AI collaboration throughout the Software Development Life Cycle (SDLC).
+I have chosen to develop a professional personal portfolio website. I want this application to satisfy my academic requirements while also serving as a realistic foundation for a website I can use professionally after graduation.
+I do not want this project to be a generic AI-generated website that merely satisfies a grading rubric. I want it to be thoughtfully engineered, visually professional, functional, maintainable, and capable of future expansion.
+2. Personal and Professional Direction
+I am a Computer Science student with a concentration in Cybersecurity at the University of North Carolina at Charlotte.
+My primary professional interests include:
+
+* Cybersecurity
+* Security engineering
+* Network security
+* Systems administration
+* Cloud infrastructure
+* Endpoint security
+* Security operations
+* Digital forensics
+
+The website should eventually showcase my education, technical skills, professional experience, relevant projects, résumé, and professional contact information.
+The intended audience includes recruiters, technical hiring managers, potential employers, academic evaluators, and professional connections.
+All personal and professional content must be based on information I provide or explicitly approve. Do not fabricate accomplishments, experience, qualifications, or certifications.
+3. AI Collaboration and Engineering Workflow
+I am using ChatGPT as my primary engineering advisor and Claude as my primary implementation agent.
+ChatGPT will assist me with:
+
+* Understanding software engineering concepts.
+* Establishing project objectives and scope.
+* Developing requirements and specifications.
+* Planning system architecture and UI design.
+* Preparing implementation instructions.
+* Evaluating technical decisions.
+* Reviewing implementation results.
+* Identifying issues and potential improvements.
+* Ensuring compliance with the academic requirements.
+
+Claude will primarily assist me with:
+
+* Implementing approved specifications.
+* Creating and maintaining project files.
+* Generating and refactoring source code.
+* Debugging and troubleshooting.
+* Developing and executing tests.
+* Evaluating technical feasibility.
+* Maintaining accurate engineering documentation.
+* Identifying technical issues and recommending improvements.
+
+I may introduce Gemini or other AI tools for independent review or specialized tasks when there is a clear engineering benefit.
+I remain the project owner, lead engineer, and final decision-maker. Neither ChatGPT nor Claude has unilateral authority over the project's direction.
+I expect Claude to critically evaluate the instructions it receives rather than blindly follow potentially flawed technical recommendations. When you identify a significant concern, explain the issue, provide alternatives, and recommend a solution.
+4. Preliminary Application Scope
+The proposed website may include the following sections:
+
+* Home and professional introduction
+* About me
+* Education
+* Professional experience
+* Technical skills
+* Technical projects
+* Résumé
+* Professional contact information
+
+Potential interactive functionality includes:
+
+* Dynamic project filtering by technical category.
+* Project search functionality.
+* Detailed project views.
+* Light and dark visual themes.
+* Persistent theme preferences.
+* Responsive desktop and mobile navigation.
+* Résumé viewing and downloading.
+* Accessible keyboard navigation.
+
+These are preliminary proposals, not finalized functional requirements.
+We will determine the minimum viable product (MVP), optional features, and future expansion opportunities during formal project planning and requirements engineering.
+5. Preliminary Technical Direction
+The current proposed technology stack consists of:
+
+* HTML5
+* CSS3
+* JavaScript
+* JSON
+* LocalStorage
+* Git
+* GitHub
+* GitHub Pages
+* Visual Studio Code
+* Playwright
+* Markdown
+
+The preliminary architecture is a lightweight client-side web application without a dedicated backend, database, or authentication system.
+The reasoning behind this proposal is to minimize unnecessary complexity while still supporting meaningful application functionality, modularity, accessibility, testing, security, and maintainability.
+GitHub Pages is currently the preferred deployment option because the assignment already requires a public GitHub repository, and I want to retain ownership and access to the website after graduation.
+However, these technical decisions remain subject to evaluation and approval. If there are compelling reasons to use an alternative technology, framework, architecture, or hosting solution, explain those reasons and their associated tradeoffs.
+6. Academic and Documentation Requirements
+The project must cover all six SDLC areas:
+
+1. Project planning.
+2. Requirements engineering.
+3. System design and UI design.
+4. Implementation.
+5. Testing.
+6. Documentation.
+
+It must also demonstrate the following AI-assisted software engineering concepts:
+
+* Prompt engineering
+* Context engineering
+* Specification engineering
+* Loop engineering
+* Model selection
+* AI orchestration
+* Critical evaluation of AI-generated solutions
+
+The final deliverable must include a public GitHub repository containing:
+
+* Complete application source code.
+* Required project assets.
+* A comprehensive README.md.
+* A screenshots directory documenting AI prompts and interactions.
+* Screenshots of the completed application.
+* Supporting engineering documentation.
+* Context files and instructions provided to AI agents.
+* Testing documentation and applicable test files.
+
+The original assignment instructions will be provided as a project context file and should serve as the authoritative reference for academic requirements.
+An important part of this assignment is demonstrating that I remain in control of the engineering process.
+Consequently, we must document genuine AI successes, mistakes, failed approaches, rejected recommendations, corrective iterations, and engineering decisions. Do not fabricate these examples or deliberately introduce errors to satisfy this requirement.
+7. Development Approach
+Development will proceed incrementally through defined phases:
+
+* Phase 0: Project and development environment setup.
+* Phase 1: Project planning.
+* Phase 2: Requirements engineering.
+* Phase 3: System architecture and UI/UX design.
+* Phase 4: AI context and specification engineering.
+* Phase 5: Iterative implementation.
+* Phase 6: Testing and validation.
+* Phase 7: Deployment.
+* Phase 8: Final documentation and submission.
+
+Each phase will have defined objectives, deliverables, constraints, and completion criteria.
+Implementation tasks will generally follow an iterative process involving specification, implementation, review, testing, correction, and approval.
+Do not independently advance to later phases or implement features that have not been authorized.
+8. Current Task
+We are currently in Phase 0: Project Setup.
+This initial interaction is intended to establish shared project understanding, evaluate preliminary proposals, and prepare for structured development.
+Read the persistent project instructions and all available project context files before responding.
+For your initial response, provide the following:
+A. Project Understanding
+Summarize the project's purpose, intended audience, professional objectives, and academic requirements.
+B. AI Collaboration
+Explain your understanding of the division of responsibilities between myself, ChatGPT, Claude, and any additional AI tools.
+C. Technical Evaluation
+Evaluate the preliminary technology stack, client-side architecture, development workflow, and proposed hosting solution.
+Identify potential limitations and explain whether they are significant for this particular application.
+D. Risk Assessment
+Identify preliminary risks related to:
+
+* Academic requirements
+* Scope creep
+* Development complexity
+* Security and privacy
+* Accessibility
+* Maintainability
+* Performance
+* Deployment
+* AI context consistency
+* AI usage limits
+
+E. Recommendations
+Identify any technically justified improvements to the proposed approach. Explain the benefits, drawbacks, and relevance of each recommendation.
+Clearly distinguish necessary changes from optional improvements.
+F. Information and Dependencies
+Identify any information, specifications, decisions, tools, or environment configurations you will require before beginning implementation.
+Distinguish information needed immediately from information that can be established during later phases.
+9. Restrictions for This Interaction
+Do not generate application code, create project files, execute terminal commands, install dependencies, configure hosting, or begin implementation during this interaction.
+Do not treat preliminary recommendations as approved decisions.
+Do not initiate additional development threads or delegate implementation work.
+Provide your evaluation in a structured response that I can review with ChatGPT before approving the next steps.
+Wait for further authorization after completing this initial evaluation.

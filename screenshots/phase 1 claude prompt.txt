@@ -1,0 +1,135 @@
+# Phase 1 — Project Planning and Repository Documentation Initialization
+
+Phase 0 is complete. My GitHub repository is connected to the Claude project, and I have successfully cloned and verified it locally in VS Code.
+
+Repository: NihilAdest/professional-portfolio
+
+Local development tools verified:
+
+- Git 2.56.0.windows.2
+- Node.js v24.21.0
+- npm 11.19.0
+
+PowerShell blocks npm.ps1 under its current execution policy. Running npm.cmd successfully resolves this issue without modifying the system's security policy.
+
+## Authorization
+
+You are now authorized to initiate one cloud work thread for repository documentation initialization and formal project planning.
+
+Create a feature branch named `docs/project-planning` from the latest main branch.
+
+Verify that the work thread can access the repository. Report any actual access or permission failures.
+
+Do not begin application implementation.
+
+## Project Planning Requirements
+
+Create a complete but concise project plan based on our approved decisions and the original assignment requirements.
+
+Project purpose: Develop a professional cybersecurity portfolio website that satisfies the university AI-assisted software engineering final project and provides a maintainable foundation for future professional use.
+
+Target completion: December 6, 2026, before midnight. Extended submission availability through December 8 is a contingency only.
+
+Development approach: MVP-first, with three major implementation iterations: foundation, functionality, and release.
+
+Approved MVP:
+
+- Single-page website using semantic HTML and anchor navigation.
+- Professional introduction, education, experience, technical skills, projects, and contact sections.
+- Static HTML project cards with category data attributes.
+- Native expandable project details using details elements.
+- JavaScript category filtering with an All option and accessible result announcements.
+- Filter controls hidden until JavaScript initializes.
+- Persistent light/dark theme preferences with defensive localStorage handling.
+- Responsive desktop and mobile layouts.
+- Accessible navigation and interaction controls.
+- Professional contact and profile links.
+- Résumé PDF link if public-safe content is available.
+- GitHub Pages deployment.
+
+Deferred features include JSON-based content management, project search, separate project pages, contact forms, backend services, databases, CI pipelines, axe-core integration, analytics, blogging, and custom domains.
+
+## Required Files
+
+Create or update only the following documentation files:
+
+1. `docs/assignment.md`
+   - Preserve the original professor-provided assignment instructions.
+
+2. `docs/project-context.md`
+   - Preserve the original project context.
+   - Clearly identify its preliminary nature and reference the subsequently approved decisions.
+
+3. `docs/planning.md`
+   - Project overview and purpose.
+   - Objectives and intended audience.
+   - MVP scope and deferred features.
+   - Constraints and assumptions.
+   - Technology selection and rationale.
+   - SDLC roadmap and development milestones.
+   - Risk assessment and mitigation strategies.
+   - Definition of project completion.
+   - Distinguish academic requirements from our chosen engineering approach.
+
+4. `docs/decisions.md`
+   - Record approved engineering decisions, alternatives considered, and rationale.
+   - Include the decision to replace JSON-based project rendering with static HTML and JavaScript enhancement.
+   - Include our MVP-first strategy, hosting choice, version control workflow, context management strategy, documentation consolidation, and accessibility decisions.
+   - Identify outstanding decisions without inventing approvals.
+
+5. `CLAUDE.md`
+   - Establish authoritative repository-level agent instructions.
+   - Include approved architecture constraints, development permissions, security expectations, testing expectations, documentation responsibilities, and human approval requirements.
+   - Require consultation of applicable context files before implementation.
+   - Prohibit direct pushes to main, autonomous merges, unauthorized phase progression, and fabrication of results.
+
+6. `docs/ai-interaction-log.md`
+   - Record the genuine AI interactions and engineering decisions that have occurred so far.
+   - Document ChatGPT's planning role and Claude's implementation role.
+   - Document the initial context engineering process.
+   - Document Claude's initial technical evaluation.
+   - Document the revised deadline and resulting MVP scope reduction.
+   - Document Claude's inconsistency concerning JSON rendering and progressive enhancement, ChatGPT's identification of the inconsistency, my corrective instruction, and Claude's acknowledgment.
+   - Document the approved version control workflow and known cloud environment limitations.
+   - Document the PowerShell npm issue and successful npm.cmd workaround.
+   - Mark screenshot capture as unverified unless explicitly confirmed by me.
+   - Do not fabricate interactions, quotations, screenshot references, or testing results.
+
+7. `README.md`
+   - Establish a preliminary README skeleton containing all six sections required by the assignment.
+   - Clearly identify the application as being in development.
+   - Do not claim that implementation, testing, or deployment has been completed.
+
+## Context Transfer
+
+Ensure the work thread receives the original assignment and project-context files, the approved decisions, and the relevant conversation context.
+
+If the work thread cannot access the exact original uploaded files, report the limitation and request the original files rather than reconstructing their contents from memory.
+
+## Restrictions
+
+- Documentation and planning only.
+- Do not create application source code.
+- Do not install dependencies.
+- Do not configure GitHub Pages.
+- Do not begin requirements engineering or system design.
+- Do not introduce unapproved requirements or architecture decisions.
+- Do not push directly to main.
+- Do not merge the pull request.
+
+## Completion Criteria
+
+Review all documentation for accuracy, consistency, and alignment with the assignment.
+
+Commit the changes to `docs/project-planning`, push the branch, and create a pull request targeting main.
+
+Report:
+
+1. Whether repository access was successful.
+2. All files created or modified.
+3. The important engineering decisions documented.
+4. Any assumptions, inconsistencies, or unresolved issues.
+5. The pull request URL.
+6. Any actions required from me.
+
+Wait for my review and approval before advancing to the next development phase.

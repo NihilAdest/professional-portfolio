@@ -1,0 +1,164 @@
+# Phase 5 — Iteration 2: Owner Acceptance Review and Search Refinement
+
+I have independently previewed v0.2 locally.
+
+I approve the populated website content, multi-page architecture, individual project pages, general layout, and theme persistence functionality. The navigation and project links I inspected appear to work correctly.
+
+However, I identified a usability problem with the project search and would like to simplify the filtering interface before merging PR #5.
+
+## 1. Project Search Defect
+
+Searching for "AI" returns both the AI-Assisted Professional Portfolio and the Linux Firewall & Port Forwarding project.
+
+This is undesirable because substring matching produces incidental matches within unrelated words such as "container."
+
+The search is currently broader than my intended behavior.
+
+Record this as a genuine usability defect identified during independent owner acceptance testing. Do not characterize the existing search as entirely nonfunctional.
+
+## 2. Revised Search Requirements
+
+Replace the current search behavior with title-focused keyword matching.
+
+Implement the following:
+
+- Search project titles by default.
+- Support case-insensitive matching.
+- Ignore unnecessary whitespace.
+- Treat punctuation and hyphens as word separators where appropriate.
+- Match short search terms of one or two characters against complete tokens rather than arbitrary substrings.
+- Support word-prefix matching for longer search terms.
+- Support multiple search terms.
+- Require all entered search terms to match the selected searchable fields.
+
+Searching for "AI" or "ai" must return the AI-Assisted Professional Portfolio without returning unrelated projects containing those letters within longer words.
+
+Do not introduce external search libraries or services.
+
+## 3. Simplified Filtering Interface
+
+Remove the existing row of category filter buttons.
+
+Retain project category and technology metadata as useful information on individual project cards and case studies.
+
+Replace the existing filtering interface with:
+
+- A project title search field.
+- An optional "Include tags" checkbox, disabled by default.
+- A year filter with an "All years" option.
+- A clear-search mechanism.
+- A reset mechanism for all search and filter state.
+- A matching project count.
+- A meaningful no-results message.
+
+When Include tags is enabled, extend the searchable fields to include technology tags and project category metadata.
+
+Do not search project summaries, expanded details, case study text or unrelated page content.
+
+Derive available years from accurate project timeframe metadata. Do not invent dates.
+
+Keep the year filtering architecture extensible as additional projects are added.
+
+Search, tag inclusion and year filtering must work together through one consistent filtering state.
+
+## 4. Accessibility and Progressive Enhancement
+
+Preserve:
+
+- Accessible form labels.
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible result announcements.
+- Responsive control layouts.
+- Safe DOM manipulation.
+- Hidden controls until JavaScript initialization succeeds.
+- Visibility of all project content when JavaScript is unavailable.
+
+Do not weaken the existing CSP or security architecture.
+
+## 5. Outstanding Content Decisions
+
+Use "Project Owner & Lead Developer" as my role for the AI-Assisted Professional Portfolio case study.
+
+Keep the public email address optional. Retain LinkedIn and GitHub as my current professional contact methods.
+
+Do not introduce an unavailable email link or résumé download.
+
+## 6. Upcoming Visual Redesign
+
+Record the following owner-approved high-level design direction for v0.3, but do not implement it in this pull request.
+
+The next iteration will introduce two complementary visual themes:
+
+Twilight:
+
+- Default appearance for first-time visitors.
+- Deep midnight navy and near-black backgrounds.
+- Cyan-green accents.
+- Subtle gradients and stippled transitions.
+- Abstract technical and geometric patterns.
+- Desaturated light-blue typography.
+- Restrained illumination.
+
+Sunset:
+
+- Warm tan, brown, peach, muted orange and dusty pink.
+- No stark white backgrounds or green-dominant palette.
+- Tasteful retro-inspired photographic treatments.
+- Subtle film grain and atmospheric gradients.
+- Professional editorial appearance.
+
+The next iteration will also introduce scroll-triggered reveals, staggered card animations, more expressive backgrounds, photographic elements and additional page-specific visual refinements.
+
+Preserve the existing architecture and functionality so these enhancements can be implemented separately.
+
+Specific color values, image assets, animation behavior and design specifications will be provided in the next implementation authorization.
+
+## 7. Documentation Updates
+
+Update the relevant requirements, architecture, planning, decision and AI interaction documents.
+
+Revise FR-17 and any related search and category-filtering requirements to reflect the newly approved behavior.
+
+Mark the previous category-button interface and broad substring search behavior as superseded.
+
+Update the planned acceptance tests and requirements traceability accordingly.
+
+Document the search issue as an example of owner-led usability testing, AI implementation limitations, requirements refinement and corrective iteration.
+
+Record the Twilight and Sunset design direction as planned work for v0.3.
+
+Preserve previous engineering decisions and their historical context.
+
+## 8. Verification
+
+Verify that:
+
+- "AI" and "ai" return only the AI-Assisted Professional Portfolio.
+- Partial title searches such as "fire" return appropriate projects.
+- Searching for JavaScript does not match projects when Include tags is disabled.
+- Searching for JavaScript matches the portfolio when Include tags is enabled.
+- Year filtering works with title and tag searches.
+- Clear-search and reset behavior work correctly.
+- No-results behavior works correctly.
+- All projects remain visible without JavaScript.
+- Theme persistence and navigation continue working.
+- Existing security controls remain effective.
+- The interface remains responsive and keyboard accessible.
+- No unexpected console errors occur.
+
+Report actual test results and any limitations. Do not claim coverage that was not performed.
+
+## 9. Authorization
+
+Apply these corrections to the existing feature/portfolio-functionality branch and update PR #5.
+
+Do not create a separate pull request.
+
+Do not implement the visual redesign, animations, photography or showcase applications yet.
+
+Do not merge the pull request.
+
+Report the changes, verification results and any remaining concerns.
+
+Wait for my approval before proceeding.

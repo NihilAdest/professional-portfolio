@@ -1,0 +1,569 @@
+# Phase 5 — Iteration 3: Owner Acceptance Review, Motion Optimization and Interactive Refinements
+
+I independently reviewed the v0.3 website locally. I am very satisfied with the current visual design, Twilight and Sunset palettes, typography, layouts, decorative patterns, backgrounds and overall aesthetic.
+
+I approve the revised Sunset color values and theme-specific heading typography.
+
+I do not want another visual redesign. I want to refine the animations and functionality of the existing website.
+
+Apply the following corrections to the existing `feature/portfolio-visual-redesign` branch and update PR #6.
+
+## 1. Preserve the Existing Visual Design
+
+This is an enhancement and optimization iteration, not a redesign.
+
+Preserve the current:
+
+- Twilight and Sunset color palettes.
+- Typography and heading styles.
+- Background compositions.
+- Gradients, textures and stippling.
+- Existing decorative graphics.
+- Page layouts and spacing.
+- Card appearance.
+- Homepage hero composition.
+- Navigation.
+- Professional content.
+- Architecture diagrams.
+- Overall visual identity of both themes.
+
+The current website looks great. Do not replace existing backgrounds with entirely new illustrated landscapes, introduce a different design language or substantially change page compositions.
+
+New atmospheric animations should be integrated as subtle decorative layers within the existing design.
+
+Minor layout changes are authorized only where necessary for the new functional controls described below.
+
+## 2. Highest Priority: Animation Smoothness and Responsiveness
+
+The most significant issue I identified during local testing is animation performance.
+
+The scroll animations and transitions between Sunset and Twilight appear clunky, delayed and visually lacking in frames.
+
+Investigate the existing implementation before adding further animation complexity.
+
+Evaluate:
+
+- Dropped frames and animation stuttering.
+- Excessive style recalculation, layout and repaint activity.
+- Expensive CSS filters, shadows, masks or blur effects.
+- Large animated surfaces.
+- Unnecessary animation restarts.
+- Excessive animation delays and staggering.
+- Inefficient scroll event handling.
+- Theme transition rendering costs.
+- Simultaneously running animations.
+
+Use browser performance profiling where available.
+
+Prioritize:
+
+- Compositor-friendly opacity and transform animations.
+- Efficient requestAnimationFrame scheduling.
+- Passive scroll listeners where appropriate.
+- Batched DOM measurements and updates.
+- Minimal layout recalculation.
+- Reduced unnecessary animation delays.
+- Appropriate easing functions.
+- Efficient decorative animation layers.
+- Pausing work for hidden tabs and inactive visual components.
+
+Animations should begin responding promptly to user input.
+
+The website should feel fluid and responsive, not as though it is waiting for an animation to finish before responding.
+
+Target smooth animation approaching 60 FPS on ordinary hardware where practical.
+
+Do not simply increase animation durations to disguise poor performance.
+
+Do not claim a verified frame rate unless it was actually measured.
+
+Animation smoothness takes priority over every optional decorative effect.
+
+## 3. Continuous, Reversible Scroll Animations
+
+Replace the predominantly one-time reveal behavior with continuous, reversible scroll-responsive motion.
+
+When scrolling down, content should gradually fade or slide into view.
+
+When scrolling back up, content leaving the viewport should gradually reverse its reveal animation.
+
+When the visitor scrolls down again, those elements should animate back into view.
+
+The movement should respond naturally to scrolling position and direction, rather than relying entirely on delayed, independently triggered entrance animations.
+
+Apply this appropriately to:
+
+- Homepage sections.
+- Featured project cards.
+- Skills cards.
+- Experience milestones.
+- Biography sections.
+- Project case study sections.
+
+Preserve the existing animation styles where possible, but improve their responsiveness and reversibility.
+
+Avoid:
+
+- Abrupt appearance or disappearance.
+- Excessive translation distances.
+- Long stagger delays.
+- Animation flickering near viewport boundaries.
+- Content disappearing while being read.
+- Interference with keyboard navigation.
+- Scroll hijacking or forced scrolling.
+
+Keyboard-focused content must remain immediately visible.
+
+Essential content must remain available without JavaScript, when animation initialization fails and when reduced motion is enabled.
+
+## 4. Smooth Twilight and Sunset Transitions
+
+Improve the transition between the existing Twilight and Sunset themes.
+
+Preserve both current visual identities.
+
+The transition should feel fluid and coherent rather than appearing to jump between a small number of visual states.
+
+Where appropriate, smoothly transition:
+
+- Background colors.
+- Card surfaces.
+- Text colors.
+- Borders.
+- Accent colors.
+- Decorative background layers.
+
+Use lightweight crossfades or other performant techniques for theme-specific graphics.
+
+Avoid applying expensive transitions indiscriminately to every DOM element.
+
+Theme controls should respond immediately.
+
+Rapid repeated theme switching must not interrupt or break functionality.
+
+Do not introduce an incorrect-theme flash during initial page loading.
+
+Preserve Twilight as the default, explicit System mode, theme persistence, backward compatibility and cross-tab synchronization.
+
+## 5. Twilight Atmospheric Animation
+
+I particularly like the existing Twilight design and do not want its appearance substantially changed.
+
+Keep the current background, gradients, cyan-green accents, geometric elements, stippling and decorative composition.
+
+Only introduce the following additional atmospheric effects:
+
+### Background stars
+
+- Small, understated stars distributed naturally throughout appropriate background areas.
+- Subtle variation in star size, brightness and opacity.
+- Gentle twinkling at different intervals.
+- Restrained cool white, pale blue or desaturated cyan tones.
+- Natural-looking variation rather than uniformly synchronized blinking.
+
+### Shooting stars
+
+- Occasional shooting stars moving naturally across the background.
+- Thin, elegant trails that gradually fade.
+- Varied timing and starting positions.
+- Smooth diagonal movement.
+- No abrupt appearance, disappearance or visible animation resets.
+
+Shooting stars should be occasional atmospheric events rather than a constant meteor shower.
+
+The theme should remain genuinely dark. Avoid adding excessive illumination, new landscape illustrations, large bright objects or additional decorative patterns that compete with the existing design.
+
+Do not replace or substantially modify the existing Twilight artwork.
+
+## 6. Sunset Atmospheric Animation
+
+Preserve the existing Sunset design, warm palette, decorative graphics, gradients, typography and nostalgic editorial aesthetic.
+
+Introduce gentle environmental movement that makes the existing design feel alive.
+
+### Tree silhouette
+
+Where it fits naturally within the existing decorative background, introduce a tasteful tree silhouette.
+
+The tree should resemble a naturally growing deciduous tree with:
+
+- An organic trunk shape.
+- Recognizable branching structures.
+- Irregular, naturally distributed foliage.
+- A visually coherent canopy.
+- A dark brown, muted umber or similarly theme-appropriate silhouette.
+
+Avoid:
+
+- Cartoon-like trees.
+- Trees constructed from a few obvious geometric circles or ellipses.
+- Bright green foliage.
+- Thick, artificial-looking branches.
+- Oversimplified icon-style illustrations.
+- An entirely new illustrated landscape replacing the existing background.
+
+The silhouette should complement the existing Sunset artwork rather than dominate it.
+
+### Wind and foliage movement
+
+Animate the tree subtly to suggest a gentle evening breeze.
+
+- Keep the trunk and base largely stationary.
+- Allow smaller branches and foliage clusters to sway gently.
+- Introduce slight variation between different areas of foliage.
+- Avoid rotating the entire tree as though it were a rigid object.
+- Keep movement organic, restrained and continuous.
+
+### Occasional drifting leaves
+
+Occasionally animate an individual leaf detaching from the tree canopy.
+
+The leaf should:
+
+- Begin near a plausible branch or foliage cluster.
+- Drift naturally with the direction of the wind.
+- Rotate and gently change orientation while moving.
+- Follow a slightly curved or irregular path.
+- Eventually move beyond the visible background or fade naturally.
+
+Avoid continuously releasing large numbers of leaves.
+
+There should not be a visible jump when a leaf animation resets.
+
+The effect should suggest a peaceful breeze rather than an autumn storm.
+
+### Distant environmental movement
+
+Consider introducing one or both of the following, provided they integrate naturally with the current composition and do not compromise performance:
+
+- An occasional distant bird silhouette flying across the background with subtle wing movement.
+- A slowly drifting cloud or atmospheric layer.
+
+These elements should remain distant, understated and visually subordinate to the content.
+
+### Atmospheric wind effects
+
+Subtle breeze lines or heat-wave-inspired movement may be used where appropriate.
+
+Avoid highly visible cartoon wind streaks and computationally expensive full-screen distortion filters.
+
+The overall impression should be a warm, peaceful sunset with gentle environmental movement.
+
+Do not introduce every effect at maximum intensity. The animations should collectively create an atmosphere, not compete for attention.
+
+## 7. Continuous Background Integration
+
+Atmospheric animations should remain decorative background elements.
+
+Integrate them into the existing background system without redesigning individual pages.
+
+Use a shared implementation where practical rather than independently creating large animation systems for each page.
+
+The backgrounds must:
+
+- Remain behind all meaningful content.
+- Never intercept pointer events.
+- Never interfere with navigation or controls.
+- Preserve existing text readability.
+- Avoid horizontal overflow.
+- Avoid unnecessary layout changes.
+- Remain visually consistent when navigating between pages.
+
+Avoid duplicating expensive animated background layers unnecessarily.
+
+Use original local SVG assets, CSS animation or another lightweight implementation compatible with our existing security architecture.
+
+Do not introduce external animation libraries merely to implement these effects.
+
+## 8. Motion Accessibility and Performance Controls
+
+Provide an accessible and unobtrusive pause/resume control for continuous decorative motion.
+
+Honor prefers-reduced-motion by default.
+
+When reduced motion is enabled, retain an attractive static version of the existing visual design.
+
+Pause unnecessary animation work when:
+
+- The browser tab is hidden.
+- A decorative component is not visible or relevant.
+- The associated theme is inactive.
+- The visitor explicitly pauses motion.
+
+Avoid excessive particle counts, rapid flashing, expensive filters and unnecessary per-frame JavaScript work.
+
+Preserve accessibility and responsiveness on mobile devices.
+
+If a particular effect cannot be implemented efficiently, simplify that effect rather than compromising website performance.
+
+## 9. Rotating Experience Showcase
+
+Improve the homepage Experience highlights section so it showcases both existing professional experiences.
+
+Initially display my Cybersecurity Internship at Crystal Window & Door.
+
+After approximately five to six seconds, smoothly transition to my IT Assistant experience at ThorsmexUSA.
+
+Continue alternating between the two experiences.
+
+Use a smooth sliding or crossfade transition within the existing experience card area.
+
+Preserve the current appearance and surrounding layout.
+
+Provide:
+
+- Previous and Next controls.
+- A visible current-item indicator.
+- Pause and resume functionality.
+- Pausing during hover and keyboard interaction.
+- Reduced-motion support.
+- Stable container dimensions to avoid layout shifts.
+
+Do not automatically scroll the visitor's entire browser window.
+
+Preserve the dedicated Experience page and its existing full employment history and timeline.
+
+Both experiences must remain accessible without JavaScript.
+
+Do not invent employment responsibilities or accomplishments.
+
+## 10. Project Search Refinement
+
+The previous search correction is now too restrictive for short search terms.
+
+Replace exact-token matching for one- and two-character queries with word-prefix matching for search terms of every length.
+
+Search project titles by default.
+
+Preserve:
+
+- Case-insensitive matching.
+- Whitespace normalization.
+- Appropriate punctuation and hyphen tokenization.
+- Multiple keyword support.
+- Matching all entered search terms.
+- Live results as the visitor types.
+
+Expected behavior:
+
+- "a" displays the AWS and AI-Assisted Portfolio projects.
+- "aw" displays the AWS project.
+- "ai" displays the AI-Assisted Portfolio.
+- "l" displays the Linux Firewall project.
+- "lin" displays the Linux Firewall project.
+- "fire" displays the Linux Firewall project.
+- "port" displays the Firewall and Portfolio projects.
+
+Do not return to unrestricted substring matching.
+
+Typing "ai" must not match unrelated words such as "container."
+
+Visitors should not need to finish typing a word before matching projects appear.
+
+Results should update promptly without requiring form submission.
+
+## 11. Multi-Select Tag Dropdown
+
+Replace the current Include tags checkbox with a compact dropdown that allows visitors to select specific project tags.
+
+Derive available tags from actual technology and project category metadata.
+
+Sort tags by:
+
+1. Number of projects containing the tag, descending.
+2. Alphabetical order when frequencies are equal.
+
+Display the number of associated projects beside each tag.
+
+Support:
+
+- Multiple simultaneous tag selections.
+- Checkboxes within the dropdown.
+- An optional tag search field.
+- Visible selected-tag indicators or removable chips.
+- Clearing selected tags independently.
+- Accessible keyboard controls.
+- Appropriate focus management.
+- Responsive mobile layouts.
+
+Use OR matching between selected tags.
+
+Use AND matching between title search, selected tags and year filtering.
+
+Retain the existing:
+
+- Year filter.
+- Project count.
+- No-results message.
+- Clear-search functionality.
+- Reset functionality.
+
+Base tag frequency ordering on the entire project collection rather than continually rearranging the dropdown as filters change.
+
+Use one consistent filtering state and update mechanism.
+
+Do not introduce external search libraries or runtime dependencies.
+
+Preserve the existing Projects page aesthetic.
+
+## 12. Contact Information and Navigation
+
+Replace the redundant Contact me and More about me buttons in the homepage About section with one button labeled "About & Contact".
+
+Retain the existing Contact me button in the homepage hero.
+
+Add my approved public email address to the About & Contact page:
+
+graygonzalez.24@proton.me
+
+Use a functional mailto link.
+
+Display email alongside my existing contact links:
+
+- LinkedIn: https://www.linkedin.com/in/gg24/
+- GitHub: https://github.com/NihilAdest
+
+Use consistent visual styling and appropriate icons.
+
+This email address is explicitly approved for public portfolio use and supersedes the earlier restriction against publishing an email address.
+
+Update portfolio-content.md and the relevant requirements.
+
+Do not publish my phone number, home address or other unapproved personal information.
+
+Do not introduce a contact form, backend or third-party email service.
+
+## 13. Security and Architecture
+
+Preserve the existing approved architecture and security controls.
+
+Maintain:
+
+- Static multi-page HTML.
+- Shared CSS and reusable design tokens.
+- Vanilla JavaScript modules.
+- Progressive enhancement.
+- GitHub Pages compatibility.
+- Relative asset paths.
+- Existing CSP and Trusted Types protections.
+- Safe DOM manipulation.
+- Accessible navigation.
+- Existing local server restrictions.
+- No unnecessary runtime dependencies.
+- No third-party scripts or tracking.
+
+Do not weaken security policies to implement animations.
+
+Keep ambient motion, scroll animation, experience rotation, theme management and project filtering logically separated.
+
+Do not download or publish unapproved third-party artwork.
+
+## 14. Verification and Regression Testing
+
+Run applicable browser checks and performance investigations.
+
+Specifically verify:
+
+- Existing visual designs remain substantially unchanged.
+- Smooth transitions between Twilight and Sunset.
+- Responsive and reversible scroll animations.
+- Repeated scrolling in both directions.
+- Natural star twinkling and shooting-star movement.
+- Natural tree foliage movement.
+- Drifting leaves and any optional environmental effects.
+- No visible animation loop resets.
+- Ambient motion pause and resume.
+- Reduced-motion behavior.
+- Hidden-tab and inactive-theme behavior.
+- Experience showcase rotation and manual controls.
+- Immediate single-letter project search.
+- Prevention of incidental substring matches.
+- Multiple selected tags.
+- Frequency-based tag ordering.
+- Combined search, tag and year filtering.
+- Reset and no-results behavior.
+- Email link destination.
+- Removal of redundant homepage buttons.
+- Theme persistence.
+- Navigation and internal links.
+- Essential content without JavaScript.
+- Keyboard accessibility.
+- Responsive layouts.
+- No unexpected console errors.
+- Existing security controls.
+
+Where possible, compare browser performance before and after optimization.
+
+Capture desktop and mobile previews of both themes.
+
+Clearly distinguish measured performance improvements, subjective visual observations and unverified performance targets.
+
+Do not claim that animations are smooth solely because functional browser checks passed.
+
+## 15. Documentation
+
+Update the applicable requirements, architecture, security, planning, decisions, portfolio content and AI interaction documentation.
+
+Record:
+
+- Owner approval of the existing visual design.
+- Owner identification of animation stuttering and delayed responsiveness.
+- Performance investigation findings.
+- Optimization decisions and results.
+- Reversible scroll animation requirements.
+- Theme transition refinements.
+- Twilight atmospheric animation design.
+- Sunset tree silhouette and environmental animation design.
+- Rejection of overly simplistic geometric tree illustrations.
+- Experience showcase functionality.
+- Search requirement refinement.
+- Multi-select tag filtering.
+- Email publication authorization.
+- Consolidation of redundant navigation controls.
+- Actual verification results.
+- Remaining limitations.
+
+Preserve historical decisions and accurately document how the requirements evolved through owner feedback.
+
+## 16. Scope and Implementation Priorities
+
+Implement in the following priority order:
+
+1. Animation performance and responsiveness.
+2. Smooth theme transitions.
+3. Reversible scroll animations.
+4. Project search and tag filtering.
+5. Contact information and button consolidation.
+6. Rotating experience showcase.
+7. Twilight stars and shooting stars.
+8. Sunset tree silhouette, foliage movement and drifting leaves.
+9. Optional distant bird, cloud and atmospheric effects.
+
+Do not sacrifice animation smoothness to implement additional decorative complexity.
+
+Most importantly, preserve the existing website design. I already approve its appearance and do not want a new redesign.
+
+Do not begin the separate interactive application showcase.
+
+Do not deploy the website.
+
+Do not merge PR #6.
+
+## 17. Completion Criteria
+
+Update the existing PR #6 and report:
+
+1. Performance bottlenecks identified.
+2. Optimizations implemented.
+3. Actual performance measurements, if available.
+4. Scroll and theme transition improvements.
+5. Twilight atmospheric effects.
+6. Sunset atmospheric effects.
+7. Search and tag filtering changes.
+8. Contact and experience showcase improvements.
+9. Verification results.
+10. Remaining limitations or deferred effects.
+
+Explain any changes that materially differ from the existing visual design and why they were necessary.
+
+Wait for my independent review and approval before merging or advancing to another iteration.

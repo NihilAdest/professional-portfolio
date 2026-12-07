@@ -1,0 +1,66 @@
+## Additional Design Direction — Visual Ambition and Extensibility
+
+My professor has expressed interest in ambitious and engaging website interactions, including sophisticated scrolling experiences similar to those seen on Apple's website.
+
+Although we are adopting an MVP-first strategy due to the submission deadline, I do not want architectural simplicity to unnecessarily constrain future visual sophistication.
+
+The website should establish a professional, visually engaging foundation rather than resemble a generic static portfolio template.
+
+### Architectural Extensibility Requirements
+
+Design the application so that future visual enhancements can be incorporated without substantial changes to the core content structure or application logic.
+
+Prioritize:
+
+- Modular JavaScript with clearly separated responsibilities.
+- Reusable CSS components and design tokens.
+- Consistent styling conventions.
+- Semantic HTML sections with clearly defined component boundaries.
+- Extensible responsive layouts.
+- Separation of essential functionality from decorative visual enhancements.
+- Progressive enhancement.
+- Minimal coupling between application components.
+
+Future visual enhancements may include:
+
+- Scroll-triggered animations and transitions.
+- Scroll-driven storytelling.
+- Parallax and sticky scrolling sections.
+- Animated hero backgrounds.
+- Interactive SVG diagrams.
+- Network-inspired technical skill visualizations.
+- Animated professional experience timelines.
+- Immersive technical project showcases.
+- Canvas or WebGL visualizations where justified.
+
+The architecture should accommodate additional dedicated CSS and JavaScript modules for animations and visualizations without requiring a frontend framework or substantial architectural redesign.
+
+Do not create unnecessary abstractions, empty modules, or speculative infrastructure solely to accommodate hypothetical features.
+
+### Near-Term Visual Enhancement Opportunities
+
+During system design, identify practical opportunities to incorporate one or more distinctive visual interactions after the core MVP is functional.
+
+In particular, evaluate:
+
+1. Scroll-triggered section reveals.
+2. A subtle animated network-inspired hero background.
+3. An interactive cybersecurity skills network using SVG, CSS, and JavaScript.
+4. An animated education and experience timeline.
+
+For each opportunity, briefly assess:
+
+- Visual and professional value.
+- Implementation complexity.
+- Required dependencies.
+- Accessibility implications.
+- Performance implications.
+- Compatibility with the proposed architecture.
+
+Recommend a signature interactive feature that balances ambition, originality, and our limited development time.
+
+All visual enhancements must preserve keyboard accessibility, reduced-motion preferences, essential content availability, and the approved security requirements.
+
+Document these considerations in architecture.md.
+
+These instructions modify the design direction but do not authorize additional application implementation during Phase 3. The core MVP remains the first priority.

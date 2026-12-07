@@ -1,0 +1,134 @@
+# Phase 5 — Iteration 1: Final Owner Navigation Refinements
+
+I have independently previewed the redesigned multi-page website locally.
+
+I approve the overall visual identity, color palette, homepage organization, dedicated pages, project case study layout, and general information architecture.
+
+I have identified several minor navigation improvements and one additional functional requirement.
+
+## 1. Global Navigation
+
+Remove the redundant Home link from the primary navigation bar.
+
+The Gray Gonzalez name and logo in the upper-left corner should remain the primary global link to the homepage.
+
+The primary navigation should contain:
+
+- Projects
+- Skills
+- Experience
+- About & Contact
+
+Preserve the existing active-page styling and appropriate aria-current semantics.
+
+Maintain room for a future Showcase link and theme control.
+
+Apply the change consistently across all existing pages.
+
+## 2. Breadcrumb Navigation
+
+The current implementation includes breadcrumbs on individual project case study pages but not on other secondary pages.
+
+Extend breadcrumb navigation consistently to every non-home page.
+
+Expected hierarchy:
+
+- Projects: Home / Projects
+- Individual project: Home / Projects / Project title
+- Skills: Home / Skills
+- Experience: Home / Experience
+- About & Contact: Home / About & Contact
+
+The homepage does not require breadcrumbs.
+
+Use semantic breadcrumb navigation with an accessible label and appropriate current-page semantics.
+
+Keep ancestor destinations clickable.
+
+Design the breadcrumb component so it can accommodate additional nested pages and future showcase applications.
+
+## 3. Explicit Back Navigation
+
+In addition to breadcrumbs, provide a visually identifiable back link on every non-home page.
+
+Expected destinations:
+
+- Projects: Back to home.
+- Skills: Back to home.
+- Experience: Back to home.
+- About & Contact: Back to home.
+- Individual project case studies: Back to projects.
+
+Use ordinary HTML links to the appropriate parent page rather than relying on JavaScript browser history.
+
+The back link should remain functional when JavaScript is disabled and when a visitor accesses a page directly from an external website.
+
+Use consistent styling, placement, keyboard accessibility, and visible focus indicators.
+
+Preserve the current visual identity and avoid unnecessary visual clutter.
+
+## 4. Additional Functional Requirement — Project Search
+
+I am promoting project keyword search from a deferred enhancement to an approved Iteration 2 feature.
+
+Do not implement search functionality during Iteration 1.
+
+Update the requirements, architecture, implementation planning, decisions, and planned testing documentation to support it.
+
+The future Projects page search component must:
+
+- Search project titles, summaries, technologies, and categories.
+- Support case-insensitive keyword matching.
+- Work in combination with existing category filtering.
+- Include a clear-search mechanism.
+- Display and announce the number of matching projects.
+- Display a meaningful no-results message.
+- Support keyboard interaction and accessible labeling.
+- Remain hidden until its JavaScript functionality is ready.
+- Preserve all project content when JavaScript is unavailable.
+
+Implement search later by extending the existing planned project-filtering module.
+
+Use static project cards as the source of searchable information. Do not introduce a database, external search API, JSON content duplication, or unnecessary dependencies.
+
+Global website search, autocomplete, and fuzzy search remain deferred enhancements.
+
+## 5. Documentation
+
+Record these changes as owner feedback following independent evaluation of the redesigned website.
+
+Update the relevant requirements and acceptance criteria, including navigation behavior and the newly approved project search requirement.
+
+Preserve historical decisions and mark superseded decisions appropriately.
+
+Document the distinction between breadcrumb navigation, explicit parent-page navigation, and browser history.
+
+Update the AI interaction log with the actual feedback and resulting engineering decisions.
+
+## 6. Verification
+
+Verify the following:
+
+- The owner name and logo return visitors to the homepage.
+- The redundant Home navigation tab is removed from every page.
+- Breadcrumbs appear on every non-home page.
+- All breadcrumb links point to their correct destinations.
+- Explicit back links return visitors to the appropriate parent page.
+- Navigation works when JavaScript is disabled.
+- Nested relative paths remain correct.
+- Navigation remains responsive and keyboard accessible.
+- Existing functionality and security controls have not regressed.
+
+## 7. Authorization
+
+Apply these refinements to the existing feature/portfolio-foundation branch and update PR #4.
+
+Do not create a separate pull request.
+
+Do not implement search, category filtering, theme switching, theme persistence, final personal content, or other Iteration 2 functionality yet.
+
+Do not merge the pull request or advance to Iteration 2.
+
+Report the completed changes, updated specifications, actual verification results, and any remaining concerns.
+
+Wait for my final review.

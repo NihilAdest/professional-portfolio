@@ -1,0 +1,195 @@
+# Phase 5 — Iteration 1: Owner Visual Review and Navigation Redesign
+
+I have successfully previewed the v0.1 website locally in my browser.
+
+I like the existing color palette, scrolling experience, typography, background grid, card styling, spacing, and overall layout. Preserve these aspects of the current implementation.
+
+However, after experiencing the actual website, I have decided to revise the previously approved single-page information architecture.
+
+I want the portfolio to function as a complete professional website rather than primarily as a single-page online résumé.
+
+## 1. Architectural Change
+
+Replace the single-page navigation architecture with a multi-page static website.
+
+Retain HTML, CSS, vanilla JavaScript, GitHub Pages compatibility, progressive enhancement, and the existing security architecture.
+
+Do not introduce a frontend framework, backend, database, or client-side routing system.
+
+Use ordinary HTML pages and navigation links.
+
+## 2. Global Navigation
+
+Establish consistent navigation across all pages:
+
+- Home
+- Projects
+- Skills
+- Experience
+- About & Contact
+
+Reserve space for a future Showcase navigation link, but do not display a nonfunctional link.
+
+The navigation links must load their corresponding pages rather than scroll to sections of the homepage.
+
+Clicking the portfolio owner's name or logo should return visitors to the homepage.
+
+Provide a clear active-page indicator, including appropriate aria-current semantics.
+
+Preserve responsive navigation and keyboard accessibility.
+
+## 3. Homepage Redesign
+
+Retain the existing hero section and profile card.
+
+Reorganize the homepage using the following section order:
+
+1. Professional introduction and profile.
+2. Featured technical projects.
+3. Technical skills highlights.
+4. Professional experience highlights.
+5. About Me and contact invitation.
+6. Footer.
+
+The homepage should provide concise previews of important information and clear links to specialized pages.
+
+Featured projects must appear immediately after the introduction.
+
+Preserve the current scrolling experience and visual identity.
+
+Update calls to action so they navigate to the appropriate pages rather than scroll to corresponding homepage sections.
+
+Allow for future insertion of an interactive showcase section without substantial restructuring.
+
+## 4. Projects Page
+
+Create a dedicated projects page containing the complete project collection.
+
+Retain the approved static project card architecture, category attributes, native expandable details, and future filtering functionality.
+
+Establish dedicated project case study pages for the initial three project entries.
+
+The project cards should include links to these individual pages.
+
+Keep quick summaries on project cards while reserving more extensive descriptions, architecture diagrams, implementation details, results, and lessons learned for the dedicated project pages.
+
+Use clearly marked development placeholders until approved project content is provided.
+
+Do not invent project information.
+
+## 5. Skills Page
+
+Create a dedicated skills page supporting:
+
+- Cybersecurity skills.
+- Networking skills.
+- Systems administration.
+- Cloud computing.
+- Programming and scripting.
+- Digital forensics.
+- Certifications and professional training.
+
+Establish a maintainable structure for adding certifications in the future.
+
+Do not invent certifications or imply that I hold credentials that have not been supplied.
+
+Empty certification sections may be omitted from the final release until actual content becomes available.
+
+## 6. Experience Page
+
+Create a dedicated experience page supporting detailed employment history, internships, responsibilities, relevant technologies, and future professional development.
+
+Preserve the existing professional card aesthetic while allowing expansion into a more detailed experience timeline later.
+
+## 7. About & Contact Page
+
+Combine the personal biography and professional contact information into a dedicated About & Contact page.
+
+Support:
+
+- Personal biography.
+- Professional interests and motivations.
+- Educational background.
+- Career direction.
+- Approved professional contact links.
+- Optional photograph.
+- Conditional résumé link.
+
+Do not publish unapproved personal information or invent biography content.
+
+## 8. Shared Architecture
+
+Reuse the existing CSS design tokens, cascade layers, typography, colors, and component styles across all pages.
+
+Maintain consistent headers, navigation, footers, accessibility behavior, and security policies.
+
+Ensure future theme preferences persist consistently across pages.
+
+Avoid unnecessary duplication of application logic and excessive duplication of portfolio content.
+
+Use relative paths that work at the GitHub Pages repository subpath, including nested pages.
+
+Update the local HTTP server's explicit resource allowlist to accommodate authorized pages and assets without exposing unrelated repository files.
+
+Ensure future visual enhancements and independent showcase applications remain compatible with this architecture.
+
+## 9. Requirements and Documentation Changes
+
+This is an explicitly authorized architectural and requirements change resulting from my evaluation of the actual implementation.
+
+Update the relevant documentation, including:
+
+- planning.md
+- requirements.md
+- architecture.md
+- security.md, where affected
+- decisions.md
+- ai-interaction-log.md
+- CLAUDE.md, where necessary
+- README.md
+
+Revise requirements that previously mandated a single-page architecture or anchor-based primary navigation.
+
+Preserve the original decisions and their rationale in the decision history. Mark superseded decisions clearly rather than rewriting the historical record.
+
+Document this change as an example of stakeholder feedback, iterative implementation, human oversight, requirements evolution, and architectural refinement.
+
+Update relevant acceptance criteria and planned tests for multi-page navigation, direct page access, nested asset paths, consistent styling, and future cross-page theme persistence.
+
+Correct the local server documentation to distinguish files potentially being published by GitHub Pages from server-side code being executed by GitHub Pages.
+
+## 10. Scope Restrictions
+
+This remains Iteration 1.
+
+Do not yet implement project filtering, theme switching, theme persistence, advanced animations, interactive visualizations, or showcase applications.
+
+Do not introduce unnecessary dependencies.
+
+Do not configure GitHub Pages.
+
+Continue using development placeholders for content that has not been approved.
+
+## 11. Verification and Completion
+
+Verify that:
+
+- Every global navigation link loads the correct page.
+- Featured projects appear immediately below the homepage introduction.
+- All intended pages and project case study pages load directly.
+- Shared CSS and assets load correctly from nested paths.
+- Navigation and styling remain consistent across pages.
+- The current page is clearly indicated.
+- Desktop and mobile layouts remain responsive.
+- Essential content remains available without JavaScript.
+- Security controls remain effective.
+- The local server rejects unauthorized file requests.
+- There are no unexpected browser console errors.
+
+Apply these changes to the existing feature/portfolio-foundation branch and update PR #4.
+
+Do not create another pull request or merge the existing pull request.
+
+Report the changes, actual verification results, revised website structure, and any unresolved concerns.
+
+Wait for my review before advancing to Iteration 2.

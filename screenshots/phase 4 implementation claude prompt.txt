@@ -1,0 +1,147 @@
+# Phase 4 — AI Context and Implementation Specification Engineering
+
+Phase 3 is complete. I reviewed and merged PR #3 and successfully synchronized my local VS Code repository.
+
+Both docs/architecture.md and docs/security.md are present locally. The main branch is synchronized with origin/main, and the working tree is clean.
+
+## Objective
+
+Finalize implementation readiness using the approved repository documentation.
+
+We are approaching the implementation phase. Given the submission deadline, avoid another extensive planning cycle or unnecessary documentation duplication.
+
+## Authoritative Context
+
+Use the latest approved main branch of NihilAdest/professional-portfolio.
+
+The authoritative repository context includes:
+
+- CLAUDE.md
+- docs/assignment.md
+- docs/project-context.md
+- docs/planning.md
+- docs/requirements.md
+- docs/architecture.md
+- docs/security.md
+- docs/decisions.md
+- docs/ai-interaction-log.md
+
+Treat project-context.md as the historical preliminary baseline. Later approved decisions supersede conflicting preliminary proposals.
+
+Consult the relevant requirements, architectural specifications, security controls, and agent instructions before implementing any feature.
+
+Identify genuine conflicts instead of silently selecting an interpretation.
+
+## Implementation Iterations
+
+Organize development into three major iterations.
+
+### Iteration 1 — Visual and Structural Foundation
+
+Establish:
+
+- Semantic HTML structure.
+- All required portfolio sections.
+- Static project cards and native expandable details.
+- Professional visual identity and reusable CSS design tokens.
+- Responsive desktop and mobile layouts.
+- Light and dark theme styling.
+- Approved Content Security Policy.
+- Accessible navigation and semantic landmarks.
+- Local HTTP development server following the approved security specifications.
+- Appropriate static asset organization and GitHub Pages-compatible paths.
+
+The foundation should be polished, visually distinctive, and extensible rather than resemble a generic résumé template.
+
+Use approved placeholder content only where necessary during development. Do not invent personal accomplishments or professional information.
+
+### Iteration 2 — Interactive Functionality
+
+Implement:
+
+- Project category filtering.
+- Multiple project categories.
+- All filter option.
+- Accessible filtering result announcements.
+- Theme switching.
+- Defensive theme persistence.
+- Early theme initialization.
+- Progressive enhancement behavior.
+- Approved personal and professional content.
+- Approved contact and profile links.
+- Conditional public-safe résumé integration.
+
+Preserve essential content when JavaScript or browser storage is unavailable.
+
+### Iteration 3 — Release Candidate
+
+Complete:
+
+- Playwright automated tests.
+- Manual accessibility verification.
+- Security checks.
+- Browser compatibility verification.
+- Responsive layout testing.
+- Bug fixes and regression testing.
+- Production deployment preparation.
+- Accurate testing and engineering documentation.
+
+Actual GitHub Pages configuration and production verification will occur under separate authorization.
+
+## Extensibility and Visual Ambition
+
+Preserve the approved strategy for later visual enhancements, including:
+
+- Scroll-triggered section reveals.
+- Network-inspired hero graphics.
+- Interactive skills-to-projects visualization.
+- Enhanced professional timeline.
+- Scroll-driven storytelling.
+- Interactive application showcase.
+
+Potential showcase applications include my existing flashcard application, Pomodoro timer, and a small browser-based game.
+
+These enhancements must remain independent of essential portfolio functionality.
+
+Do not implement them prematurely or introduce unnecessary dependencies, abstractions, or empty speculative modules.
+
+## Definition of Done
+
+For each authorized implementation iteration:
+
+1. Identify the requirements and architectural specifications addressed.
+2. Implement only the authorized scope.
+3. Follow the approved security and accessibility specifications.
+4. Review the implementation for maintainability and unnecessary complexity.
+5. Run applicable tests and report actual results.
+6. Identify unresolved issues, limitations, and failed tests.
+7. Preserve previously approved functionality.
+8. Update relevant documentation and the AI interaction log.
+9. Commit changes to an appropriately named feature branch.
+10. Submit a pull request for my review.
+
+Do not merge your own pull requests or push directly to main.
+
+## Current Task — Implementation Readiness
+
+Review the current repository documentation and provide a concise implementation readiness assessment.
+
+Report:
+
+1. Whether the approved specifications are sufficient to begin Iteration 1.
+2. The proposed files and component responsibilities for Iteration 1.
+3. The relevant requirement IDs and acceptance criteria.
+4. Any actual contradictions or blocking technical decisions.
+5. Any personal content or assets you will require from me.
+6. The proposed local development and verification commands.
+7. Any remaining environment or dependency concerns.
+
+Distinguish immediate blockers from information that can be supplied during Iteration 2.
+
+Do not repeat the entire architecture or requirements documentation.
+
+A read-only inspection of the repository is authorized if needed. No repository modifications, dependency installations, application implementation, branch creation, or pull requests are authorized during this interaction.
+
+The finalized implementation specification and this interaction will be recorded in the first implementation pull request once development is authorized.
+
+Wait for my explicit authorization before beginning Iteration 1.

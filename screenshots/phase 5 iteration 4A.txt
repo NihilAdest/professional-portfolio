@@ -1,0 +1,214 @@
+# Phase 5 — Iteration 4A Final Owner Acceptance Refinements
+
+I independently previewed PR #7 and am satisfied with the application integration, application designs and overall portfolio appearance.
+
+Continue working on the existing `featurestatic-app-showcase` branch and PR #7. Do not create another branch or pull request.
+
+Implement the following five targeted refinements.
+
+## 1. Slower Project Search Animations
+
+Make the project search and filtering animations noticeably longer, smoother and more visually pleasing.
+
+- Target approximately 500–650 milliseconds for project result transitions.
+- Use smooth easing, opacity transitions and subtle positional movement.
+- Smoothly animate cards entering, leaving and repositioning within the results grid.
+- Preserve immediate search result calculation while typing.
+- Do not artificially delay search results.
+- Handle rapid typing and successive filter changes without flickering, animation buildup or stale results.
+- Preserve the existing search matching logic, filtering functionality and reduced-motion support.
+
+## 2. Unified Project Search Results
+
+Keep the Technical Case Studies and Interactive Applications collections when browsing without an active search or filter.
+
+Whenever a nonempty search query or project filter is active
+
+- Display all matching projects within one unified responsive grid.
+- Allow technical case studies and interactive applications to appear beside each other in the same row.
+- Do not place applications in a separate section underneath matching case studies.
+- Remove unnecessary group headings and vertical gaps.
+- Preserve the existing project card designs.
+- Retain appropriate project-type identification and result counts.
+
+Restore the original two collections when all search terms and filters are cleared.
+
+Test single results, mixed project-type results, multiple results, no results, rapid typing and reset behavior.
+
+## 3. Interactive Skill Cards
+
+Make individual skill cards on the Skills page more dynamic.
+
+When a visitor hovers over a skill card
+
+- Smoothly enlarge the entire card to approximately 1.05–1.07 times its normal size.
+- Make it appear to pop outward through subtle elevation, shadow, border or glow.
+- Use the existing visual language of the active theme.
+- Keep the contents legible.
+
+When the pointer leaves
+
+- Smoothly shrink the card back to its original size and appearance.
+
+Use approximately 350–450 millisecond eased transitions in both directions.
+
+Prevent layout shifts, neighboring card movement, clipping and excessive overlap.
+
+Preserve reduced-motion preferences and appropriate keyboard focus styling.
+
+Do not introduce unnecessary clickable behavior or modify skill descriptions.
+
+## 4. Sunset Tree Refinements
+
+Make the existing Sunset tree and surrounding vegetation noticeably fuller.
+
+- Increase the density and fullness of the tree canopy.
+- Fill some of the larger gaps between foliage clusters.
+- Preserve a natural, organic silhouette and visible branch structure.
+- Add more grass around the trunk.
+- Add a larger, fuller low bush near the base.
+- Make the overall base of the tree feel more lush and naturally grounded.
+- Preserve the established wind, foliage and drifting-leaf animations.
+- Avoid obstructing portfolio content.
+- Maintain existing performance optimizations.
+
+Do not modify the Sunset color palette, sun, heat haze, clouds, birds or continuous background.
+
+Twilight atmospheric visuals must remain unchanged.
+
+I accept the existing Sunset heat haze approximation and the darker Sunset text colors proposed in D-056. Record these owner approvals.
+
+## 5. Replace Portfolio Branding
+
+Replace the existing portfolio logo and favicon with two related, owner-selected designs.
+
+Both designs must use clean, professional, heavy sans-serif lettering. The typography should be slightly geometric, thick and modern, but not resemble monospace code, pixel lettering or excessively angular block lettering.
+
+Avoid wasted space and excessive internal margins.
+
+### Primary emblem GG24 Grid
+
+Use this design for
+
+- The browser tab favicon across portfolio pages.
+- The homepage header logo next to my name.
+
+Design specifications
+
+- Square outer frame with moderately rounded corners.
+- Four equally sized quadrants arranged in a 2-by-2 grid.
+- Upper-left quadrant G.
+- Upper-right quadrant G.
+- Lower-left quadrant 2.
+- Lower-right quadrant 4.
+- Thin internal horizontal and vertical dividing lines.
+- Large, bold characters that occupy most of their respective quadrants.
+- Tight, balanced internal padding.
+- Equal visual weight and consistent optical centering.
+- Clearly readable characters without touching the dividing lines or outer frame.
+
+The two G characters use the active theme's accent color. The numerals use the active theme's primary contrasting text color.
+
+Preserve the GG24 Grid design for the favicon. Do not substitute a simplified 24-only favicon.
+
+Optimize the favicon artwork for 16px, 32px and larger sizes without removing its four-character identity.
+
+### Secondary wordmark Split G24
+
+Use this design for all other existing portfolio logo placements, including branding on secondary portfolio pages and the footer wherever applicable.
+
+Design specifications
+
+- Compact horizontal rectangular frame with rounded corners.
+- Two sections separated by a vertical division.
+- Left section filled with the active theme's accent color.
+- Large, bold G centered within the left section, rendered in a contrasting color.
+- Right section containing large, bold 24 numerals in the active theme's accent color.
+- The right section retains a transparent or appropriately themed background.
+- Both sections must have balanced proportions.
+- The G must be optically centered, not pushed toward the right edge.
+- Both the G and 24 must fill their respective sections substantially.
+- Avoid unnecessary empty space.
+
+### Reference proportions
+
+For the GG24 Grid, the approved visual concept uses a 120-by-120 coordinate system, an outer frame spanning approximately 104-by-104 units and four equal quadrants.
+
+The characters are approximately 54 units in font size, with a heavy font weight of approximately 900 and optical width adjustments.
+
+For the Split G24, the approved concept uses a frame approximately 134 units wide and 80 units high. The filled G section occupies approximately 40% of the frame width.
+
+Both the G and 24 use approximately equal cap heights and a heavy font weight.
+
+Treat these proportions as visual guidance, not a requirement to use a specific system font.
+
+### Technical implementation
+
+- Create reusable local SVG assets for both designs.
+- Prefer vector glyph paths where appropriate to ensure consistent rendering across operating systems.
+- Provide Twilight and Sunset color variants.
+- Preserve the exact same logo geometry across themes.
+- Use the existing theme color tokens where appropriate.
+- Maintain accessible contrast and small-size legibility.
+- Ensure the favicon reflects the active portfolio theme where supported by the browser.
+- Provide a reliable default favicon fallback.
+- Preserve existing Home navigation behavior and accessible labeling.
+- Maintain responsive navigation sizing.
+- Do not introduce external fonts, scripts or dependencies.
+- Do not redesign the navigation layout.
+- Do not replace the independent application-specific branding.
+
+Provide side-by-side previews of both logo designs in both themes, along with their actual navigation and favicon appearances.
+
+## 6. Application Preservation
+
+Do not redesign or unnecessarily modify Pomodoro Timer, Task Tracker or Snake.
+
+Preserve their independent visual identities, existing functionality, dedicated project pages, launch links and return navigation.
+
+Pomodoro was developed in 2026.
+
+December 2026 is appropriate for the Task Tracker reconstruction, provided its original coursework origins remain accurately documented.
+
+Application screenshots must still receive my explicit approval before public deployment.
+
+## 7. Scope Restrictions
+
+Do not begin AI Flashcard integration.
+
+Do not introduce additional applications, dependencies, hosting services or unrelated functionality.
+
+Do not weaken existing security policies.
+
+Do not redesign any other portion of the website.
+
+Do not push directly to main or merge PR #7.
+
+## 8. Verification and Documentation
+
+Verify all five requested refinements in both themes and across desktop and mobile viewport sizes.
+
+Test
+
+- Slower search transitions and rapid typing.
+- Unified case study and application search results.
+- Search filters and reset behavior.
+- Skill card hover enlargement and return animations.
+- Reduced-motion behavior.
+- Sunset vegetation rendering and performance.
+- Correct GG24 and Split G24 logo placement.
+- Logo contrast, alignment and favicon legibility.
+- Theme switching and logo consistency.
+- Existing application functionality and navigation.
+
+Run relevant regression and application checks.
+
+The previous report identified three Sunset-related regression failures that also occurred on main and one intermittent Pomodoro timer check. Preserve these findings in the documentation. Do not claim they are resolved unless verified.
+
+Document the owner feedback, branding alternatives, selected dual-logo identity, design decisions, modifications, actual test results and unresolved limitations.
+
+Push the refinements to the existing branch and update PR #7.
+
+Provide preview screenshots, the latest commit hash, actual verification results and concise local preview instructions.
+
+Wait for my independent review before merging or proceeding to Iteration 4B.

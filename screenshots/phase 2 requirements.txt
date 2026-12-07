@@ -1,0 +1,182 @@
+# Phase 2 — Requirements Engineering
+
+Phase 1 is complete. I reviewed and merged PR #1 into main and successfully synchronized my local VS Code repository.
+
+You are authorized to initiate one cloud work thread for requirements engineering.
+
+## Repository Workflow
+
+- Repository: NihilAdest/professional-portfolio
+- Create a new branch named `docs/requirements` from the latest main branch.
+- Read CLAUDE.md and the applicable documentation before making changes.
+- Follow the approved version control and human oversight requirements.
+- Create a pull request targeting main.
+- Do not merge the pull request.
+
+## Objective
+
+Develop a complete, concise, testable requirements specification for the approved MVP.
+
+The specification must satisfy the requirements engineering portion of the university assignment while providing an authoritative foundation for subsequent system design, implementation, and testing.
+
+## Functional Requirements
+
+Use the following requirements as the approved baseline:
+
+- FR-01: Display a professional introduction.
+- FR-02: Display educational background and professional experience.
+- FR-03: Display categorized technical skills.
+- FR-04: Display technical projects, descriptions, and technologies.
+- FR-05: Support native expandable and collapsible project details.
+- FR-06: Support JavaScript project category filtering.
+- FR-07: Provide an All filter that restores every project.
+- FR-08: Support light and dark appearance modes.
+- FR-09: Persist theme preferences across visits when browser storage is available.
+- FR-10: Provide anchor-based navigation between website sections.
+- FR-11: Provide responsive mobile navigation.
+- FR-12: Provide approved professional contact and profile links.
+- FR-13: Provide a résumé PDF link if a public-safe résumé is available.
+- FR-14: Preserve essential content when JavaScript is unavailable.
+- FR-15: Announce updated project filtering results to assistive technologies.
+
+Define measurable acceptance criteria for each requirement.
+
+Distinguish mandatory requirements from conditional requirements.
+
+Filter controls and other JavaScript-dependent controls must not be presented as functional controls when JavaScript is unavailable.
+
+Do not introduce JSON-based project rendering or deferred application features.
+
+## Non-Functional Requirements
+
+Establish measurable requirements for:
+
+- Responsive layouts from 320px through 1920px without unintended horizontal overflow.
+- Compatibility with current desktop Chrome, Edge, Firefox, and Safari, with mobile viewport verification.
+- Applicable WCAG 2.2 Level AA accessibility criteria as a design target.
+- Keyboard accessibility and visible focus indicators.
+- Applicable text and interface contrast requirements.
+- A target Lighthouse mobile performance score of at least 90.
+- HTTPS deployment.
+- Protection of sensitive and unapproved personal information.
+- Avoidance of unnecessary third-party runtime dependencies.
+- Separation of structure, styling, and application logic.
+- Reliability when JavaScript or browser storage is unavailable.
+- Clear and consistent navigation and typography.
+- No unnecessary tracking, analytics, or collection of personal information.
+- Compatibility with GitHub Pages and a static client-side architecture.
+
+Distinguish engineering targets from verified compliance. Do not claim that browser compatibility, accessibility, security, or performance has already been verified.
+
+If a requirement is impractical, ambiguous, contradictory, or disproportionately expensive for the MVP, identify the issue and recommend a measurable alternative rather than silently changing the requirement.
+
+## User Personas
+
+Create three clearly identified hypothetical user personas:
+
+1. Recruiter conducting initial candidate screening.
+2. Technical hiring manager evaluating practical cybersecurity capabilities.
+3. Academic evaluator reviewing the application and AI-assisted engineering process.
+
+For each persona, include:
+
+- Goals.
+- Needs.
+- Typical usage context.
+- Frustrations or barriers.
+- Relevant application requirements.
+
+Do not present fictional personas as actual research participants.
+
+## User Stories
+
+Develop user stories covering:
+
+- Professional introduction and background.
+- Technical skills.
+- Project details.
+- Category filtering.
+- Theme selection and persistence.
+- Mobile navigation.
+- Keyboard accessibility.
+- Professional contact information.
+- Conditional résumé access.
+- Content availability without JavaScript.
+- Accessible filtering announcements.
+- Academic evaluation of the repository and supporting documentation.
+
+Assign unique user story identifiers and measurable acceptance criteria.
+
+Use the standard format: As a [user], I want [capability], so that [benefit].
+
+## Requirements Traceability
+
+Create a concise requirements traceability matrix connecting:
+
+- Functional and non-functional requirement IDs.
+- Relevant user story IDs.
+- Proposed verification methods.
+- Planned test identifiers where appropriate.
+
+Actual tests will be implemented and executed in later phases. Do not fabricate test results.
+
+## Content Requirements
+
+The portfolio will eventually showcase approved information concerning:
+
+- Computer Science education with a Cybersecurity concentration.
+- Security Operations experience.
+- Security, networking, systems administration, cloud, and programming skills.
+- Academic and technical projects.
+- Professional contact and profile links.
+- A public-safe résumé if available.
+
+Treat specific personal content as pending owner approval.
+
+Do not invent credentials, accomplishments, certifications, employment details, project results, contact information, or professional experience.
+
+## Authorized Files
+
+Create:
+
+- `docs/requirements.md`
+
+Update only as necessary:
+
+- `docs/decisions.md`
+- `docs/ai-interaction-log.md`
+- `README.md`
+- `docs/planning.md`
+
+Keep requirements, user personas, user stories, acceptance criteria, and traceability information consolidated in requirements.md.
+
+Update the interaction log to record the Phase 1 correction cycle, human merge approval, and local synchronization, which I have now completed.
+
+Screenshot storage and repository inclusion remain unverified unless I explicitly confirm them.
+
+## Restrictions
+
+- Requirements engineering and documentation only.
+- Do not create application source code.
+- Do not begin system design or UI implementation.
+- Do not install dependencies.
+- Do not configure deployment.
+- Do not introduce deferred features.
+- Do not push directly to main.
+- Do not merge your own pull request.
+
+## Completion Criteria
+
+Review the requirements for consistency, completeness, feasibility, testability, and alignment with the approved MVP and assignment.
+
+Commit and push the documentation changes to the requirements branch and create a pull request.
+
+Report:
+
+1. Files created and modified.
+2. Number of functional requirements, non-functional requirements, personas, and user stories.
+3. Any identified ambiguities or technical concerns.
+4. Any proposed changes requiring my approval.
+5. Pull request URL.
+
+Wait for my review and approval before advancing to Phase 3.

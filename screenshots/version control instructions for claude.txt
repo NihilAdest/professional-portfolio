@@ -1,0 +1,64 @@
+# Repository Configuration and Version Control Workflow
+
+The GitHub repository has been created and connected to this Claude project.
+
+## Repository Information
+
+- Owner: NihilAdest
+- Repository: professional-portfolio
+- URL: https://github.com/NihilAdest/professional-portfolio
+- Visibility: Public
+- Primary branch: main
+- Development environment: Claude cloud work threads
+- Local inspection and verification: Visual Studio Code
+- Intended deployment platform: GitHub Pages
+
+## Approved Version Control Workflow
+
+During explicitly authorized development tasks, you may:
+
+- Create descriptive feature branches.
+- Create and modify files within the authorized task scope.
+- Execute necessary development and testing commands.
+- Commit changes to feature branches.
+- Push feature branches to GitHub.
+- Create pull requests for human review.
+
+You must:
+
+- Use the latest approved main branch as the starting point for new development tasks.
+- Use descriptive branch names and commit messages.
+- Keep changes focused on the authorized task.
+- Review changes and run applicable tests before submitting a pull request.
+- Provide pull request summaries describing changes, testing results, limitations, and unresolved issues.
+- Preserve existing approved functionality and documentation.
+- Report actual test results without fabricating successful outcomes.
+- Request approval before introducing significant dependencies or architectural changes.
+
+You must not:
+
+- Push implementation changes directly to main.
+- Merge your own pull requests.
+- Force-push or rewrite repository history.
+- Perform destructive operations without authorization.
+- Expose sensitive information, credentials, or confidential project content.
+- Configure production deployment without authorization.
+- Independently advance to subsequent development phases.
+
+I retain final authority over pull request approval, merging, architectural decisions, and production deployment.
+
+## Documentation Requirements
+
+Once authorized, maintain the repository's context files, engineering decision log, and AI interaction log alongside implementation changes.
+
+Report significant mistakes, inconsistencies, failed tests, rejected approaches, and corrective iterations so that they can be documented accurately for the academic submission.
+
+## Current Task
+
+Acknowledge the repository configuration and version control workflow.
+
+Identify any limitations that would prevent you from following this workflow in your cloud environment.
+
+Do not create branches, modify files, execute commands, initiate work threads, or begin implementation yet.
+
+We are completing Phase 0: Project Setup. Development authorization will follow separately.

@@ -1,0 +1,284 @@
+# Phase 3 — System Architecture, UI/UX Design, and Security Design
+
+Phase 2 is complete. I merged PR #2 and verified synchronization of my local VS Code repository. The requirements.md file exists locally, the branch is main, and the working tree is clean.
+
+## Authorization
+
+Initiate one cloud work thread for system architecture, UI/UX design, and security documentation.
+
+Repository: NihilAdest/professional-portfolio
+
+Create a feature branch named `docs/system-design` from the latest main branch.
+
+Read CLAUDE.md, requirements.md, planning.md, decisions.md, and the applicable project context before beginning.
+
+This task authorizes design documentation only. Do not begin application implementation.
+
+## 1. System Architecture
+
+Design a lightweight, static, client-side portfolio application using:
+
+- Semantic HTML5.
+- CSS3.
+- Vanilla JavaScript.
+- LocalStorage for theme preferences only.
+- GitHub Pages for hosting.
+- Node.js and Playwright for development and testing only.
+
+Do not introduce a frontend framework, backend server, database, authentication system, external API, or unnecessary runtime dependencies.
+
+The proposed application structure is:
+
+- index.html
+- css/styles.css
+- js/theme-init.js
+- js/main.js
+- assets/
+- tests/
+- package.json
+- package-lock.json
+- playwright.config.js, if required
+- .nojekyll
+
+Evaluate this structure and recommend adjustments only when technically justified.
+
+Document component responsibilities, application boundaries, data flow, dependencies, browser execution, and progressive enhancement.
+
+Include Mermaid architecture and component diagrams.
+
+## 2. Visual Identity
+
+Use the following proposed visual direction:
+
+- Professional, minimalist cybersecurity and technology portfolio.
+- Clean visual hierarchy without stereotypical hacker imagery.
+- Teal accent colors.
+- Native system fonts.
+- Consistent spacing, readable typography, subtle borders, and restrained decoration.
+- Responsive layouts with a maximum content width of approximately 1200px.
+- Minimal animation and support for prefers-reduced-motion.
+
+Proposed dark theme:
+
+- Background: #0F172A
+- Surface: #1E293B
+- Primary text: #F1F5F9
+- Secondary text: #94A3B8
+- Accent: #2DD4BF
+
+Proposed light theme:
+
+- Background: #F8FAFC
+- Surface: #FFFFFF
+- Primary text: #0F172A
+- Secondary text: #475569
+- Accent: #0F766E
+
+Validate intended foreground and background color combinations against applicable accessibility contrast requirements. Adjust individual color combinations if necessary and document the rationale.
+
+Treat this palette as a design proposal that becomes approved when I merge the design pull request.
+
+## 3. Page Layout and Navigation
+
+Design a single-page portfolio containing:
+
+- Header and navigation.
+- Professional introduction and calls to action.
+- About and education.
+- Professional experience.
+- Categorized technical skills.
+- Featured technical projects.
+- Professional contact information.
+- Conditional résumé link.
+- Footer.
+
+Use semantic landmarks, a logical heading hierarchy, and a skip navigation link.
+
+Create labeled desktop and mobile wireframes in the architecture documentation using text-based diagrams or Mermaid where appropriate.
+
+The mobile layout should use a single-column content flow where necessary.
+
+The mobile navigation may use a non-modal expandable menu when JavaScript is available. Navigation links must remain available without JavaScript.
+
+Do not implement unnecessary modal dialogs, routing, or focus trapping.
+
+## 4. Project Component Design
+
+Use static HTML project cards containing:
+
+- Project title.
+- Concise summary.
+- Technologies used.
+- One or more technical categories.
+- Native expandable details using details and summary elements.
+
+Use a documented data-category attribute format supporting multiple categories.
+
+JavaScript should filter existing project cards without dynamically generating essential content.
+
+The filter must:
+
+- Include an All option.
+- Offer only relevant categories.
+- Hide nonmatching cards.
+- Announce the displayed project count through an accessible live region.
+- Preserve essential project content without JavaScript.
+- Keep enhancement controls hidden until their handlers are ready.
+
+Document filtering state, accessibility semantics, and expected behavior.
+
+Do not introduce JSON-based project rendering or project search.
+
+## 5. Theme Design
+
+Implement the following theme design in the later implementation phase:
+
+- Default to the visitor's operating system preference.
+- Support explicit light and dark theme selection.
+- Store an explicit preference in LocalStorage when available.
+- Handle unavailable or blocked browser storage gracefully.
+- Apply stored preferences before first paint where practical.
+- Preserve a usable default appearance without JavaScript.
+
+Evaluate a small external theme-init.js script loaded early in the document as the pre-paint initialization mechanism.
+
+Do not use inline scripts, inline styles, inline event handlers, or CSP exceptions such as unsafe-inline.
+
+Document the tradeoff between preventing theme flashes and loading an early external script. Do not promise complete elimination of rendering flashes without verification.
+
+## 6. Deployment Architecture
+
+Use GitHub Pages with the following proposed configuration:
+
+- Publishing branch: main.
+- Publishing folder: repository root.
+- Disable Jekyll processing with .nojekyll.
+- Use relative asset paths compatible with the /professional-portfolio/ URL subpath.
+- HTTPS production hosting.
+- No custom domain or custom deployment pipeline for the MVP.
+
+Document that repository documentation, screenshots, and other files may be publicly accessible through the publishing source, even when they are not linked from the application.
+
+Do not treat unlinked files as private.
+
+All committed content must be approved for public disclosure.
+
+Do not enable or configure GitHub Pages during this task.
+
+## 7. Security Design
+
+Create a practical threat model and security specification covering:
+
+- Application assets and trust boundaries.
+- Cross-site scripting and unsafe DOM manipulation.
+- Content Security Policy.
+- Sensitive information exposure.
+- Credential and secret management.
+- Screenshot sanitization.
+- Résumé privacy and PDF metadata.
+- Confidential internship or academic project information.
+- External link safety.
+- Browser storage limitations.
+- Dependency and supply-chain risks.
+- Public repository and Git history exposure.
+- HTTPS deployment.
+- Human-controlled version control and production changes.
+
+Use safe DOM APIs and avoid unsafe innerHTML usage.
+
+Evaluate the following proposed meta-based CSP:
+
+default-src 'none';
+script-src 'self';
+style-src 'self';
+img-src 'self';
+font-src 'self';
+connect-src 'none';
+object-src 'none';
+base-uri 'none';
+form-action 'none';
+frame-src 'none';
+
+Adjust directives only where required by approved functionality and document the rationale.
+
+Distinguish the capabilities of a meta-based CSP from HTTP response-header-based security policies. Do not claim that unsupported directives such as frame-ancestors are enforced by a meta CSP.
+
+Document residual risks and GitHub Pages security limitations.
+
+Do not introduce a third-party proxy or hosting service for the MVP.
+
+## 8. Requirements Traceability
+
+Reference the approved requirement IDs from requirements.md.
+
+Connect important architectural components, security controls, and interface behaviors to the requirements they satisfy.
+
+Identify how these design decisions will eventually be verified through Playwright, manual accessibility testing, browser checks, Lighthouse, and production verification.
+
+Do not fabricate executed tests or compliance results.
+
+## 9. Authorized Files
+
+Create:
+
+- docs/architecture.md
+- docs/security.md
+
+Update only as necessary:
+
+- docs/decisions.md
+- docs/ai-interaction-log.md
+- docs/planning.md
+- docs/requirements.md
+- CLAUDE.md
+- README.md
+
+Do not silently change approved requirements. Proposed changes requiring approval must be identified separately.
+
+Record the Phase 2 review, correction cycle, human-controlled merge, and successful local synchronization in the interaction log.
+
+The previous Markdown formatting concern was not reproduced by Claude. Preserve its status as an unconfirmed review finding rather than a verified defect.
+
+## 10. Restrictions
+
+- Design and documentation only.
+- Do not create application source code.
+- Do not install dependencies.
+- Do not configure GitHub Pages.
+- Do not introduce deferred features.
+- Do not invent professional content, credentials, accomplishments, or contact details.
+- Do not push directly to main.
+- Do not merge the pull request.
+- Do not advance to implementation or Phase 4.
+
+## 11. Completion Criteria
+
+Review the design for consistency with approved requirements, technical feasibility, accessibility, security, simplicity, and maintainability.
+
+Commit and push the documentation changes to docs/system-design and create a pull request targeting main.
+
+Report:
+
+1. Files created and modified.
+2. Architecture and component decisions.
+3. UI/UX design and wireframe summary.
+4. Security controls and residual risks.
+5. Any technical concerns or proposed deviations.
+6. Remaining decisions requiring my approval.
+7. Pull request URL.
+
+Wait for my review and approval before proceeding.
+
+## Additional Visual Context
+
+I have attached visual references developed during my system and UI/UX design discussion with ChatGPT.
+
+These include the proposed color palette, desktop and mobile wireframes in both appearance modes, and the preliminary system architecture diagram.
+
+Use these references alongside the written specifications to understand the intended visual identity, layout, information hierarchy, responsive behavior, and component organization.
+
+The wireframes are conceptual references, not pixel-perfect implementation requirements. Preserve their overall aesthetic and design intent while making technically justified improvements to accessibility, usability, responsiveness, and maintainability.
+
+If a visual reference conflicts with an approved written requirement, prioritize the written requirement and identify the discrepancy.
+
+Do not interpret these attachments as authorization to begin implementation. This task remains limited to system design and documentation.

@@ -1,0 +1,62 @@
+## Additional Design Direction — Interactive Application Showcase
+
+I would like the portfolio architecture to support an interactive showcase of small software applications I have previously developed.
+
+Potential applications include:
+
+- An interactive flashcard study application.
+- A Pomodoro productivity timer.
+- A small browser-based game.
+
+The purpose of this showcase is to demonstrate practical software engineering and allow visitors to interact with working applications rather than only read project descriptions.
+
+### Proposed Architecture
+
+Preserve the single-page architecture of the primary professional portfolio.
+
+Design an optional showcase section or dedicated showcase landing page containing application previews, descriptions, technology information, and links to launch each application.
+
+Evaluate hosting individual applications in isolated subdirectories, such as:
+
+- showcase/flashcards/
+- showcase/pomodoro/
+- showcase/mini-game/
+
+Each application should be independently maintainable and should not interfere with the main portfolio's styling, JavaScript, browser storage, or essential functionality.
+
+Consider:
+
+- GitHub Pages compatibility and relative asset paths.
+- Application-specific dependencies and build requirements.
+- CSS and JavaScript separation.
+- Browser storage namespacing.
+- Security and Content Security Policy implications.
+- Accessibility and responsive behavior.
+- Navigation back to the main portfolio.
+- Independent testing.
+- Source code ownership, licensing, and attribution.
+- Accurate distinction between previously developed applications and new work completed during this final project.
+
+Do not assume the existing applications are compatible with the proposed architecture until their source code and dependencies have been inspected.
+
+Do not introduce a framework or backend into the core portfolio solely to accommodate a showcase application.
+
+### Scope Management
+
+The core portfolio remains the mandatory MVP.
+
+The interactive showcase and integration of existing applications are high-priority enhancements to evaluate after the core MVP is functional.
+
+Prioritize reusing existing applications over developing new applications from scratch.
+
+Document a practical extension strategy in architecture.md, including how the showcase can be added incrementally without requiring substantial changes to the main website.
+
+Identify any security implications or additional requirements in the appropriate documentation.
+
+Do not implement the showcase, create application files, or import existing applications during this phase. This request authorizes design and architectural planning only.
+
+## Final Design Clarification
+
+Architectural simplicity should not be confused with visual simplicity. The initial website should establish a polished, professional, and visually distinctive foundation that supports increasingly sophisticated interactions and additional showcase applications over time.
+
+The core portfolio remains the mandatory MVP. Visual enhancements and showcase applications are prioritized extensions, not prerequisites for MVP completion. Design for their eventual integration without prematurely implementing them or overengineering the foundation.

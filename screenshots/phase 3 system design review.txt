@@ -1,0 +1,95 @@
+# Phase 3 — System Design Review and Approval
+
+I reviewed PR #3 with ChatGPT, including architecture.md and security.md. The overall architecture, visual direction, extensibility strategy, and security design are acceptable subject to the following refinements.
+
+## Approved Design Decisions
+
+I approve the following:
+
+- Proposed light and dark color palettes, including additional accessible border and hover tokens.
+- Consistent navigation labels and section headings.
+- Native system fonts and reusable CSS design tokens.
+- OS-based default theme with defensive LocalStorage persistence.
+- External theme-init.js for early theme initialization.
+- Modular JavaScript architecture with separate theme and project-filter modules.
+- Dependency-free Node.js HTTP server for local development and testing.
+- Responsive mobile navigation using wrapping links without requiring JavaScript.
+- Static HTML project cards and progressive enhancement.
+- GitHub Pages publishing from the main branch root with .nojekyll.
+- Restrictive meta-based Content Security Policy.
+- Interactive skills-to-projects network as a potential signature enhancement.
+- An interactive showcase section with independently maintained application subdirectories.
+
+## Requirements Clarifications
+
+Approve and apply RC-01 and RC-02 to requirements.md.
+
+Approve RC-03 conditionally when animated enhancements are authorized. Evaluate applicable motion accessibility requirements based on the actual animations introduced.
+
+Update the relevant acceptance criteria and traceability information consistently.
+
+## Trusted Types
+
+I approve adding the following CSP directives to the core portfolio:
+
+require-trusted-types-for 'script';
+trusted-types 'none';
+
+Document these as defense-in-depth controls whose enforcement must be verified in supported browsers.
+
+Do not claim universal browser support or successful enforcement before testing.
+
+Maintain safe DOM manipulation practices regardless of Trusted Types support.
+
+## Security Documentation Corrections
+
+ChatGPT identified several points requiring clarification:
+
+1. The strict-origin-when-cross-origin referrer policy can send the full referrer URL on same-origin requests. Cross-origin HTTPS requests generally receive only the origin. Correct any broader claims.
+
+2. Treat all committed content as publicly accessible through the repository and potentially through GitHub Pages. Avoid guaranteeing that every committed file will necessarily be published as a website resource.
+
+3. Explicitly distinguish separate application documents and namespaced browser storage from actual security isolation. Applications on the same origin can access shared origin storage. Separate repositories under the same github.io hostname do not inherently solve this issue.
+
+4. Ensure the proposed local HTTP development server prevents directory traversal and does not expose .git, credentials, unrelated local files, or unnecessary development directories. Bind to the loopback interface by default unless another configuration is explicitly required.
+
+5. Preserve the distinction between proposed security controls, calculated contrast ratios, and actual verified application behavior.
+
+## Visual Direction and Enhancement Priorities
+
+Architectural simplicity remains a priority, but the website should establish a polished and visually distinctive foundation.
+
+After the mandatory MVP is complete and verified, evaluate enhancements approximately in this order:
+
+1. Scroll-triggered section reveals that respect reduced-motion preferences and never make essential content dependent on successful JavaScript execution.
+2. A static, network-inspired hero graphic.
+3. Integration of existing flashcard and Pomodoro applications into the interactive showcase.
+4. An interactive skills-to-projects network.
+5. An enhanced professional experience timeline.
+6. More sophisticated scroll-driven storytelling.
+
+These are prioritized extensions, not authorization to implement them during Phase 3.
+
+The exact enhancement order may change after inspecting the existing applications.
+
+## Visual Reference Clarification
+
+The written mobile and light-mode specifications remain authoritative. It is acceptable that the corresponding designs were derived from the written specifications rather than additional wireframe screenshots.
+
+The wireframes are conceptual rather than pixel-perfect requirements.
+
+## Documentation
+
+Record this cross-model design review, Claude's shared-origin storage finding, the approved requirements clarifications, and the security documentation corrections in decisions.md and ai-interaction-log.md.
+
+Preserve screenshot status accurately.
+
+## Authorization
+
+Update the existing docs/system-design branch and PR #3.
+
+Do not create another pull request, introduce application source code, install project dependencies, import showcase applications, configure deployment, or advance to Phase 4.
+
+Report the completed corrections and any remaining blockers.
+
+Do not merge the pull request. I retain final approval and merge authority.

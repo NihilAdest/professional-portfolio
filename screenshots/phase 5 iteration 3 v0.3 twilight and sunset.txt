@@ -1,0 +1,412 @@
+# Phase 5 — Iteration 3: Twilight & Sunset Visual Redesign (v0.3)
+
+Iteration 2 is complete. I reviewed the corrected functionality, merged PR #5 and synchronized my local repository.
+
+The multi-page architecture, professional content, title-focused project search, optional tag searching, year filtering, navigation and theme persistence are approved as the functional foundation.
+
+I am now authorizing a substantial visual enhancement and motion design iteration.
+
+## 1. Authorization and Repository Workflow
+
+Repository: NihilAdest/professional-portfolio
+
+Create a branch named `feature/portfolio-visual-redesign` from the latest main branch.
+
+You are authorized to initiate an implementation work thread, modify application files, create original decorative assets, update documentation, execute verification commands, commit changes, push the branch and create a pull request.
+
+Do not push directly to main or merge your own pull request.
+
+Read CLAUDE.md and all applicable requirements, architecture, security, planning, decisions and portfolio content documentation before proceeding.
+
+Later owner-approved decisions supersede earlier conflicting specifications.
+
+## 2. Design Objective
+
+The current website is functionally solid but visually too minimalist, repetitive and template-like.
+
+I want a polished, distinctive professional portfolio with a cinematic and editorial visual identity, atmospheric backgrounds, layered textures and sophisticated but tasteful motion.
+
+Architectural simplicity must not be confused with visual simplicity.
+
+Preserve the existing static multi-page architecture, professional content, navigation and functional behavior.
+
+Do not migrate to a frontend framework or introduce unnecessary dependencies.
+
+Avoid stereotypical hacker imagery, Matrix effects, excessive neon, generic technology stock graphics and distracting visual effects.
+
+The website should remain suitable for recruiters and technical hiring managers.
+
+## 3. Twilight Theme
+
+Rename the dark theme to Twilight and make it the default appearance.
+
+The visual direction is deep midnight navy approaching black, with cyan-green accents and restrained illumination.
+
+Use these starting design tokens:
+
+- Primary background: #080D16
+- Secondary background and surfaces: #101C2C
+- Elevated or accent surfaces: #16313C
+- Primary accent: #39C5B5
+- Secondary text: #9EB4C5
+- Primary text: #DCE8ED
+
+These are starting values. Adjust individual tokens where necessary for accessible contrast while preserving the intended aesthetic.
+
+Incorporate:
+
+- Subtle midnight navy to deep teal gradients.
+- Stippled and halftone gradient transitions.
+- Fine particle patterns.
+- Abstract geometric or topographic contour lines.
+- Layered technical textures.
+- Restrained cyan-green border illumination.
+- Cool, desaturated light-blue typography.
+
+The majority of the page should remain genuinely dark.
+
+Avoid large bright surfaces, excessively illuminated backgrounds and excessive pure white.
+
+Do not repeat the same background grid on every page.
+
+Create variation between page backgrounds and content sections while maintaining a coherent visual identity.
+
+## 4. Sunset Theme
+
+Rename the light theme to Sunset.
+
+The visual direction is warm, muted, nostalgic and editorial, with a subtle retro-inspired atmosphere.
+
+Use these starting design tokens:
+
+- Primary background: #E4D5C2
+- Secondary warm tones: #D8B29D
+- Dusty rose accent: #B47E76
+- Terracotta accent: #99563D
+- Secondary text: #654C40
+- Primary text: #382820
+
+Adjust tokens where necessary for accessible contrast.
+
+Incorporate:
+
+- Warm tan, sand and parchment surfaces.
+- Muted orange, terracotta, peach and dusty pink.
+- Subtle atmospheric gradients.
+- Film-grain-inspired textures.
+- Warm photographic treatments.
+- Tasteful retro-inspired decorative details.
+
+Avoid stark white backgrounds, green-dominant colors, excessive saturation and overtly retro-wave or synthwave imagery.
+
+Sunset should have its own visual atmosphere rather than merely being an inverted Twilight theme.
+
+Maintain the same content, usability and functional capabilities across both themes.
+
+## 5. Theme Selection and Persistence
+
+Update the theme selector to offer:
+
+- Twilight.
+- Sunset.
+- System.
+
+Twilight must be the default for first-time visitors, regardless of operating system appearance.
+
+System must remain an explicit user preference that follows the operating system's light or dark setting.
+
+Preserve previously saved explicit appearance preferences.
+
+Provide backward compatibility or safe migration for existing stored Light and Dark values.
+
+Ensure that an explicit System preference can be distinguished from the absence of a stored preference.
+
+Preserve defensive handling of LocalStorage failures and cross-tab synchronization.
+
+Apply the correct appearance as early as possible to minimize theme flashes.
+
+When JavaScript is disabled, Twilight should remain the default appearance.
+
+Update the requirements, architecture, decisions and tests to reflect the changed default behavior.
+
+## 6. Global Motion Design
+
+Implement reusable, progressively enhanced motion components.
+
+Include:
+
+- Scroll-triggered fade-in effects.
+- Restrained vertical and horizontal slide-in effects.
+- Staggered project card entrances.
+- Staggered skill card entrances.
+- Subtle card elevation and border transitions.
+- Smooth visual feedback for interactive controls.
+- Smooth theme color transitions where appropriate.
+
+Use IntersectionObserver and performant CSS animations or transitions where suitable.
+
+Prefer animating opacity and transforms instead of expensive layout properties.
+
+Animations should generally occur once when content enters the viewport, rather than repeatedly hiding content every time visitors scroll.
+
+Keep durations and staggering restrained. Do not force visitors to wait for content to become readable.
+
+Respect prefers-reduced-motion, including changes to that preference during a session where practical.
+
+All essential content must remain visible and functional if JavaScript is disabled, animation initialization fails or IntersectionObserver is unavailable.
+
+Never allow an animation to permanently hide keyboard-focused content or search results.
+
+Do not introduce scroll hijacking, forced scrolling or inaccessible animation-dependent interactions.
+
+## 7. Homepage Visual Redesign
+
+Preserve the professional introduction, profile information, featured projects, skills highlights, experience highlights and contact navigation.
+
+Enhance the homepage through:
+
+- Stronger visual hierarchy and typography.
+- A layered cinematic hero background.
+- Theme-specific decorative treatments.
+- An original abstract technical graphic for Twilight.
+- Subtle depth, gradients and film-inspired texture for Sunset.
+- Animated entrances for the introduction and profile content.
+- Staggered featured project cards.
+- Greater visual variation between successive sections.
+
+Include at least one distinctive layered or scroll-responsive visual element beyond ordinary fade-in animations.
+
+A restrained network visualization, layered abstract graphic or scroll-responsive decorative composition would be appropriate.
+
+The visual must not interfere with reading, navigation or interaction.
+
+Avoid continuously running decorative animations unless accessible pause and reduced-motion behavior are provided.
+
+Do not replace meaningful professional content with decorative imagery.
+
+## 8. Projects and Case Studies
+
+Improve project card presentation through:
+
+- Theme-aware decorative graphics.
+- Improved visual hierarchy.
+- Restrained hover effects.
+- Staggered entrances.
+- Consistent spacing.
+- Smooth search-result transitions where appropriate.
+
+Preserve all approved search behavior.
+
+In particular:
+
+- Title search remains the default.
+- Short terms such as AI must not match incidental substrings.
+- Include tags remains optional and disabled by default.
+- Year filtering remains available.
+- Search and filter state remain consistent.
+- No-results, clear-search and reset behavior remain functional.
+
+Animation state must not interfere with cards being shown again after a filter is cleared.
+
+Improve individual case studies with:
+
+- More prominent architecture diagrams.
+- Better separation between technical sections.
+- Scroll-triggered content reveals.
+- Improved project facts panels.
+- Responsive layouts.
+- Optional sticky project facts on sufficiently wide displays, if usable.
+
+Do not invent project results, change technical claims or introduce inaccurate architecture diagrams.
+
+## 9. Skills Page Redesign
+
+Improve the current skill grid.
+
+The current four-column arrangement causes the shorter cards to stretch to the height of the Cybersecurity card, creating excessive empty space.
+
+Evaluate a balanced three-column desktop grid, independent card heights or another responsive layout that better accommodates actual content.
+
+Add:
+
+- Consistent category-specific icons.
+- Staggered card entrances.
+- Subtle accent details.
+- Improved visual hierarchy.
+- Tasteful hover effects.
+
+Preserve all approved skills and technical information.
+
+Maintain a logical reading order and avoid masonry techniques that cause visual and keyboard navigation order to diverge.
+
+Preserve support for future certifications.
+
+## 10. Experience Page Redesign
+
+Transform the existing employment presentation into a professional vertical timeline or similarly distinctive chronological layout.
+
+Include:
+
+- Clearly identifiable milestones.
+- Role, organization and date information.
+- Theme-aware timeline accents.
+- Subtle scroll-triggered reveals.
+- Responsive behavior.
+
+Preserve the approved employment history and responsibilities.
+
+Do not invent employment achievements or metrics.
+
+## 11. About and Contact Page Redesign
+
+Create a more personal, editorial visual presentation.
+
+Improve spacing and visual balance between biography, interests, education, career direction and contact information.
+
+Establish reusable photograph and image-caption components that can accommodate owner-supplied photographs later.
+
+Support alternating image-and-text sections and optional photograph reveal or crossfade effects.
+
+Do not publish stock photographs depicting an assumed version of me.
+
+Do not display empty image placeholders or pretend that decorative images represent my personal life.
+
+Keep LinkedIn and GitHub as the approved contact methods.
+
+## 12. Photography and Decorative Assets
+
+I intend to supply personal photography and potentially freely licensed atmospheric photographs later.
+
+For this iteration, prioritize original CSS and local SVG decorative assets.
+
+Organize future photographic assets under an appropriate assets/images structure.
+
+Do not download or publish third-party images without owner approval and verified licensing.
+
+Do not hotlink remote images.
+
+Create or update an image asset guideline or image-credits document covering:
+
+- Asset organization.
+- Image source.
+- Creator attribution.
+- License.
+- Optimization.
+- Alternative text.
+- Appropriate decorative-image treatment.
+
+Do not record nonexistent photographs or licenses.
+
+## 13. Technical and Security Constraints
+
+Preserve:
+
+- Static HTML content.
+- Shared CSS and reusable design tokens.
+- Vanilla JavaScript modules.
+- GitHub Pages compatibility.
+- Existing relative path behavior.
+- CSP and applicable Trusted Types controls.
+- Safe DOM manipulation.
+- No external runtime dependencies.
+- No third-party tracking.
+- Existing local server restrictions.
+
+Organize new motion and visual functionality into maintainable CSS and JavaScript modules rather than adding unrelated logic to the existing search and theme modules.
+
+Do not introduce inline scripts, inline event handlers, inline styles or new CSP exceptions.
+
+If the approved security policy restricts a proposed visual technique, select a compatible implementation instead of weakening the policy.
+
+## 14. Verification
+
+Run available browser and development checks covering:
+
+- First-time visitors receive Twilight.
+- Explicit Sunset and System selections work.
+- Existing saved preferences remain compatible.
+- Theme preferences persist between pages and refreshes.
+- LocalStorage failures are handled safely.
+- Both themes have accessible text and control contrast.
+- Scroll animations initialize correctly.
+- Reduced-motion preferences disable unnecessary motion.
+- Essential content remains visible without JavaScript.
+- Animation failure does not hide content.
+- Search, tag searching, year filtering and reset still work.
+- Previously filtered project cards remain visible when restored.
+- Keyboard navigation and focus indicators remain usable.
+- Internal links, breadcrumbs and back navigation still work.
+- No unexpected horizontal overflow.
+- Responsive layouts from 320px to 1920px.
+- No unexpected browser console errors.
+- CSP and security controls remain effective.
+
+Capture actual desktop and mobile previews for both themes.
+
+Report actual verification results and identify any tests that could not be performed.
+
+Do not misrepresent preliminary checks as completed formal release testing.
+
+## 15. Documentation
+
+Update requirements.md, architecture.md, security.md, planning.md, decisions.md, ai-interaction-log.md and README.md as applicable.
+
+Record:
+
+- Owner approval and merge of PR #5.
+- The revised Twilight and Sunset design direction.
+- Changes to theme defaults and persistence.
+- Visual design decisions.
+- Motion design architecture.
+- Accessibility and performance considerations.
+- Reusable visual components.
+- Photography and licensing strategy.
+- Bugs, failed approaches and corrective iterations.
+- Actual verification results.
+
+Preserve the historical decisions associated with the earlier visual identity.
+
+Mark superseded decisions appropriately rather than deleting their historical context.
+
+## 16. Scope and Schedule
+
+Prioritize a coherent and polished visual redesign with meaningful motion.
+
+The submission deadline is more important than implementing every possible visual enhancement.
+
+Prioritize:
+
+1. Twilight and Sunset themes.
+2. Layered backgrounds, gradients and stippling.
+3. Scroll-triggered reveals.
+4. Staggered project and skill card animations.
+5. One distinctive scroll-responsive or layered hero visual.
+6. Improved skills layout and experience timeline.
+7. Additional visual refinements if time permits.
+
+Avoid overengineering.
+
+Do not implement the separate interactive application showcase during this iteration.
+
+Do not configure GitHub Pages or perform final release deployment yet.
+
+## 17. Completion Criteria
+
+Submit one pull request for v0.3.
+
+Report:
+
+1. Pull request URL and branch.
+2. Files created or modified.
+3. Final theme palettes and visual design decisions.
+4. Motion and interaction features implemented.
+5. Page-specific enhancements.
+6. Actual browser verification results.
+7. Accessibility and security verification.
+8. Desktop and mobile preview locations.
+9. Bugs, corrections and remaining limitations.
+10. Any remaining owner decisions.
+
+Clearly distinguish completed functionality from deferred enhancements.
+
+Wait for my review before merging or proceeding to another iteration.

@@ -1,0 +1,528 @@
+# Phase 5 — Iteration 4A: Static Application Integration (v0.4)
+
+Iteration 3 is complete. I approved the Twilight and Sunset visual designs and merged PR #6.
+
+I am now authorizing the integration of three standalone static applications into my professional portfolio.
+
+## 1. Authorization and Repository Workflow
+
+Repository: NihilAdest/professional-portfolio
+
+Create a new branch named `feature/static-app-showcase` from the latest main branch.
+
+You are authorized to:
+
+- Initiate one implementation work thread.
+- Read the supplied application source bundle.
+- Integrate the applications.
+- Create the necessary project pages.
+- Make narrowly scoped security and compatibility corrections.
+- Execute verification commands and tests.
+- Update engineering documentation.
+- Commit and push the feature branch.
+- Open one pull request.
+
+Do not push directly to main or merge your own pull request.
+
+## 2. Authoritative Context
+
+Read the current repository's:
+
+- CLAUDE.md
+- Requirements documentation.
+- Architecture documentation.
+- Security documentation.
+- Planning documentation.
+- Decision log.
+- AI interaction log.
+
+Also read the newly supplied `static-showcase-source.md` context file.
+
+This file contains the complete application source code, organized by filename, together with original specifications and integration notes.
+
+Ensure the implementation work thread receives the complete source bundle.
+
+If the source bundle is inaccessible, report the blocker instead of independently recreating the applications.
+
+Later approved owner decisions supersede conflicting historical specifications.
+
+## 3. Strict Preservation of the Existing Portfolio
+
+I approve the current portfolio design.
+
+Do not redesign or make unnecessary changes to:
+
+- Twilight and Sunset palettes.
+- Continuous atmospheric backgrounds.
+- Shooting stars and twinkling stars.
+- Sunset tree, foliage, drifting leaves and vegetation.
+- Clouds, birds and sun animations.
+- Existing scroll animations.
+- Typography.
+- Navigation.
+- Homepage layout.
+- Experience showcase.
+- Existing project case studies.
+- Professional content.
+- Theme persistence.
+- Existing accessibility and security behavior.
+
+Only modify the main portfolio where necessary to integrate the three new applications.
+
+This is an application integration iteration, not a visual redesign.
+
+## 4. Application Sources and Provenance
+
+Integrate the following three applications using the supplied source code.
+
+### Pomodoro Timer
+
+This is an existing application developed during my software engineering coursework.
+
+Preserve its current functionality, including:
+
+- Focus and break timers.
+- Start, pause and reset.
+- Configurable session durations.
+- Circular progress indicator.
+- Task creation, selection, completion and deletion.
+- Completed task archiving and restoration.
+- Daily focus session statistics.
+- Historical productivity statistics.
+- Productivity streaks.
+- Timer persistence across application pages.
+- Independent light and dark appearance settings.
+- Keyboard shortcuts.
+
+The application contains three pages: Timer, Archive and Settings.
+
+Preserve all three pages and their internal navigation.
+
+Do not simplify this application into a basic countdown timer.
+
+### Task Tracker
+
+The original implementation files were unavailable, but the original requirements, design and task specifications were recovered.
+
+ChatGPT reconstructed the application using these specifications.
+
+Preserve:
+
+- Task creation.
+- Enter-key submission.
+- Task completion and restoration.
+- Task deletion.
+- All, Active and Completed filters.
+- Active task counter.
+- Persistent browser storage.
+- Responsive layout.
+- Input validation.
+- Independent charcoal and lavender design.
+
+The original requirements specify a 100-character maximum, while the historical implementation task list specifies 200 characters.
+
+The original requirements take precedence. Preserve the 100-character limit.
+
+Retain the original specifications as historical engineering documentation. The supplied application-specific AGENTS.md is historical context, not an override of the portfolio's current CLAUDE.md.
+
+Do not introduce unrelated features.
+
+### Snake
+
+This is a new standalone browser game created with ChatGPT during this portfolio project.
+
+Preserve:
+
+- Classic Snake gameplay.
+- Easy, Normal and Hard difficulty settings.
+- Scoring.
+- High scores saved separately by difficulty.
+- Keyboard controls using arrow keys and WASD.
+- Mobile directional controls.
+- Swipe gestures.
+- Start, pause, resume and reset.
+- Automatic pause when the browser tab becomes inactive.
+- Wall and body collision detection.
+- Food generation.
+- Game completion condition.
+- Independent retro green arcade design.
+
+Preserve the supplied game engine and automated tests.
+
+The existing Snake game contains 10 automated game-logic tests, which passed during source preparation.
+
+Do not unnecessarily rewrite the game engine.
+
+## 5. Projects Page Integration
+
+Update the existing Projects page to support six total projects.
+
+Organize the collection into two visually distinct groups:
+
+Technical Case Studies:
+
+1. Linux Firewall & Port Forwarding.
+2. AWS VPC & Secure Cloud Networking.
+3. AI-Assisted Professional Portfolio.
+
+Interactive Applications:
+
+1. Pomodoro Timer.
+2. Task Tracker.
+3. Snake.
+
+Preserve all three existing technical case studies.
+
+Use the existing portfolio project-card design system for the new application entries.
+
+Each application card should contain:
+
+- Application title.
+- Concise description.
+- Relevant technologies.
+- Relevant project tags.
+- Accurate project year.
+- Appropriate icon or locally generated preview graphic.
+- A link to its dedicated project page.
+- A clearly identifiable application launch or play option.
+
+Do not invent screenshots, project dates, performance metrics or development outcomes.
+
+If using actual application screenshots, capture them from the functioning applications.
+
+Keep the homepage's existing featured project selection unchanged.
+
+Do not introduce a separate primary navigation tab for the applications. They belong within the existing Projects section.
+
+## 6. Dedicated Project Pages
+
+Create three dedicated portfolio project pages:
+
+- `projects/pomodoro/index.html`
+- `projects/task-tracker/index.html`
+- `projects/snake/index.html`
+
+Each page should follow the established portfolio case study structure and contain:
+
+- Project title.
+- Project overview.
+- Purpose and intended users.
+- Main application features.
+- Technologies used.
+- Relevant technical implementation details.
+- Accurate development provenance.
+- Application screenshots or previews where available.
+- A prominent Launch Application or Play Snake button.
+- Breadcrumb navigation.
+- Back to projects navigation.
+
+These overview pages should use the existing Twilight and Sunset portfolio styling.
+
+Keep descriptions concise, technically meaningful and accurate.
+
+## 7. Independent Application Pages
+
+Place the standalone application runtime files under:
+
+- `apps/pomodoro/`
+- `apps/task-tracker/`
+- `apps/snake/`
+
+Each application must be independently accessible through its own URL.
+
+Preserve each application's existing visual identity.
+
+The applications do not need to adopt the portfolio's Twilight and Sunset themes.
+
+In particular:
+
+- Pomodoro retains its own light and dark modes.
+- Task Tracker retains its charcoal and lavender styling.
+- Snake retains its green arcade styling.
+
+Do not load the portfolio's atmospheric animation scripts or global CSS into these standalone application pages unless a narrowly scoped integration requirement makes it necessary.
+
+Keep application-specific styles, scripts, assets and state logically separated.
+
+Add a small, clearly identifiable Back to portfolio project link to each application.
+
+For Pomodoro, make this link available from its Timer, Archive and Settings pages without interfering with the application's internal navigation.
+
+Use ordinary relative HTML links rather than iframe embedding.
+
+Applications should be capable of independent development and maintenance.
+
+The portfolio must remain extensible so future projects can use different technologies, architectures and aesthetics.
+
+## 8. Search and Filtering Integration
+
+Extend the existing project search and filtering system to include all six projects.
+
+Preserve:
+
+- Immediate title-prefix searching.
+- Single-letter and partial-word matching.
+- Multiple keyword support.
+- Case-insensitive matching.
+- Multi-select tag dropdown.
+- Frequency-based tag ordering.
+- Year filtering.
+- Result counts.
+- Clear-search functionality.
+- Reset behavior.
+- No-results messaging.
+- Existing result animations.
+
+Both project groups must participate in the same search and filtering system.
+
+Derive tag frequencies from all six projects.
+
+Hide or appropriately handle empty group headings when no projects within that group match the active search and filters.
+
+Do not introduce separate conflicting search implementations.
+
+Do not revert to arbitrary substring matching.
+
+Verify that new projects can be added later without requiring changes to the fundamental search architecture.
+
+## 9. Security and Compatibility Review
+
+Inspect all supplied application code before integrating it into the public repository.
+
+Preserve the existing portfolio security architecture.
+
+### Pomodoro compatibility
+
+The supplied Pomodoro code contains several `innerHTML` assignments.
+
+Inspect all DOM-writing operations and replace unnecessary HTML sinks with safe alternatives such as:
+
+- textContent
+- createElement
+- replaceChildren
+- append
+
+Preserve the original appearance and functionality during these corrections.
+
+Do not weaken CSP or introduce unsafe Trusted Types policies to accommodate existing application code.
+
+Review timer persistence, stored-data validation and application-specific styling for compatibility with the intended security policies.
+
+### Browser storage
+
+Use independent, namespaced storage keys for each application.
+
+Task Tracker and Snake already contain application-specific namespaced storage keys.
+
+Review the existing `pomodoro-data` key and adopt an appropriate portfolio application namespace, with safe migration if necessary.
+
+Preserve application functionality when storage is blocked, unavailable or corrupted.
+
+Application storage must not overwrite portfolio theme preferences or another application's data.
+
+Document that storage namespacing prevents accidental collisions but does not provide security isolation between applications sharing an origin.
+
+### Security policies
+
+Provide appropriately restrictive security policies for each standalone application.
+
+Do not weaken the existing portfolio CSP or Trusted Types protections.
+
+Document any application-specific policy differences and their rationale.
+
+Do not introduce:
+
+- API keys.
+- External APIs.
+- Third-party scripts.
+- Analytics or tracking.
+- Unnecessary dependencies.
+- Unsafe dynamic HTML rendering.
+- Unapproved personal information.
+
+Do not expose local development configurations, private files or credentials.
+
+## 10. Local Development Server and Deployment Compatibility
+
+Update the existing local static development server to serve the intended new project pages and application runtime files.
+
+Preserve its restrictive resource allowlist and existing directory traversal protections.
+
+Do not expose:
+
+- .git
+- Environment files.
+- Development dependencies.
+- Test source files.
+- Private documentation.
+- Unrelated local files.
+
+Ensure all new pages and application assets resolve correctly from the GitHub Pages repository subpath.
+
+Preserve direct navigation and refresh behavior on nested application pages.
+
+All three applications must operate without a backend or additional hosting service.
+
+Preserve their original source documentation and tests in appropriate repository locations.
+
+## 11. Verification and Regression Testing
+
+Run the existing portfolio regression checks and additional application-specific tests.
+
+### Portfolio integration
+
+Verify:
+
+- All six project cards appear.
+- The two project collections render correctly.
+- All three dedicated project pages load.
+- All application launch links work.
+- Every application provides a working return link.
+- Internal navigation and relative paths resolve correctly.
+- Search finds the new applications.
+- Tag counts and filtering include the new applications.
+- Year filtering and reset continue working.
+- Both Twilight and Sunset remain visually unchanged outside the authorized Projects additions.
+- Existing atmospheric and scroll animations have not regressed.
+
+### Pomodoro
+
+Verify:
+
+- Starting, pausing and resetting timers.
+- Focus and break mode switching.
+- Configurable durations.
+- Timer persistence across internal pages and refreshes.
+- Task creation, completion, selection and deletion.
+- Archive and restore functionality.
+- Session statistics.
+- Independent appearance settings.
+- Storage failure behavior.
+- Safe rendering of task text.
+
+Use controlled time manipulation where available rather than waiting through full-length sessions.
+
+### Task Tracker
+
+Verify:
+
+- Adding valid tasks.
+- Rejecting empty and whitespace-only tasks.
+- Enforcing the 100-character maximum.
+- Completing and restoring tasks.
+- Deleting tasks.
+- Filtering.
+- Updating the active task counter.
+- Persistence after refresh.
+- Safe rendering of HTML-like input.
+- Graceful storage failure handling.
+
+### Snake
+
+Execute the supplied 10 automated game-logic tests.
+
+Additionally verify:
+
+- Game start and restart.
+- Difficulty selection.
+- Keyboard movement.
+- Direction reversal prevention.
+- Food collection and scoring.
+- Collision and game-over behavior.
+- High-score persistence.
+- Pause and resume.
+- Mobile controls and swipe handling where supported.
+- Responsive board sizing.
+
+### General
+
+Verify all applications at desktop and mobile viewport sizes.
+
+Check for:
+
+- Unexpected browser console errors.
+- Missing assets.
+- Horizontal overflow.
+- CSP violations.
+- Broken navigation.
+- Unintended storage collisions.
+- Regressions in the existing portfolio.
+
+Report actual verification commands and results.
+
+Distinguish automated game-logic tests, browser checks, manual visual observations and unverified functionality.
+
+Do not fabricate test results.
+
+## 12. Documentation and AI Orchestration
+
+Update the relevant requirements, architecture, security, planning, decisions, portfolio content and AI interaction documentation.
+
+Document:
+
+- Owner approval and merge of PR #6.
+- The decision to separate static applications from the AI-dependent Flashcard application.
+- Independent application architecture.
+- Reuse of the existing Pomodoro application.
+- Recovery of the original Task Tracker specifications.
+- Reconstruction of Task Tracker by ChatGPT.
+- Resolution of the 100-character versus 200-character specification conflict.
+- Creation and automated testing of Snake by ChatGPT.
+- Claude's application integration responsibilities.
+- Security and CSP compatibility corrections.
+- Browser storage namespacing.
+- Actual testing results.
+- Any implementation failures, corrections or unresolved limitations.
+
+Clearly distinguish previously existing applications from applications reconstructed or created during this portfolio project.
+
+Do not describe all three applications as having been independently developed before this project.
+
+Preserve historical decisions and record changes rather than deleting their history.
+
+Keep screenshot capture and inclusion marked unverified unless the owner confirms them.
+
+## 13. Scope Restrictions
+
+Do not integrate the AI Flashcard application during this iteration.
+
+It will require separate hosting and API security considerations in Iteration 4B.
+
+Do not introduce:
+
+- Next.js or React into the main portfolio.
+- A backend.
+- A database.
+- External hosting configuration.
+- AI API functionality.
+- New portfolio themes.
+- Unrelated visual changes.
+- Additional applications.
+
+Do not configure GitHub Pages yet.
+
+Do not merge your own pull request.
+
+## 14. Completion Criteria
+
+Submit one pull request containing the three integrated static applications.
+
+Report:
+
+1. Pull request URL and branch.
+2. Files created and modified.
+3. Dedicated project and application URLs.
+4. Original application functionality preserved.
+5. Security and compatibility corrections.
+6. Search and filtering integration.
+7. Actual verification commands and results.
+8. Desktop and mobile preview results.
+9. Bugs encountered and corrections made.
+10. Remaining limitations or owner decisions.
+11. Exact instructions for previewing the integrated applications locally.
+
+Prioritize functional completeness, security and reliable integration over additional visual complexity.
+
+The existing portfolio design is approved and must remain intact.
+
+Wait for my independent review and approval before merging or proceeding to Iteration 4B.

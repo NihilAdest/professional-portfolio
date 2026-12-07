@@ -1,0 +1,447 @@
+# Phase 5 — Iteration 3: Final Targeted Visual and Motion Corrections
+
+I have independently reviewed the latest implementation of PR #6.
+
+I approve the current website's visual identity, color palettes, typography, content layout, card designs, spacing, navigation, page architecture and theme-specific artwork.
+
+However, the atmospheric background implementation does not match my intended design.
+
+This is a targeted correction request. **Do not redesign the website or reinterpret its existing visual identity.**
+
+Apply these changes to the existing `feature/portfolio-visual-redesign` branch and PR #6.
+
+## 1. Strict Preservation Requirements
+
+The current website is the approved visual baseline. The attached screenshots demonstrate the design I want to preserve.
+
+Do not change the following unless explicitly instructed below:
+
+- Color palettes and design tokens.
+- Typography, font sizes and heading styles.
+- Navigation bar and theme selector.
+- Homepage content organization.
+- Page layouts and content dimensions.
+- Section spacing and alignment.
+- Project and skill card designs.
+- Card icons and decorative graphics.
+- Existing Twilight constellation artwork.
+- Existing Sunset sun and mountain artwork.
+- Existing gradients, stippling and grain textures.
+- Individual project case study layouts.
+- Professional content.
+- Existing functionality and security architecture.
+
+Do not introduce new design concepts, alternative palettes, replacement landscapes or unrelated visual improvements.
+
+Only modify the areas necessary to satisfy the following requirements.
+
+## 2. Continuous Homepage Background
+
+The current homepage looks like a collection of separate background panels. This is not the intended appearance.
+
+Both themes must have one visually continuous background extending across the entire homepage.
+
+Requirements:
+
+- Establish a shared atmospheric background layer behind all homepage sections.
+- The atmospheric animation must remain continuous while scrolling between sections.
+- Shooting stars, clouds, birds and other environmental elements must not be confined to individual content sections.
+- Remove abrupt background boundaries and visible resets between sections.
+- Preserve the current content containers, cards, section organization and spacing.
+- Existing section-specific decorative patterns may remain, but blend them into the shared background.
+- Sections may contain localized panels and translucent surfaces, but those surfaces must not completely replace the shared background across the full screen width.
+- Do not remove useful visual separation between content sections.
+
+The homepage should feel like one continuous environment containing several content sections, not several independent environments stacked vertically.
+
+Use a shared, viewport-spanning atmospheric layer behind the homepage content where technically appropriate.
+
+## 3. Twilight: Shared Atmospheric Background
+
+Preserve the current Twilight aesthetic exactly, apart from the following atmospheric additions and animation refinements.
+
+### Background stars
+
+- Distribute stars throughout the shared homepage background.
+- Stars must remain visible as visitors scroll through every homepage section.
+- Vary star size, opacity, brightness and twinkling intervals.
+- Use restrained pale blue, cyan and cool white tones.
+- Avoid synchronized blinking.
+- Keep the majority of the background genuinely dark.
+
+### Shooting stars
+
+The current shooting stars are too localized, infrequent and short-lived.
+
+Change them so that:
+
+- They travel across substantial portions of the viewport.
+- Their paths are not restricted to a particular section.
+- They remain visible for longer during their journey.
+- Their trails gradually fade.
+- Their starting positions and timing vary naturally.
+- Approximately one or two shooting stars are visible on screen at most times.
+- They enter and leave smoothly without visible animation resets.
+
+Use long, elegant, understated trails rather than short flashing streaks.
+
+### Hero constellation
+
+Preserve the existing constellation graphic on the right side of the homepage hero.
+
+Add subtle animation to its existing components, such as:
+
+- Gentle movement of constellation nodes.
+- Slow pulsing of individual points.
+- Subtle illumination along existing connections.
+- Restrained movement of the overall composition.
+
+Do not replace the constellation with a new graphic.
+
+### Hero meteor shower
+
+Add an occasional meteor shower in the empty left-side background area of the homepage hero.
+
+This should be distinguishable from the ordinary shared shooting-star animation.
+
+Use several coordinated shooting stars appearing briefly at varied intervals.
+
+Keep the effect behind the content and visually restrained.
+
+Do not make the left side excessively bright or distracting.
+
+## 4. Sunset: Shared Atmospheric Background
+
+Preserve the current Sunset colors, typography, grain, gradients, sun, mountains and editorial aesthetic.
+
+Do not replace the existing design with a new landscape.
+
+Add the following environmental animations to the shared homepage background:
+
+### Clouds
+
+- Soft, understated clouds drifting continuously from left to right.
+- Clouds should travel across the viewport rather than remain confined to a particular section.
+- Use varied movement speeds and positions to create subtle depth.
+- Keep their colors compatible with the existing warm Sunset palette.
+- Avoid cartoon-like cloud shapes.
+- Avoid visible animation resets.
+
+### Breeze
+
+- Establish a consistent left-to-right wind direction.
+- Introduce subtle atmospheric breeze lines or flowing decorative movement.
+- The effect should be visible throughout the shared homepage background.
+- Keep the movement gentle and natural.
+- Do not use visually distracting cartoon wind streaks.
+
+### Birds
+
+- Introduce occasional distant bird silhouettes flying across the background.
+- Birds should generally travel from left to right.
+- Use subtle, natural wing movement where practical.
+- Keep them small, understated and infrequent.
+- They should appear as environmental details, not focal points.
+
+All of these effects must complement the existing design without replacing it.
+
+## 5. Sunset Hero Tree: Mandatory Placement Correction
+
+The current tree is incorrectly placed beside Experience highlights.
+
+Remove it from that section.
+
+Place the existing tree silhouette in the **far-left decorative background area of the homepage hero**, opposite the existing sun on the right.
+
+The intended desktop composition is:
+
+- Far left: animated tree silhouette.
+- Center-left: existing professional introduction.
+- Center-right: existing profile card.
+- Far right: existing sun and mountain artwork.
+
+Do not move the introduction, profile card or sun to accommodate the tree.
+
+Position and scale the tree within the available decorative space instead.
+
+The tree must remain a background element and must not obstruct the professional content.
+
+### Tree appearance
+
+- Maintain a natural, recognizable deciduous tree silhouette.
+- Preserve an organic trunk, branching structure and irregular foliage.
+- Use dark brown or muted umber tones.
+- Do not replace it with a cartoon tree or geometric icon.
+- Keep the silhouette consistent with the existing Sunset aesthetic.
+
+### Tree movement
+
+- Keep the trunk and base largely stationary.
+- Animate foliage and smaller branches subtly.
+- Different foliage clusters should move slightly differently.
+- The entire tree must not rotate or rock as one rigid object.
+- Movement must suggest the same gentle left-to-right breeze used throughout the background.
+
+### Drifting leaf animation
+
+Occasionally, an individual leaf should detach from the tree canopy and travel across the entire hero scene.
+
+The required movement sequence is:
+
+1. The leaf begins near the tree's foliage on the far left.
+2. It detaches naturally.
+3. The wind carries it from left to right.
+4. It travels behind the professional introduction and profile content.
+5. It continues toward and across the existing sun artwork.
+6. It eventually exits beyond the right edge of the viewport.
+
+The leaf should gently rotate, flutter and follow a natural curved path.
+
+Do not confine the leaf animation to the tree's immediate container.
+
+Do not allow the leaf to disappear at an internal section boundary.
+
+The tree must visually remain behind the content, and the drifting leaf must never interfere with reading or interaction.
+
+At narrower screen widths, adapt the decorative positioning, scale or visibility without restructuring the approved content layout.
+
+## 6. Sunset Hero Sun Animation
+
+Keep the existing sun and mountain artwork in its current position.
+
+Add subtle atmospheric motion around the sun, such as:
+
+- Gentle heat-wave lines.
+- Slow shimmering atmospheric layers.
+- Subtle warm illumination.
+- Restrained movement suggesting rising heat.
+
+Do not replace, resize unnecessarily or substantially alter the existing sun artwork.
+
+Do not animate the entire page using expensive distortion filters.
+
+## 7. Experience Highlights
+
+Preserve the current homepage Experience highlights card design, typography and surrounding layout.
+
+Make only the following behavioral changes:
+
+- Remove the visible Previous and Next arrow buttons.
+- Remove the dedicated carousel Pause button.
+- Remove the carousel pagination controls and numerical slide indicator.
+- Automatically alternate between my Cybersecurity Internship and IT Assistant experience.
+- Keep each experience visible for approximately five to six seconds.
+- Use a smooth, natural sliding or crossfade transition.
+- Make the entire experience card a keyboard-accessible link to the existing Experience page.
+- Preserve the existing View full experience link.
+
+I want this component to feel like an automatically rotating professional preview rather than an interactive slideshow.
+
+Do not automatically scroll the browser window.
+
+Preserve the dedicated Experience page and its complete timeline.
+
+Both experiences must remain accessible when JavaScript is unavailable.
+
+The existing global animation pause control should also pause this rotation so that a separate visible carousel control is unnecessary.
+
+Pause rotation during hover, keyboard focus and reduced-motion mode.
+
+## 8. Homepage About Me Preview
+
+I do not like the current opening sentence:
+
+"I enjoy understanding how systems work, troubleshooting technical problems and making infrastructure more secure and dependable."
+
+Replace the homepage About me preview with exactly:
+
+"My interests lie at the intersection of cybersecurity, network infrastructure and systems administration. I enjoy tackling technical challenges, strengthening security and developing practical solutions that make technology more reliable."
+
+Preserve the existing About me heading, About & Contact button, section layout and visual design.
+
+Do not rewrite the dedicated About & Contact page or other professional content.
+
+## 9. Project Search Visual Feedback
+
+Preserve the existing search interface, multi-select tag dropdown, year filter and filtering functionality.
+
+Do not redesign these controls.
+
+Retain word-prefix matching for search terms of every length, including single letters.
+
+Required examples:
+
+- "a" displays AWS and AI-Assisted Professional Portfolio.
+- "aw" displays AWS.
+- "ai" displays AI-Assisted Professional Portfolio.
+- "l" displays Linux Firewall.
+- "lin" displays Linux Firewall.
+
+Do not reintroduce unrestricted substring matching.
+
+Add subtle visual feedback to project search results as the visitor types.
+
+I want the results to feel as though they are being dynamically populated or revealed in real time.
+
+Use lightweight, responsive effects such as:
+
+- Short result-card fade-ins.
+- Subtle movement when matching results appear.
+- Smooth visual feedback when results change.
+- Restrained staggered entrances where appropriate.
+
+Results must update immediately as the visitor types.
+
+Do not introduce artificial loading screens, simulated loading delays, typing delays or animations that prevent results from being read.
+
+Preserve the current tag dropdown, frequency ordering, multi-select behavior and year filter.
+
+## 10. Animation Performance: Highest Priority
+
+Animation smoothness remains my highest technical priority.
+
+The additional atmospheric effects must not reintroduce the stuttering, dropped frames or delayed responsiveness identified earlier.
+
+Preserve the existing performance optimizations unless replacing them with a demonstrably better implementation.
+
+Requirements:
+
+- Prioritize transform and opacity animations.
+- Avoid expensive full-screen repainting.
+- Avoid unnecessary per-frame JavaScript.
+- Avoid excessive compositing layers.
+- Avoid large animated blur or distortion filters.
+- Avoid excessive particle counts.
+- Pause irrelevant or inactive animation layers.
+- Keep theme switching responsive.
+- Keep search results responsive.
+- Preserve smooth scrolling in both directions.
+- Prevent visible animation resets or background snapping.
+- Keep content visible and accessible.
+
+The atmospheric background should continue independently of scroll-reveal animations.
+
+Preserve the existing reversible scroll behavior.
+
+Do not alter an animation that already works well unless necessary to resolve a demonstrated issue.
+
+Target smooth animation approaching 60 FPS where practical. Do not claim a measured frame rate without supporting measurements.
+
+If a requested decorative effect creates a performance issue, simplify its technical implementation while preserving its intended visual behavior.
+
+## 11. Accessibility and Motion Preferences
+
+Preserve the existing global background animation pause control.
+
+Extend its behavior so that it controls continuous decorative motion and the automatically rotating experience preview.
+
+Persist the user's explicit motion pause preference across page navigation and refreshes using defensive LocalStorage handling.
+
+This is an approved limited expansion of the existing storage policy. Store only the appearance preference and motion preference.
+
+Maintain:
+
+- Reduced-motion support.
+- Static alternatives to decorative animations.
+- Keyboard accessibility.
+- Visible focus indicators.
+- Readable text contrast.
+- Progressive enhancement.
+- Hidden-tab animation suspension.
+- Inactive-theme animation suspension.
+
+Decorative layers must not intercept pointer events or enter the accessibility tree.
+
+Do not introduce rapid flashing.
+
+## 12. Implementation Restrictions
+
+This request does not authorize another redesign.
+
+Do not:
+
+- Change unrelated content or layouts.
+- Replace the current visual identity.
+- Introduce new color palettes.
+- Replace existing hero artwork.
+- Reorganize the navigation.
+- Redesign project cards.
+- Add unrelated features.
+- Introduce third-party animation libraries.
+- Download external artwork.
+- Weaken the CSP or Trusted Types protections.
+- Begin the interactive application showcase.
+- Deploy the website.
+- Push directly to main.
+- Merge PR #6.
+
+Use the existing static HTML, CSS, vanilla JavaScript and local SVG architecture.
+
+Do not silently omit or relocate an explicitly requested visual element.
+
+If a requirement presents a genuine technical conflict, report the conflict and explain the proposed resolution instead of substituting an unrelated design.
+
+## 13. Verification
+
+Verify the following before reporting completion:
+
+- Both themes retain their approved visual identities.
+- Homepage backgrounds are visually continuous across all sections.
+- Background animations are not clipped at section boundaries.
+- Twilight stars twinkle throughout the homepage.
+- Shooting stars travel farther and occur more frequently.
+- The hero constellation animates subtly.
+- Occasional meteor showers occur in the left hero background.
+- The Sunset tree is positioned on the far left of the hero.
+- The tree no longer appears beside Experience highlights.
+- Tree foliage moves naturally.
+- Leaves travel across the full hero from left to right and exit the viewport.
+- Clouds drift across the shared Sunset background.
+- Occasional birds appear.
+- The sun has subtle atmospheric animation.
+- Experience highlights rotate without visible carousel controls.
+- Clicking either experience card opens the Experience page.
+- The About me preview contains the exact replacement text.
+- Project search results respond immediately and animate smoothly.
+- Existing tag and year filters continue working.
+- Reversible scrolling remains functional.
+- Theme switching remains smooth.
+- Motion preferences persist across pages.
+- Reduced-motion and keyboard accessibility remain functional.
+- No unexpected horizontal overflow or console errors occur.
+- Existing security and navigation behavior remains intact.
+
+Capture updated desktop and mobile previews of both themes.
+
+Report actual performance measurements where available, including any regressions.
+
+Do not characterize functional browser checks as proof of animation smoothness.
+
+## 14. Documentation and Completion
+
+Update the applicable requirements, architecture, decisions, planning, security and AI interaction documentation.
+
+Record my rejection of the section-confined atmospheric backgrounds and incorrect tree placement as owner acceptance feedback.
+
+Document the continuous background architecture, revised visual requirements, performance considerations and actual verification results.
+
+Update the existing PR #6.
+
+Report:
+
+1. Files modified.
+2. How the continuous background architecture was implemented.
+3. Twilight animation corrections.
+4. Sunset animation corrections.
+5. Tree placement and full-screen leaf movement.
+6. Experience and About preview changes.
+7. Search animation refinements.
+8. Performance measurements and regressions.
+9. Verification results.
+10. Any requirements that could not be fully implemented.
+
+Do not describe a requirement as completed if it was omitted, approximated or substituted.
+
+Wait for my independent review before merging or advancing.
+
+**Final instruction: Preserve the website I already approve. Change only the background continuity, atmospheric animations and explicitly specified interaction details.**
