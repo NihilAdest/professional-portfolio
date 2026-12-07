@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| **Status** | Living document; updated in Phase 5, Iteration 4A (static application integration, v0.4A) |
+| **Status** | Living document; updated in Phase 5, Iteration 4A (static application integration and final owner acceptance refinements, v0.4A) |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Maintained by** | Claude (implementation agent), updated with each authorized task |
-| **Last updated** | 2026-12-06 |
+| **Last updated** | 2026-12-07 |
 
 This log records engineering decisions, the alternatives considered, and the rationale. A decision is **Approved** only when the owner approved it. AI recommendations, including ChatGPT's and Claude's, are not approvals. Outstanding decisions are listed in section 3 and must not be treated as approved.
 
@@ -69,8 +69,21 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-052 | Performance simplifications in the atmospheric layer (constellation float removed, sun effects outside the mask, cropped foliage images) | Proposed by Claude; pending owner review | 2026-12-06 |
 | D-053 | Twilight approved and frozen; final refinements limited to Sunset | Approved (owner instruction) | 2026-12-06 |
 | D-054 | Sunset atmospheric refinement: richer palette and patterns, fuller tree with ground vegetation, stronger layered wind, refined clouds, more varied birds | Approved (owner instruction); Claude's values pending review | 2026-12-06 |
-| D-055 | Heat lines replaced by a heat haze over the sun's lower edge (sliced shimmer approximation, no filters) | Approved as a requirement (owner instruction); technique proposed by Claude, pending review | 2026-12-06 |
-| D-056 | Sunset muted and accent text deepened to keep contrast over the richer background | Proposed by Claude; pending owner review | 2026-12-06 |
+| D-055 | Heat lines replaced by a heat haze over the sun's lower edge (sliced shimmer approximation, no filters) | **Approved by the owner** (approximation accepted, D-064) | 2026-12-06 |
+| D-056 | Sunset muted and accent text deepened to keep contrast over the richer background | **Approved by the owner** (D-064) | 2026-12-06 |
+| D-057 | Iteration 3 closed; Iteration 4A (static application integration) authorized | Approved (owner) | 2026-12-06 |
+| D-058 | Static applications separated from the AI-dependent Flashcard application (4B) | Approved (owner) | 2026-12-06 |
+| D-059 | Independent application architecture under `apps/`, overview pages under `projects/` | Approved (owner); implementation choices pending review | 2026-12-06 |
+| D-060 | Provenance of the three applications | Recorded from the owner's authorization | 2026-12-06 |
+| D-061 | Task Tracker length limit: 100 characters | Approved (owner) | 2026-12-06 |
+| D-062 | Security and compatibility corrections; per-application storage and CSP | Required by the owner; implementation pending review | 2026-12-06 |
+| D-063 | Projects page: two collections, application cards, shared search | Required by the owner; layout pending review | 2026-12-06 |
+| D-064 | Owner acceptance of the v0.4A integration; final refinements authorized; D-055 and D-056 approved; Pomodoro year 2026 and Task Tracker December 2026 confirmed (resolves OD-27) | Approved (owner) | 2026-12-06 |
+| D-065 | Slower, smoother search result motion with fading copies of leaving cards (RC-13) | Required by the owner; values by Claude, pending review | 2026-12-07 |
+| D-066 | Unified search results grid while any search or filter is active, with project-type labels (RC-13) | Required by the owner; technique by Claude, pending review | 2026-12-07 |
+| D-067 | Skill cards enlarge on hover (1.06, 440 ms) | Required by the owner; values by Claude, pending review | 2026-12-07 |
+| D-068 | Fuller Sunset tree: six more foliage groups, larger base bush, two more grass groups | Required by the owner; artwork by Claude, pending review | 2026-12-07 |
+| D-069 | Dual-logo identity: GG24 Grid (Home header, favicon) and Split G24 (other headers, footer); theme-aware favicon | Designs selected by the owner; drawing and implementation by Claude, pending review | 2026-12-07 |
 
 ## 2. Decisions
 
@@ -575,6 +588,133 @@ The cards and overview pages state each provenance; none describes all three as 
 
 **Required by the owner; layout choices by Claude, for owner review.** The Projects page has two titled groups, "Technical case studies" (the three existing case studies, unchanged except that card titles became `h3` and quick-details headings `h4` under the new group `h2`) and "Interactive applications" (Pomodoro Timer, Task Tracker, Snake). Application cards reuse the project card design with an original line-art motif (`motif-pomodoro.svg`, `motif-tasks.svg`, `motif-snake.svg`), technologies, categories, timeframe, quick details with provenance, a "Launch application" or "Play Snake" button, and a "Project overview" link. `project-filter.js` reads the cards of every `[data-project-list]` into one state, so tags are counted across all six projects and the search, tag, and year rules are unchanged; a group whose cards are all filtered out is hidden with its heading. A new card or group needs no script change. Home's featured projects are unchanged. **Screenshots:** four WebP screenshots captured by Claude from the running applications with sample tasks entered by the verification script (`assets/images/projects/`), shown without the photographic filter; they need the owner's approval under `image-guidelines.md` rule 1 (OD-22). **Timeframes:** Snake and the Task Tracker reconstruction are December 2026; Pomodoro is shown as 2026, inferred from dates in its source and README, **pending owner confirmation** (OD-27).
 
+### D-064 — Owner acceptance of the v0.4A integration and final refinements
+
+**Approved by the owner (2026-12-06 23:38 UTC, "Final Owner Acceptance Refinements").** The owner previewed PR #7 independently and is satisfied with the application integration, the application designs, and the overall portfolio appearance. The owner authorized five targeted refinements on the same branch and pull request (D-065 to D-069). Recorded owner approvals:
+- "I accept the existing Sunset heat haze approximation and the darker Sunset text colors proposed in D-056." D-055 and D-056 are approved.
+- "Pomodoro was developed in 2026." This resolves OD-27; the card already shows 2026.
+- "December 2026 is appropriate for the Task Tracker reconstruction, provided its original coursework origins remain accurately documented." The card and overview page now also state that the Task Tracker began as a coursework assignment (Assignment 6, as recorded in the source bundle).
+- "Application screenshots must still receive my explicit approval before public deployment." OD-22 stays open.
+
+Restrictions repeated by the owner: no AI Flashcard work; no new applications, dependencies, hosting services or unrelated functionality; no weaker security policy; no redesign of other parts of the site; no push to `main` and no merge of PR #7.
+
+### D-065 — Slower, smoother search result motion (RC-13)
+
+**Required by the owner:** noticeably longer and smoother motion of about 500–650 ms; results still immediate; no flicker, build-up or stale results. **Values and technique by Claude, for owner review.** `js/modules/results-motion.js` animates the inner article with FLIP and the Web Animations API, using transform and opacity only:
+- *Entering cards* fade and rise over 560 ms, with a 55 ms stagger of at most four steps.
+- *Staying cards* glide to their new position over 600 ms.
+- *Leaving cards* are hidden at once, so the result and the accessibility tree change immediately. An `aria-hidden`, `inert` copy without ids fades out in place over 500 ms and is then removed.
+- *Easing:* `cubic-bezier(0.22, 1, 0.36, 1)`, and `cubic-bezier(0.4, 0, 0.6, 1)` for leaving copies.
+
+Rapid typing works like this:
+- Each change first reads what is drawn on screen, including positions and opacities of animations still running.
+- It then cancels every running animation and removes every copy.
+- It starts the new animations from that on-screen state, so only the newest result is animated towards.
+- A card that comes back while its copy is still visible continues from the copy instead of fading in again.
+
+Nothing animates under reduced motion or without the Web Animations API.
+
+*Alternative rejected:* delaying the result update until an exit animation finished. The owner ruled out artificial delays, and the status and accessibility tree would lag behind the input.
+
+### D-066 — Unified search results grid (RC-13)
+
+**Required by the owner; technique by Claude, for owner review.**
+- While the query is not blank or any tag or year is selected, `project-filter.js` adds `.is-unified` to a new `[data-project-collections]` wrapper.
+- CSS makes the wrapper the one results grid, with one, two or three columns as before. The groups and their lists get `display: contents`, so every matching card is a direct grid item and case studies and applications share rows.
+- The group headings and the separation between groups disappear.
+- Each card carries a small project-type label ("Case study" or "Interactive application"), shown only in the unified grid. The result count is unchanged.
+- Clearing the query, tags and year removes the class and restores both titled collections.
+
+*Why CSS instead of moving cards in the DOM:* no node moves. Keyboard focus, reading order, the scroll reveals and the no-JavaScript page are untouched, and the existing hide logic keeps working.
+
+*Trade-off:* assistive technology still meets the cards as two lists inside the two labelled regions, whose names come from the hidden headings. The type label on each card gives the same information visually. Current Chromium handles `display: contents` on lists and sections correctly. Older WebKit versions removed such elements from the accessibility tree; this was not tested here (limitation).
+
+### D-067 — Skill cards enlarge on hover
+
+**Required by the owner; values by Claude, for owner review.** On devices with a fine hovering pointer, a hovered skill card:
+- grows to 1.06 with the individual `scale` property, which composes with the scroll reveal's `transform`;
+- is drawn above its neighbours (`z-index` 2, lowered only after it has shrunk back);
+- gains the theme's lift shadow and an extra glow in the active theme's accent;
+- shrinks back on pointer leave.
+
+Timing is 440 ms with an even ease-out (`cubic-bezier(0.33, 1, 0.68, 1)`) in both directions.
+
+Scaling does not change layout. Verified: no card moves, the growth of about 3 % per side stays inside the grid gap, and there is no horizontal overflow. Under reduced motion only the border and glow change.
+
+This effect replaces the earlier 4 px lift of skill cards; project, experience and milestone cards are unchanged. There is no new focusable or clickable behaviour, and the skill text is unchanged.
+
+### D-068 — Fuller Sunset tree
+
+**Required by the owner; artwork by Claude, for owner review.**
+- *Canopy:* six more foliage groups (`tree-crown-16` to `tree-crown-21`) fill the larger gaps of the canopy:
+  - the left side, between the top crown and the left cluster;
+  - inside the crown, between the two upper limbs;
+  - below the long limb;
+  - above the right-hand clusters;
+  - low, between the trunk and the lower branch;
+  - below the top crown.
+
+  Short twigs join each group to the nearest existing branch, so the branch structure stays visible.
+- *Base:* a larger low bush (`tree-bush-base.svg`) sits at the base of the trunk, and two more grass groups (`tree-grass-4`, `tree-grass-5`) surround it.
+- *Generation:* a seeded script (`tree_more.py`, kept with the previews) draws in the tree's coordinate system with the same three fills and leaf shapes.
+- *Motion:* each new foliage and grass group sways with the existing keyframes on its own duration and phase; the bush is still. Three of the new groups are added as origins of the drifting leaves.
+
+Nothing else changed: the colour palette, sun, heat haze, clouds, birds, continuous background and every Twilight visual are untouched. The existing optimizations stay: the tree shows only in Sunset at 100em and wider, its lazy images are not downloaded otherwise, and it pauses off screen and in hidden tabs. Frame timing did not change measurably (`architecture.md` 24.5).
+
+### D-069 — Dual-logo identity: GG24 Grid and Split G24
+
+**Designs selected by the owner:** two related marks in heavy, slightly geometric sans-serif lettering. GG24 Grid is for the favicon and the Home header; Split G24 is for every other existing logo placement, including the footer "wherever applicable". **Drawing and implementation by Claude, for owner review.**
+
+*Lettering:* original geometric glyphs drawn as stroked SVG paths, with no font file or text element, so the shapes are identical on every system.
+- G is an elliptical arc with a horizontal bar.
+- 2 is a bowl with a straight diagonal and a base.
+- 4 has a diagonal, a crossbar and a stem.
+- Ends are butt and corners mitred (bevelled where acute).
+- One script (`brand.py`, kept with the previews) generates every variant, so all share one geometry.
+
+*GG24 Grid:*
+- 120 × 120 view box with a 104 × 104 frame (radius 16) and thin dividers through the centre.
+- Characters are 40 units tall (about a 54-unit font size) with a stroke of 8.6.
+- G's are in the accent and numerals in the text colour.
+- There are at least about 3 units between every character and the dividers or frame.
+
+*Split G24:*
+- 134 × 80 frame (radius 15).
+- A filled section of 40 % of the width holds the G in the on-accent colour.
+- "24" is in the accent on the page background.
+- All characters are 48 units tall.
+
+*Theme variants:* the inline marks in the headers and footer use CSS classes bound to theme tokens (`--color-accent-fill`, `--color-text`, `--color-on-accent`, `--color-border-strong`). Twilight, Sunset and System therefore share exactly the same geometry and switch with the theme crossfade. Standalone files: `assets/icons/gg24-grid-{twilight,sunset}.svg` and `split-g24-{twilight,sunset}.svg`.
+
+*Favicon:*
+- `favicon.svg` (Twilight, the default) and `favicon-sunset.svg` show the GG24 Grid at an optical size for 16 and 32 px. They have a filled background for light and dark tab strips, the frame at the icon edge, heavier strokes, and characters 44 units tall.
+- `theme-toggle.js` swaps the SVG link between the two names to follow the active theme. Under System it follows the operating-system setting live.
+- Without JavaScript, or where a browser ignores favicon changes, the Twilight icon remains.
+- `favicon-32.png` is a raster fallback for browsers without SVG favicons.
+- There is no simplified 24-only favicon.
+
+*Placement:*
+- GG24 Grid (40 px) sits next to the name in the Home header.
+- Split G24 (36 px tall) sits next to the name in the header of every other portfolio page.
+- A small Split G24 (about 21 px tall) sits before the footer text on every page. The footer had no mark before; it was added because the owner named the footer.
+- The marks are decorative (`aria-hidden`). The brand link keeps its text "Gray Gonzalez, home" and its href, and the nav layout is unchanged.
+- The three applications keep their own branding and favicons.
+
+*Contrast, computed from the tokens:*
+- Twilight: accent on background 9.1:1, numerals 15.6:1, on-accent G 9.1:1.
+- Sunset: accent on background 3.9:1 (4.4:1 on surfaces), numerals 9.8:1, on-accent G 4.9:1.
+
+Logos are exempt from WCAG contrast minimums, and every part is above 3:1.
+
+*Alternatives considered:*
+- Text set in a system font inside the SVG: rejected, because shapes would differ per operating system and no web font may be loaded.
+- Filled outline glyphs: a possible later refinement. Strokes give exact, editable geometry at a much smaller file size.
+- A simplified 24-only favicon: ruled out by the owner.
+- GG24 everywhere: the owner chose the compact Split G24 for secondary placements.
+
+The previous three-node triangle mark is retired.
+
+
 ## 3. Outstanding decisions
 
 None of the open items is approved. Each needs an owner decision at the indicated phase. Resolved items are kept for traceability.
@@ -602,8 +742,8 @@ None of the open items is approved. Each needs an owner decision at the indicate
 | OD-19 | ~~Requirement clarifications RC-01 and RC-02~~ — **Resolved:** approved and applied; RC-03 approved conditionally (D-026) | — |
 | OD-20 | Signature visual enhancement: skills-to-projects network approved as a *potential* signature enhancement; owner priority order recorded in D-026. Implementation needs a separate authorization after the MVP | After MVP |
 | OD-21 | Interactive showcase. **Partly resolved (D-058, D-059):** the three static applications are integrated under `apps/` inside the Projects section (v0.4A, pending review). Still open: the AI Flashcard application (hosting and API security), planned for Iteration 4B | 4B |
-| OD-22 | *v0.4A update:* four application screenshots captured from the running apps are proposed in `assets/images/projects/` and need owner approval (D-063). Project images: whether any owner-approved, public-safe project images are used. v0.3 uses original abstract SVG motifs on the cards and HTML/CSS diagrams in the case studies; photographs and screenshots follow `docs/image-guidelines.md` once supplied (D-041) | Later |
-| OD-27 | Pomodoro Timer year: shown as 2026, inferred from dates in its source; owner to confirm or correct (D-063). The Task Tracker card shows its December 2026 reconstruction because the original assignment date is not recorded | v0.4A review |
+| OD-22 | *v0.4A update (still open; D-064: the owner must approve the screenshots before public deployment):* four application screenshots captured from the running apps are proposed in `assets/images/projects/` and need owner approval (D-063). Project images: whether any owner-approved, public-safe project images are used. v0.3 uses original abstract SVG motifs on the cards and HTML/CSS diagrams in the case studies; photographs and screenshots follow `docs/image-guidelines.md` once supplied (D-041) | Later |
+| OD-27 | ~~Pomodoro Timer year~~ — **Resolved** (D-064): the owner confirmed 2026 and accepted December 2026 for the Task Tracker reconstruction, with its coursework origin documented | — |
 | OD-25 | ~~Whether the Pause background animation choice should persist~~ — **Resolved** (D-050): the control is removed; nothing is stored | — |
 | OD-26 | ~~Sunset tree placement and optional birds or clouds~~ — **Resolved** (D-048, D-047): tree in the far-left hero; clouds, breeze, and birds added. Still for owner review: the 100em visibility threshold for the tree | v0.3 review |
 | OD-24 | ~~v0.3 theme model~~ — **Resolved** (D-040): Twilight replaces Dark and is the default even with a light OS; Sunset replaces Light; System is an explicit stored choice. Original question: Twilight is to be the default for first-time visitors (D-038), while v0.2 makes System (the operating-system preference) the default (D-034). To decide with the v0.3 authorization: whether Twilight replaces Dark and Sunset replaces Light, what System means afterwards, and whether a first visit ignores the OS preference. Contrast (NFR-05) must be recalculated for both new palettes | v0.3 |

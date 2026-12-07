@@ -55,6 +55,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-025 | 2026-12-06 | 5 | Owner (with ChatGPT), Claude | Iteration 3 final targeted corrections | See entry AI-025 (summary row added in v0.4A) | Unverified |
 | AI-026 | 2026-12-06 18:09 | 5 | Owner (with ChatGPT), Claude | Iteration 3 final Sunset refinements | See entry AI-026 (summary row added in v0.4A) | Unverified |
 | AI-027 | 2026-12-06 20:48 | 5 | Owner (with ChatGPT preparing apps and the brief), Claude | PR #6 merged; Iteration 4A static application integration | Three apps integrated on `feature/static-app-showcase`; PR opened for owner review | Unverified |
+| AI-028 | 2026-12-06 23:38 | 5 | Owner, Claude | Final owner acceptance refinements of v0.4A | Search motion, unified results, skill hover, fuller Sunset tree, GG24 Grid and Split G24 logos; PR #7 updated | Unverified |
 
 ---
 
@@ -536,6 +537,45 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 
 ---
 
+## AI-028 — Iteration 4A: final owner acceptance refinements
+
+- **Date:** 2026-12-06 23:38 UTC (request) to 2026-12-07 (implementation)
+- **Phase:** 5 — Implementation, Iteration 4A (same branch and pull request, PR #7)
+- **Tools:** the owner's refinement prompt (prepared according to the owner's workflow with ChatGPT), relayed into Claude's work thread; Claude (implementation, artwork generation scripts, verification).
+- **Owner actions recorded (D-064):**
+  - previewed PR #7 independently and accepted the integration and designs;
+  - asked for five refinements: slower search motion, a unified results grid, skill card hover, a fuller Sunset tree, and a new dual-logo identity with two owner-selected designs;
+  - approved the heat haze approximation (D-055) and the darker Sunset text (D-056);
+  - confirmed the Pomodoro year (2026, resolves OD-27);
+  - accepted December 2026 for the Task Tracker reconstruction on condition that its coursework origin stays documented;
+  - kept the screenshots pending approval.
+- **Claude's evaluation before implementing:**
+  - *Unified grid:* chose a CSS-only layout switch (`display: contents`) over moving cards in the DOM, to keep focus, reading order and the no-JavaScript page intact, and recorded the WebKit accessibility caveat (D-066).
+  - *Exit animations:* chose to animate leaving cards through decorative copies so that results stay immediate, as the owner required.
+  - *Lettering:* drew the logo lettering as stroked SVG geometry rather than system-font text, because fonts differ by operating system and no web font may be loaded (D-069).
+  - *Footer placement:* found that the footer had no logo; added a small Split G24 because the owner named the footer, and flagged this for review.
+  - *Coursework origin:* found that the Task Tracker card did not state its coursework origin and added it from the source bundle ("Assignment 6").
+  - *Decision index gap:* noticed that the decision index lacked rows for D-057 to D-063 and added them.
+- **Result:** see D-065 to D-069 and `architecture.md` 24.5. Files: `js/modules/results-motion.js`, `js/modules/project-filter.js`, `js/modules/theme-toggle.js`, `css/styles.css`, `css/motion.css`, `css/visuals.css`, all 11 portfolio pages (logos, footer mark, favicon links; Projects page wrapper and type labels; Home tree markup; Task Tracker provenance), nine new tree SVGs, seven new icon files (the old favicon replaced), and the documentation.
+- **AI mistakes and corrections during the work:**
+  1. *Logo drafts:* the first stroke weights collapsed the counters of the G and the 2 at large sizes, and the 2 had an awkward terminal. Claude widened the letters, lightened the strokes, moved the terminal, and switched the corners to mitred or bevelled joins after reviewing enlarged renders.
+  2. *Tree draft:* the first new foliage clusters looked like radial bursts unlike the existing clusters. Claude added dense lobed cores and wind-biased leaf directions before integrating them.
+  3. *Skill hover easing:* the first ease-out reached 98 % of the growth within 200 ms, so the 420 ms transition looked abrupt. Claude replaced it with an even cubic ease-out (440 ms).
+  4. *Test-script errors (not product defects):* the refinement check first clicked the wrong tag label (10 false failures), and a full-page pixel comparison caught lazy screenshots mid-decode. Both scripts were corrected; no page was changed for them.
+  5. *Stale regression expectation:* the v0.3 script still expected 45 ms stagger steps; it was updated to the 55 ms steps of D-065. Its bird-count check expects two to four birds although singles are allowed since D-054; this is recorded as a stale, chance-dependent check rather than changed silently.
+- **Verification actually performed:** see `architecture.md` 24.5:
+  - refinement checks: 179 of 179 passed;
+  - application checks: 257 of 257 passed;
+  - Snake tests: 10 of 10 passed;
+  - portfolio regression: 624 passed, 4 failed (the 3 known Sunset failures that also occur on `main`, and the chance-dependent bird-count check);
+  - the intermittent Pomodoro timer check did not recur but is not claimed resolved;
+  - unchanged pages compared with `main`: 0 differing pixels with the logos and the tree hidden;
+  - frame timing: no measurable change in headless rendering.
+- **Practice demonstrated:** owner-selected design direction implemented as reproducible, seeded or parametric generators; immediate results kept separate from decorative motion; stale tests reported rather than silently "fixed"; owner approvals recorded verbatim.
+- **Screenshots:** Unverified.
+
+---
+
 ## Screenshot checklist (owner)
 
 Screenshots are stored in the approved phase folders (`screenshots/00-setup/` through `screenshots/08-final-application/`) with descriptive filenames containing the phase number, a sequential identifier, the AI tool or activity, and the subject (D-022). All AI prompts must be captured: ChatGPT prompts, Claude coordinator prompts, visible work-thread interactions, follow-up prompts, and corrective prompts.
@@ -571,4 +611,5 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-025 | Final targeted corrections prompt with the Final Design Addendum and reference images; Claude's report; updated PR #6; final previews | Unverified |
 | AI-026 | Final Sunset refinement prompt with its attached images; Claude's report; updated PR #6; Sunset refinement previews | Unverified |
 | AI-027 | Owner's merge of PR #6; Iteration 4A authorization prompt and source bundle (and ChatGPT's preparation of them, including the Task Tracker reconstruction and Snake creation); Claude's report; v0.4A pull request; application and Projects previews | Unverified |
+| AI-028 | Final owner acceptance refinements prompt; Claude's report; updated PR #7; refinement and branding previews | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |

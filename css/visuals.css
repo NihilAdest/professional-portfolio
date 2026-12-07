@@ -1211,7 +1211,8 @@
   /* Windswept tree (Iteration 3 addendum; original artwork generated for this site, recreated as
      local SVG from the owner's shape reference, not copied from it): a trunk image and seven
      foliage images stacked in one box. Each foliage group is its own image, so it sways on the
-     compositor without repainting; the trunk never moves.
+     compositor without repainting; the trunk never moves. (Iteration 4A: 21 foliage images, a base
+     bush and five grass groups.)
 
      Placement (owner direction): the far-left decorative area of the Home hero, opposite the sun:
      tree, introduction, profile card, sun from left to right. The tree is fitted into the space
@@ -1286,6 +1287,18 @@
   .tree-crown-13 { inset-inline-start: 76.91%; inset-block-start: 20.28%; inline-size: 18.27%; block-size: 12.48%; transform-origin: 31.8% 64.8%; }
   .tree-crown-14 { inset-inline-start: -0.62%; inset-block-start: 43.97%; inline-size: 15.93%; block-size: 13.48%; transform-origin: 72.1% 68.4%; }
   .tree-crown-15 { inset-inline-start: 26.54%; inset-block-start: 11.21%; inline-size: 20.49%; block-size: 16.31%; transform-origin: 39.2% 79.1%; }
+  /* Owner refinement (Iteration 4A): six more foliage groups fill the larger gaps in the canopy, a
+     larger low bush sits at the base and two more grass groups surround the trunk. Same shapes,
+     fills and coordinate system as the parts above (generator recorded in architecture.md 24.5). */
+  .tree-crown-16 { inset-inline-start: -0.62%; inset-block-start: 12.91%; inline-size: 20.62%; block-size: 18.58%; transform-origin: 71.9% 28.2%; }
+  .tree-crown-17 { inset-inline-start: 19.75%; inset-block-start: 19.29%; inline-size: 16.54%; block-size: 16.31%; transform-origin: 29.1% 60.0%; }
+  .tree-crown-18 { inset-inline-start: 47.04%; inset-block-start: 34.18%; inline-size: 18.02%; block-size: 14.33%; transform-origin: 50.0% 8.9%; }
+  .tree-crown-19 { inset-inline-start: 64.20%; inset-block-start: 12.06%; inline-size: 15.93%; block-size: 15.04%; transform-origin: 27.9% 80.2%; }
+  .tree-crown-20 { inset-inline-start: 12.72%; inset-block-start: 41.28%; inline-size: 19.88%; block-size: 13.62%; transform-origin: 42.9% 95.8%; }
+  .tree-crown-21 { inset-inline-start: 6.67%; inset-block-start: 9.08%; inline-size: 15.43%; block-size: 13.19%; transform-origin: 50.4% 66.7%; }
+  .tree-bush-base { inset-inline-start: -1.73%; inset-block-start: 88.23%; inline-size: 37.90%; block-size: 11.77%; }
+  .tree-grass-4 { inset-inline-start: 7.28%; inset-block-start: 93.62%; inline-size: 12.96%; block-size: 6.38%; transform-origin: 50% 100%; }
+  .tree-grass-5 { inset-inline-start: 21.98%; inset-block-start: 94.75%; inline-size: 11.48%; block-size: 5.25%; transform-origin: 50% 100%; }
 
   /* Leaves (created by ambient.js) travel across the whole hero, behind the introduction and the
      profile card and across the sun, and leave past the right edge of the viewport. The layer

@@ -32,8 +32,14 @@
  * hidden too (heading included); the no-results message covers the whole page. Adding a card, or a
  * group with its own list, needs no change here.
  *
- * Result motion (RC-10): results still change at once; js/modules/results-motion.js only adds
- * short fade-ins and glides around each change, and does nothing under reduced motion.
+ * Unified results (owner refinement, architecture.md section 24.5): while the query is not blank or
+ * any tag or year is selected, the [data-project-collections] wrapper gets .is-unified and CSS shows
+ * every match in one grid, with a project-type label on each card. No card is moved in the DOM.
+ * Clearing everything removes the class and restores the titled collections.
+ *
+ * Result motion (RC-10, slowed by RC-13): results still change at once; js/modules/results-motion.js
+ * only animates around each change (enter, glide, fade-out copies of leaving cards) and does nothing
+ * under reduced motion.
  */
 
 import { createResultsMotion } from './results-motion.js';
@@ -79,6 +85,7 @@ export function initProjectFilter() {
   const lists = Array.from(document.querySelectorAll('[data-project-list]'));
   required(lists[0], 'project list');
   const groups = Array.from(document.querySelectorAll('[data-project-group]'));
+  const collections = document.querySelector('[data-project-collections]');
   const input = required(root.querySelector('#project-search'), 'search field');
   const yearSelect = required(root.querySelector('[data-option="year"]'), 'year filter');
   const clearButton = required(root.querySelector('[data-action="clear-search"]'), 'clear-search button');
@@ -176,7 +183,10 @@ export function initProjectFilter() {
   });
 
   const state = { query: '', tags: new Set(), year: ALL_YEARS };
-  const motion = createResultsMotion(entries.map((entry) => entry.card));
+  const motion = createResultsMotion(
+    entries.map((entry) => entry.card),
+    collections ?? lists[0].parentElement,
+  );
   let announceTimer = 0;
 
   function readControls() {
@@ -191,7 +201,7 @@ export function initProjectFilter() {
 
   function statusText(visible) {
     const trimmed = normalizeLabel(state.query);
-    if (trimmed === '' && state.tags.size === 0 && state.year === ALL_YEARS) {
+    if (!isFiltering()) {
       return `Showing all ${total} projects`;
     }
     let text = `Showing ${visible} of ${total} projects`;
@@ -249,9 +259,17 @@ export function initProjectFilter() {
     toggleCount.hidden = chips.length === 0;
   }
 
+  function isFiltering() {
+    return normalizeLabel(state.query) !== '' || state.tags.size > 0 || state.year !== ALL_YEARS;
+  }
+
   function applyFilters({ debounceAnnouncement = false } = {}) {
     const terms = tokenize(state.query);
     const before = motion.measure();
+    // Browsing shows the titled collections; any active query, tag or year shows one unified grid.
+    if (collections) {
+      collections.classList.toggle('is-unified', isFiltering());
+    }
     let visible = 0;
     for (const entry of entries) {
       const show =

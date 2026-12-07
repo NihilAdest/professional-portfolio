@@ -588,25 +588,61 @@
     color: var(--color-text);
   }
 
-  .brand-mark {
+  /* Logos (Iteration 4A owner branding, architecture.md section 24.5): original geometric
+     lettering drawn as SVG strokes, coloured only through theme tokens so Twilight and Sunset share
+     exactly the same geometry. GG24 Grid (Home header): accent G's, text-coloured numerals.
+     Split G24 (every other header and the footer): an accent-filled G section and accent numerals.
+     The marks are decorative (aria-hidden); the link text names the destination. */
+  .brand-logo {
     flex: none;
+    display: block;
   }
 
-  .brand-mark-bg {
-    fill: var(--color-bg);
+  .brand-logo-grid {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+
+  .brand-logo-split {
+    inline-size: auto;
+    block-size: 2.25rem;
+  }
+
+  .logo-frame {
+    stroke: var(--color-accent-fill);
+  }
+
+  .logo-divider {
     stroke: var(--color-border-strong);
-    stroke-width: 1;
   }
 
-  .brand-mark-line {
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-width: 1.5;
-    stroke-linejoin: round;
+  .logo-accent {
+    stroke: var(--color-accent-fill);
   }
 
-  .brand-mark-node {
-    fill: var(--color-accent);
+  .logo-text {
+    stroke: var(--color-text);
+  }
+
+  .logo-fill {
+    fill: var(--color-accent-fill);
+  }
+
+  .logo-on-accent {
+    stroke: var(--color-on-accent);
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .footer-logo {
+    flex: none;
+    display: block;
+    inline-size: auto;
+    block-size: 1.3rem;
   }
 
   /* Navigation links: at least 44 x 44 px targets (section 12.2). */
@@ -1125,6 +1161,71 @@
     max-inline-size: var(--measure);
     margin-block-start: var(--space-2);
     color: var(--color-text-muted);
+  }
+
+  /* Unified search results (v0.4A owner refinement, architecture.md section 24.5): while a query,
+     tag or year is active, project-filter.js sets .is-unified on the collections wrapper. The
+     wrapper becomes the one results grid; the groups and their lists use display: contents, so every
+     visible card is a direct grid item and case studies and applications share rows. Group headings
+     and the gap between groups disappear; each card shows its project type instead. Nothing moves in
+     the DOM, so focus, reading order and the list semantics are unchanged. */
+  .project-collections {
+    position: relative; /* Positioning context for the fading copies of leaving cards. */
+  }
+
+  .project-collections.is-unified {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .project-collections.is-unified > .project-group:not([hidden]),
+  .project-collections.is-unified .project-list {
+    display: contents;
+  }
+
+  .project-collections.is-unified .project-group-header {
+    display: none;
+  }
+
+  .project-type {
+    display: none;
+  }
+
+  .project-collections.is-unified .project-type {
+    display: block;
+    position: absolute;
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+    z-index: 1;
+    margin: 0;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .project-collections .result-ghost {
+    position: absolute;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  @media (min-width: 48em) {
+    .project-collections.is-unified {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64em) {
+    .project-collections.is-unified {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   /* Application cards: a launch button beside the link to the project overview page. */

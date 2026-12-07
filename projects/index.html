@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/visuals.css">
   <link rel="stylesheet" href="../css/motion.css">
-  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" data-theme-favicon>
   <script type="module" src="../js/main.js"></script>
 </head>
 <body>
@@ -22,13 +23,7 @@
     <div class="container site-header-inner">
       <nav class="site-nav" aria-label="Primary">
         <a class="brand" href="../">
-          <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
-            <rect class="brand-mark-bg" x="1" y="1" width="30" height="30" rx="8"/>
-            <path class="brand-mark-line" d="M10 11 L22 11 L16 22 Z"/>
-            <circle class="brand-mark-node" cx="10" cy="11" r="3"/>
-            <circle class="brand-mark-node" cx="22" cy="11" r="3"/>
-            <circle class="brand-mark-node" cx="16" cy="22" r="3"/>
-          </svg>
+          <svg class="brand-logo brand-logo-split" viewBox="0 0 140 86" width="59" height="36" aria-hidden="true" focusable="false"><path d="M56.6 3H18A15 15 0 0 0 3 18V68A15 15 0 0 0 18 83H56.6Z" class="logo-fill"/><rect x="3" y="3" width="134" height="80" rx="15" fill="none" stroke-width="3" class="logo-frame"/><path class="logo-on-accent" d="M42.38 29.45A16.25 20.25 0 1 0 46.55 44.05V44.05H30.82" fill="none" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2"/><path class="logo-accent" d="M68.23 29.52A10.75 14.4 0 0 1 86.47 44.78L66.6 61.75H93.35M120.16 67V24.25L102.1 53.08H130.85" fill="none" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2"/></svg>
           <span>Gray Gonzalez</span><span class="visually-hidden">, home</span>
         </a>
         <ul class="nav-list" role="list">
@@ -88,7 +83,9 @@
         <!-- Search, tag and year filter: revealed only by js/modules/project-filter.js after its handlers are attached.
              Without JavaScript this block stays hidden and every project below remains visible.
              The filter covers every project card in every [data-project-group] below; a group whose
-             cards are all filtered out is hidden. A new group or card needs no change to the script. -->
+             cards are all filtered out is hidden. While a query, tag or year is active the two groups are
+             shown as one unified results grid (.is-unified); clearing everything restores the groups.
+             A new group or card needs no change to the script. -->
         <div class="project-filter" data-component="project-filter" hidden>
           <div class="project-search" role="search" aria-label="Project search">
             <label class="filter-label" for="project-search">Search project titles</label>
@@ -136,6 +133,7 @@
           </div>
         </div>
 
+        <div class="project-collections" data-project-collections>
         <section class="project-group" data-project-group aria-labelledby="project-group-case-studies">
           <div class="project-group-header" data-reveal>
             <p class="eyebrow">Documented work</p>
@@ -147,6 +145,7 @@
               <article class="card project" aria-labelledby="project-linux-firewall-title">
                 <div class="project-visual" data-motif="firewall" aria-hidden="true"></div>
                 <h3 id="project-linux-firewall-title" class="card-title">Linux Firewall &amp; Port Forwarding</h3>
+                <p class="project-type" data-project-type>Case study</p>
                 <p class="project-summary">Configured and verified a default-deny Linux firewall and selective port forwarding for a containerized web service running inside a virtual machine.</p>
                 <ul class="tag-list" role="list" aria-label="Technologies">
                   <li>Ubuntu</li>
@@ -177,6 +176,7 @@
               <article class="card project" aria-labelledby="project-aws-cloud-networking-title">
                 <div class="project-visual" data-motif="cloud" aria-hidden="true"></div>
                 <h3 id="project-aws-cloud-networking-title" class="card-title">AWS VPC &amp; Secure Cloud Networking</h3>
+                <p class="project-type" data-project-type>Case study</p>
                 <p class="project-summary">Explored secure cloud network architecture through AWS Academy exercises involving public and private subnets, controlled administrative access and network routing.</p>
                 <ul class="tag-list" role="list" aria-label="Technologies">
                   <li>AWS</li>
@@ -206,6 +206,7 @@
               <article class="card project" aria-labelledby="project-ai-assisted-portfolio-title">
                 <div class="project-visual" data-motif="portfolio" aria-hidden="true"></div>
                 <h3 id="project-ai-assisted-portfolio-title" class="card-title">AI-Assisted Professional Portfolio</h3>
+                <p class="project-type" data-project-type>Case study</p>
                 <p class="project-summary">Designed and developed this professional portfolio using AI-assisted engineering, documented requirements, human-reviewed pull requests and iterative implementation.</p>
                 <ul class="tag-list" role="list" aria-label="Technologies">
                   <li>HTML</li>
@@ -247,6 +248,7 @@
               <article class="card project project-app" aria-labelledby="project-pomodoro-title">
                 <div class="project-visual" data-motif="pomodoro" aria-hidden="true"></div>
                 <h3 id="project-pomodoro-title" class="card-title">Pomodoro Timer</h3>
+                <p class="project-type" data-project-type>Interactive application</p>
                 <p class="project-summary">A three-page focus timer with focus and break sessions, a task list, an archive of completed tasks and daily focus statistics.</p>
                 <ul class="tag-list" role="list" aria-label="Technologies">
                 <li>HTML</li>
@@ -278,6 +280,7 @@
               <article class="card project project-app" aria-labelledby="project-task-tracker-title">
                 <div class="project-visual" data-motif="tasks" aria-hidden="true"></div>
                 <h3 id="project-task-tracker-title" class="card-title">Task Tracker</h3>
+                <p class="project-type" data-project-type>Interactive application</p>
                 <p class="project-summary">A single-page task list with All, Active and Completed filters, an active task counter, input validation and browser storage.</p>
                 <ul class="tag-list" role="list" aria-label="Technologies">
                 <li>HTML</li>
@@ -294,7 +297,7 @@
                     <h4>Purpose</h4>
                     <p>Demonstrate spec-driven development: a small application whose behavior is controlled by written requirements, design and task specifications.</p>
                     <h4>Provenance</h4>
-                    <p>The original implementation files were unavailable, but the original specifications were recovered. ChatGPT reconstructed the application from them during this portfolio project.</p>
+                    <p>Originally a coursework assignment (Assignment 6, spec-driven development with an AI agent). The original implementation files were unavailable, but the original specifications were recovered. ChatGPT reconstructed the application from them during this portfolio project; the December 2026 timeframe is the reconstruction.</p>
                     <h4>Specification conflict</h4>
                     <p>The requirements limit tasks to 100 characters while the historical task list allows 200; the requirements take precedence, so the limit is 100.</p>
                   </div>
@@ -309,6 +312,7 @@
               <article class="card project project-app" aria-labelledby="project-snake-title">
                 <div class="project-visual" data-motif="snake" aria-hidden="true"></div>
                 <h3 id="project-snake-title" class="card-title">Snake</h3>
+                <p class="project-type" data-project-type>Interactive application</p>
                 <p class="project-summary">A classic Snake arcade game with three difficulty levels, high scores saved per difficulty, and keyboard, on-screen and swipe controls.</p>
                 <ul class="tag-list" role="list" aria-label="Technologies">
                 <li>HTML</li>
@@ -341,6 +345,8 @@
           </ul>
         </section>
 
+        </div>
+
         <p class="filter-empty" data-filter-empty hidden>No projects match the current search and filters. Try other keywords, choose different tags or All years, or reset the search and filters.</p>
       </div>
     </section>
@@ -355,7 +361,7 @@
 
   <footer class="site-footer">
     <div class="container site-footer-inner">
-      <p>Gray Gonzalez · Cybersecurity Portfolio</p>
+      <p class="footer-brand"><svg class="footer-logo" viewBox="0 0 140 86" width="34" height="21" aria-hidden="true" focusable="false"><path d="M56.6 3H18A15 15 0 0 0 3 18V68A15 15 0 0 0 18 83H56.6Z" class="logo-fill"/><rect x="3" y="3" width="134" height="80" rx="15" fill="none" stroke-width="3" class="logo-frame"/><path class="logo-on-accent" d="M42.38 29.45A16.25 20.25 0 1 0 46.55 44.05V44.05H30.82" fill="none" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2"/><path class="logo-accent" d="M68.23 29.52A10.75 14.4 0 0 1 86.47 44.78L66.6 61.75H93.35M120.16 67V24.25L102.1 53.08H130.85" fill="none" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2"/></svg><span>Gray Gonzalez · Cybersecurity Portfolio</span></p>
       <p><a href="https://github.com/NihilAdest/professional-portfolio">Source code on GitHub</a></p>
     </div>
   </footer>
