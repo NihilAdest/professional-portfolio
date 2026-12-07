@@ -301,7 +301,7 @@ The approved test setup serves the site with a small server built on Node's `nod
 Requirements:
 
 1. **Loopback only:** listen on `127.0.0.1` by default, never `0.0.0.0` or `::`. Another address only if the owner explicitly requires it for a documented reason.
-2. **Allow-list, not a whole-folder mount:** serve only the site's runtime paths: `index.html` at the root; **only files named `index.html`** inside the page folders `projects/`, `skills/`, `experience/`, and `about/` and their subfolders (added for the multi-page site, D-030); any file with a known type inside `css/`, `js/`, and `assets/`; and, when authorized later, `showcase/`. Any other file inside a page folder returns 404. A new page folder is added to the allow-list deliberately, never by widening it to the whole repository. Everything else returns 404: `.git/`, dotfiles such as `.env` and `.gitignore`, `node_modules/`, `tests/`, `docs/`, `screenshots/`, `package*.json`, `playwright.config.js`, and any path outside the repository.
+2. **Allow-list, not a whole-folder mount:** serve only the site's runtime paths: `index.html` at the root; **only files named `index.html`** inside the page folders `projects/`, `skills/`, `experience/`, and `about/` and their subfolders (added for the multi-page site, D-030); any file with a known type inside `css/`, `js/`, and `assets/`; and, since v0.4A (D-059), any file with a known type inside an application's own folder, `apps/<app>/…` (nothing directly inside `apps/`; `.md` and `.cjs` are outside the MIME map and refused). Any other file inside a page folder returns 404. A new page folder is added to the allow-list deliberately, never by widening it to the whole repository. Everything else returns 404: `.git/`, dotfiles such as `.env` and `.gitignore`, `node_modules/`, `tests/`, `docs/`, `screenshots/`, `package*.json`, `playwright.config.js`, and any path outside the repository.
 3. **Directory traversal prevention:** decode the URL path once (reject malformed encoding with 400), reject null bytes and backslashes, normalize with `path.posix.normalize`, resolve against the repository root with `path.resolve`, and serve only if the resolved path is inside the allowed directory (compare with the root plus a path separator). Resolve symbolic links with `fs.realpath` and apply the same check, so a link cannot point outside the root.
 4. **Subpath:** requests must begin with `/professional-portfolio/` (mirroring GitHub Pages); `/` redirects there; other prefixes return 404.
 5. **Minimal behavior:** `GET` and `HEAD` only (others 405); no directory listings (a directory URL ending in `/` maps only to its `index.html`; a page folder named without the trailing slash is redirected with 301 to the slash form, as GitHub Pages does, so relative links resolve the same way); a fixed MIME-type map for the file types the site uses, with unknown types refused; no request bodies, uploads, or write operations; no logging of request headers.
@@ -309,6 +309,8 @@ Requirements:
 7. **Lifecycle:** started and stopped by Playwright's `webServer` setting for test runs; a fixed default port that can be overridden by an environment variable.
 
 ### 8.4 Showcase applications (future)
+
+*v0.4A: applied to the three static applications in section 8.9. Item 3's prefix is superseded by the owner's instruction (D-059): keys are `professional-portfolio:<app>:…`.*
 
 The showcase (`architecture.md` section 18) adds code to the same origin. Security requirements to adopt when it is authorized:
 
@@ -401,3 +403,23 @@ The showcase (`architecture.md` section 18) adds code to the same origin. Securi
 
 **No change to the CSP or Trusted Types.** New runtime elements (stars, shooting stars, meteors, clouds, breeze lines, birds, leaves) are created with `createElement`/`createElementNS` and classes; their positions and timings are CSSOM custom properties (`style.setProperty('--…')`), and motion uses CSS animations or the Web Animations API, none of which is an inline style source under `style-src 'self'`. No HTML is inserted, nothing is read from page content, and no input reaches the new code. New images (tree, clouds, breeze, bird, heat line) are original same-origin SVG files with no scripts, links, external references, or metadata. The pause control was removed; storage is unchanged (only the theme key). No new dependency, third-party script, remote asset, or service.
 
+
+### 8.9 Static applications (v0.4A, D-059, D-062)
+
+**Portfolio CSP unchanged.** The portfolio pages keep the policy of section 4.1; the overview pages use it unchanged.
+
+**Inspection of the supplied code** (all 22 files, SHA-256 verified): no credentials, API keys, endpoints, network calls (`fetch`, XHR, WebSocket, beacons), third-party resources, `eval`, `new Function`, string timers, inline scripts, inline styles, or inline event handlers. HTML sinks: four `innerHTML` assignments in Pomodoro (three clearing a container, one inserting fixed markup whose task text was already set with `textContent`), none in Task Tracker or Snake. Pomodoro uses `confirm()` before deleting an archived task and the Web Audio API for its chime; neither needs a CSP directive.
+
+**Corrections (D-062):** the four sinks were replaced with `replaceChildren()` and created elements; every application page carries a meta CSP (second element in `<head>`) with `require-trusted-types-for 'script'; trusted-types 'none'`, and a referrer policy. Trusted Types was observed to be enforced in Chromium in each app (a string assigned to `innerHTML` throws a `TypeError`); other engines were not tested.
+
+| Application | Policy | Difference from the portfolio policy |
+| --- | --- | --- |
+| Pomodoro Timer (3 pages) | `default-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'` | Stricter: no `img-src` or `font-src` (it loads neither). It had no policy before |
+| Task Tracker | Same as Pomodoro (its supplied policy plus Trusted Types) | Same |
+| Snake | Its supplied policy (`… img-src 'self' …`) plus Trusted Types | Equivalent: `img-src 'self'` as in the portfolio, no `font-src` |
+
+`form-action 'none'` blocks a native submission of the apps' forms; both apps handle submit events in JavaScript with `preventDefault()`, so nothing is ever submitted. Pomodoro's CSSOM writes to the progress ring are not inline-style sources.
+
+**Storage:** keys `professional-portfolio:pomodoro:v1`, `professional-portfolio:task-tracker:v1`, and `professional-portfolio:snake:best:v1:<easy|normal|hard>`. All access is in `try`/`catch`; each app keeps working when storage is blocked (Task Tracker shows its notice; Snake keeps scores in memory) and treats stored values as untrusted input: Pomodoro validates every field (D-062), Task Tracker accepts only tasks with a unique string id, non-empty text of at most 100 characters, and a boolean state, Snake accepts only safe integers from 0 to 3970. Pomodoro imports data from its original `pomodoro-data` key once and leaves that key in place. No app reads or writes the portfolio's theme key or another app's key (verified in Chromium). **Namespacing prevents accidental collisions only; it is not a security boundary** between applications that share the `github.io` origin (section 6, RR-4). The apps store only task text, timer settings, statistics, and scores the visitor creates; nothing personal is sent anywhere.
+
+**Content:** no personal information was added. The application screenshots contain only sample tasks entered by the verification script and the apps' own interface (SC-10 review: no names, paths, accounts, or system details); they still need owner approval (OD-22).

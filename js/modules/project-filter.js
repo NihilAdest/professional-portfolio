@@ -3,7 +3,9 @@
  * (requirements.md FR-17 as revised by RC-09; architecture.md sections 22.11 and 23.12;
  * security.md section 8.5).
  *
- * The static project cards are the only data source. On start the module reads each card once:
+ * The static project cards are the only data source. On start the module reads each card once,
+ * from every project list on the page ([data-project-list]; v0.4A has two, technical case studies
+ * and interactive applications, each inside a [data-project-group]):
  * its title tokens, its tags (technology list items and category labels) and the year from its
  * timeframe <time datetime>. One state { query, tags, year } drives one applyFilters(), which
  * every control calls.
@@ -25,8 +27,19 @@
  * regular expressions are fixed literals; none is built from input. Nothing is stored, placed in
  * the URL or sent anywhere.
  *
- * Result motion (RC-10): results still change at once; js/modules/results-motion.js only adds
- * short fade-ins and glides around each change, and does nothing under reduced motion.
+ * Groups (v0.4A, architecture.md section 24): all lists share this one state, tag order and year
+ * list, so tag counts cover every project. After each change a group whose cards are all hidden is
+ * hidden too (heading included); the no-results message covers the whole page. Adding a card, or a
+ * group with its own list, needs no change here.
+ *
+ * Unified results (owner refinement, architecture.md section 24.5): while the query is not blank or
+ * any tag or year is selected, the [data-project-collections] wrapper gets .is-unified and CSS shows
+ * every match in one grid, with a project-type label on each card. No card is moved in the DOM.
+ * Clearing everything removes the class and restores the titled collections.
+ *
+ * Result motion (RC-10, slowed by RC-13): results still change at once; js/modules/results-motion.js
+ * only animates around each change (enter, glide, fade-out copies of leaving cards) and does nothing
+ * under reduced motion.
  */
 
 import { createResultsMotion } from './results-motion.js';
@@ -69,7 +82,10 @@ export function initProjectFilter() {
     return; // Only the Projects page has the search.
   }
 
-  const list = required(document.querySelector('[data-project-list]'), 'project list');
+  const lists = Array.from(document.querySelectorAll('[data-project-list]'));
+  required(lists[0], 'project list');
+  const groups = Array.from(document.querySelectorAll('[data-project-group]'));
+  const collections = document.querySelector('[data-project-collections]');
   const input = required(root.querySelector('#project-search'), 'search field');
   const yearSelect = required(root.querySelector('[data-option="year"]'), 'year filter');
   const clearButton = required(root.querySelector('[data-action="clear-search"]'), 'clear-search button');
@@ -88,7 +104,8 @@ export function initProjectFilter() {
 
   // Read every card once.
   const tagInfo = new Map(); // key -> { label, count }
-  const entries = Array.from(list.querySelectorAll(':scope > .project-card')).map((card) => {
+  const cards = lists.flatMap((list) => Array.from(list.querySelectorAll(':scope > .project-card')));
+  const entries = cards.map((card) => {
     const title = card.querySelector('.card-title');
     const labels = [
       ...Array.from(card.querySelectorAll('.tag-list > li'), (item) => normalizeLabel(item.textContent)),
@@ -166,7 +183,10 @@ export function initProjectFilter() {
   });
 
   const state = { query: '', tags: new Set(), year: ALL_YEARS };
-  const motion = createResultsMotion(entries.map((entry) => entry.card));
+  const motion = createResultsMotion(
+    entries.map((entry) => entry.card),
+    collections ?? lists[0].parentElement,
+  );
   let announceTimer = 0;
 
   function readControls() {
@@ -181,7 +201,7 @@ export function initProjectFilter() {
 
   function statusText(visible) {
     const trimmed = normalizeLabel(state.query);
-    if (trimmed === '' && state.tags.size === 0 && state.year === ALL_YEARS) {
+    if (!isFiltering()) {
       return `Showing all ${total} projects`;
     }
     let text = `Showing ${visible} of ${total} projects`;
@@ -239,9 +259,17 @@ export function initProjectFilter() {
     toggleCount.hidden = chips.length === 0;
   }
 
+  function isFiltering() {
+    return normalizeLabel(state.query) !== '' || state.tags.size > 0 || state.year !== ALL_YEARS;
+  }
+
   function applyFilters({ debounceAnnouncement = false } = {}) {
     const terms = tokenize(state.query);
     const before = motion.measure();
+    // Browsing shows the titled collections; any active query, tag or year shows one unified grid.
+    if (collections) {
+      collections.classList.toggle('is-unified', isFiltering());
+    }
     let visible = 0;
     for (const entry of entries) {
       const show =
@@ -252,6 +280,9 @@ export function initProjectFilter() {
       if (show) {
         visible += 1;
       }
+    }
+    for (const group of groups) {
+      group.hidden = !group.querySelector('.project-card:not([hidden])');
     }
     emptyMessage.hidden = visible !== 0;
     motion.play(before);

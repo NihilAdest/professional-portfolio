@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Owner acceptance review of v0.2 (D-037):** the category buttons and broad substring search were replaced by title-focused token search, an Include tags option, and a year filter (section 22.11). **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). **v0.3 (D-040, D-041):** Twilight and Sunset themes, Twilight as the default, motion, and page-specific visual design are described in section 23, which supersedes sections 9.1, 9.2, 9.5, 14.1, and the theme part of 22.10 once the v0.3 pull request is merged. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
+| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Owner acceptance review of v0.2 (D-037):** the category buttons and broad substring search were replaced by title-focused token search, an Include tags option, and a year filter (section 22.11). **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). **v0.3 (D-040, D-041):** Twilight and Sunset themes, Twilight as the default, motion, and page-specific visual design are described in section 23, which supersedes sections 9.1, 9.2, 9.5, 14.1, and the theme part of 22.10 once the v0.3 pull request is merged. **v0.4A (D-057 to D-063):** three standalone static applications integrated under `apps/` with overview pages in `projects/`, section 24, which supersedes section 18.2 and the storage prefix in 18.3. **Home featured projects carousel (D-072):** section 24.8. **Final targeted corrections (D-071):** GG24 Checkerboard in every portfolio header and as favicon, Sunset Split G24 colours, and a 1.25 skill hover with overlap, section 24.7. **Release scope (D-070):** six projects, entirely static; the AI Flashcard application is deferred beyond the submission (sections 18 and 24.6). **Owner acceptance refinements (D-064 to D-069):** unified search results, slower result motion, skill card hover, fuller Sunset tree and the GG24 Grid and Split G24 logos, section 24.5. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
 | **Last updated** | 2026-12-06 |
@@ -946,7 +946,7 @@ After reviewing section 17.3, the owner set the order in which enhancements will
 | --- | --- | --- |
 | 1 | Scroll-triggered section reveals | Must respect `prefers-reduced-motion` and must never make essential content depend on JavaScript: content starts visible, the hidden-until-revealed state is applied only by the enhancement (17.1, principle 4). CSS-only scroll-driven animations inside `@supports` are a candidate. |
 | 2 | Static, network-inspired hero graphic | Decorative SVG (`aria-hidden`), local file or inline SVG, no animation loop; foreshadows the skills network. |
-| 3 | Integration of the existing flashcard and Pomodoro applications into the interactive showcase | Per section 18, after source inspection. |
+| 3 | Integration of the existing flashcard and Pomodoro applications into the interactive showcase | Per section 18, after source inspection. *Outcome:* Pomodoro, Task Tracker and Snake integrated in v0.4A (section 24); the flashcard application deferred until after the submission as a potential future enhancement (D-070). |
 | 4 | Interactive skills-to-projects network | The signature feature as scoped in 17.3 (approved as a potential signature enhancement). |
 | 5 | Enhanced professional experience timeline | Opportunity 4. |
 | 6 | More sophisticated scroll-driven storytelling | Stretch goal. |
@@ -956,6 +956,8 @@ When any motion is introduced, the motion accessibility criteria are evaluated a
 ---
 
 ## 18. Interactive application showcase (extension)
+
+*Historical design (Phase 3). Implemented in a revised form by section 24 for the three static applications; the AI Flashcard application is not part of the current release and is deferred until after the academic submission as a potential future enhancement (D-070).*
 
 The showcase is a **high-priority post-MVP extension**, not part of the MVP. Nothing here authorizes creating files or importing applications. The existing applications have **not been inspected**; their compatibility is unknown.
 
@@ -1485,3 +1487,157 @@ Interpretation: at 1280 px the new atmosphere costs almost nothing measurable in
 **Contrast (D-056).** A viewport-by-viewport check (each page scrolled in 60 % steps at 390, 768, 1440, and 2400 px; text made transparent; 10th-percentile contrast of each text box) replaced the full-page method for this change, because full-page screenshots stretch fixed layers and `100vh` gradients. After tuning: 1,474 Sunset text boxes, none below threshold that was not also below it before (17 flagged items remain, versus 38 in the previous version; they are measurement artifacts such as chip borders, cards captured mid-reveal, and figure overlays).
 
 **Performance (headless Chromium, software rendering, DPR 1; before = 968913b).** At 1280 × 800 (tree hidden) the Sunset and Twilight scenarios are unchanged within noise (Sunset idle with the hero in view: 1 → 0 frames over 20 ms of about 180). At 2400 × 1300 with the hero in view, Sunset idle produced about 8 % fewer frames (172 → 158 frames in 5 s, mean of three runs each); single runs vary by about ±15 % (Twilight, with identical code, measured 115 and 107 frames in two runs). Isolation tests attribute most of the Sunset difference to the tree layers. No GPU-composited browser was measured, so no frame rate is claimed.
+
+## 24. Static application integration (v0.4A, D-057 to D-063)
+
+*Authorized by the owner on 2026-12-06 (D-057). Supersedes section 18.2 (a `showcase/` folder with its own navigation link and Home section) and the storage prefix in section 18.3 (D-059); the rest of section 18.3 (relative paths, self-contained code, own CSP, no third-party resources, provenance) is applied as written.*
+
+### 24.1 Structure
+
+```text
+apps/
+├── pomodoro/       index.html (Timer), archive.html, settings.html, app.js, archive.js, settings.js, storage.js, styles.css
+├── task-tracker/   index.html, script.js, style.css
+└── snake/          index.html, engine.js, script.js, style.css
+projects/
+├── pomodoro/index.html       # overview pages in the portfolio template (Twilight and Sunset)
+├── task-tracker/index.html
+└── snake/index.html
+docs/apps/<app>/              # original READMEs; Task Tracker AGENTS.md and specs/ (historical)
+tests/apps/snake/engine.test.cjs
+assets/decor/motif-{pomodoro,tasks,snake}.svg
+assets/images/projects/*.webp # screenshots captured from the running apps (pending owner approval)
+```
+
+- **Independence:** each app is its own set of documents with its own stylesheet, scripts, storage key, and meta CSP. No app loads `css/styles.css`, `visuals.css`, `motion.css`, `theme-init.js`, or `main.js`, and the portfolio loads nothing from `apps/`. An app can be developed, replaced, or removed by changing its folder, its overview page, and its card. Future apps may use other technologies or aesthetics under the same contract (a build output would still need owner approval, section 18.3).
+- **Navigation:** Projects card → overview page (`projects/<app>/`, breadcrumb Home / Projects / App, Back to projects) → "Launch application" or "Play Snake" (same tab, `../../apps/<app>/`) → the app's "Back to portfolio project" link (`../../projects/<app>/`). Pomodoro's link is on its Timer, Archive, and Settings pages, above and outside its own navigation. No iframe, so `frame-src 'none'` stays. All links are relative, so they work under `/professional-portfolio/` and on direct entry or refresh of any nested page.
+- **Projects page:** two `section.project-group` elements ("Technical case studies", "Interactive applications"), each with an `h2` and its own `ul[data-project-list]`; card titles are `h3`. One filter state covers both lists (section 24.2).
+
+### 24.2 Search and filtering across groups
+
+`project-filter.js` collects the cards of every `[data-project-list]` in document order, derives title tokens, tags, and years exactly as before (section 23.12), and applies one `applyFilters()`. After the cards' `hidden` states change, each `[data-project-group]` with no visible card is hidden as well, heading included; the no-results message covers the page. Tags are counted over all six projects (HTML, CSS, JavaScript, and Web Development now lead with four each). Matching is unchanged: word-beginning prefixes, every term must match, case-insensitive, no substring matching. Result motion (`results-motion.js`) receives all cards; its stagger cap (four steps) now applies to six cards. Adding a card or a group needs only markup.
+
+### 24.3 Security and storage
+
+Per-application CSPs, the Pomodoro DOM-sink corrections, storage keys, the one-time import from `pomodoro-data`, and validation of stored data are recorded in D-062 and `security.md` section 8.9.
+
+### 24.4 Verification performed (development checks, not formal Phase 6 testing)
+
+Chromium through Playwright against the local server (`tests/support/static-server.js`), 2026-12-06. Scripts are kept outside the repository, as in earlier iterations.
+
+| Check | Result |
+| --- | --- |
+| Snake game-logic tests, `node --test tests/apps/snake/engine.test.cjs` (Node 22) | 10 of 10 passed (also 10 of 10 on the unmodified bundle before integration) |
+| Portfolio regression (the v0.3 check script, updated for six projects, two groups, and three new pages) | 625 passed, 3 failed. The same 3 checks fail on unmodified `main` (506 passed, 3 failed): they predate the final Sunset refinement (heat lines removed, tree regenerated) and test features that no longer exist in that form. No new failure |
+| Unchanged pages: Home, three case studies, Skills, Experience, About at 1280 and 390 px, Twilight and Sunset, reduced motion, compared pixel by pixel with `main` | 28 cases, 0 differing pixels (the comparison detects the changed Projects page) |
+| Applications and integration (257 checks): cards, groups, links, overview pages, search and tags across groups; Pomodoro timer, modes, durations, shortcuts, tasks, archive, restore, statistics, cross-page and refresh persistence, appearance independence, legacy import, corrupted and blocked storage, safe task text; Task Tracker add, Enter, empty and whitespace rejection, 100-character limit, complete, restore, delete, filters, counter, persistence, stored-data validation, blocked storage, safe text; Snake speed per difficulty, arrow, WASD, button and swipe input, reversal prevention, pause, Space, auto-pause on hidden tab, wall collision, reset, food and scoring, high score per difficulty and after reload; Trusted Types enforcement in each app; no horizontal overflow, CSP violations, console errors, failed or external requests at 1280, 375, and 320 px; server allow-list | 257 of 257 passed in four consecutive runs. One earlier run failed one check (the cross-page timer reading under Playwright's fake clock); it did not recur and was not diagnosed further |
+
+**Not verified:** Firefox, WebKit, real touch devices (swipes were tested with mouse-driven pointer events), screen readers, GitHub Pages. The apps' own accessibility was not reviewed beyond the checks above, and no conformance is claimed.
+
+### 24.5 Owner acceptance refinements (D-064 to D-069, RC-13)
+
+After previewing PR #7 the owner accepted the integration and asked for five refinements on the same branch. Design details and alternatives are in the decisions; this section names the parts and records the verification.
+
+- **Result motion (D-065):** `js/modules/results-motion.js` now takes the cards and an overlay host (`[data-project-collections]`). Enter 560 ms (stagger 55 ms, at most four steps), move 600 ms, leave 500 ms through `aria-hidden`, inert copies (class `result-ghost`, absolutely positioned in the wrapper). Every change measures what is on screen, cancels running animations and removes copies before starting new ones.
+- **Unified grid (D-066):** `projects/index.html` wraps both groups in `<div class="project-collections" data-project-collections>`; each card has a `<p class="project-type" data-project-type>` label. `project-filter.js` toggles `.is-unified` whenever the query, tags or year are active; `css/styles.css` turns the wrapper into the grid and the groups and lists into `display: contents`.
+- **Skill cards (D-067):** `css/motion.css` (inside the no-preference block, `@media (hover: hover) and (pointer: fine)`) scales hovered skill cards to 1.06 over 440 ms; the glow is in the layer's always-on part.
+- **Sunset tree (D-068):** `assets/decor/tree/tree-crown-16.svg` to `tree-crown-21.svg`, `tree-bush-base.svg`, `tree-grass-4.svg`, `tree-grass-5.svg`; positions in `css/visuals.css`, sway timings in `css/motion.css`, images in the Home hero markup.
+- **Logos (D-069):** inline SVG in every header (`.brand-logo-grid` on Home, `.brand-logo-split` elsewhere) and footer (`.footer-logo`), coloured by the `.logo-*` classes in `css/styles.css`; files in `assets/icons/` (`gg24-grid-*.svg`, `split-g24-*.svg`, `favicon.svg`, `favicon-sunset.svg`, `favicon-32.png`); favicon swap in `js/modules/theme-toggle.js` (`updateFavicon`). The old `.brand-mark` styles were removed. *Superseded by section 24.7 (D-071): `.brand-logo-checker` in every header and `gg24-checkerboard-*.svg`.*
+- **Content (D-064):** the Task Tracker card and overview page state its coursework origin (Assignment 6).
+
+**Verification (2026-12-07, Chromium through Playwright, local server; development checks, not formal Phase 6 testing).** Scripts and outputs are kept with the previews, outside the repository.
+
+| Check | Result |
+| --- | --- |
+| Refinement checks (`verify-refine.js`): unified grid for a single result, mixed types (a case study and applications in the same desktop row), several results, year only, no results, rapid typing and reset, at 1440 and 390 px in both themes; transitions 500–650 ms; fading copies hidden from assistive technology and removed; no animation build-up; reduced motion; no JavaScript; skill hover growth, timing, return, no layout shift, unchanged text, reduced motion; tree parts loaded, animated and left of the content, no tree download in Twilight; GG24 Grid or Split G24 on each of the 11 pages in both themes, Home link and accessible name, footer mark, favicon per theme, System following a live OS change, no-JavaScript default, assets served; apps without portfolio branding | 179 of 179 passed (one earlier run failed 10 checks because the test script clicked the wrong tag label; the script was corrected, the page was not changed) |
+| Portfolio regression (v0.3 script for six projects; its stagger expectation updated for the 55 ms steps of D-065) | Before the expectation update: 623 passed, 5 failed. After it: **624 passed, 4 failed**. The 4: the **3 known Sunset checks that also fail on `main`** (foliage sway, breeze lines, sun glow and heat lines; stale since the final Sunset refinement), and "a small flock of birds appears (1)", which expects two to four birds although `ambient.js` (unchanged in this round) sends a single bird about 35 % of the time since D-054, so it depends on chance (it passed in the previous round). None of these is resolved; they are stale checks, not regressions of this round |
+| Applications (257 checks, unchanged script) | 257 of 257 passed. The **intermittent Pomodoro cross-page timer check** reported earlier (one failure under Playwright's fake clock) did not recur in this run; it remains undiagnosed and is not claimed as resolved |
+| Snake game-logic tests | 10 of 10 passed |
+| Pixel comparison with `main`, reduced motion, header brand, footer text and the Sunset tree hidden in both: Home, three case studies, Skills, Experience, About, at 1280 and 390 px, both themes | 28 cases, 0 differing pixels (Twilight visuals unchanged; Sunset unchanged outside the tree). The four v0.4A pages do not exist on `main` |
+| The same comparison with the previous commit of this branch (81cd74a) for Projects, the three overview pages, Home and Skills | 24 cases, 1 to 3 differing depending on the run, always an overview page and never the same one: lazy-loaded screenshots decoding during the full-page capture. With the (unchanged) screenshot images also hidden, 0 differing pixels in two runs. In the browsing state the Projects page is identical apart from the logo |
+| Frame timing, Home at 2400 × 1300, 5 s of requestAnimationFrame, three runs each, headless software rendering | Sunset before 168–171 frames, after 163–173; Twilight before 223–245, after 224–254. No measurable change; headless rendering is far slower than a real GPU, so no frame rate is claimed |
+| Contrast of logo colours (computed from tokens) | All parts above 3:1 in both themes (D-069) |
+
+**Not verified:** Firefox, WebKit (including how older WebKit exposes `display: contents` to assistive technology), real touch devices, screen readers, real browser tabs showing the favicon (rendered at 16 and 32 px instead), GitHub Pages.
+
+### 24.6 Release scope: no Iteration 4B (D-070)
+
+The owner cancelled Iteration 4B for the current release. The released Projects page has six projects: three technical case studies and three static applications. Nothing in the architecture depends on a seventh project, and no backend, AI API, API key, serverless function, or external host is part of the design. The site remains a static GitHub Pages site under the CSP of section 22 and `security.md`.
+
+The AI Flashcard application stays documented as a potential future enhancement after the academic submission. If it is ever authorized, it would need its own design for hosting, a backend that keeps the API key off the client, the CSP changes that a `connect-src` to that backend would require, and deployment. That work would be a new decision, not a continuation of this release. The application structure of section 24.1 (`apps/<app>/`, an overview page in `projects/<app>/`, a card in the Interactive applications collection) would accommodate it without changing the search, filter or page model.
+
+### 24.7 Final targeted corrections (D-071, RC-15)
+
+**Logos.**
+
+- The GG24 Checkerboard is drawn in a 120 × 120 view box: four quadrant paths (only the outer corners rounded, radius 16), the characters G, G, 2 and 4 as round-capped strokes 39 units tall, centred in the visible part of each quadrant, and a 3-unit frame rectangle inset by half its stroke.
+- Upper-left and lower-right quadrants use the light colour with dark strokes; upper-right and lower-left use the dark colour with light strokes. The favicon uses the same design at a larger optical size (frame 4, characters 45 units) so it stays readable at 16–32 px.
+- Inline copies in the eleven portfolio pages use classes (`logo-light`, `logo-dark`, `logo-on-light`, `logo-on-dark`, `logo-frame`, and the `logo-split-*` classes for the footer wordmark) bound to branding tokens: `--logo-light`, `--logo-dark`, `--logo-split-fill`, `--logo-split-right`, `--logo-split-g` and `--logo-split-num`.
+- These tokens are defined for Twilight, Sunset and System-light in `css/styles.css`. They are separate from the theme palette, which is unchanged. The Twilight Split G24 tokens resolve to the previous colours.
+- The header logo is `.brand-logo-checker` (2.5 rem) on every page; the footer keeps the Split G24 wordmark. Both are `aria-hidden` and the brand link's text and Home link are unchanged.
+- Standalone files: `assets/icons/gg24-checkerboard-{twilight,sunset}.svg`, `split-g24-{twilight,sunset}.svg`, `favicon.svg`, `favicon-sunset.svg` and `favicon-32.png`. The favicon swap in `theme-toggle.js` is unchanged.
+
+**Skill hover** (`css/motion.css`, inside `prefers-reduced-motion: no-preference`):
+
+- Every `.skill-card` has `z-index: 1` and transitions `scale`, `box-shadow` and `border-color` over 440 ms with `cubic-bezier(0.33, 1, 0.68, 1)`, plus `z-index` over 440 ms linear.
+- On `(hover: hover) and (pointer: fine)` the hovered card gets `z-index: 4` immediately (0 s towards hover) and scales to 1.25 from 40em. On leaving, the z-index counts down from 4 to 1 during the shrink, so the card stays above untouched neighbours but below a newly hovered card.
+- `transform-origin` follows the grid column: outer columns grow inwards and the middle column of the three-column layout grows from its centre, so a card never extends past the content edge.
+- Below 40em the grid is one column and the card already spans the content width, so the scale is 1.04.
+- `scale` is an individual transform property, so it composes with the scroll-reveal `transform` without overriding it. No ancestor of the grid clips its overflow.
+
+**Verification performed** (Chromium, development checks only; not formal Phase 6 testing):
+
+| Check | Result |
+| --- | --- |
+| Refinement checks (checkerboard colours in both themes on every page header, footer Split G24 colours, favicon switching Twilight/Sunset/System, hover scale 1.25, z-index 4 on hover, z-index above 1 150 ms after leaving and 1 at the end) | 205 of 205 passed |
+| Skill hover geometry: 6 cards × 1440, 1024, 800 and 600 px × both themes (no clipping ancestor, document width equals viewport, layout and neighbours unchanged, returns to its original scale and z-index) | 48 of 48 passed |
+| Hovered card covers points just outside its original edge (overlap) | 6 of 6 |
+| Pixel comparison with commit eb2e855 (logos, footer text and screenshot images masked), 9 pages × 1280 and 390 px × both themes | 36 cases, 0 differing |
+| v0.3/v0.4A regression script | 625 passed, 3 failed: the three Sunset animation checks (foliage sway, breeze lines, sun glow and heat lines) that also fail on `main` |
+| Application checks (Pomodoro, Task Tracker, Snake) | 257 of 257 passed |
+| Snake engine unit tests | 10 of 10 passed |
+
+Not tested: Firefox, WebKit, touch devices, screen readers, real browser tabs, and GitHub Pages.
+
+### 24.8 Home featured projects carousel (D-072, RC-16)
+
+**Markup (`index.html`).** The Featured projects section keeps its header and View all projects link. Below it, `.project-carousel[data-component="project-carousel"]` holds:
+- a Previous button;
+- a viewport containing the ordinary `ul.project-list` with all six cards;
+- a Next button;
+- a visually hidden polite status paragraph.
+
+The buttons are native `<button type="button">` elements with `aria-label` ("Previous project", "Next project"), `aria-controls` pointing to the list, an inline decorative chevron SVG, and the `hidden` attribute until the module starts. The cards reuse the Projects page card design and links, plus the project-type label.
+
+**Layout (`css/styles.css`, components layer).** Before enhancement the list is the normal responsive project grid. With `.is-enhanced`:
+- the root is a three-column grid: button, viewport, button;
+- the viewport clips only horizontally (`overflow-x: clip`). It does not create a scroll container, so the scroll-driven reveals and card hover lifts are unaffected and the page cannot scroll sideways;
+- the viewport bleeds 0.75 rem (0.5 rem on narrow phones) into the button columns so card shadows are not cut, which is less than the card gap;
+- the list is one flex row in which every card has the height of the tallest, so the section never changes height;
+- `--carousel-per-view` is 1, 2 from 48em and 3 from 64em, and each card's `flex-basis` is computed from it;
+- the row is offset by `translate3d(calc(var(--carousel-shift) * (100% + gap) / per-view), 0, 0)`.
+
+**Behaviour (`js/modules/project-carousel.js`, a separate module started from `main.js`).**
+- Each card's visual position is its `order`, set through the custom property `--carousel-order` to `(index − start) mod 6`.
+- Forward: the shift goes to −1 with the transition. When the transition ends (or after a timeout fallback), the start moves on and the shift returns to 0 with `.is-instant`, so the step looks continuous.
+- Backward: the start moves back and the shift is set to −1 instantly, then animated to 0.
+- A new step first completes any step in progress.
+- Automatic steps use the Experience highlights' 5.5 s interval and pause conditions: pointer over the carousel (not touch), keyboard focus inside (a mouse-focused button does not count), hidden tab, carousel off screen, or reduced motion.
+- `focusin` on a card outside the visible window sets `start` so that card is the last visible one, without animation.
+- A touch swipe with at least 40 px of mostly horizontal movement steps once and suppresses the click that follows; the viewport has `touch-action: pan-y`.
+- Manual steps write "Showing A, B and C." to the status element using `textContent`.
+- The module writes only CSSOM custom properties (`--carousel-order` and `--carousel-shift`), classes, `hidden` and `textContent`, so the CSP and Trusted Types policy are unchanged.
+
+**Motion (`css/motion.css`, inside `prefers-reduced-motion: no-preference`).** The row transitions `transform` over 620 ms with `--ease-out-soft`, the incoming Experience highlight's timing. `.is-instant` disables the transition.
+
+**Verification performed** (Chromium, development checks only; not formal Phase 6 testing):
+
+| Check | Result |
+| --- | --- |
+| Carousel script (`/tmp` development script, not committed). Both themes at 1440, 1280, 1024, 800 and 390 px, checking: cards visible per width; no overflow; equal heights; buttons outside cards; one-card steps that slide; Previous wrapping to Snake; a six-step seamless loop; no layout shift; no duplicate links. Also: automatic 5.5 s timing with a fake clock; hover, keyboard-focus, hidden-tab and off-screen pauses and resumption; a mouse click on Next restarting the interval; Tab order and visibility of every focused card; Enter on Next; touch swipes; reduced motion; the no-JavaScript grid; all nine card links returning 200; heading and View all projects link; console errors | 224 of 224 passed |
+| Pixel comparison with commit a98aae4 (logos, footer text and screenshot images masked), 9 pages × 1280 and 390 px × both themes | Only Home differs (4 cases, expected: the section's size changed); the other 32 cases have 0 differing pixels |
+| Regression script (all pages, search, filters, themes, motion, Experience highlights, security checks) | 624 passed, 4 failed: the three Sunset animation checks that also fail on `main`, and the Experience highlights' reduced-motion keyboard check, a timing check that passed in the previous run and passed 6 of 15 isolated runs both on this branch and on commit a98aae4 (it is flaky, not caused by the carousel). In the first run the inline-style check failed because the carousel wrote the standard `order` property; it now writes the custom property `--carousel-order`, and that check passes |
+| Application checks (Pomodoro, Task Tracker, Snake) | 257 of 257 passed (the first run had 256 and 1 failure: the intermittent Pomodoro cross-page timer check already recorded in section 24.4) |
+| Refinement checks (D-071) and skill hover geometry | 205 of 205 and 48 of 48 passed |
+
+Limitations: not tested in Firefox, WebKit, on real touch devices or with screen readers. The swipe was checked with synthetic pointer events, and the hidden-tab pause with a simulated `visibilitychange`.

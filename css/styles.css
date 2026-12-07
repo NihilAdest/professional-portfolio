@@ -87,6 +87,13 @@
     --color-accent: #39C5B5;
     --color-accent-hover: #6FDCCE;
     --color-accent-fill: #39C5B5;
+    /* Branding only (D-071): GG24 Checkerboard and Split G24 colours; not used elsewhere. */
+    --logo-light: #49C8BD;
+    --logo-dark: #10212D;
+    --logo-split-fill: var(--color-accent-fill);
+    --logo-split-right: transparent;
+    --logo-split-g: var(--color-on-accent);
+    --logo-split-num: var(--color-accent-fill);
     --color-accent-fill-hover: #6FDCCE;
     --color-on-accent: #080D16;
     --color-border: #1E3247;
@@ -143,6 +150,12 @@
     --color-accent: #66331F;
     --color-accent-hover: #552A1A;
     --color-accent-fill: #99563D;
+    --logo-light: #F1BA91;
+    --logo-dark: #974E34;
+    --logo-split-fill: #974E34;
+    --logo-split-right: #F1BA91;
+    --logo-split-g: #F1BA91;
+    --logo-split-num: #974E34;
     --color-accent-fill-hover: #7F432D;
     --color-on-accent: #F7EFE5;
     --color-border: #CDB59E;
@@ -185,6 +198,12 @@
       --color-accent: #66331F;
       --color-accent-hover: #552A1A;
       --color-accent-fill: #99563D;
+      --logo-light: #F1BA91;
+      --logo-dark: #974E34;
+      --logo-split-fill: #974E34;
+      --logo-split-right: #F1BA91;
+      --logo-split-g: #F1BA91;
+      --logo-split-num: #974E34;
       --color-accent-fill-hover: #7F432D;
       --color-on-accent: #F7EFE5;
       --color-border: #CDB59E;
@@ -588,25 +607,73 @@
     color: var(--color-text);
   }
 
-  .brand-mark {
+  /* Logos (Iteration 4A owner branding, D-069 as corrected by D-071; architecture.md 24.5 and 24.7):
+     original geometric lettering drawn as SVG strokes, coloured only through the --logo-* branding
+     tokens, so every theme shares exactly the same geometry. GG24 Checkerboard (every page header):
+     light and dark quadrants with contrasting lettering and a thin dark frame. Split G24 (footer):
+     filled G section and "24". The marks are decorative (aria-hidden); the link text names the
+     destination. */
+  .brand-logo {
     flex: none;
+    display: block;
   }
 
-  .brand-mark-bg {
-    fill: var(--color-bg);
-    stroke: var(--color-border-strong);
-    stroke-width: 1;
+  .brand-logo-checker {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
   }
 
-  .brand-mark-line {
-    fill: none;
-    stroke: var(--color-text-muted);
-    stroke-width: 1.5;
-    stroke-linejoin: round;
+  .logo-light {
+    fill: var(--logo-light);
   }
 
-  .brand-mark-node {
-    fill: var(--color-accent);
+  .logo-dark {
+    fill: var(--logo-dark);
+  }
+
+  .logo-on-light {
+    stroke: var(--logo-dark);
+  }
+
+  .logo-on-dark {
+    stroke: var(--logo-light);
+  }
+
+  .logo-frame {
+    stroke: var(--logo-dark);
+  }
+
+  .logo-split-fill {
+    fill: var(--logo-split-fill);
+  }
+
+  .logo-split-right {
+    fill: var(--logo-split-right);
+  }
+
+  .logo-split-frame {
+    stroke: var(--logo-split-fill);
+  }
+
+  .logo-split-g {
+    stroke: var(--logo-split-g);
+  }
+
+  .logo-split-num {
+    stroke: var(--logo-split-num);
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .footer-logo {
+    flex: none;
+    display: block;
+    inline-size: auto;
+    block-size: 1.3rem;
   }
 
   /* Navigation links: at least 44 x 44 px targets (section 12.2). */
@@ -1102,8 +1169,210 @@
     margin-block-start: auto;
   }
 
+  /* Project collections on the Projects page (v0.4A, architecture.md section 24): technical case
+     studies and interactive applications, each a titled group that shares the one search and
+     filter. A group whose cards are all filtered out is hidden by project-filter.js. */
+  .project-group:not([hidden]) ~ .project-group:not([hidden]) {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-7);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .project-group-header {
+    margin-block-end: var(--space-5);
+  }
+
+  .project-group-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+  }
+
+  .project-group-lead {
+    max-inline-size: var(--measure);
+    margin-block-start: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  /* Unified search results (v0.4A owner refinement, architecture.md section 24.5): while a query,
+     tag or year is active, project-filter.js sets .is-unified on the collections wrapper. The
+     wrapper becomes the one results grid; the groups and their lists use display: contents, so every
+     visible card is a direct grid item and case studies and applications share rows. Group headings
+     and the gap between groups disappear; each card shows its project type instead. Nothing moves in
+     the DOM, so focus, reading order and the list semantics are unchanged. */
+  .project-collections {
+    position: relative; /* Positioning context for the fading copies of leaving cards. */
+  }
+
+  .project-collections.is-unified {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .project-collections.is-unified > .project-group:not([hidden]),
+  .project-collections.is-unified .project-list {
+    display: contents;
+  }
+
+  .project-collections.is-unified .project-group-header {
+    display: none;
+  }
+
+  .project-type {
+    display: none;
+  }
+
+  .project-collections.is-unified .project-type,
+  .project-carousel .project-type {
+    display: block;
+    position: absolute;
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+    z-index: 1;
+    margin: 0;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .project-collections .result-ghost {
+    position: absolute;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  @media (min-width: 48em) {
+    .project-collections.is-unified {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64em) {
+    .project-collections.is-unified {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Application cards: a launch button beside the link to the project overview page. */
+  .card-action-app {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+
   .highlight-card > .tag-list {
     margin-block-start: var(--space-4);
+  }
+
+  /* Featured projects carousel on Home (owner request D-072, architecture.md section 24.8).
+     Without JavaScript the list is the ordinary project grid (all six cards, buttons hidden). Once
+     project-carousel.js starts (.is-enhanced) the cards form one row inside a viewport that clips
+     only horizontally, so card hover lifts and reveals are not cut off vertically and the page never
+     scrolls sideways. Every card has the height of the tallest one, so nothing below moves while
+     the carousel turns. The viewport bleeds slightly into the button columns so card shadows are
+     not cut; the bleed is smaller than the gap, so the next card stays hidden at rest. */
+  .project-carousel {
+    --carousel-per-view: 1;
+    --carousel-gap: var(--space-5);
+    --carousel-bleed: 0.75rem;
+  }
+
+  .project-carousel .project {
+    position: relative; /* Positioning context for the project-type label. */
+  }
+
+  .project-carousel.is-enhanced {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .project-carousel.is-enhanced .carousel-viewport {
+    overflow-x: clip;
+    overflow-y: visible;
+    margin-inline: calc(-1 * var(--carousel-bleed));
+    padding-inline: var(--carousel-bleed);
+    touch-action: pan-y;
+  }
+
+  .project-carousel.is-enhanced .project-list {
+    display: flex;
+    gap: var(--carousel-gap);
+    align-items: stretch;
+    transform: translate3d(calc(var(--carousel-shift, 0) * (100% + var(--carousel-gap)) / var(--carousel-per-view)), 0, 0);
+  }
+
+  .project-carousel.is-enhanced .project-card {
+    flex: 0 0 calc((100% - (var(--carousel-per-view) - 1) * var(--carousel-gap)) / var(--carousel-per-view));
+    min-inline-size: 0;
+    order: var(--carousel-order, 0); /* Set by project-carousel.js. */
+  }
+
+  .carousel-button {
+    position: relative;
+    z-index: 2; /* Above the viewport's bleed area. */
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+  }
+
+  .carousel-button:hover {
+    border-color: var(--color-accent-fill);
+    color: var(--color-accent);
+  }
+
+  .carousel-chevron {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 29.99em) {
+    .carousel-button {
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+    }
+
+    .project-carousel {
+      --carousel-gap: var(--space-4);
+      --carousel-bleed: 0.5rem;
+    }
+  }
+
+  @media (min-width: 48em) {
+    .project-carousel {
+      --carousel-per-view: 2;
+    }
+
+    .project-carousel.is-enhanced {
+      gap: var(--space-3);
+    }
+  }
+
+  @media (min-width: 64em) {
+    .project-carousel {
+      --carousel-per-view: 3;
+    }
   }
 
   /* Rotating experience highlights on Home (FR-19). Without JavaScript the slides are an ordinary

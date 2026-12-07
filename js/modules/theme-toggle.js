@@ -14,6 +14,12 @@
  * - Only the strings "twilight", "sunset" and "system" are ever stored; stored input is validated
  *   against that list before use (security.md SC-05).
  * - The control is revealed only after its handler is attached; without JavaScript it stays hidden.
+ * - Favicon (Iteration 4A branding): the SVG icon link marked data-theme-favicon shows the GG24 Grid
+ *   in the active theme: favicon.svg (Twilight) or favicon-sunset.svg (Sunset); under System it
+ *   follows the operating-system setting live. Only the file name in the link's own relative href
+ *   is swapped, between these two fixed names. Without JavaScript, or where a browser ignores
+ *   favicon changes, the Twilight icon (the default theme) stays, with a 32 px PNG as a fallback
+ *   for browsers without SVG favicons.
  */
 
 export const STORAGE_KEY = 'professional-portfolio:theme';
@@ -48,6 +54,34 @@ function writeStored(mode) {
   }
 }
 
+const FAVICONS = { twilight: 'favicon.svg', sunset: 'favicon-sunset.svg' };
+const SYSTEM_LIGHT = '(prefers-color-scheme: light)';
+
+/** The theme actually shown: System resolves to Sunset for a light OS setting, else Twilight. */
+function resolvedTheme(mode) {
+  if (mode === 'sunset') {
+    return 'sunset';
+  }
+  if (mode === 'system' && window.matchMedia(SYSTEM_LIGHT).matches) {
+    return 'sunset';
+  }
+  return 'twilight';
+}
+
+function updateFavicon(mode) {
+  const link = document.querySelector('link[rel="icon"][data-theme-favicon]');
+  if (!link) {
+    return;
+  }
+  const href = link.getAttribute('href') ?? '';
+  const slash = href.lastIndexOf('/');
+  const current = href.slice(slash + 1);
+  const wanted = FAVICONS[resolvedTheme(mode)];
+  if (current !== wanted && Object.values(FAVICONS).includes(current)) {
+    link.setAttribute('href', href.slice(0, slash + 1) + wanted);
+  }
+}
+
 /** mode null means "no explicit preference": the CSS default (Twilight) applies. */
 function applyMode(mode) {
   const root = document.documentElement;
@@ -68,6 +102,10 @@ export function initThemeSwitcher() {
     return;
   }
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = null;
+
+  // Under System the favicon follows a live change of the operating-system setting.
+  window.matchMedia(SYSTEM_LIGHT).addEventListener('change', () => updateFavicon(current));
 
   function render(mode) {
     const pressed = mode ?? DEFAULT_MODE;
@@ -80,9 +118,11 @@ export function initThemeSwitcher() {
     if (persist && mode !== null) {
       writeStored(mode);
     }
+    current = mode;
     const update = () => {
       applyMode(mode);
       render(mode);
+      updateFavicon(mode);
     };
     // A deliberate change crossfades through the View Transitions API (motion.css sets its timing):
     // one snapshot, then a compositor crossfade. A new click during a crossfade simply finishes the

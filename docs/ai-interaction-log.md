@@ -50,6 +50,15 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-020 | Before 2026-12-06 12:09 | 5 | Owner | Iteration 1 closed: owner merge of PR #4 and local synchronization | v0.1 merged (`7a5e2aa`); multi-page foundation approved | Unverified |
 | AI-021 | 2026-12-06 12:09 | 5 | ChatGPT (content preparation, as reported), Claude | Iteration 2: professional content and interactive functionality (v0.2) | Content populated, search, filter, and Light/Dark/System implemented and checked in Chromium; PR opened | Unverified |
 | AI-022 | 2026-12-06 14:27 | 5 | Owner (acceptance testing), Claude | Owner acceptance review of v0.2 and search refinement | Search defect found by the owner; title-focused token search, Include tags, year filter; category buttons removed; v0.3 direction recorded; PR #5 updated | Unverified |
+| AI-023 | 2026-12-06 | 5 | Owner, Claude | Iteration 2 closed; Iteration 3 Twilight and Sunset redesign (v0.3) | See entry AI-023 (summary row added in v0.4A) | Unverified |
+| AI-024 | 2026-12-06 | 5 | Owner, Claude | Owner acceptance review of v0.3 | See entry AI-024 (summary row added in v0.4A) | Unverified |
+| AI-025 | 2026-12-06 | 5 | Owner (with ChatGPT), Claude | Iteration 3 final targeted corrections | See entry AI-025 (summary row added in v0.4A) | Unverified |
+| AI-026 | 2026-12-06 18:09 | 5 | Owner (with ChatGPT), Claude | Iteration 3 final Sunset refinements | See entry AI-026 (summary row added in v0.4A) | Unverified |
+| AI-027 | 2026-12-06 20:48 | 5 | Owner (with ChatGPT preparing apps and the brief), Claude | PR #6 merged; Iteration 4A static application integration | Three apps integrated on `feature/static-app-showcase`; PR opened for owner review | Unverified |
+| AI-028 | 2026-12-06 23:38 | 5 | Owner, Claude | Final owner acceptance refinements of v0.4A | Search motion, unified results, skill hover, fuller Sunset tree, GG24 Grid and Split G24 logos; PR #7 updated | Unverified |
+| AI-029 | 2026-12-07 00:30 | 5 | Owner, Claude | Scope decision: AI Flashcard deferred, Iteration 4B cancelled, six-project static release | Planning, requirements, architecture, decisions and AI log updated on PR #7 | Unverified |
+| AI-030 | 2026-12-07 00:57 | 5 | Owner, Claude | Final targeted corrections: GG24 Checkerboard, header branding, Sunset Split G24, skill hover 1.25 | Logos, headers, favicons and skill hover updated; docs and PR #7 updated | Unverified |
+| AI-031 | 2026-12-07 01:23 | 5 | Owner, Claude | D-071 approved; final feature: Home featured projects carousel | Carousel of all six projects implemented on PR #7; development to be frozen after owner acceptance | Unverified |
 
 ---
 
@@ -512,6 +521,149 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 
 ---
 
+## AI-027 — Iteration 3 closed; Iteration 4A: static application integration (v0.4A)
+
+- **Date:** 2026-12-06 (authorization 20:48 UTC)
+- **Phase:** 5 — Implementation, Iteration 4A
+- **Tools:** owner's authorization brief (prepared with ChatGPT according to the owner's workflow) and a source bundle, `static-showcase-source.md`, assembled for this iteration; ChatGPT (GPT-6.2) had earlier reconstructed Task Tracker and created Snake with its tests; Claude (Opus 5.5) in the cloud work thread; Chromium through Playwright; Node.js 22 test runner; Pillow for WebP conversion.
+- **Owner actions recorded:** approved the Twilight and Sunset designs and merged PR #6 (Iteration 3 complete); authorized integrating three static applications and decided to keep the AI Flashcard application for Iteration 4B (D-057, D-058); resolved the Task Tracker 100- versus 200-character conflict in favor of the requirements (D-061).
+- **Provenance as recorded (D-060):** Pomodoro Timer existed before this project (coursework, from the owner's archive). Task Tracker's implementation was lost; its original specifications were recovered and ChatGPT reconstructed it. Snake was created new by ChatGPT during this project. Claude integrated all three.
+- **Claude's evaluation before implementing:** all 22 files matched the bundle's SHA-256 values; the 10 Snake tests passed on the unmodified bundle; the security review found the four Pomodoro `innerHTML` sinks noted in the bundle and no other sink, network call, secret, or inline code. Three conflicts with earlier specifications were reported rather than resolved silently: `architecture.md` 18.2 planned a `showcase/` folder and navigation link, 18.3 and `security.md` 8.4 planned a `professional-portfolio:showcase:<app>:` key prefix, and the dev server allow-list served only `index.html` in page folders. The owner's instruction was followed and the change recorded (D-059). Claude also found that Pomodoro's loader merged any stored value into its data without type checks, so a malformed object could stop the Timer page; validation was added (D-062).
+- **Result:** apps in `apps/`, original documentation in `docs/apps/`, Snake tests in `tests/apps/`; three overview pages; two collections on the Projects page sharing one search and filter; three original card motifs; four screenshots captured from the running apps (pending owner approval); per-app CSP with Trusted Types; namespaced, validated storage with a one-time Pomodoro import; dev server allow-list extended to application folders.
+- **AI mistakes and corrections during the work:**
+  1. *Script error in page generation:* the first edit of the Projects page cut the card list at an inner `</ul>` (the indentation search matched a nested technology list); an assertion caught it before anything was written, and the boundary was corrected.
+  2. *Test-script errors (not product defects):* the first app check clicked a launch button before the page's load reveal settled, so Playwright's click did not navigate (the same happens on the existing Home buttons; a click after the page settles works); timer checks assumed Focus mode after a session had switched the app to Break; a Playwright `uncheck` waited on an item the Completed filter had just hidden; synthetic pointer events with an invented pointer id raised a `setPointerCapture` error, so the swipe test was changed to real mouse-driven pointer events; a lazy-loaded screenshot was checked before it loaded. Each was corrected in the test, not in the product.
+  3. *Intermittent result:* one run failed the cross-page timer check under Playwright's fake clock; four later runs passed. Recorded as unexplained rather than resolved.
+- **Verification actually performed:** see `architecture.md` 24.4: Snake tests 10 of 10; portfolio regression 625 passed and 3 failed (the same 3 fail on `main`, stale checks from before the final Sunset refinement); 28 pixel comparisons of unchanged pages in both themes with 0 differing pixels; 257 application and integration checks passing in four consecutive runs. **Not verified:** Firefox, WebKit, real touch devices, screen readers, GitHub Pages.
+- **Practice demonstrated:** integrating code from three different provenances under one security model; preserving supplied source with a separate unchanged-import commit so the integration diff is reviewable; reporting specification conflicts instead of silently resolving them.
+- **Screenshots:** Unverified.
+
+---
+
+## AI-028 — Iteration 4A: final owner acceptance refinements
+
+- **Date:** 2026-12-06 23:38 UTC (request) to 2026-12-07 (implementation)
+- **Phase:** 5 — Implementation, Iteration 4A (same branch and pull request, PR #7)
+- **Tools:** the owner's refinement prompt (prepared according to the owner's workflow with ChatGPT), relayed into Claude's work thread; Claude (implementation, artwork generation scripts, verification).
+- **Owner actions recorded (D-064):**
+  - previewed PR #7 independently and accepted the integration and designs;
+  - asked for five refinements: slower search motion, a unified results grid, skill card hover, a fuller Sunset tree, and a new dual-logo identity with two owner-selected designs;
+  - approved the heat haze approximation (D-055) and the darker Sunset text (D-056);
+  - confirmed the Pomodoro year (2026, resolves OD-27);
+  - accepted December 2026 for the Task Tracker reconstruction on condition that its coursework origin stays documented;
+  - kept the screenshots pending approval.
+- **Claude's evaluation before implementing:**
+  - *Unified grid:* chose a CSS-only layout switch (`display: contents`) over moving cards in the DOM, to keep focus, reading order and the no-JavaScript page intact, and recorded the WebKit accessibility caveat (D-066).
+  - *Exit animations:* chose to animate leaving cards through decorative copies so that results stay immediate, as the owner required.
+  - *Lettering:* drew the logo lettering as stroked SVG geometry rather than system-font text, because fonts differ by operating system and no web font may be loaded (D-069).
+  - *Footer placement:* found that the footer had no logo; added a small Split G24 because the owner named the footer, and flagged this for review.
+  - *Coursework origin:* found that the Task Tracker card did not state its coursework origin and added it from the source bundle ("Assignment 6").
+  - *Decision index gap:* noticed that the decision index lacked rows for D-057 to D-063 and added them.
+- **Result:** see D-065 to D-069 and `architecture.md` 24.5. Files: `js/modules/results-motion.js`, `js/modules/project-filter.js`, `js/modules/theme-toggle.js`, `css/styles.css`, `css/motion.css`, `css/visuals.css`, all 11 portfolio pages (logos, footer mark, favicon links; Projects page wrapper and type labels; Home tree markup; Task Tracker provenance), nine new tree SVGs, seven new icon files (the old favicon replaced), and the documentation.
+- **AI mistakes and corrections during the work:**
+  1. *Logo drafts:* the first stroke weights collapsed the counters of the G and the 2 at large sizes, and the 2 had an awkward terminal. Claude widened the letters, lightened the strokes, moved the terminal, and switched the corners to mitred or bevelled joins after reviewing enlarged renders.
+  2. *Tree draft:* the first new foliage clusters looked like radial bursts unlike the existing clusters. Claude added dense lobed cores and wind-biased leaf directions before integrating them.
+  3. *Skill hover easing:* the first ease-out reached 98 % of the growth within 200 ms, so the 420 ms transition looked abrupt. Claude replaced it with an even cubic ease-out (440 ms).
+  4. *Test-script errors (not product defects):* the refinement check first clicked the wrong tag label (10 false failures), and a full-page pixel comparison caught lazy screenshots mid-decode. Both scripts were corrected; no page was changed for them.
+  5. *Stale regression expectation:* the v0.3 script still expected 45 ms stagger steps; it was updated to the 55 ms steps of D-065. Its bird-count check expects two to four birds although singles are allowed since D-054; this is recorded as a stale, chance-dependent check rather than changed silently.
+- **Verification actually performed:** see `architecture.md` 24.5:
+  - refinement checks: 179 of 179 passed;
+  - application checks: 257 of 257 passed;
+  - Snake tests: 10 of 10 passed;
+  - portfolio regression: 624 passed, 4 failed (the 3 known Sunset failures that also occur on `main`, and the chance-dependent bird-count check);
+  - the intermittent Pomodoro timer check did not recur but is not claimed resolved;
+  - unchanged pages compared with `main`: 0 differing pixels with the logos and the tree hidden;
+  - frame timing: no measurable change in headless rendering.
+- **Practice demonstrated:** owner-selected design direction implemented as reproducible, seeded or parametric generators; immediate results kept separate from decorative motion; stale tests reported rather than silently "fixed"; owner approvals recorded verbatim.
+- **Screenshots:** Unverified.
+
+---
+
+## AI-029 — Owner scope decision: AI Flashcard deferred, Iteration 4B cancelled
+
+- **Date:** 2026-12-07 00:30 UTC
+- **Phase:** 5 — Implementation, Iteration 4A (documentation update on PR #7)
+- **Tools:** the owner's scope decision, written in Claude's work thread; Claude (documentation).
+- **Owner decision recorded (D-070):**
+  - The AI Flashcard application is deferred until after the academic submission because of its extra hosting, backend, API security and deployment complexity.
+  - Iteration 4B is cancelled for the current release.
+  - The final portfolio has six projects: three technical case studies and three interactive static applications.
+  - The site remains entirely static and deployable through GitHub Pages.
+  - Rationale: scope management, deadline prioritization, reduced deployment complexity, and reduced security exposure.
+  - After owner acceptance and merge of PR #7, work proceeds directly to formal testing, security verification, deployment and final documentation.
+- **Claude's evaluation:** the decision reduces risk and matches `planning.md` 8.2, under which the optional iterations are cut first under time pressure. No code depends on a Flashcard application, and no conflict with approved requirements was found, because the Flashcard was never a release requirement, only a planned iteration (D-058). Earlier documents that mention it (the Phase 3 showcase design, D-026 priority 3, D-058, OD-21) were kept as history with notes pointing to D-070, rather than rewritten.
+- **Result:** documentation only, with no change to the site:
+  - D-070 added; the D-058 row and text annotated; OD-21 resolved for this release.
+  - `planning.md`: status, roadmap (v0.4B cancelled, final scope), section 5.3 note.
+  - `requirements.md`: RC-14 and FR-21.10.
+  - `architecture.md`: status, section 17.4 note, section 18 note, new section 24.6.
+  - `CLAUDE.md`: deferred list and the standalone-applications rule.
+  - `README.md`: status.
+- **Scope:** the five authorized refinements (D-065 to D-069) were already pushed in commit eb2e855; no additional features were introduced.
+- **Screenshots:** Unverified.
+
+---
+
+## AI-030 — Final targeted corrections: GG24 Checkerboard, header branding, Sunset Split G24, skill hover
+
+- **Date:** 2026-12-07 00:57 UTC (request); implementation the same day
+- **Phase:** 5 — Implementation, Iteration 4A (final targeted corrections on PR #7)
+- **Tools:** the owner's correction brief with two reference images, written in Claude's work thread; Claude (implementation, verification, documentation).
+- **Owner decisions recorded (D-071, RC-15):**
+  - The GG24 Grid becomes the two-colour GG24 Checkerboard: light upper-left and lower-right quadrants with dark lettering, dark upper-right and lower-left quadrants with light lettering, and a continuous dark frame of about 3 units. Exact colours: Twilight `#49C8BD` and `#10212D`, Sunset `#F1BA91` and `#974E34`. No white lettering.
+  - The checkerboard sits beside the name in the main header of every portfolio page and remains the theme-switched favicon. Split G24 is used in secondary placements (the footer). The applications' branding is unchanged.
+  - The Sunset Split G24 has a terracotta left section with a peach G, a peach right section with a terracotta "24" and a terracotta frame. The Twilight Split G24 is unchanged. Logo colours are branding only; the theme palette is unchanged.
+  - Skill cards scale to about 1.25 on hover with intentional overlap, about 440 ms eased both ways, staying above neighbours during the return, without clipping, neighbour movement, flicker or horizontal overflow, only on precise hovering pointers, respecting reduced motion.
+  - Search motion, unified results, the Sunset tree and vegetation, backgrounds, layouts, content, project functionality, applications, security policies and the six-project scope stay unchanged. The AI Flashcard application stays deferred (D-070).
+- **Claude's adjustments (for owner review):**
+  - The characters are 39 units tall and centred in the part of each quadrant the frame leaves visible. Claude's first draft centred them in the full quadrant, which put them too close to the frame; this was corrected before commit.
+  - Cards in the outer grid columns grow inwards and the middle column grows from its centre, so nothing extends past the content edge.
+  - In the single-column layout (below 40em) a card already spans the content width, so it grows only to 1.04. The owner allowed minor adjustments.
+  - The `z-index` counts down from 4 to 1 during the shrink, so a returning card stays above untouched neighbours but below a newly hovered card.
+  - The never-merged `gg24-grid-*.svg` files added earlier in this PR were replaced by `gg24-checkerboard-*.svg`.
+- **Mistakes during the task:** the first attempt to apply the documentation edits failed with a Python syntax error, because a shell here-document delimiter inside the script ended it early. No file had been changed; the edits were rerun from script files.
+- **Verification (Chromium, development checks only):**
+  - refinement checks: 205 of 205 passed;
+  - skill hover geometry: 48 of 48 passed;
+  - pixel comparison with eb2e855 outside the logos: 36 cases, 0 differing;
+  - application checks: 257 of 257 passed;
+  - Snake unit tests: 10 of 10 passed;
+  - regression script: 625 passed and 3 failed. The 3 failures are the Sunset animation checks that also fail on `main`; the chance-dependent bird-count check passed in this run.
+  - Not tested: Firefox, WebKit, touch devices, screen readers, real tabs, GitHub Pages.
+- **Scope:** no additional features; PR #7 not merged; work waits for the owner's final acceptance before Phase 6.
+- **Screenshots:** Unverified.
+
+---
+
+## AI-031 — Final owner-requested feature: Home featured projects carousel
+
+- **Date:** 2026-12-07 01:23 UTC (request); implementation the same day
+- **Phase:** 5 — Implementation, Iteration 4A (final authorized feature on PR #7)
+- **Tools:** the owner's request, written in Claude's work thread; Claude (implementation, verification, documentation).
+- **Owner decisions recorded:**
+  - The latest branding and skill-card refinements are approved (D-071, including Claude's adjustments).
+  - The static Featured projects grid on Home becomes an automatically advancing carousel of all six projects (D-072, RC-16, FR-22). This is the final authorized feature. After the owner's acceptance, development is frozen and work moves to testing, public deployment and final academic documentation.
+- **Claude's evaluation and design choices (for owner review):**
+  - **No clones.** The usual way to make an infinite carousel is to clone cards at both ends. That would duplicate every link for keyboard and screen reader users, which the owner explicitly ruled out. Claude kept the six cards once in the DOM and looped by changing each card's CSS `order`, finishing each one-card slide by reordering in the same frame. Moving the DOM nodes themselves was rejected too: it would make the Tab key cycle through the carousel without ever leaving it.
+  - **Hidden cards stay reachable.** Off-screen cards stay in the tab order and accessibility tree, as in the Experience highlights; focus on one shows it at once. Making off-screen cards `inert` was considered and rejected, because keyboard users could then reach only three projects without the buttons.
+  - **Pausing.** A mouse click on Next does not count as keyboard focus, so the carousel resumes once the pointer leaves. Otherwise it would stay paused until the visitor clicked elsewhere.
+  - **Type labels.** The Home cards show the existing type label (Case study or Interactive application), because the carousel mixes the two collections.
+  - **Off-screen pause.** The carousel also pauses when it is off screen, as the Experience highlights do.
+- **Mistakes during the task:**
+  - Two of Claude's own checks failed at first because of errors in the test script, not in the site. The Tab-order check left out the first card, and the reduced-motion check ran under a fake clock that froze the near-zero reduced-motion transitions.
+  - Both checks were corrected and rerun. The site code was not changed for either.
+- **Verification (Chromium, development checks only):**
+  - carousel checks: 224 of 224 passed;
+  - pixel comparison with a98aae4: only Home differs, and 32 other page cases have 0 differing pixels;
+  - regression script: 624 passed and 4 failed. Three failures are the Sunset animation checks that also fail on `main`. The fourth is a reduced-motion Experience keyboard check that is flaky on a98aae4 too (6 of 15 isolated runs pass on both);
+  - application checks: 257 of 257 passed (an earlier run hit the known intermittent Pomodoro cross-page check);
+  - D-071 refinement checks: 205 of 205 passed; skill hover geometry: 48 of 48 passed.
+- **Mistake in the first implementation:** the module wrote the standard `order` property through CSSOM, which the CSP allows but the project's inline-style convention forbids (only custom properties). The existing regression check caught it; the module now writes `--carousel-order`.
+- **Scope:** the Projects page, its search, the Experience highlights, branding, atmosphere, skill hover and applications were not changed. The AI Flashcard application stays deferred. PR #7 was not merged.
+- **Screenshots:** Unverified.
+
+---
+
 ## Screenshot checklist (owner)
 
 Screenshots are stored in the approved phase folders (`screenshots/00-setup/` through `screenshots/08-final-application/`) with descriptive filenames containing the phase number, a sequential identifier, the AI tool or activity, and the subject (D-022). All AI prompts must be captured: ChatGPT prompts, Claude coordinator prompts, visible work-thread interactions, follow-up prompts, and corrective prompts.
@@ -546,4 +698,9 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-024 | Owner acceptance review prompt for v0.3; Claude's report; updated PR #6; refinement previews | Unverified |
 | AI-025 | Final targeted corrections prompt with the Final Design Addendum and reference images; Claude's report; updated PR #6; final previews | Unverified |
 | AI-026 | Final Sunset refinement prompt with its attached images; Claude's report; updated PR #6; Sunset refinement previews | Unverified |
+| AI-027 | Owner's merge of PR #6; Iteration 4A authorization prompt and source bundle (and ChatGPT's preparation of them, including the Task Tracker reconstruction and Snake creation); Claude's report; v0.4A pull request; application and Projects previews | Unverified |
+| AI-028 | Final owner acceptance refinements prompt; Claude's report; updated PR #7; refinement and branding previews | Unverified |
+| AI-029 | Owner's scope decision deferring the AI Flashcard application and cancelling Iteration 4B; Claude's report; updated PR #7 | Unverified |
+| AI-030 | Owner's final targeted corrections brief with reference images; Claude's report with preview screenshots; updated PR #7 | Unverified |
+| AI-031 | Owner's carousel request approving D-071; Claude's report with carousel previews; updated PR #7 | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |

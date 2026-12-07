@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="A classic Snake arcade game with three difficulty modes and local high scores.">
+  <title>Snake | Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Return to the portfolio (added for the portfolio integration; separate from the app's own navigation) -->
+  <nav class="portfolio-return" aria-label="Portfolio">
+    <a href="../../projects/snake/"><span aria-hidden="true">&larr;</span> Back to portfolio project</a>
+  </nav>
+  <main class="shell">
+    <header class="heading">
+      <div><p class="eyebrow"><span class="dot"></span> ARCADE / 001</p><h1>Snake<span>.</span></h1><p class="subtitle">Eat. Grow. Don't hit the walls.</p></div>
+      <span class="chip">CLASSIC MODE</span>
+    </header>
+    <div class="layout">
+      <section class="game" aria-label="Snake game">
+        <div class="scoreboard">
+          <div><span class="stat-label">SCORE</span><strong id="score">000</strong></div>
+          <div><span class="stat-label">BEST / MODE</span><strong id="best">000</strong></div>
+          <div><span class="stat-label">LENGTH</span><strong id="length">03</strong></div>
+        </div>
+        <div class="arena" id="arena">
+          <canvas id="board" width="480" height="480" role="img" aria-label="Snake playing field" aria-describedby="instructions">A canvas-capable browser is required to play Snake.</canvas>
+          <div class="overlay" id="overlay">
+            <span class="overlay-kicker" id="overlay-kicker">READY TO PLAY</span>
+            <h2 id="overlay-title">Go for a high score.</h2>
+            <p id="overlay-text">Collect the glowing food and stay inside the grid.</p>
+          </div>
+        </div>
+        <div class="game-footer"><span id="status" role="status" aria-live="polite">Ready</span><span>20 × 20 GRID</span></div>
+      </section>
+      <aside class="panel" aria-label="Game controls">
+        <h2>Game controls</h2>
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty"><option value="easy">Easy · 6 cells/sec</option><option value="normal" selected>Normal · 9 cells/sec</option><option value="hard">Hard · 13 cells/sec</option></select>
+        <div class="actions"><button id="start" class="primary" type="button">Start game</button><button id="pause" type="button" disabled>Pause</button><button id="restart" type="button">Reset</button></div>
+        <div class="divider"></div>
+        <h3>Direction</h3>
+        <div class="dpad" aria-label="Direction controls">
+          <button type="button" data-dir="up" class="up" aria-label="Move up">↑</button>
+          <button type="button" data-dir="left" class="left" aria-label="Move left">←</button>
+          <span class="center" aria-hidden="true">•</span>
+          <button type="button" data-dir="right" class="right" aria-label="Move right">→</button>
+          <button type="button" data-dir="down" class="down" aria-label="Move down">↓</button>
+        </div>
+        <p class="instructions" id="instructions">Use arrow keys, WASD, the direction buttons or swipe on the board. Press Space to pause or resume when not using a form control. Eat food for 10 points. Avoid the walls and your own tail.</p>
+        <p class="note">High scores stay on this browser, separately for each difficulty. No account or internet connection needed.</p>
+      </aside>
+    </div>
+    <footer><span>BUILT WITH HTML / CSS / JAVASCRIPT</span><span>PERSONAL PROJECT · 2026</span></footer>
+    <noscript><p>Enable JavaScript to play this game.</p></noscript>
+  </main>
+</body>
+</html>

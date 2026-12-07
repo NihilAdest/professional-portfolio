@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Pomodoro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="storage.js"></script>
+</head>
+<body>
+  <!-- Return to the portfolio (added for the portfolio integration; separate from the app's own navigation) -->
+  <nav class="portfolio-return portfolio-return-single" aria-label="Portfolio">
+    <a href="../../projects/pomodoro/"><span aria-hidden="true">&larr;</span> Back to portfolio project</a>
+  </nav>
+  <main class="layout layout-single">
+    <header class="app-header">
+      <div class="brand">
+        <h1>Pomodoro</h1>
+        <nav class="nav" aria-label="Main">
+          <a href="index.html">Timer</a>
+          <a href="archive.html">Archive</a>
+          <a href="settings.html" aria-current="page">Settings</a>
+        </nav>
+      </div>
+    </header>
+
+    <h2 class="page-title">Settings</h2>
+
+    <section class="card" aria-labelledby="durations-heading">
+      <h3 id="durations-heading">Durations</h3>
+      <form id="settings-form" class="settings-form">
+        <div class="field">
+          <label for="focus-minutes">Focus (minutes)</label>
+          <input id="focus-minutes" type="number" min="1" max="120" step="1" required>
+        </div>
+        <div class="field">
+          <label for="break-minutes">Break (minutes)</label>
+          <input id="break-minutes" type="number" min="1" max="60" step="1" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </form>
+      <p id="settings-message" class="settings-message" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="appearance-heading">
+      <h3 id="appearance-heading">Appearance</h3>
+      <fieldset class="theme-choice">
+        <legend class="visually-hidden">Color theme</legend>
+        <label class="theme-option">
+          <input type="radio" name="theme" value="light">
+          <span class="swatch swatch-light" aria-hidden="true"></span>
+          Light
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="theme" value="dark">
+          <span class="swatch swatch-dark" aria-hidden="true"></span>
+          Dark
+        </label>
+      </fieldset>
+    </section>
+  </main>
+
+  <script src="settings.js"></script>
+</body>
+</html>
