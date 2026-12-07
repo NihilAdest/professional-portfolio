@@ -57,6 +57,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-027 | 2026-12-06 20:48 | 5 | Owner (with ChatGPT preparing apps and the brief), Claude | PR #6 merged; Iteration 4A static application integration | Three apps integrated on `feature/static-app-showcase`; PR opened for owner review | Unverified |
 | AI-028 | 2026-12-06 23:38 | 5 | Owner, Claude | Final owner acceptance refinements of v0.4A | Search motion, unified results, skill hover, fuller Sunset tree, GG24 Grid and Split G24 logos; PR #7 updated | Unverified |
 | AI-029 | 2026-12-07 00:30 | 5 | Owner, Claude | Scope decision: AI Flashcard deferred, Iteration 4B cancelled, six-project static release | Planning, requirements, architecture, decisions and AI log updated on PR #7 | Unverified |
+| AI-030 | 2026-12-07 00:57 | 5 | Owner, Claude | Final targeted corrections: GG24 Checkerboard, header branding, Sunset Split G24, skill hover 1.25 | Logos, headers, favicons and skill hover updated; docs and PR #7 updated | Unverified |
 
 ---
 
@@ -602,6 +603,37 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 
 ---
 
+## AI-030 — Final targeted corrections: GG24 Checkerboard, header branding, Sunset Split G24, skill hover
+
+- **Date:** 2026-12-07 00:57 UTC (request); implementation the same day
+- **Phase:** 5 — Implementation, Iteration 4A (final targeted corrections on PR #7)
+- **Tools:** the owner's correction brief with two reference images, written in Claude's work thread; Claude (implementation, verification, documentation).
+- **Owner decisions recorded (D-071, RC-15):**
+  - The GG24 Grid becomes the two-colour GG24 Checkerboard: light upper-left and lower-right quadrants with dark lettering, dark upper-right and lower-left quadrants with light lettering, and a continuous dark frame of about 3 units. Exact colours: Twilight `#49C8BD` and `#10212D`, Sunset `#F1BA91` and `#974E34`. No white lettering.
+  - The checkerboard sits beside the name in the main header of every portfolio page and remains the theme-switched favicon. Split G24 is used in secondary placements (the footer). The applications' branding is unchanged.
+  - The Sunset Split G24 has a terracotta left section with a peach G, a peach right section with a terracotta "24" and a terracotta frame. The Twilight Split G24 is unchanged. Logo colours are branding only; the theme palette is unchanged.
+  - Skill cards scale to about 1.25 on hover with intentional overlap, about 440 ms eased both ways, staying above neighbours during the return, without clipping, neighbour movement, flicker or horizontal overflow, only on precise hovering pointers, respecting reduced motion.
+  - Search motion, unified results, the Sunset tree and vegetation, backgrounds, layouts, content, project functionality, applications, security policies and the six-project scope stay unchanged. The AI Flashcard application stays deferred (D-070).
+- **Claude's adjustments (for owner review):**
+  - The characters are 39 units tall and centred in the part of each quadrant the frame leaves visible. Claude's first draft centred them in the full quadrant, which put them too close to the frame; this was corrected before commit.
+  - Cards in the outer grid columns grow inwards and the middle column grows from its centre, so nothing extends past the content edge.
+  - In the single-column layout (below 40em) a card already spans the content width, so it grows only to 1.04. The owner allowed minor adjustments.
+  - The `z-index` counts down from 4 to 1 during the shrink, so a returning card stays above untouched neighbours but below a newly hovered card.
+  - The never-merged `gg24-grid-*.svg` files added earlier in this PR were replaced by `gg24-checkerboard-*.svg`.
+- **Mistakes during the task:** the first attempt to apply the documentation edits failed with a Python syntax error, because a shell here-document delimiter inside the script ended it early. No file had been changed; the edits were rerun from script files.
+- **Verification (Chromium, development checks only):**
+  - refinement checks: 205 of 205 passed;
+  - skill hover geometry: 48 of 48 passed;
+  - pixel comparison with eb2e855 outside the logos: 36 cases, 0 differing;
+  - application checks: 257 of 257 passed;
+  - Snake unit tests: 10 of 10 passed;
+  - regression script: 625 passed and 3 failed. The 3 failures are the Sunset animation checks that also fail on `main`; the chance-dependent bird-count check passed in this run.
+  - Not tested: Firefox, WebKit, touch devices, screen readers, real tabs, GitHub Pages.
+- **Scope:** no additional features; PR #7 not merged; work waits for the owner's final acceptance before Phase 6.
+- **Screenshots:** Unverified.
+
+---
+
 ## Screenshot checklist (owner)
 
 Screenshots are stored in the approved phase folders (`screenshots/00-setup/` through `screenshots/08-final-application/`) with descriptive filenames containing the phase number, a sequential identifier, the AI tool or activity, and the subject (D-022). All AI prompts must be captured: ChatGPT prompts, Claude coordinator prompts, visible work-thread interactions, follow-up prompts, and corrective prompts.
@@ -639,4 +671,5 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-027 | Owner's merge of PR #6; Iteration 4A authorization prompt and source bundle (and ChatGPT's preparation of them, including the Task Tracker reconstruction and Snake creation); Claude's report; v0.4A pull request; application and Projects previews | Unverified |
 | AI-028 | Final owner acceptance refinements prompt; Claude's report; updated PR #7; refinement and branding previews | Unverified |
 | AI-029 | Owner's scope decision deferring the AI Flashcard application and cancelling Iteration 4B; Claude's report; updated PR #7 | Unverified |
+| AI-030 | Owner's final targeted corrections brief with reference images; Claude's report with preview screenshots; updated PR #7 | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |

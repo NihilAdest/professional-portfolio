@@ -81,10 +81,11 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-064 | Owner acceptance of the v0.4A integration; final refinements authorized; D-055 and D-056 approved; Pomodoro year 2026 and Task Tracker December 2026 confirmed (resolves OD-27) | Approved (owner) | 2026-12-06 |
 | D-065 | Slower, smoother search result motion with fading copies of leaving cards (RC-13) | Required by the owner; values by Claude, pending review | 2026-12-07 |
 | D-066 | Unified search results grid while any search or filter is active, with project-type labels (RC-13) | Required by the owner; technique by Claude, pending review | 2026-12-07 |
-| D-067 | Skill cards enlarge on hover (1.06, 440 ms) | Required by the owner; values by Claude, pending review | 2026-12-07 |
+| D-067 | Skill cards enlarge on hover (1.06, 440 ms) | Required by the owner; values by Claude; **scale superseded by D-071** | 2026-12-07 |
 | D-068 | Fuller Sunset tree: six more foliage groups, larger base bush, two more grass groups | Required by the owner; artwork by Claude, pending review | 2026-12-07 |
-| D-069 | Dual-logo identity: GG24 Grid (Home header, favicon) and Split G24 (other headers, footer); theme-aware favicon | Designs selected by the owner; drawing and implementation by Claude, pending review | 2026-12-07 |
+| D-069 | Dual-logo identity: GG24 Grid (Home header, favicon) and Split G24 (other headers, footer); theme-aware favicon | Designs selected by the owner; drawing and implementation by Claude; **colours and header placement superseded by D-071** | 2026-12-07 |
 | D-070 | AI Flashcard application deferred until after the academic submission; Iteration 4B cancelled; final release is six projects, entirely static | Approved (owner) | 2026-12-07 |
+| D-071 | Final targeted corrections: GG24 Checkerboard in every page header and as favicon, Sunset Split G24 colours, skill hover 1.25 with overlap (supersedes parts of D-067 and D-069) | Approved (owner); Claude's adjustments pending review | 2026-12-07 |
 
 ## 2. Decisions
 
@@ -632,6 +633,8 @@ Nothing animates under reduced motion or without the Web Animations API.
 
 ### D-067 — Skill cards enlarge on hover
 
+*Superseded in part by D-071: the hover now scales to 1.25 with intentional overlap; the 1.06 value below is kept as history.*
+
 **Required by the owner; values by Claude, for owner review.** On devices with a fine hovering pointer, a hovered skill card:
 - grows to 1.06 with the individual `scale` property, which composes with the scroll reveal's `transform`;
 - is drawn above its neighbours (`z-index` 2, lowered only after it has shrunk back);
@@ -663,6 +666,8 @@ This effect replaces the earlier 4 px lift of skill cards; project, experience a
 Nothing else changed: the colour palette, sun, heat haze, clouds, birds, continuous background and every Twilight visual are untouched. The existing optimizations stay: the tree shows only in Sunset at 100em and wider, its lazy images are not downloaded otherwise, and it pauses off screen and in hidden tabs. Frame timing did not change measurably (`architecture.md` 24.5).
 
 ### D-069 — Dual-logo identity: GG24 Grid and Split G24
+
+*Superseded in part by D-071: the GG24 Grid became the two-colour GG24 Checkerboard, it now appears in every portfolio header, Split G24 is used only in secondary placements (the footer), and the Sunset Split G24 colours changed. The text below is kept as history.*
 
 **Designs selected by the owner:** two related marks in heavy, slightly geometric sans-serif lettering. GG24 Grid is for the favicon and the Home header; Split G24 is for every other existing logo placement, including the footer "wherever applicable". **Drawing and implementation by Claude, for owner review.**
 
@@ -726,6 +731,34 @@ The previous three-node triangle mark is retired.
   - The Flashcard application is **not** an incomplete release requirement. It is recorded as a potential future enhancement after the submission, and would need its own authorization, hosting and security design (API-key protection, backend, deployment).
   - Its history is kept: the Phase 3 showcase design (`architecture.md` section 18), D-026's priority 3, D-058 and OD-21 stay as written, with notes pointing here.
 - **Next steps (owner):** finish the five authorized refinements on PR #7 with no additional features. After owner acceptance and merge, go directly to formal testing (Phase 6), security verification, deployment (Phase 7), and final documentation (Phase 8). No v0.4B iteration.
+
+### D-071 — Final targeted corrections: GG24 Checkerboard, consistent header branding, Sunset Split G24 colours, larger skill hover
+
+**Approved by the owner (2026-12-07 00:57 UTC, "Final Targeted Corrections"):** the owner reviewed the implementation and was satisfied with everything except the branding and the skill cards, and gave exact colours and behaviour. This decision supersedes parts of D-067 and D-069 as listed below. The owner attached reference images of the intended branding and hover.
+
+- **GG24 Checkerboard (replaces the GG24 Grid colour treatment of D-069):**
+  - The lettering, the four equal quadrants, the rounded corners and the 120 × 120 geometry are kept.
+  - The dividers are replaced by filled quadrants. Upper-left and lower-right have a light background with dark lettering; upper-right and lower-left have a dark background with light lettering.
+  - Colours are the owner's exact values. Twilight: cyan `#49C8BD` and dark navy `#10212D`. Sunset: peach `#F1BA91` and terracotta `#974E34`. There is no white lettering.
+  - A continuous dark frame of 3 units (navy or terracotta) unifies the quadrants in both themes.
+  - *Claude's adjustments:* the characters are 39 units tall and centred in the part of each quadrant the frame leaves visible, to keep clear separation from the frame and the quadrant edges.
+  - Files: `assets/icons/gg24-checkerboard-{twilight,sunset}.svg`. They replace `gg24-grid-*.svg`, which were added earlier in this PR and never merged.
+- **Consistent header branding:**
+  - The GG24 Checkerboard now sits next to the name in the main navigation header on every portfolio page: Home, Projects, the case study and application overview pages, Skills, Experience and About & Contact.
+  - Split G24 is used only for secondary placements, which today means the footer.
+  - The favicon remains the GG24 Checkerboard. The favicons are redrawn in the new colours at the same optical size, and theme switching (including System) is unchanged. `favicon-32.png` is re-rendered from the Twilight SVG.
+  - The applications' own branding is unchanged.
+- **Sunset Split G24:**
+  - The left section is terracotta with a peach G; the right section is peach with a terracotta "24"; the frame is terracotta.
+  - The shape, lettering and proportions are unchanged, and the Twilight Split G24 is unchanged.
+  - The logo colours are separate branding tokens (`--logo-*` in `css/styles.css`, set for Twilight, Sunset and System). The website theme palette is unchanged.
+- **Skill card hover (supersedes the 1.06 scale of D-067):**
+  - On devices with a precise hovering pointer, a hovered card grows to **1.25** over 440 ms (the same even ease-out) and intentionally covers parts of its neighbours. The growth uses the `scale` property, so the layout and the neighbours do not move.
+  - *Stacking:* every card has `z-index: 1`. A hovered card jumps to 4. On leaving, the z-index counts down to 1 over the same 440 ms, so the shrinking card stays above its untouched neighbours but below a newly hovered card, which avoids flicker between them.
+  - *No clipping or overflow:* cards in the outer grid columns grow inwards (`transform-origin` on their outer edge) and the middle column grows from its centre. No ancestor clips vertically, and no card extends past the content edge.
+  - *Claude's adjustment:* in the single-column layout (below 40em) a card already spans the content width, so it grows only to 1.04. The owner allowed minor adjustments to avoid clipping.
+  - Reduced motion: no scaling; only the border and glow change.
+- **Unchanged, as the owner required:** search motion and unified results, the Sunset tree and its vegetation, atmospheric backgrounds and animations, layouts and content, project functionality, the three applications, security policies, and the six-project scope. The AI Flashcard application remains deferred (D-070).
 
 ## 3. Outstanding decisions
 

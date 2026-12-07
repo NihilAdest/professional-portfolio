@@ -602,27 +602,65 @@
       transform: translate3d(0, -4px, 0);
     }
 
-    /* Skill cards (owner refinement, architecture.md section 23.6): on hover the whole card grows
-       to 1.06 and lifts with the theme's shadow and glow, then shrinks back when the pointer
-       leaves, over about 440 ms in both directions. The individual scale property composes with
-       the scroll reveal's transform. Scaling is purely visual: the grid, the neighbouring cards and
-       the page do not move, and the 1.06 growth (about 3 % per side) stays inside the grid gap.
-       The raised card is drawn above its neighbours; its stacking order drops only after it has
-       shrunk back. Only on devices with a hovering pointer, so a tap never leaves a card enlarged. */
+    /* Skill cards (owner refinements D-067, corrected by D-071; architecture.md 24.5 and 24.7): on
+       hover the whole card grows to 1.25 and pops out above its neighbours, partly covering them,
+       with the theme's shadow and glow, then shrinks back when the pointer leaves, over about
+       440 ms in both directions. The individual scale property composes with the scroll reveal's
+       transform and never changes layout, so no neighbour moves.
+       - Stacking: every card sits at z-index 1; a hovered card jumps to 4 at once. On the way back
+         z-index counts down from 4 to 1 over the same 440 ms while the card shrinks, so a returning
+         card stays above its untouched neighbours but below a newly hovered card.
+       - No clipping or page overflow: cards in the outer columns grow inwards (transform-origin on
+         their outer edge); the middle column grows from its centre. Ancestors only clip
+         horizontally (main has overflow-x: clip), and no card grows past its own grid edge.
+       - In the single-column layout a card already spans the content width, so it grows only to
+         1.04 (no room to grow sideways without overflowing).
+       - Only on devices with a precise hovering pointer, so a tap never leaves a card enlarged.
+         Under reduced motion nothing scales (border and glow only, below). */
     .skill-card {
+      z-index: 1;
+      transform-origin: center;
       /* An even ease-out (cubic) so the growth stays visible for the whole duration. */
       transition:
         scale 440ms cubic-bezier(0.33, 1, 0.68, 1),
         box-shadow 440ms cubic-bezier(0.33, 1, 0.68, 1),
         border-color 440ms cubic-bezier(0.33, 1, 0.68, 1),
-        z-index 0s linear 440ms;
+        z-index 440ms linear;
     }
 
     @media (hover: hover) and (pointer: fine) {
       .skill-card:hover {
-        scale: 1.06;
-        z-index: 2;
-        transition-delay: 0s;
+        scale: 1.04;
+        z-index: 4;
+        transition-duration: 440ms, 440ms, 440ms, 0s;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) and (min-width: 40em) {
+      .skill-card:hover {
+        scale: 1.25;
+      }
+
+      .skills-grid > .skill-card:nth-child(odd) {
+        transform-origin: left center;
+      }
+
+      .skills-grid > .skill-card:nth-child(even) {
+        transform-origin: right center;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) and (min-width: 64em) {
+      .skills-grid > .skill-card:nth-child(3n + 1) {
+        transform-origin: left center;
+      }
+
+      .skills-grid > .skill-card:nth-child(3n + 2) {
+        transform-origin: center;
+      }
+
+      .skills-grid > .skill-card:nth-child(3n) {
+        transform-origin: right center;
       }
     }
 
