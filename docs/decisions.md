@@ -87,7 +87,8 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-070 | AI Flashcard application deferred until after the academic submission; Iteration 4B cancelled; final release is six projects, entirely static | Approved (owner) | 2026-12-07 |
 | D-071 | Final targeted corrections: GG24 Checkerboard in every page header and as favicon, Sunset Split G24 colours, skill hover 1.25 with overlap (supersedes parts of D-067 and D-069) | Approved (owner, 2026-12-07 01:23 UTC, including Claude's adjustments) | 2026-12-07 |
 | D-072 | Home Featured Projects becomes an automatically advancing one-card-per-step carousel of all six projects (final authorized feature) | Approved (owner merged PR #7) | 2026-12-07 |
-| D-073 | Production responsive correction: laptop and standard-desktop hero composition (64em–100em) and responsive tree sizing replacing the 100em threshold | Required by the owner; layout values by Claude, pending review | 2026-12-07 |
+| D-073 | Production responsive correction: laptop and standard-desktop hero composition (64em–100em) and responsive tree sizing replacing the 100em threshold | Merged by the owner (PR #8), then **not approved** after testing; the hero composition is superseded by D-074 | 2026-12-07 |
+| D-074 | Responsive portfolio scaling on laptops and standard desktops (64em–120em): narrower content, smaller type scale, compact header, shorter hero, tree and artwork sized from the side space | Required by the owner; values by Claude, pending review | 2026-12-07 |
 
 ## 2. Decisions
 
@@ -785,6 +786,8 @@ The previous three-node triangle mark is retired.
 
 ### D-073 — Production responsive correction of the Home hero (laptop and standard desktop)
 
+*Superseded in part by D-074: the owner tested the merged result and did not approve it. The stacked card arrangement and the 75em tree rules described below were replaced; the replacement of the 100em tree threshold and the verification approach carry forward.*
+
 **Required by the owner (2026-12-07 02:01 UTC), after public deployment:** at 100 % browser zoom on the owner's laptop the hero content was too large for the screen. The profile card covered the Sunset sun and the Twilight constellation, and the Sunset tree was not shown at all (it appeared only from 100em). At 50 % zoom the intended composition was visible. The owner asked for:
 - the intended composition to be recognizable at 100 % zoom on standard laptop and desktop displays;
 - smaller hero typography, spacing and content width where appropriate;
@@ -805,6 +808,45 @@ The previous three-node triangle mark is retired.
 - *Tree:* from 75em (1200 px) the tree is 15–19rem wide (`clamp(15rem, 19vw, 19rem)`), at the bottom left, and the copy starts after it. The strip it needs is reserved partly in the gutter beside the container. Between 64em and 75em there is no room beside the copy, so the tree is not shown.
 - *Wide screens:* from 100em the earlier rules apply unchanged. Below 64em (tablets and phones) nothing changed.
 - *Twilight:* the copy's start is the same as in Sunset, where the meteor showers run on the left, so switching themes never moves the text.
+
+### D-074 — Responsive portfolio scaling on laptops and standard desktops (second pass)
+
+**Required by the owner (2026-12-07 02:20 UTC; branch and pull request named at 02:27 UTC).** The owner tested PR #8 independently at normal zoom and did not approve it. The site still looked substantially oversized, the Sunset tree was missing, and the composition did not resemble the intended design. Moving the card down and slightly shrinking the heading did not address the fundamental problem. The owner supplied two screenshots of the live site at 60 % browser zoom (described in the request as 50 %) as the visual reference for proportions, surrounding atmosphere, spacing and artwork visibility, at normal zoom.
+
+The owner required:
+- a significantly narrower maximum content width, with real space on both sides;
+- a more compact, centred navigation bar;
+- smaller headings, body text, cards, padding and vertical spacing, while staying readable;
+- a substantially shorter hero with a smaller profile card;
+- the tree restored on ordinary laptops, including below 1200 px where feasible, through responsive sizing and placement rather than only a breakpoint;
+- the sun and constellation substantially visible;
+- Featured Projects starting much earlier;
+- consistent sizing on the other portfolio pages, with the applications left untouched;
+- no CSS `zoom`, forced browser scaling, global transforms or JavaScript zoom;
+- verification with full-viewport screenshots at 1024 × 768, 1152 × 768, 1280 × 720, 1366 × 768, 1440 × 900 and 1920 × 1080, compared with the reference;
+- a new branch, `fix/responsive-portfolio-scaling`, from the latest `main` and PR #9, building on PR #8 without reverting it, and no merge.
+
+**Claude's analysis:** the reference is the wide-screen composition, which the site shows from 1600 px, scaled down. In the reference:
+- the 1200 px content occupies about 57 % of the window;
+- the tree fills the left space;
+- the card sits beside the sun and covers only its inner edge.
+
+At 100 % on a laptop, every rem-based size was the same as on a 1920 px monitor, so content filled the screen. PR #8 kept those proportions and only rearranged the hero, which is why it did not help.
+
+**Implementation by Claude, for owner review** (CSS only; nothing changes below 64em or from 120em):
+
+| Area | Change between 64em and 120em (about 1024–1919 px) |
+| --- | --- |
+| Type scale | Root font size 93.75 % (15 px by default; a percentage, so a visitor's own font setting still applies). Every rem-based size follows: text, cards, padding, gaps. Hero heading `clamp(2.5rem, 1rem + 3vw, 3.75rem)` (about 46–56 px, was 80 px); page titles `clamp(2.25rem, 1rem + 2.4vw, 3rem)`; section titles slightly smaller; the two largest spacing steps reduced to 4.5rem and 5.5rem |
+| Content width | `clamp(52rem, 100vw − 2 × clamp(9rem, 17vw, 16rem), 75rem)`: 780 px at 1024–1152 px, 845 px at 1280, 902 px at 1366 and 960 px at 1440, leaving about 12–17 % of the width free on each side |
+| Header | One line, centred: its container may be up to 60rem wide; tighter gaps, link and switcher padding; the name in the base text size; targets at least 2.5rem high |
+| Hero | Padding 3rem top and bottom (was 6rem and 8rem); copy and card columns 1.5fr and at least 16rem with a 2rem gap; a compact card (narrower terms, small detail text, less padding). The card stays beside the sun, as in the reference, instead of being pushed below it (PR #8) |
+| Artwork | Sized and placed from the side space: the sun's centre is 70 % of the side space in from the right edge and its radius about 69 % of it, so the card covers only the sun's inner edge (18–28 %). In Twilight the box sits slightly further right (theme token `--hero-art-shift`, 0.12 of the side space) so two of the four lit constellation nodes stay clear, as in the reference |
+| Tree | Shown from 64em instead of 75em (PR #8) or 100em (before), sized from the left space with the existing wide-screen rule (at most 36rem): about 133 px wide at 1024, 197 px at 1152, 229 px at 1280 and 251 px at 1440. It never overlaps the text |
+| Featured projects | Start closer below the shorter hero, at about 590–612 px instead of below the first screen. The carousel shows two cards up to 85em and three from 85em, because three would be too narrow in the 845 px content at 1280 px |
+| Other pages | Follow the same tokens (container, type scale, header, spacing); their layouts are unchanged |
+
+What is kept from PR #8: the replacement of the 100em tree threshold, the documentation, and the verification approach. What changes: its 64em–100em stacked hero arrangement and its 75em tree rules, which the owner rejected. They are replaced in place, not reverted with Git.
 
 ## 3. Outstanding decisions
 

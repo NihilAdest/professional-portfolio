@@ -115,6 +115,7 @@
     /* Switch tokens for theme-specific decoration (used by css/visuals.css). */
     --photo-filter: saturate(0.88) contrast(1.03);
     --show-twilight: inline;
+    --hero-art-shift: 0.12; /* Twilight: constellation slightly further right (D-073, visuals.css 3a). */
     --show-sunset: none;
     --grain-opacity: 0;
     --particles-opacity: 0.55;
@@ -124,6 +125,27 @@
   @media (min-width: 40em) {
     :root {
       --container-pad: var(--space-5);
+    }
+  }
+
+  /* Laptops and standard desktops (64em up to 120em, about 1024–1919 px; production layout
+     correction D-073). At 100 % browser zoom these screens used the same proportions as a 1920 px
+     monitor, so content filled almost the whole width and the hero was taller than the screen.
+     Here the page uses a slightly smaller type scale (the root size is 93.75 %, so 15 px by
+     default; it is a percentage, so a visitor's own font size setting still scales it, and nothing
+     is zoomed or transformed), a narrower content container that leaves open space on both sides
+     (about 12–17 % of the width each, at least 52rem of content), and less vertical spacing for the
+     largest gaps. Every rem-based size follows. From 120em the wide-screen values apply unchanged;
+     below 64em (tablets and phones) nothing changes. */
+  @media (min-width: 64em) and (max-width: 119.99em) {
+    :root {
+      font-size: 93.75%;
+      --container-max: clamp(52rem, 100vw - 2 * clamp(9rem, 17vw, 16rem), 75rem);
+      --text-hero: clamp(2.5rem, 1rem + 3vw, 3.75rem);
+      --text-2xl: clamp(1.75rem, 1rem + 1.2vw, 2.25rem);
+      --text-page-title: clamp(2.25rem, 1rem + 2.4vw, 3rem);
+      --space-9: 4.5rem;
+      --space-10: 5.5rem;
     }
   }
 
@@ -175,6 +197,7 @@
     --texture-opacity: 0.55;
     --photo-filter: sepia(0.14) saturate(0.9) contrast(0.97);
     --show-twilight: none;
+    --hero-art-shift: 0;
     --show-sunset: inline;
     --grain-opacity: 0.5;
     --particles-opacity: 0.38;
@@ -223,6 +246,7 @@
       --texture-opacity: 0.55;
       --photo-filter: sepia(0.14) saturate(0.9) contrast(0.97);
       --show-twilight: none;
+      --hero-art-shift: 0;
       --show-sunset: inline;
       --grain-opacity: 0.5;
       --particles-opacity: 0.38;
@@ -364,6 +388,14 @@
     justify-content: space-between;
     gap: var(--space-2) var(--space-4);
     padding-block: var(--space-3);
+  }
+
+  /* The header row needs a little more width than the narrower content container on small
+     laptops, so its container may be up to 60rem wide; it stays centred above the content. */
+  @media (min-width: 64em) and (max-width: 119.99em) {
+    .site-header-inner.container {
+      max-inline-size: max(var(--container-max), 60rem);
+    }
   }
 
   .site-nav {
@@ -755,7 +787,7 @@
   /* Page header on inner pages */
   .page-title {
     margin-block-end: var(--space-4);
-    font-size: clamp(2.375rem, 1.5rem + 3vw, 3.75rem);
+    font-size: var(--text-page-title, clamp(2.375rem, 1.5rem + 3vw, 3.75rem));
     font-weight: var(--display-weight);
     letter-spacing: var(--display-tracking);
     line-height: 1.08;
@@ -846,6 +878,26 @@
 
   .theme-option:hover {
     color: var(--color-text);
+  }
+
+  /* Compact navigation on laptops and standard desktops (D-073): tighter gaps and link padding so
+     the header stays on one line in the narrower layout. Targets stay at least 2.5rem high. */
+  @media (min-width: 64em) and (max-width: 119.99em) {
+    .site-nav {
+      column-gap: var(--space-4);
+    }
+
+    .nav-list a {
+      padding-inline: var(--space-2);
+    }
+
+    .theme-option {
+      padding-inline: 0.4rem;
+    }
+
+    .brand {
+      font-size: var(--text-base);
+    }
   }
 
   .theme-option[aria-pressed="true"] {
@@ -1369,7 +1421,9 @@
     }
   }
 
-  @media (min-width: 64em) {
+  /* Three cards from 85em (D-073: the content container is narrower on laptops, so three cards
+     would be too narrow there; two are shown up to 85em). */
+  @media (min-width: 85em) {
     .project-carousel {
       --carousel-per-view: 3;
     }

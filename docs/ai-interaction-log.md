@@ -60,6 +60,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-030 | 2026-12-07 00:57 | 5 | Owner, Claude | Final targeted corrections: GG24 Checkerboard, header branding, Sunset Split G24, skill hover 1.25 | Logos, headers, favicons and skill hover updated; docs and PR #7 updated | Unverified |
 | AI-031 | 2026-12-07 01:23 | 5 | Owner, Claude | D-071 approved; final feature: Home featured projects carousel | Carousel of all six projects implemented on PR #7; development to be frozen after owner acceptance | Unverified |
 | AI-032 | 2026-12-07 02:01 | 6 | Owner, Claude | Production responsive correction of the Home hero at 100 % zoom on laptops | Hero composition and tree sizing corrected for 64em–100em on `fix/responsive-hero-layout`; new PR for owner review | Unverified |
+| AI-033 | 2026-12-07 02:20 | 6 | Owner, Claude | PR #8 not approved after the owner's own test; responsive scaling of the whole portfolio against a 60 % zoom reference | Narrower content, smaller scale, compact header, shorter hero, tree from 1024 px; PR #9 on `fix/responsive-portfolio-scaling` | Unverified |
 
 ---
 
@@ -700,6 +701,53 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 
 ---
 
+## AI-033 — PR #8 not approved; responsive scaling of the portfolio against the owner's reference
+
+- **Date:** 2026-12-07 02:20 UTC (request); 02:27 UTC (branch correction)
+- **Phase:** 6 (after public deployment) — production layout correction, owner-authorized
+- **Tools:** the owner's request with two screenshots of the live site at 60 % browser zoom (Sunset and Twilight), relayed by the coordinator; the owner's branch instruction; Claude (analysis, implementation, verification, documentation).
+- **Owner feedback (verbatim summary):** after testing PR #8 at normal zoom, the owner did not approve it:
+  - the site still looked substantially oversized;
+  - the Sunset tree was missing;
+  - the composition did not resemble the intended design;
+  - moving the card down and shrinking the heading slightly did not address the fundamental problem.
+
+  The owner asked for the overall scale to be addressed on laptops and standard desktops (requirements in D-074). The new work goes on `fix/responsive-portfolio-scaling` as PR #9, building on PR #8 without reverting it.
+- **AI mistake recorded (AI-032 / PR #8):**
+  - Claude treated the request as a hero-positioning problem and verified it against its own criteria: the card does not cover the sun and the hero fits the screen. It did not verify against the composition the owner was describing.
+  - Claude kept the full desktop proportions on laptops and reported success on measurements that did not capture "oversized".
+  - The owner's own test exposed this. The lesson applied here: compare against the owner's reference, and address the scale of the page, not single elements.
+- **Other inconsistencies noted:**
+  - The request described the reference as 50 % zoom; the browser bar in both screenshots shows 60 %. The coordinator pointed this out, and the screenshots were used as they are.
+  - PR #8 had already been merged when the request asked to update it. The owner then named a new branch and PR #9.
+  - The owner also asked not to revert PR #8. Its rejected 64em–100em hero rules were replaced in place in the CSS, not reverted with Git, and its other parts carry forward.
+- **Claude's analysis and design (for owner review):**
+  - **Reference measured:** the content occupies about 57 % of the window. The tree fills the left space. The card sits beside the sun and covers its inner edge.
+  - **Smaller scale between 1024 and 1919 px:**
+    - a 15 px root size (a percentage, so user font settings still apply);
+    - a content width that leaves 12–17 % of the width on each side;
+    - a smaller hero heading and page titles, and less large spacing;
+    - a one-line compact header;
+    - a shorter hero with a compact card beside the sun;
+    - the artwork sized from the side space;
+    - the tree from 1024 px using the existing gutter rule;
+    - two carousel cards up to 85em.
+  - **Unchanged:** phones, tablets and screens from 1920 px. Their geometry is identical to `main`.
+- **Rejected approaches:**
+  - CSS `zoom`, transforms and JavaScript zoom, which the owner prohibited.
+  - Keeping 16 px text with only a narrower container, which would make the hero taller, not shorter.
+  - A smaller root size than 15 px, which would harm readability.
+- **Verification (Chromium only):**
+  - layout checks at 1024 × 768, 1152 × 768, 1280 × 720, 1366 × 768, 1440 × 900 and 1920 × 1080 in both themes: 127 of 127 passed;
+  - phone and tablet geometry: identical to `main`;
+  - regression script: 621 passed and 3 failed. The failures are the known Sunset animation checks that also fail on `main`. Claude removed its "tree hidden at 1024 px" expectation, because that behaviour now changes on purpose;
+  - carousel 224 of 224, with its expectations updated to two cards at 1024 and 1280 px;
+  - applications 257 of 257, refinements 205 of 205, skill hover geometry 48 of 48.
+- **Limitations:** not verified on the owner's laptop, with operating-system scaling, in Firefox or WebKit. The comparison with the reference is by eye and by measured proportions.
+- **Screenshots:** Unverified.
+
+---
+
 ## Screenshot checklist (owner)
 
 Screenshots are stored in the approved phase folders (`screenshots/00-setup/` through `screenshots/08-final-application/`) with descriptive filenames containing the phase number, a sequential identifier, the AI tool or activity, and the subject (D-022). All AI prompts must be captured: ChatGPT prompts, Claude coordinator prompts, visible work-thread interactions, follow-up prompts, and corrective prompts.
@@ -740,4 +788,5 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-030 | Owner's final targeted corrections brief with reference images; Claude's report with preview screenshots; updated PR #7 | Unverified |
 | AI-031 | Owner's carousel request approving D-071; Claude's report with carousel previews; updated PR #7 | Unverified |
 | AI-032 | Owner's production layout correction request; Claude's report with before and after screenshots; the correction pull request | Unverified |
+| AI-033 | Owner's rejection of PR #8 with two 60 % zoom reference screenshots; branch correction; Claude's report with before and after screenshots; PR #9 | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |
