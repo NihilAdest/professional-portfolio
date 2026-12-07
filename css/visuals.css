@@ -178,6 +178,90 @@
     }
   }
 
+  /* ---------------------------------------------------------------- */
+  /* 3a. Laptop and standard desktop hero composition (64em–99.99em)   */
+  /* ---------------------------------------------------------------- */
+
+  /* Production layout correction (D-073): between 64em and 100em (about 1024–1599 px, which
+     includes 1280 × 720, 1366 × 768 and 1440 × 900 at 100 % browser zoom) the content container
+     fills almost the whole width, so the profile card used to sit on top of the sun or the
+     constellation and the tree had no room. In this range the hero keeps the same order (tree,
+     introduction, profile card, sun or constellation) but every part is sized to fit:
+     - a smaller heading and tighter vertical spacing;
+     - a reserved strip on the left for the tree (the copy starts after it);
+     - a fixed-width right column whose upper part is reserved for the sun or constellation, with
+       the profile card below it, over the lower part of the artwork, where the sun fades into the
+       ridgelines and the outer constellation nodes sit;
+     - the artwork centred on that column (the sun's centre is the artwork's horizontal centre).
+     Only sizes and positions change; the artwork, animations and colours are unchanged.
+     From 100em the original wide-screen composition below applies unchanged. */
+  @media (min-width: 64em) and (max-width: 99.99em) {
+    .hero {
+      /* Width of the tree, of the profile column and of the artwork box. */
+      --hero-tree-w: clamp(15rem, 19vw, 19rem);
+      --hero-panel-w: 25rem;
+      --hero-art-w: 34rem;
+      --hero-pad-top: var(--space-6);
+      padding-block: var(--hero-pad-top) var(--space-6);
+    }
+
+    .hero .intro-grid {
+      grid-template-columns: minmax(0, 1fr) var(--hero-panel-w);
+      gap: var(--space-7);
+      align-items: start;
+    }
+
+    .hero .intro-copy {
+      align-self: center;
+    }
+
+    .hero .intro-title {
+      margin-block-end: var(--space-3);
+      font-size: clamp(2.75rem, 1rem + 3.4vw, 4.5rem);
+    }
+
+    .hero .intro-subtitle {
+      margin-block-end: var(--space-4);
+    }
+
+    /* The card starts below the sun's widest part and below the constellation's lit nodes:
+       56 % of the artwork's height from its top, which sits 1.5rem above the grid. */
+    .hero .intro-panel {
+      margin-block-start: calc(var(--hero-art-w) * 620 / 660 * 0.56 - 1.5rem);
+      padding: var(--space-4) var(--space-5);
+    }
+
+    .hero .profile-list {
+      gap: var(--space-3);
+    }
+
+    .hero .profile-row {
+      grid-template-columns: 6rem minmax(0, 1fr);
+    }
+
+    .hero .profile-row dd {
+      font-size: var(--text-sm);
+      line-height: 1.45;
+    }
+
+    .hero-art {
+      inset-block-start: calc(var(--hero-pad-top) - 1.5rem);
+      inset-inline-end: calc(max(0px, (100% - var(--container-max)) / 2) + var(--container-pad) + var(--hero-panel-w) / 2 - var(--hero-art-w) / 2);
+      inline-size: var(--hero-art-w);
+      max-inline-size: none;
+      translate: none;
+    }
+  }
+
+  /* From 75em (1200 px) there is room for the tree beside the copy: reserve its strip, which lies
+     partly in the gutter beside the container, if any. Between 64em and 75em the copy keeps the
+     full width and the tree is not shown (see section 13). */
+  @media (min-width: 75em) and (max-width: 99.99em) {
+    .hero .intro-grid {
+      padding-inline-start: max(var(--container-pad), calc(var(--hero-tree-w) + var(--space-4) - max(0px, (100% - var(--container-max)) / 2)));
+    }
+  }
+
   .hero-layer {
     position: absolute;
     inset: 0;
@@ -1217,25 +1301,43 @@
      Placement (owner direction): the far-left decorative area of the Home hero, opposite the sun:
      tree, introduction, profile card, sun from left to right. The tree is fitted into the space
      left of the content column (the "gutter") and never overlaps the text or the profile card. It
-     is shown only where that space is wide enough for a recognizable tree (100em, about 1600 px,
-     and wider: the gutter is then at least about 13 rem); on narrower screens it is display: none,
-     so nothing runs and the lazy images are not downloaded (requirements.md FR-20.9). Sunset only. */
+     is sized responsively (production layout correction D-073, replacing the earlier 100em
+     visibility threshold):
+     - from 100em (about 1600 px) it fills the gutter beside the container, as before;
+     - from 75em to 100em (about 1200–1599 px: laptops and standard desktops) it has a fixed strip
+       on the left, which the hero reserves by starting the copy after it (section 3a), so it never
+       overlaps the text;
+     - below 75em (small laptops, tablets and phones) there is no room beside the content, so it is
+       display: none: nothing runs and the lazy images are not downloaded (FR-20.9 as revised by
+       RC-17). Sunset only. */
   .hero-tree {
     display: none;
   }
 
-  @media (min-width: 100em) {
+  @media (min-width: 75em) {
     .hero-tree {
-      --hero-gutter: calc((100% - var(--container-max)) / 2 + var(--container-pad));
       position: absolute;
       z-index: -2;
       inset-inline-start: 0.25rem;
       inset-block-end: var(--space-6);
       display: var(--show-sunset);
-      inline-size: min(36rem, calc(var(--hero-gutter) - 0.75rem));
+      inline-size: var(--hero-tree-w);
       aspect-ratio: 810 / 705;
       opacity: 0.92;
       pointer-events: none;
+    }
+  }
+
+  @media (min-width: 75em) and (max-width: 99.99em) {
+    .hero-tree {
+      inset-block-end: var(--space-5);
+    }
+  }
+
+  @media (min-width: 100em) {
+    .hero-tree {
+      --hero-gutter: calc((100% - var(--container-max)) / 2 + var(--container-pad));
+      inline-size: min(36rem, calc(var(--hero-gutter) - 0.75rem));
     }
   }
 

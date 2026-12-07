@@ -86,7 +86,8 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-069 | Dual-logo identity: GG24 Grid (Home header, favicon) and Split G24 (other headers, footer); theme-aware favicon | Designs selected by the owner; drawing and implementation by Claude; **colours and header placement superseded by D-071** | 2026-12-07 |
 | D-070 | AI Flashcard application deferred until after the academic submission; Iteration 4B cancelled; final release is six projects, entirely static | Approved (owner) | 2026-12-07 |
 | D-071 | Final targeted corrections: GG24 Checkerboard in every page header and as favicon, Sunset Split G24 colours, skill hover 1.25 with overlap (supersedes parts of D-067 and D-069) | Approved (owner, 2026-12-07 01:23 UTC, including Claude's adjustments) | 2026-12-07 |
-| D-072 | Home Featured Projects becomes an automatically advancing one-card-per-step carousel of all six projects (final authorized feature) | Required by the owner; implementation details by Claude, pending review | 2026-12-07 |
+| D-072 | Home Featured Projects becomes an automatically advancing one-card-per-step carousel of all six projects (final authorized feature) | Approved (owner merged PR #7) | 2026-12-07 |
+| D-073 | Production responsive correction: laptop and standard-desktop hero composition (64em–100em) and responsive tree sizing replacing the 100em threshold | Required by the owner; layout values by Claude, pending review | 2026-12-07 |
 
 ## 2. Decisions
 
@@ -781,6 +782,29 @@ The previous three-node triangle mark is retired.
 - *Without JavaScript:* all six cards appear as the ordinary project grid (two rows of three) and the buttons stay hidden.
 - *Card content:* each Home card reuses the Projects page card design and content (motif, title, summary, technologies, links); application cards keep their Launch and Project overview links. Each card shows the existing project-type label (Case study, Interactive application), the label used when the two collections are mixed in search results (D-066), because the carousel mixes them too. Timeframes, categories and quick details stay on the Projects page, as on the previous Home cards.
 - *Duration:* the slide uses the incoming Experience highlight's 620 ms and easing.
+
+### D-073 — Production responsive correction of the Home hero (laptop and standard desktop)
+
+**Required by the owner (2026-12-07 02:01 UTC), after public deployment:** at 100 % browser zoom on the owner's laptop the hero content was too large for the screen. The profile card covered the Sunset sun and the Twilight constellation, and the Sunset tree was not shown at all (it appeared only from 100em). At 50 % zoom the intended composition was visible. The owner asked for:
+- the intended composition to be recognizable at 100 % zoom on standard laptop and desktop displays;
+- smaller hero typography, spacing and content width where appropriate;
+- space reserved for the tree and for the sun or constellation;
+- the 100em tree threshold replaced by responsive sizing and placement;
+- readable content and mobile layouts, artwork, animations, colours and functionality, and the wide-screen composition all preserved;
+- no forced browser zoom, no CSS `zoom` and no global scaling;
+- verification at 1280 × 720, 1366 × 768, 1440 × 900 and 1920 × 1080;
+- strictly a layout correction on a new branch, `fix/responsive-hero-layout`, and a new pull request.
+
+**Cause (Claude's analysis):** from 64em the 75rem content container fills almost the whole width of a laptop screen. The profile card's column therefore occupied the same place as the artwork, whose sun sits at its horizontal centre. The tree was only allowed in the gutter beside the container, which is wider than about 13rem only from 100em (1600 px).
+
+**Implementation by Claude, for owner review** (`css/visuals.css` only; architecture.md section 24.9):
+- *Scope:* between 64em and 100em (about 1024–1599 px) the hero keeps the same order: tree, introduction, profile card, then sun or constellation.
+- *Spacing and type:* hero padding 2rem top and bottom (was 6rem and 8rem). The heading is `clamp(2.75rem, 1rem + 3.4vw, 4.5rem)`, about 60–65 px on these screens (was 80 px).
+- *Right column:* a fixed 25rem column. Its upper part is reserved for the sun or constellation; the profile card starts below the sun's upper three quarters and below the lit constellation nodes. It overlaps only the part of the artwork where the sun already fades into the ridgelines and the outer constellation nodes sit. The card's details use the small text size (14 px).
+- *Artwork:* a 34rem box centred on that column, so the sun's centre is the column's centre.
+- *Tree:* from 75em (1200 px) the tree is 15–19rem wide (`clamp(15rem, 19vw, 19rem)`), at the bottom left, and the copy starts after it. The strip it needs is reserved partly in the gutter beside the container. Between 64em and 75em there is no room beside the copy, so the tree is not shown.
+- *Wide screens:* from 100em the earlier rules apply unchanged. Below 64em (tablets and phones) nothing changed.
+- *Twilight:* the copy's start is the same as in Sunset, where the meteor showers run on the left, so switching themes never moves the text.
 
 ## 3. Outstanding decisions
 
