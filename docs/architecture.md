@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Owner acceptance review of v0.2 (D-037):** the category buttons and broad substring search were replaced by title-focused token search, an Include tags option, and a year filter (section 22.11). **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). **v0.3 (D-040, D-041):** Twilight and Sunset themes, Twilight as the default, motion, and page-specific visual design are described in section 23, which supersedes sections 9.1, 9.2, 9.5, 14.1, and the theme part of 22.10 once the v0.3 pull request is merged. **v0.4A (D-057 to D-063):** three standalone static applications integrated under `apps/` with overview pages in `projects/`, section 24, which supersedes section 18.2 and the storage prefix in 18.3. **Home featured projects carousel (D-072):** section 24.8. **Production hero layout correction (D-073):** section 24.9. **Final targeted corrections (D-071):** GG24 Checkerboard in every portfolio header and as favicon, Sunset Split G24 colours, and a 1.25 skill hover with overlap, section 24.7. **Release scope (D-070):** six projects, entirely static; the AI Flashcard application is deferred beyond the submission (sections 18 and 24.6). **Owner acceptance refinements (D-064 to D-069):** unified search results, slower result motion, skill card hover, fuller Sunset tree and the GG24 Grid and Split G24 logos, section 24.5. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
+| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Owner acceptance review of v0.2 (D-037):** the category buttons and broad substring search were replaced by title-focused token search, an Include tags option, and a year filter (section 22.11). **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). **v0.3 (D-040, D-041):** Twilight and Sunset themes, Twilight as the default, motion, and page-specific visual design are described in section 23, which supersedes sections 9.1, 9.2, 9.5, 14.1, and the theme part of 22.10 once the v0.3 pull request is merged. **v0.4A (D-057 to D-063):** three standalone static applications integrated under `apps/` with overview pages in `projects/`, section 24, which supersedes section 18.2 and the storage prefix in 18.3. **Home featured projects carousel (D-072):** section 24.8. **Production hero layout correction (D-073):** section 24.9, superseded in part by **responsive portfolio scaling (D-074):** section 24.10. **Final targeted corrections (D-071):** GG24 Checkerboard in every portfolio header and as favicon, Sunset Split G24 colours, and a 1.25 skill hover with overlap, section 24.7. **Release scope (D-070):** six projects, entirely static; the AI Flashcard application is deferred beyond the submission (sections 18 and 24.6). **Owner acceptance refinements (D-064 to D-069):** unified search results, slower result motion, skill card hover, fuller Sunset tree and the GG24 Grid and Split G24 logos, section 24.5. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
 | **Last updated** | 2026-12-06 |
@@ -1644,6 +1644,8 @@ Limitations: not tested in Firefox, WebKit, on real touch devices or with screen
 
 ### 24.9 Production hero layout correction (D-073, RC-17)
 
+*Superseded in part by section 24.10: the owner did not approve this layout after testing. The stacked 64em–100em hero composition and the 75em tree rules below were replaced.*
+
 **Problem.** At 100 % zoom on laptop and standard-desktop screens (64em–100em), the 75rem content container filled almost the whole width. The profile card's column lay over the artwork (the sun is at its horizontal centre), and the tree was shown only from 100em. The 1600 px and wider composition was correct.
 
 **Rules** (`css/visuals.css`, section 3a and section 13; no HTML or JavaScript change):
@@ -1677,3 +1679,63 @@ The card overlaps only the lower quarter of the sun, where its fade mask and the
 | Carousel, application and D-071 refinement checks | 224 of 224, 257 of 257 and 205 of 205 passed |
 
 Limitations: Chromium only, and laptop sizes as CSS viewports. Not verified on the owner's physical laptop, with operating-system display scaling (for example 125 % or 150 %), in Firefox or WebKit, or with classic scrollbars, which make the layout area about 17 px narrower.
+
+### 24.10 Responsive portfolio scaling on laptops and standard desktops (D-074, RC-18)
+
+**Ranges.**
+
+| Range | Behaviour |
+| --- | --- |
+| below 64em | unchanged (phones and tablets) |
+| 64em–119.99em (about 1024–1919 px) | laptop and standard-desktop proportions (below) |
+| from 120em | unchanged wide-screen composition |
+
+**Tokens (`css/styles.css`, tokens layer, `@media (min-width: 64em) and (max-width: 119.99em)` on `:root`).**
+- `font-size: 93.75%`: rem is 15 px by default, so every rem-based size is about 6 % smaller.
+- `--container-max: clamp(52rem, 100vw − 2 × clamp(9rem, 17vw, 16rem), 75rem)`.
+- `--text-hero: clamp(2.5rem, 1rem + 3vw, 3.75rem)` and `--text-2xl: clamp(1.75rem, 1rem + 1.2vw, 2.25rem)` (section, group and contact titles).
+- `--text-page-title: clamp(2.25rem, 1rem + 2.4vw, 3rem)`, read by `.page-title` with its previous clamp as the fallback.
+- `--space-9: 4.5rem` and `--space-10: 5.5rem`.
+
+**Header (layout and components layers).**
+- `.site-header-inner.container` may be up to `max(var(--container-max), 60rem)` wide, so the row stays on one line and centred.
+- `.site-nav` column gap 1rem, link padding 0.5rem, theme option padding 0.4rem.
+- The brand name is at the base text size.
+
+**Hero (`css/visuals.css`, section 3a, same range).**
+- `.hero` padding 3rem; the featured band's top padding is 3rem.
+- `.intro-grid` columns `minmax(0, 1.5fr) minmax(16rem, 1fr)` with a 2rem gap.
+- The profile card has 1rem by 1.5rem padding, 5.5rem term columns and small detail text.
+- `.hero-art` (which also moves the sun-glow layer):
+  - `--hero-side = (100% − min(100%, container)) / 2 + container padding`;
+  - width `min(46rem, 3.04 × side)`;
+  - `inset-inline-end = side × (0.7 − --hero-art-shift) − width / 2`.
+- `--hero-art-shift` is a theme token: 0.12 for Twilight, 0 for Sunset and System-light.
+
+**Tree (`css/visuals.css`, section 13).** The wide-screen rule (`min(36rem, gutter − 0.75rem)`, bottom left) now starts at 64em instead of 100em. Because the container leaves space on both sides, the gutter rule alone gives a recognizable tree on laptops. The 75em rules and `--hero-tree-w` from section 24.9 were removed.
+
+**Carousel.** Three cards from 85em (was 64em); two up to 85em.
+
+**Verification performed** (Chromium, deviceScaleFactor 1, no CSS `zoom`; development checks only).
+
+Full-viewport screenshots in both themes at the six owner-specified sizes are in `/mnt/project-files/responsive-hero/second-pass/` (Unverified until the owner approves them).
+
+| Size | Root | Content | Side space | Hero heading | Header | Hero ends | Featured starts | Artwork |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1024 × 768 | 15 px | 780 px | 122 px each | 46 px | 67 px, one line | 558 px | 604 px | sun 72 % clear of card, tree 133 px; 2 of 4 lit nodes visible |
+| 1152 × 768 | 15 px | 780 px | 186 px | 50 px | 67 px | 562 px | 608 px | sun 76 % clear, tree 197 px; 2 of 4 nodes |
+| 1280 × 720 | 15 px | 845 px | 218 px | 53 px | 67 px | 566 px | 612 px | sun 79 % clear, tree 229 px; 2 of 4 nodes |
+| 1366 × 768 | 15 px | 902 px | 232 px | 56 px | 67 px | 544 px | 590 px | sun 81 % clear, tree 243 px; 2 of 4 nodes |
+| 1440 × 900 | 15 px | 960 px | 240 px | 56 px | 67 px | 544 px | 590 px | sun 82 % clear, tree 251 px; 2 of 4 nodes |
+| 1920 × 1080 (unchanged) | 16 px | 1200 px | 360 px | 80 px | 71 px | 702 px | 799 px | sun 81 % clear, tree 372 px; 2 of 4 nodes |
+
+Layout checks (header on one line, no horizontal overflow, hero and featured start inside the first screen, open side space, no text overlap, readable sizes, sun and tree visibility, console errors): 127 of 127 passed.
+
+The other results:
+
+| Check | Result |
+| --- | --- |
+| Geometry comparison with `main` at 390 × 844, 768 × 1024, 800 × 1000 and 1000 × 800 (phones and tablets), both themes | 8 of 8 identical |
+| Geometry at 2560 × 1440 | identical to `main` after the artwork rule was limited to below 120em |
+
+Limitations: Chromium only, and CSS viewports rather than the owner's physical laptop or operating-system display scaling. The reference was compared by eye and by measured proportions, not by pixel comparison. At 1024 px the tree is small (about 133 px), because the content needs most of the width there.
