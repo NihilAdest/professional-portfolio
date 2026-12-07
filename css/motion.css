@@ -214,6 +214,22 @@
     }
 
     /* ------------------------------------------------------------ */
+    /* Featured projects carousel: one card per step (D-072)          */
+    /* ------------------------------------------------------------ */
+
+    /* The same duration and easing as the incoming Experience highlight. project-carousel.js reads
+       the duration to finish a step if transitionend does not arrive. */
+    .project-carousel.is-enhanced .project-list {
+      transition: transform 620ms var(--ease-out-soft);
+    }
+
+    /* Set by project-carousel.js when it reorders the cards at the end or start of a step, and when
+       keyboard focus shows a card at once. */
+    .project-carousel.is-enhanced .project-list.is-instant {
+      transition: none;
+    }
+
+    /* ------------------------------------------------------------ */
     /* Hero artwork: one-time line drawing on load                   */
     /* ------------------------------------------------------------ */
 

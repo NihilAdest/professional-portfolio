@@ -1224,7 +1224,8 @@
     display: none;
   }
 
-  .project-collections.is-unified .project-type {
+  .project-collections.is-unified .project-type,
+  .project-carousel .project-type {
     display: block;
     position: absolute;
     inset-block-start: var(--space-3);
@@ -1269,6 +1270,109 @@
 
   .highlight-card > .tag-list {
     margin-block-start: var(--space-4);
+  }
+
+  /* Featured projects carousel on Home (owner request D-072, architecture.md section 24.8).
+     Without JavaScript the list is the ordinary project grid (all six cards, buttons hidden). Once
+     project-carousel.js starts (.is-enhanced) the cards form one row inside a viewport that clips
+     only horizontally, so card hover lifts and reveals are not cut off vertically and the page never
+     scrolls sideways. Every card has the height of the tallest one, so nothing below moves while
+     the carousel turns. The viewport bleeds slightly into the button columns so card shadows are
+     not cut; the bleed is smaller than the gap, so the next card stays hidden at rest. */
+  .project-carousel {
+    --carousel-per-view: 1;
+    --carousel-gap: var(--space-5);
+    --carousel-bleed: 0.75rem;
+  }
+
+  .project-carousel .project {
+    position: relative; /* Positioning context for the project-type label. */
+  }
+
+  .project-carousel.is-enhanced {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .project-carousel.is-enhanced .carousel-viewport {
+    overflow-x: clip;
+    overflow-y: visible;
+    margin-inline: calc(-1 * var(--carousel-bleed));
+    padding-inline: var(--carousel-bleed);
+    touch-action: pan-y;
+  }
+
+  .project-carousel.is-enhanced .project-list {
+    display: flex;
+    gap: var(--carousel-gap);
+    align-items: stretch;
+    transform: translate3d(calc(var(--carousel-shift, 0) * (100% + var(--carousel-gap)) / var(--carousel-per-view)), 0, 0);
+  }
+
+  .project-carousel.is-enhanced .project-card {
+    flex: 0 0 calc((100% - (var(--carousel-per-view) - 1) * var(--carousel-gap)) / var(--carousel-per-view));
+    min-inline-size: 0;
+    order: var(--carousel-order, 0); /* Set by project-carousel.js. */
+  }
+
+  .carousel-button {
+    position: relative;
+    z-index: 2; /* Above the viewport's bleed area. */
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+  }
+
+  .carousel-button:hover {
+    border-color: var(--color-accent-fill);
+    color: var(--color-accent);
+  }
+
+  .carousel-chevron {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 29.99em) {
+    .carousel-button {
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+    }
+
+    .project-carousel {
+      --carousel-gap: var(--space-4);
+      --carousel-bleed: 0.5rem;
+    }
+  }
+
+  @media (min-width: 48em) {
+    .project-carousel {
+      --carousel-per-view: 2;
+    }
+
+    .project-carousel.is-enhanced {
+      gap: var(--space-3);
+    }
+  }
+
+  @media (min-width: 64em) {
+    .project-carousel {
+      --carousel-per-view: 3;
+    }
   }
 
   /* Rotating experience highlights on Home (FR-19). Without JavaScript the slides are an ordinary

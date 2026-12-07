@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Owner acceptance review of v0.2 (D-037):** the category buttons and broad substring search were replaced by title-focused token search, an Include tags option, and a year filter (section 22.11). **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). **v0.3 (D-040, D-041):** Twilight and Sunset themes, Twilight as the default, motion, and page-specific visual design are described in section 23, which supersedes sections 9.1, 9.2, 9.5, 14.1, and the theme part of 22.10 once the v0.3 pull request is merged. **v0.4A (D-057 to D-063):** three standalone static applications integrated under `apps/` with overview pages in `projects/`, section 24, which supersedes section 18.2 and the storage prefix in 18.3. **Final targeted corrections (D-071):** GG24 Checkerboard in every portfolio header and as favicon, Sunset Split G24 colours, and a 1.25 skill hover with overlap, section 24.7. **Release scope (D-070):** six projects, entirely static; the AI Flashcard application is deferred beyond the submission (sections 18 and 24.6). **Owner acceptance refinements (D-064 to D-069):** unified search results, slower result motion, skill card hover, fuller Sunset tree and the GG24 Grid and Split G24 logos, section 24.5. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
+| **Status** | **Approved design** (owner merged PR #3 on 2026-12-06). Reviewed by the owner with ChatGPT (GPT-6.2); the design decisions in section 21.2 were approved and the review corrections applied (D-026). Implementation started in Phase 5, Iteration 1 (D-027); the card-border refinement in D-028 applies to section 13.1. **After reviewing the implemented v0.1, the owner replaced the single-page architecture with a multi-page static site (D-030, section 22), effective when PR #4 is merged.** Sections 2.3, 3.2, 10, 11, 12, and 15.4 are superseded where section 22 differs; they are kept unchanged below as the design history. **Final owner navigation refinements (D-031, D-032):** no Home link in the navigation, breadcrumbs and back links on every non-home page, and project keyword search planned for Iteration 2 (sections 22.4, 22.8, 22.9). PR #4 was merged by the owner, so section 22 is in effect. **Owner acceptance review of v0.2 (D-037):** the category buttons and broad substring search were replaced by title-focused token search, an Include tags option, and a year filter (section 22.11). **Iteration 2 (v0.2) implementation** is described in section 22.10 (theme with a System mode, D-034; derived category buttons, D-036; conceptual diagrams; renamed case study slugs). **v0.3 (D-040, D-041):** Twilight and Sunset themes, Twilight as the default, motion, and page-specific visual design are described in section 23, which supersedes sections 9.1, 9.2, 9.5, 14.1, and the theme part of 22.10 once the v0.3 pull request is merged. **v0.4A (D-057 to D-063):** three standalone static applications integrated under `apps/` with overview pages in `projects/`, section 24, which supersedes section 18.2 and the storage prefix in 18.3. **Home featured projects carousel (D-072):** section 24.8. **Final targeted corrections (D-071):** GG24 Checkerboard in every portfolio header and as favicon, Sunset Split G24 colours, and a 1.25 skill hover with overlap, section 24.7. **Release scope (D-070):** six projects, entirely static; the AI Flashcard application is deferred beyond the submission (sections 18 and 24.6). **Owner acceptance refinements (D-064 to D-069):** unified search results, slower result motion, skill card hover, fuller Sunset tree and the GG24 Grid and Split G24 logos, section 24.5. Approval of the design does not authorize implementation; enhancements in sections 17 and 18 remain prioritized extensions that need separate authorization. |
 | **Owner** | Gray (`NihilAdest`) — sole approval authority |
 | **Prepared by** | Claude (Opus 5.5), implementation agent, from the owner's Phase 3 task specification, approved decisions, `requirements.md`, and the owner's visual references (prepared with ChatGPT) |
 | **Last updated** | 2026-12-06 |
@@ -1598,3 +1598,46 @@ The AI Flashcard application stays documented as a potential future enhancement 
 | Snake engine unit tests | 10 of 10 passed |
 
 Not tested: Firefox, WebKit, touch devices, screen readers, real browser tabs, and GitHub Pages.
+
+### 24.8 Home featured projects carousel (D-072, RC-16)
+
+**Markup (`index.html`).** The Featured projects section keeps its header and View all projects link. Below it, `.project-carousel[data-component="project-carousel"]` holds:
+- a Previous button;
+- a viewport containing the ordinary `ul.project-list` with all six cards;
+- a Next button;
+- a visually hidden polite status paragraph.
+
+The buttons are native `<button type="button">` elements with `aria-label` ("Previous project", "Next project"), `aria-controls` pointing to the list, an inline decorative chevron SVG, and the `hidden` attribute until the module starts. The cards reuse the Projects page card design and links, plus the project-type label.
+
+**Layout (`css/styles.css`, components layer).** Before enhancement the list is the normal responsive project grid. With `.is-enhanced`:
+- the root is a three-column grid: button, viewport, button;
+- the viewport clips only horizontally (`overflow-x: clip`). It does not create a scroll container, so the scroll-driven reveals and card hover lifts are unaffected and the page cannot scroll sideways;
+- the viewport bleeds 0.75 rem (0.5 rem on narrow phones) into the button columns so card shadows are not cut, which is less than the card gap;
+- the list is one flex row in which every card has the height of the tallest, so the section never changes height;
+- `--carousel-per-view` is 1, 2 from 48em and 3 from 64em, and each card's `flex-basis` is computed from it;
+- the row is offset by `translate3d(calc(var(--carousel-shift) * (100% + gap) / per-view), 0, 0)`.
+
+**Behaviour (`js/modules/project-carousel.js`, a separate module started from `main.js`).**
+- Each card's visual position is its `order`, set through the custom property `--carousel-order` to `(index − start) mod 6`.
+- Forward: the shift goes to −1 with the transition. When the transition ends (or after a timeout fallback), the start moves on and the shift returns to 0 with `.is-instant`, so the step looks continuous.
+- Backward: the start moves back and the shift is set to −1 instantly, then animated to 0.
+- A new step first completes any step in progress.
+- Automatic steps use the Experience highlights' 5.5 s interval and pause conditions: pointer over the carousel (not touch), keyboard focus inside (a mouse-focused button does not count), hidden tab, carousel off screen, or reduced motion.
+- `focusin` on a card outside the visible window sets `start` so that card is the last visible one, without animation.
+- A touch swipe with at least 40 px of mostly horizontal movement steps once and suppresses the click that follows; the viewport has `touch-action: pan-y`.
+- Manual steps write "Showing A, B and C." to the status element using `textContent`.
+- The module writes only CSSOM custom properties (`--carousel-order` and `--carousel-shift`), classes, `hidden` and `textContent`, so the CSP and Trusted Types policy are unchanged.
+
+**Motion (`css/motion.css`, inside `prefers-reduced-motion: no-preference`).** The row transitions `transform` over 620 ms with `--ease-out-soft`, the incoming Experience highlight's timing. `.is-instant` disables the transition.
+
+**Verification performed** (Chromium, development checks only; not formal Phase 6 testing):
+
+| Check | Result |
+| --- | --- |
+| Carousel script (`/tmp` development script, not committed). Both themes at 1440, 1280, 1024, 800 and 390 px, checking: cards visible per width; no overflow; equal heights; buttons outside cards; one-card steps that slide; Previous wrapping to Snake; a six-step seamless loop; no layout shift; no duplicate links. Also: automatic 5.5 s timing with a fake clock; hover, keyboard-focus, hidden-tab and off-screen pauses and resumption; a mouse click on Next restarting the interval; Tab order and visibility of every focused card; Enter on Next; touch swipes; reduced motion; the no-JavaScript grid; all nine card links returning 200; heading and View all projects link; console errors | 224 of 224 passed |
+| Pixel comparison with commit a98aae4 (logos, footer text and screenshot images masked), 9 pages × 1280 and 390 px × both themes | Only Home differs (4 cases, expected: the section's size changed); the other 32 cases have 0 differing pixels |
+| Regression script (all pages, search, filters, themes, motion, Experience highlights, security checks) | 624 passed, 4 failed: the three Sunset animation checks that also fail on `main`, and the Experience highlights' reduced-motion keyboard check, a timing check that passed in the previous run and passed 6 of 15 isolated runs both on this branch and on commit a98aae4 (it is flaky, not caused by the carousel). In the first run the inline-style check failed because the carousel wrote the standard `order` property; it now writes the custom property `--carousel-order`, and that check passes |
+| Application checks (Pomodoro, Task Tracker, Snake) | 257 of 257 passed (the first run had 256 and 1 failure: the intermittent Pomodoro cross-page timer check already recorded in section 24.4) |
+| Refinement checks (D-071) and skill hover geometry | 205 of 205 and 48 of 48 passed |
+
+Limitations: not tested in Firefox, WebKit, on real touch devices or with screen readers. The swipe was checked with synthetic pointer events, and the hidden-tab pause with a simulated `visibilitychange`.

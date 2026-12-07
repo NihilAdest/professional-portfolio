@@ -58,6 +58,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-028 | 2026-12-06 23:38 | 5 | Owner, Claude | Final owner acceptance refinements of v0.4A | Search motion, unified results, skill hover, fuller Sunset tree, GG24 Grid and Split G24 logos; PR #7 updated | Unverified |
 | AI-029 | 2026-12-07 00:30 | 5 | Owner, Claude | Scope decision: AI Flashcard deferred, Iteration 4B cancelled, six-project static release | Planning, requirements, architecture, decisions and AI log updated on PR #7 | Unverified |
 | AI-030 | 2026-12-07 00:57 | 5 | Owner, Claude | Final targeted corrections: GG24 Checkerboard, header branding, Sunset Split G24, skill hover 1.25 | Logos, headers, favicons and skill hover updated; docs and PR #7 updated | Unverified |
+| AI-031 | 2026-12-07 01:23 | 5 | Owner, Claude | D-071 approved; final feature: Home featured projects carousel | Carousel of all six projects implemented on PR #7; development to be frozen after owner acceptance | Unverified |
 
 ---
 
@@ -634,6 +635,35 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 
 ---
 
+## AI-031 — Final owner-requested feature: Home featured projects carousel
+
+- **Date:** 2026-12-07 01:23 UTC (request); implementation the same day
+- **Phase:** 5 — Implementation, Iteration 4A (final authorized feature on PR #7)
+- **Tools:** the owner's request, written in Claude's work thread; Claude (implementation, verification, documentation).
+- **Owner decisions recorded:**
+  - The latest branding and skill-card refinements are approved (D-071, including Claude's adjustments).
+  - The static Featured projects grid on Home becomes an automatically advancing carousel of all six projects (D-072, RC-16, FR-22). This is the final authorized feature. After the owner's acceptance, development is frozen and work moves to testing, public deployment and final academic documentation.
+- **Claude's evaluation and design choices (for owner review):**
+  - **No clones.** The usual way to make an infinite carousel is to clone cards at both ends. That would duplicate every link for keyboard and screen reader users, which the owner explicitly ruled out. Claude kept the six cards once in the DOM and looped by changing each card's CSS `order`, finishing each one-card slide by reordering in the same frame. Moving the DOM nodes themselves was rejected too: it would make the Tab key cycle through the carousel without ever leaving it.
+  - **Hidden cards stay reachable.** Off-screen cards stay in the tab order and accessibility tree, as in the Experience highlights; focus on one shows it at once. Making off-screen cards `inert` was considered and rejected, because keyboard users could then reach only three projects without the buttons.
+  - **Pausing.** A mouse click on Next does not count as keyboard focus, so the carousel resumes once the pointer leaves. Otherwise it would stay paused until the visitor clicked elsewhere.
+  - **Type labels.** The Home cards show the existing type label (Case study or Interactive application), because the carousel mixes the two collections.
+  - **Off-screen pause.** The carousel also pauses when it is off screen, as the Experience highlights do.
+- **Mistakes during the task:**
+  - Two of Claude's own checks failed at first because of errors in the test script, not in the site. The Tab-order check left out the first card, and the reduced-motion check ran under a fake clock that froze the near-zero reduced-motion transitions.
+  - Both checks were corrected and rerun. The site code was not changed for either.
+- **Verification (Chromium, development checks only):**
+  - carousel checks: 224 of 224 passed;
+  - pixel comparison with a98aae4: only Home differs, and 32 other page cases have 0 differing pixels;
+  - regression script: 624 passed and 4 failed. Three failures are the Sunset animation checks that also fail on `main`. The fourth is a reduced-motion Experience keyboard check that is flaky on a98aae4 too (6 of 15 isolated runs pass on both);
+  - application checks: 257 of 257 passed (an earlier run hit the known intermittent Pomodoro cross-page check);
+  - D-071 refinement checks: 205 of 205 passed; skill hover geometry: 48 of 48 passed.
+- **Mistake in the first implementation:** the module wrote the standard `order` property through CSSOM, which the CSP allows but the project's inline-style convention forbids (only custom properties). The existing regression check caught it; the module now writes `--carousel-order`.
+- **Scope:** the Projects page, its search, the Experience highlights, branding, atmosphere, skill hover and applications were not changed. The AI Flashcard application stays deferred. PR #7 was not merged.
+- **Screenshots:** Unverified.
+
+---
+
 ## Screenshot checklist (owner)
 
 Screenshots are stored in the approved phase folders (`screenshots/00-setup/` through `screenshots/08-final-application/`) with descriptive filenames containing the phase number, a sequential identifier, the AI tool or activity, and the subject (D-022). All AI prompts must be captured: ChatGPT prompts, Claude coordinator prompts, visible work-thread interactions, follow-up prompts, and corrective prompts.
@@ -672,4 +702,5 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-028 | Final owner acceptance refinements prompt; Claude's report; updated PR #7; refinement and branding previews | Unverified |
 | AI-029 | Owner's scope decision deferring the AI Flashcard application and cancelling Iteration 4B; Claude's report; updated PR #7 | Unverified |
 | AI-030 | Owner's final targeted corrections brief with reference images; Claude's report with preview screenshots; updated PR #7 | Unverified |
+| AI-031 | Owner's carousel request approving D-071; Claude's report with carousel previews; updated PR #7 | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |

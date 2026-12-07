@@ -10,6 +10,7 @@ import { initThemeSwitcher } from './modules/theme-toggle.js';
 import { initProjectFilter } from './modules/project-filter.js';
 import { initReveal } from './modules/reveal.js';
 import { initExperienceShowcase } from './modules/experience-showcase.js';
+import { initProjectCarousel } from './modules/project-carousel.js';
 import { initAmbient } from './modules/ambient.js';
 
 const features = [
@@ -17,6 +18,7 @@ const features = [
   ['project search and filter', initProjectFilter],
   ['scroll reveals', initReveal],
   ['experience highlights', initExperienceShowcase],
+  ['featured projects carousel', initProjectCarousel],
   ['background animation', initAmbient],
 ];
 

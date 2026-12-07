@@ -85,7 +85,8 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-068 | Fuller Sunset tree: six more foliage groups, larger base bush, two more grass groups | Required by the owner; artwork by Claude, pending review | 2026-12-07 |
 | D-069 | Dual-logo identity: GG24 Grid (Home header, favicon) and Split G24 (other headers, footer); theme-aware favicon | Designs selected by the owner; drawing and implementation by Claude; **colours and header placement superseded by D-071** | 2026-12-07 |
 | D-070 | AI Flashcard application deferred until after the academic submission; Iteration 4B cancelled; final release is six projects, entirely static | Approved (owner) | 2026-12-07 |
-| D-071 | Final targeted corrections: GG24 Checkerboard in every page header and as favicon, Sunset Split G24 colours, skill hover 1.25 with overlap (supersedes parts of D-067 and D-069) | Approved (owner); Claude's adjustments pending review | 2026-12-07 |
+| D-071 | Final targeted corrections: GG24 Checkerboard in every page header and as favicon, Sunset Split G24 colours, skill hover 1.25 with overlap (supersedes parts of D-067 and D-069) | Approved (owner, 2026-12-07 01:23 UTC, including Claude's adjustments) | 2026-12-07 |
+| D-072 | Home Featured Projects becomes an automatically advancing one-card-per-step carousel of all six projects (final authorized feature) | Required by the owner; implementation details by Claude, pending review | 2026-12-07 |
 
 ## 2. Decisions
 
@@ -759,6 +760,27 @@ The previous three-node triangle mark is retired.
   - *Claude's adjustment:* in the single-column layout (below 40em) a card already spans the content width, so it grows only to 1.04. The owner allowed minor adjustments to avoid clipping.
   - Reduced motion: no scaling; only the border and glow change.
 - **Unchanged, as the owner required:** search motion and unified results, the Sunset tree and its vegetation, atmospheric backgrounds and animations, layouts and content, project functionality, the three applications, security policies, and the six-project scope. The AI Flashcard application remains deferred (D-070).
+
+### D-072 — Home Featured Projects carousel (final authorized feature)
+
+**Required by the owner (2026-12-07 01:23 UTC, "Final Homepage Project Carousel").** The owner approved the D-071 branding and skill-card refinements and requested one final feature, after which development is frozen for Phase 6. The static Featured Projects grid on Home becomes an automatically advancing horizontal carousel of all six projects (the three case studies and the three applications, mixed). Required behaviour:
+- three cards at once at desktop widths; each automatic or manual step moves exactly one card with a continuous slide; seamless looping;
+- timing and lifecycle of the Experience highlights (D-049, FR-19): one step every 5.5 s, paused while hovered, while keyboard focus is inside, while the tab is hidden; a manual step restarts the interval;
+- small previous and next chevron buttons outside the cards at the far left and right;
+- reduced-motion support, accessible labels, keyboard operation, responsive layouts, touch navigation;
+- no clipping, horizontal page overflow, duplicate focusable elements or layout shift;
+- the heading and View all projects link kept; the Projects page, its search, the Experience carousel, branding, atmosphere, skill hover, applications and other sections unchanged; the AI Flashcard application stays deferred (D-070).
+
+**Implementation by Claude, for owner review** (`js/modules/project-carousel.js`, `css/styles.css`, `css/motion.css`, `index.html`; architecture.md section 24.8):
+- *No clones:* the six cards exist once in the DOM, in the order listed by the owner. The loop changes each card's CSS `order`; the row slides by one card (transform only), and at the end of the slide the card that left takes the last position while the offset returns to zero in the same frame. Clones would have duplicated every link for keyboard and screen reader users.
+- *Keyboard:* the tab and reading order stay Linux Firewall → Snake, then the Next button. When focus reaches a card outside the visible window, that card is shown at once (the Experience highlights do the same), so focus is never on something invisible. A Next or Previous button focused by a mouse click does not pause rotation; keyboard focus does.
+- *Announcements:* automatic steps are silent; a button press or swipe announces the visible project titles through a polite status message.
+- *Responsive:* three cards from 64em, two from 48em, one on phones; touch swipes move one card (horizontal movement of at least 40 px), and vertical scrolling stays with the browser.
+- *Also pauses when the carousel is off screen*, like the Experience highlights.
+- *Reduced motion:* no automatic advance; the buttons and swipes change cards without sliding.
+- *Without JavaScript:* all six cards appear as the ordinary project grid (two rows of three) and the buttons stay hidden.
+- *Card content:* each Home card reuses the Projects page card design and content (motif, title, summary, technologies, links); application cards keep their Launch and Project overview links. Each card shows the existing project-type label (Case study, Interactive application), the label used when the two collections are mixed in search results (D-066), because the carousel mixes them too. Timeframes, categories and quick details stay on the Projects page, as on the previous Home cards.
+- *Duration:* the slide uses the incoming Experience highlight's 620 ms and easing.
 
 ## 3. Outstanding decisions
 
