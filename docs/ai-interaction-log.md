@@ -56,6 +56,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-026 | 2026-12-06 18:09 | 5 | Owner (with ChatGPT), Claude | Iteration 3 final Sunset refinements | See entry AI-026 (summary row added in v0.4A) | Unverified |
 | AI-027 | 2026-12-06 20:48 | 5 | Owner (with ChatGPT preparing apps and the brief), Claude | PR #6 merged; Iteration 4A static application integration | Three apps integrated on `feature/static-app-showcase`; PR opened for owner review | Unverified |
 | AI-028 | 2026-12-06 23:38 | 5 | Owner, Claude | Final owner acceptance refinements of v0.4A | Search motion, unified results, skill hover, fuller Sunset tree, GG24 Grid and Split G24 logos; PR #7 updated | Unverified |
+| AI-029 | 2026-12-07 00:30 | 5 | Owner, Claude | Scope decision: AI Flashcard deferred, Iteration 4B cancelled, six-project static release | Planning, requirements, architecture, decisions and AI log updated on PR #7 | Unverified |
 
 ---
 
@@ -576,6 +577,31 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 
 ---
 
+## AI-029 — Owner scope decision: AI Flashcard deferred, Iteration 4B cancelled
+
+- **Date:** 2026-12-07 00:30 UTC
+- **Phase:** 5 — Implementation, Iteration 4A (documentation update on PR #7)
+- **Tools:** the owner's scope decision, written in Claude's work thread; Claude (documentation).
+- **Owner decision recorded (D-070):**
+  - The AI Flashcard application is deferred until after the academic submission because of its extra hosting, backend, API security and deployment complexity.
+  - Iteration 4B is cancelled for the current release.
+  - The final portfolio has six projects: three technical case studies and three interactive static applications.
+  - The site remains entirely static and deployable through GitHub Pages.
+  - Rationale: scope management, deadline prioritization, reduced deployment complexity, and reduced security exposure.
+  - After owner acceptance and merge of PR #7, work proceeds directly to formal testing, security verification, deployment and final documentation.
+- **Claude's evaluation:** the decision reduces risk and matches `planning.md` 8.2, under which the optional iterations are cut first under time pressure. No code depends on a Flashcard application, and no conflict with approved requirements was found, because the Flashcard was never a release requirement, only a planned iteration (D-058). Earlier documents that mention it (the Phase 3 showcase design, D-026 priority 3, D-058, OD-21) were kept as history with notes pointing to D-070, rather than rewritten.
+- **Result:** documentation only, with no change to the site:
+  - D-070 added; the D-058 row and text annotated; OD-21 resolved for this release.
+  - `planning.md`: status, roadmap (v0.4B cancelled, final scope), section 5.3 note.
+  - `requirements.md`: RC-14 and FR-21.10.
+  - `architecture.md`: status, section 17.4 note, section 18 note, new section 24.6.
+  - `CLAUDE.md`: deferred list and the standalone-applications rule.
+  - `README.md`: status.
+- **Scope:** the five authorized refinements (D-065 to D-069) were already pushed in commit eb2e855; no additional features were introduced.
+- **Screenshots:** Unverified.
+
+---
+
 ## Screenshot checklist (owner)
 
 Screenshots are stored in the approved phase folders (`screenshots/00-setup/` through `screenshots/08-final-application/`) with descriptive filenames containing the phase number, a sequential identifier, the AI tool or activity, and the subject (D-022). All AI prompts must be captured: ChatGPT prompts, Claude coordinator prompts, visible work-thread interactions, follow-up prompts, and corrective prompts.
@@ -612,4 +638,5 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-026 | Final Sunset refinement prompt with its attached images; Claude's report; updated PR #6; Sunset refinement previews | Unverified |
 | AI-027 | Owner's merge of PR #6; Iteration 4A authorization prompt and source bundle (and ChatGPT's preparation of them, including the Task Tracker reconstruction and Snake creation); Claude's report; v0.4A pull request; application and Projects previews | Unverified |
 | AI-028 | Final owner acceptance refinements prompt; Claude's report; updated PR #7; refinement and branding previews | Unverified |
+| AI-029 | Owner's scope decision deferring the AI Flashcard application and cancelling Iteration 4B; Claude's report; updated PR #7 | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |

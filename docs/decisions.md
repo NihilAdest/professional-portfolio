@@ -72,7 +72,7 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-055 | Heat lines replaced by a heat haze over the sun's lower edge (sliced shimmer approximation, no filters) | **Approved by the owner** (approximation accepted, D-064) | 2026-12-06 |
 | D-056 | Sunset muted and accent text deepened to keep contrast over the richer background | **Approved by the owner** (D-064) | 2026-12-06 |
 | D-057 | Iteration 3 closed; Iteration 4A (static application integration) authorized | Approved (owner) | 2026-12-06 |
-| D-058 | Static applications separated from the AI-dependent Flashcard application (4B) | Approved (owner) | 2026-12-06 |
+| D-058 | Static applications separated from the AI-dependent Flashcard application (4B) | Approved (owner); **Iteration 4B cancelled by D-070** | 2026-12-06 |
 | D-059 | Independent application architecture under `apps/`, overview pages under `projects/` | Approved (owner); implementation choices pending review | 2026-12-06 |
 | D-060 | Provenance of the three applications | Recorded from the owner's authorization | 2026-12-06 |
 | D-061 | Task Tracker length limit: 100 characters | Approved (owner) | 2026-12-06 |
@@ -84,6 +84,7 @@ Dates are recorded in UTC, taken from the project chat timestamps. "Phase 0 chat
 | D-067 | Skill cards enlarge on hover (1.06, 440 ms) | Required by the owner; values by Claude, pending review | 2026-12-07 |
 | D-068 | Fuller Sunset tree: six more foliage groups, larger base bush, two more grass groups | Required by the owner; artwork by Claude, pending review | 2026-12-07 |
 | D-069 | Dual-logo identity: GG24 Grid (Home header, favicon) and Split G24 (other headers, footer); theme-aware favicon | Designs selected by the owner; drawing and implementation by Claude, pending review | 2026-12-07 |
+| D-070 | AI Flashcard application deferred until after the academic submission; Iteration 4B cancelled; final release is six projects, entirely static | Approved (owner) | 2026-12-07 |
 
 ## 2. Decisions
 
@@ -553,7 +554,7 @@ Claude's implementation, pending the owner's review: (1) profiled the branch bef
 
 ### D-058 — Static applications separated from the AI-dependent Flashcard application
 
-**Approved by the owner (2026-12-06, Iteration 4A authorization).** Only the three static applications are integrated now. The AI Flashcard application is excluded from this iteration because it needs separate hosting and API-key security; it is planned for Iteration 4B. No AI API, backend, external hosting, or external request is introduced. This narrows OD-21.
+**Approved by the owner (2026-12-06, Iteration 4A authorization).** Only the three static applications are integrated now. The AI Flashcard application is excluded from this iteration because it needs separate hosting and API-key security; it is planned for Iteration 4B. No AI API, backend, external hosting, or external request is introduced. This narrows OD-21. *Update (D-070): Iteration 4B was cancelled for the current release; the Flashcard application is a potential future enhancement after the academic submission.*
 
 ### D-059 — Independent application architecture (supersedes `architecture.md` section 18.2 and the storage prefix of 18.3)
 
@@ -715,6 +716,17 @@ Logos are exempt from WCAG contrast minimums, and every part is above 3:1.
 The previous three-node triangle mark is retired.
 
 
+### D-070 — AI Flashcard application deferred; Iteration 4B cancelled; final release scope
+
+**Approved by the owner (2026-12-07 00:30 UTC):** "I have decided to defer the AI Flashcard application until after the academic project submission due to its additional hosting, backend, API security and deployment complexity. Cancel the planned Iteration 4B for the current release. The final portfolio will contain six projects: three technical case studies and three interactive static applications."
+- **Rationale (owner):** scope management, deadline prioritization, reduced deployment complexity, and reduced security exposure.
+- **Consequences:**
+  - The final release contains six projects: Linux Firewall & Port Forwarding, AWS VPC & Secure Cloud Networking, and AI-Assisted Professional Portfolio (case studies), plus Pomodoro Timer, Task Tracker, and Snake (static applications).
+  - The portfolio remains entirely static and deployable through GitHub Pages. No backend, AI API, API key, external hosting, or server-side code is planned for this release.
+  - The Flashcard application is **not** an incomplete release requirement. It is recorded as a potential future enhancement after the submission, and would need its own authorization, hosting and security design (API-key protection, backend, deployment).
+  - Its history is kept: the Phase 3 showcase design (`architecture.md` section 18), D-026's priority 3, D-058 and OD-21 stay as written, with notes pointing here.
+- **Next steps (owner):** finish the five authorized refinements on PR #7 with no additional features. After owner acceptance and merge, go directly to formal testing (Phase 6), security verification, deployment (Phase 7), and final documentation (Phase 8). No v0.4B iteration.
+
 ## 3. Outstanding decisions
 
 None of the open items is approved. Each needs an owner decision at the indicated phase. Resolved items are kept for traceability.
@@ -741,7 +753,7 @@ None of the open items is approved. Each needs an owner decision at the indicate
 | OD-18 | ~~Trusted Types directives in the CSP~~ — **Resolved:** approved as defense in depth; enforcement to be verified per browser (D-026) | — |
 | OD-19 | ~~Requirement clarifications RC-01 and RC-02~~ — **Resolved:** approved and applied; RC-03 approved conditionally (D-026) | — |
 | OD-20 | Signature visual enhancement: skills-to-projects network approved as a *potential* signature enhancement; owner priority order recorded in D-026. Implementation needs a separate authorization after the MVP | After MVP |
-| OD-21 | Interactive showcase. **Partly resolved (D-058, D-059):** the three static applications are integrated under `apps/` inside the Projects section (v0.4A, pending review). Still open: the AI Flashcard application (hosting and API security), planned for Iteration 4B | 4B |
+| OD-21 | ~~Interactive showcase~~ — **Resolved for this release** (D-058, D-059, D-070): the three static applications are integrated under `apps/` inside the Projects section (v0.4A). The AI Flashcard application is deferred until after the academic submission as a potential future enhancement; Iteration 4B is cancelled | After submission |
 | OD-22 | *v0.4A update (still open; D-064: the owner must approve the screenshots before public deployment):* four application screenshots captured from the running apps are proposed in `assets/images/projects/` and need owner approval (D-063). Project images: whether any owner-approved, public-safe project images are used. v0.3 uses original abstract SVG motifs on the cards and HTML/CSS diagrams in the case studies; photographs and screenshots follow `docs/image-guidelines.md` once supplied (D-041) | Later |
 | OD-27 | ~~Pomodoro Timer year~~ — **Resolved** (D-064): the owner confirmed 2026 and accepted December 2026 for the Task Tracker reconstruction, with its coursework origin documented | — |
 | OD-25 | ~~Whether the Pause background animation choice should persist~~ — **Resolved** (D-050): the control is removed; nothing is stored | — |
