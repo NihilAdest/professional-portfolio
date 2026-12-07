@@ -59,6 +59,7 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 | AI-029 | 2026-12-07 00:30 | 5 | Owner, Claude | Scope decision: AI Flashcard deferred, Iteration 4B cancelled, six-project static release | Planning, requirements, architecture, decisions and AI log updated on PR #7 | Unverified |
 | AI-030 | 2026-12-07 00:57 | 5 | Owner, Claude | Final targeted corrections: GG24 Checkerboard, header branding, Sunset Split G24, skill hover 1.25 | Logos, headers, favicons and skill hover updated; docs and PR #7 updated | Unverified |
 | AI-031 | 2026-12-07 01:23 | 5 | Owner, Claude | D-071 approved; final feature: Home featured projects carousel | Carousel of all six projects implemented on PR #7; development to be frozen after owner acceptance | Unverified |
+| AI-032 | 2026-12-07 02:01 | 6 | Owner, Claude | Production responsive correction of the Home hero at 100 % zoom on laptops | Hero composition and tree sizing corrected for 64em–100em on `fix/responsive-hero-layout`; new PR for owner review | Unverified |
 
 ---
 
@@ -664,6 +665,41 @@ This log records genuine AI interactions, their results, the owner's evaluation,
 
 ---
 
+## AI-032 — Production responsive correction of the Home hero
+
+- **Date:** 2026-12-07 02:01 UTC
+- **Phase:** 6 (after public deployment) — production layout correction, owner-authorized
+- **Tools:** the owner's correction request, written in Claude's work thread; Claude (analysis, implementation, verification, documentation).
+- **Owner request (D-073, RC-17):** at 100 % zoom on the owner's laptop, the hero content was too large and the profile card covered the Sunset sun and the Twilight constellation. The Sunset tree was missing; the intended composition appeared only at 50 % zoom. The owner asked for:
+  - a responsive hero layout that keeps the composition recognizable at 100 % zoom on standard laptop and desktop displays, with the 100em tree threshold replaced;
+  - no forced zoom, CSS `zoom` or global scaling;
+  - unchanged mobile layouts, artwork, animations, colours, functionality and wide-screen composition;
+  - verification at 1280 × 720, 1366 × 768, 1440 × 900 and 1920 × 1080;
+  - a new branch, `fix/responsive-hero-layout`, and a new pull request, with no other changes.
+- **Claude's analysis:** Claude measured the hero at those sizes on `main` before changing anything:
+  - at 1280–1440 px the card sat over the sun's centre (for example, card 878–1296 px and sun 962–1297 px at 1440 × 900);
+  - the tree was `display: none` below 1600 px;
+  - the cause is the 75rem container filling the screen, together with a tree that was allowed only in the side gutter.
+- **Design choices (for owner review):**
+  - The correction applies only between 64em and 100em, so the wide-screen composition and the tablet and phone layouts are unchanged (verified by comparing element geometry with `main`).
+  - The right column was rearranged so the sun or constellation sits above the profile card, centred on the same column. Putting the card beside the sun was not possible: the column is too narrow at these widths.
+  - The card overlaps only the lower quarter of the sun, which already fades into the ridgelines.
+  - The tree gets a reserved 15–19rem strip from 1200 px. Below that there is no room beside the copy, so it stays hidden.
+  - The copy starts after the tree strip in both themes, so switching themes never moves the text.
+- **Iterations:**
+  - The first pass gave the card 22rem and a 36rem artwork. The hero then ended below the first screen at 1280 × 720 and 1366 × 768 (791 px), and at 1024 px the copy was only 312 px wide.
+  - Claude widened the card to 25rem with small detail text, reduced the artwork to 34rem, hid the tree below 1200 px, and enlarged the tree.
+  - The hero now ends at 667 px at every laptop size.
+- **Verification (Chromium only):**
+  - hero layout checks: 79 of 81 passed. The 2 failures are at 1920 × 1080, where the unchanged wide-screen composition already had the card over the sun's left edge and two lit constellation nodes. The owner asked to keep that composition, so this is reported, not changed;
+  - mobile, tablet and wide layouts: geometry identical to `main`, 12 of 12;
+  - regression script: 623 passed and 3 failed. The failures are the known Sunset animation checks that also fail on `main`. Claude removed the script's 1440 px tree-hidden expectation, because D-073 changes that behaviour on purpose;
+  - carousel 224 of 224, applications 257 of 257, refinements 205 of 205.
+- **Limitations:** not verified on the owner's physical laptop, with operating-system display scaling, in Firefox or WebKit, or with classic scrollbars.
+- **Screenshots:** Unverified.
+
+---
+
 ## Screenshot checklist (owner)
 
 Screenshots are stored in the approved phase folders (`screenshots/00-setup/` through `screenshots/08-final-application/`) with descriptive filenames containing the phase number, a sequential identifier, the AI tool or activity, and the subject (D-022). All AI prompts must be captured: ChatGPT prompts, Claude coordinator prompts, visible work-thread interactions, follow-up prompts, and corrective prompts.
@@ -703,4 +739,5 @@ Mark each item only after the owner explicitly confirms the screenshot has been 
 | AI-029 | Owner's scope decision deferring the AI Flashcard application and cancelling Iteration 4B; Claude's report; updated PR #7 | Unverified |
 | AI-030 | Owner's final targeted corrections brief with reference images; Claude's report with preview screenshots; updated PR #7 | Unverified |
 | AI-031 | Owner's carousel request approving D-071; Claude's report with carousel previews; updated PR #7 | Unverified |
+| AI-032 | Owner's production layout correction request; Claude's report with before and after screenshots; the correction pull request | Unverified |
 | ChatGPT sessions | All other ChatGPT prompts and responses used so far | Unverified |
